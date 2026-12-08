@@ -667,11 +667,14 @@ logbook planner, rumours, sagas, rune proliferation and liquid verisium. That's 
 stated. Rune ratings and rumour ratings are credited to community sheets. **It's a
 short player guide, not a deep mechanic reference.** It holds the rumour table (20
 rumours with map, mod and rating), a top-six rune list, and one-paragraph
-explanations. So it is a cross-check for our mechanic doc, not a replacement. Two
-checks from it:
-- It pairs "Something Fishy" with Bleached Shoals, where poe2pricer says the
-  community sheet swaps two island names.
-- It says the same rune doesn't stack.
+explanations. So it is a cross-check for our mechanic doc, not a replacement.
+
+**Cross-check done 2026-12-08:**
+[notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md)
+lists 18 inconsistencies, our errors first, and none is corrected yet. The site and our
+staged rumour data both carry the "Something Fishy" / "Bleak and Awful" pairing that
+poe2pricer's game-text table calls swapped. Both may descend from the same sheet, so
+agreement between them proves nothing. Settle it in game.
 
 **Watch:** the mechanic doc holds corrections measured in play that published guides
 got wrong (several gilded runes per row). Where the site and an observed fact

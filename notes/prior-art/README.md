@@ -19,6 +19,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 | poe2pricer (github.com/saxe78/poe2pricer) | Hotkey-free screen-reading price overlay: Expedition remnants with rune chain, Ritual, stash tabs, Island Rumours, waystone/tablet trade prices | C# / .NET 10, WPF, Windows.Graphics.Capture, Windows.Media.Ocr, OpenCvSharp | MIT (code only; data is game art) | 5e5c53c (2026-12-08) | [poe2pricer.md](poe2pricer.md) |
 | poe2-ritual-checker (github.com/Dev-Jahn/poe2-ritual-checker) | Ritual favour-window price overlay: icon template matching, stack OCR, poe.ninja tags | C# / .NET 8, WPF, OpenCvSharp, Windows.Media.Ocr (Korean) | MIT (code only; committed art is the game's) | 7c16291 (2026-12-08) | [poe2-ritual-checker.md](poe2-ritual-checker.md) |
 | XileHUD (github.com/XileHUD/poe_overlay) | PoE1/PoE2 reference overlay: mod tiers and weights from a copied item, merchant-history archive, levelling route guide | Electron + TypeScript | GPL-3.0 | 179c514 (2026-12-08) | [xilehud.md](xilehud.md) |
+| Gnejs PoE Tools, Expedition pages (poe.gnejs.app/poe2/expedition) | Expedition guide site: rumour table, sagas, rune tiers, Liquid Verisium; cross-checked against our docs | website (snapshot) | none stated | snapshot 2026-12-08 | [poe-gnejs-expedition.md](poe-gnejs-expedition.md) |
 
 ## Note template
 
