@@ -628,8 +628,10 @@ In short:
   data, a version check flags stale data, and DESIGN §13 is the update procedure. Build
   order: foundation, engine with Act 1 data, then the widget; the full data waits for 1.0.
 
-**Next:** an implementation plan from DESIGN.md (one plan per phase), then Phase 1 on a
-feature branch off `feat/0.16.3-tonna.1`.
+**Plans:** [notes/quest-tracker/plans/](notes/quest-tracker/plans/), one per phase.
+Phase 1 (foundation: parser, scenario builder, privacy tripwire, main-side reader, IPC)
+is built on `feat/quest-tracker-foundation`. **Next:** Phase 2 (engine with Act 1 data):
+expand `PHASE_2_ENGINE.md` into a full plan first.
 
 ---
 

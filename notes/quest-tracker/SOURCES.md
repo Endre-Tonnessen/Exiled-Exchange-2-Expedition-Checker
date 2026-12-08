@@ -75,3 +75,11 @@ Planned in `DESIGN.md` §8; **these files do not exist yet.** All live in
 Files in `renderer/src/web/quest-tracker/` and `main/src/quest-tracker/` carry a
 header comment naming the source they were derived from and pointing here, so a
 patch update can find every place a source is used.
+
+After a patch, check these first, because a changed log format breaks them before
+any data does:
+- `renderer/src/web/quest-tracker/log/parse-line.ts`: the line patterns. Its
+  fixtures are in `renderer/specs/quest-tracker/fixtures/lines/`.
+- `ipc/quest-log.ts`: the marker substrings that main forwards.
+- `renderer/specs/quest-tracker/real-log.local.test.ts`: run it over a fresh
+  `own/Logs/Client.txt`. Its failure count must be 0.
