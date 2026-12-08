@@ -49,9 +49,12 @@ Turn a third-party clone in `external/<Name>` into a committed note in
    content first. Open the PR with `--base feature/expedition-check` (the repo
    default is `master`; `gh` would pick it otherwise). No `Co-Authored-By`
    trailers and no agent attribution in commits or the PR body.
-6. **Owner marks verdicts** in "Owner's verdict". Then each "take" becomes a
-   `ROADMAP.md` entry linking `notes/prior-art/<project-kebab>.md#<feature-anchor>`.
-   Read `ROADMAP.md` first: a "ruled out" item is not re-proposed, only cross-referenced.
+6. **Owner marks verdicts** in "Owner's verdict". Then each "take" and each idea
+   worth trying goes to `notes/prior-art/CANDIDATES.md`, linking
+   `<project-kebab>.md#<feature-anchor>`. Add this tool as a source, with pros and
+   cons, to an existing entry rather than opening a duplicate. Entries reach
+   `ROADMAP.md` only once planned. Read `ROADMAP.md` first: a "ruled out" item is not
+   re-proposed, only cross-referenced.
 
 ## Subagent brief (fill in the angle brackets)
 
