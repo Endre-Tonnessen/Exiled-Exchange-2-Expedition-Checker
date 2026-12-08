@@ -17,7 +17,7 @@ const LEVEL = /^: (.+?) \((.+)\) is now level (\d+)$/;
 const PARTY = /^: (.+?) has (joined|left) the area\.$/;
 // Anchored to the line start (past bracketed tags such as [HTTP2]) so a whisper that
 // quotes the phrase cannot pass as a version line.
-const VERSION = /^(?:\[[^\]]*\] )*User agent: PoE\S*\/tags\/(\S+)/;
+const VERSION = /^(?:\[[^\]]*\] )*User agent: PoE \S*\/tags\/(\S+)/;
 const SPEAKER = /^([^:#$%@&][^:]*): (.+)$/;
 
 /** `[A|B]` becomes `B`, `[A]` becomes `A`. */

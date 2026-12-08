@@ -47,7 +47,7 @@ export class ScenarioLog {
 
   launch(version = "9.9.9"): this {
     this.out.push(`${this.stamp()} ***** LOG FILE OPENING *****`);
-    this.line(`[HTTP2] User agent: PoE2_Release/tags/${version} Testagent 1`);
+    this.line(`[HTTP2] User agent: PoE poe2_fake/tags/${version} Testagent 1`);
     return this.relog();
   }
 
