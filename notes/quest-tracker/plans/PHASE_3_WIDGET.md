@@ -29,6 +29,11 @@ that plays scenarios through a separate engine in browser mode.
    - A store owning `QuestLogFeed` + engine; `Host.onEvent("MAIN->CLIENT::quest-log")`
      and `Host.sendEvent` resync.
    - The overlay and a browser tab each run their own engine (DESIGN §5.1).
+   - **Off means no cost** (owner, 2026-12-08). Without an enabled widget there is
+     no feed, no engine and no resync request: create them when the widget is
+     enabled, and drop them when it's disabled. Main already does the same: it
+     doesn't open or watch the file when off, and it caches only the marker lines
+     (about 1.4–2.7 MB from a 165 MB log, measured), never the log.
    - Overrides and the known-character list persist in the widget config (saved on
      overlay blur). Evidence is never saved.
 4. **Views and header.**
