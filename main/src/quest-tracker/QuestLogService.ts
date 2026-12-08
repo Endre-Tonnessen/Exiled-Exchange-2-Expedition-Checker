@@ -11,7 +11,10 @@ import type { QuestLogMessage } from "../../../ipc/quest-log";
 
 export interface QuestLogServiceDeps {
   resolvePath?: (clientLog: string) => Promise<string | null>;
-  watch?: (path: string, onChange: () => void) => () => void;
+  // onChange returns the poll's promise so a test can await it instead of
+  // spinning a bounded number of ticks (that version failed under the full
+  // suite's load, where file I/O took longer than 200 setImmediate turns).
+  watch?: (path: string, onChange: () => Promise<void>) => () => void;
 }
 
 const defaultResolve = async (clientLog: string) => {
@@ -19,17 +22,20 @@ const defaultResolve = async (clientLog: string) => {
   return await resolveQuestLogPath(clientLog);
 };
 
-const defaultWatch = (path: string, onChange: () => void) => {
-  watchFile(path, { interval: 500 }, onChange);
+const defaultWatch = (path: string, onChange: () => Promise<void>) => {
+  const listener = () => {
+    void onChange();
+  };
+  watchFile(path, { interval: 500 }, listener);
   return () => {
-    unwatchFile(path, onChange);
+    unwatchFile(path, listener);
   };
 };
 
 export class QuestLogService {
   private reader: QuestLogReader;
   private resolvePath: (clientLog: string) => Promise<string | null>;
-  private watch: (path: string, onChange: () => void) => () => void;
+  private watch: (path: string, onChange: () => Promise<void>) => () => void;
   private unwatch: (() => void) | null = null;
   private key = "off";
   private chain: Promise<void> = Promise.resolve();
@@ -95,8 +101,8 @@ export class QuestLogService {
       return;
     }
     await this.reader.open(path);
-    this.unwatch = this.watch(path, () => {
-      void this.reader.poll();
+    this.unwatch = this.watch(path, async () => {
+      await this.reader.poll();
     });
   }
 

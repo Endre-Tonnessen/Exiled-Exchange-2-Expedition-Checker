@@ -34,8 +34,11 @@ function setup() {
       handlers.set(name, cb);
     },
   };
-  const watches: { path: string; onChange: () => void; stopped: boolean }[] =
-    [];
+  const watches: Array<{
+    path: string;
+    onChange: () => Promise<void>;
+    stopped: boolean;
+  }> = [];
   const logs: string[] = [];
   const svc = new QuestLogService(
     server,
@@ -95,11 +98,7 @@ describe("QuestLogService", () => {
     await t.svc.restart(file, true);
     t.sent.length = 0;
     await fs.appendFile(file, m(2) + "\n");
-    t.watches[0].onChange();
-    // poll() is async file I/O: wait until the batch shows up (bounded)
-    for (let i = 0; i < 200 && !t.sent.some((x) => x.kind === "live"); i++) {
-      await new Promise((r) => setImmediate(r));
-    }
+    await t.watches[0].onChange();
     const live = t.sent.find((x) => x.kind === "live") as Extract<
       QuestLogMessage,
       { kind: "live" }
