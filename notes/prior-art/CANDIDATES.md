@@ -30,6 +30,8 @@ the tool notes it links to.
 | PP | poe2pricer | [poe2pricer.md](poe2pricer.md) |
 | RC | poe2-ritual-checker | [poe2-ritual-checker.md](poe2-ritual-checker.md) |
 | XH | XileHUD | [xilehud.md](xilehud.md) |
+| MW | MrW Overlay for POE 2 | [mrw-overlay-poe2.md](mrw-overlay-poe2.md) |
+| RH | RuneHelper (+ fork expeditionWiz) | [runehelper.md](runehelper.md) |
 | own | our own idea, no prior art yet | — |
 
 ## Next: a consolidation pass, one feature at a time
@@ -46,6 +48,13 @@ Ready-to-paste session prompts: `notes/plans/session-prompts.md`.
 XH (analysed 2026-12-08) is also not merged into any entry yet. It bears on C14 and on
 the stash-search builder, and raises two new ideas: a mod tier/weight panel and a
 local sales-history archive.
+
+MW and RH (analysed 2026-12-08) aren't merged in either. Both bear on Expedition (C4–C6,
+C10, ROADMAP §2, §4 and §6). RH has a recipe scraper for the §6 gap, and MW a data-refresh
+pipeline. MW adds an Expedition choice history and is a second source for the mod-panel
+idea. **Licence question for the owner:** MW's NOTICE marks poe2db data as CC BY-NC-SA
+3.0, which our "poe2db is free to bundle" rule doesn't account for (see
+[mrw-overlay-poe2.md](mrw-overlay-poe2.md#licences-and-a-question-for-our-own-rule)).
 
 ## Index
 
