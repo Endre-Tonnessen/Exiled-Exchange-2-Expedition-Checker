@@ -15,6 +15,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 | ExileCompass (github.com/juddisjudd/exilecompass) | PoE2 campaign checklist with log-driven progress, permanent rewards, stash regex, voice control | Tauri 2 (Rust) + SvelteKit | AGPL-3.0 (package.json says MIT) | 3096e77 (2026-12-08) | [exilecompass.md](exilecompass.md) |
 | exile-leveling (github.com/HeartofPhos/exile-leveling) | PoE1 levelling route guide — PoE1 only | TypeScript, React 19 | MIT | d6951db (2026-12-08) | [exile-leveling.md](exile-leveling.md) |
 | ExilePact2 (github.com/S-Borkowski/ExilePact2) | PoE2 campaign quest tracker, waystone search builder, crafting helper | Tauri 2 (Rust) + Svelte | MIT; quest data poe2db-derived (CC BY-NC-SA) | f27f8ff (2026-12-08) | [exilepact2.md](exilepact2.md) |
+| Exiled-Exchange-2, braseidon fork (github.com/braseidon/Exiled-Exchange-2) | Price-check quality-of-life fork of our upstream | same codebase as ours | MIT | 1e16de28 (2026-12-08) | [braseidon-exiled-exchange-2.md](braseidon-exiled-exchange-2.md) |
 
 ## Note template
 
