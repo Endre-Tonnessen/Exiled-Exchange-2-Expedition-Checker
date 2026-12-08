@@ -122,6 +122,11 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   `"/c/Program Files/GitHub CLI/gh.exe"`, and pass `--base feature/expedition-check`
   explicitly, because the repo's default branch is `master` and `gh` will
   otherwise pick it.
+- **This repo is public on GitHub.** Never commit secrets (tokens, keys,
+  credentials, `.env` files) or personal details: real names beyond the git
+  identity, emails, account or character names, machine-specific paths
+  (`C:\Users\...`), or screenshots and fixtures that show any of these. Check
+  the staged diff before every commit; when unsure, leave it out and ask.
 - **The repo owner is the sole author of every commit.** Do not add
   `Co-Authored-By:` trailers for Claude or any other agent, and do not put
   agent attribution in commit messages, PR descriptions, or generated docs.
