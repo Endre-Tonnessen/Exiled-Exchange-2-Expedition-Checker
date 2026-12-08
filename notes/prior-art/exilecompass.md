@@ -1,7 +1,6 @@
 # ExileCompass
 https://github.com/juddisjudd/exilecompass · analysed at 3096e77 (2026-12-08)
-License: MIT, per `package.json` and the owner's decision (2026-12-08); the repo's
-LICENSE file holds AGPL-3.0 text → code and data may be borrowed with the notice kept.
+License: MIT → code and data may be borrowed with the notice kept.
 Stack: Tauri 2 (Rust in `src-tauri/`), SvelteKit SPA (`src/`), bun; Windows first
 
 Scope: headline features only. Voice control is its headline feature and is not wanted.

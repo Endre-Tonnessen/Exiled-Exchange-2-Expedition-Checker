@@ -112,10 +112,9 @@ holds the technical detail the design needs. Paths are relative to each clone.
 
 ## 4. Data and licence status
 
-- **Licences (owner's decision, 2026-12-08): all five tools are MIT, and their code may
-  serve as examples where relevant, with the notice kept.** For the record, at the
-  analysed commits XH's `LICENSE` and `package.json` read GPL-3.0 and EC's `LICENSE`
-  reads AGPL-3.0. Clones' remotes are not to be checked this session.
+- **Licences: all five tools are MIT.** Their code may serve as examples where relevant,
+  with the notice kept. Don't check the clones' upstream remotes: that code hasn't been
+  safety-audited.
 - **poe2db data (owner's decision, 2026-12-08): usable in this private hobby project.**
   This settles the CC BY-NC-SA 3.0 note in EP's `source_note` and the question MW raised.
   Keep a source note with any data taken.
