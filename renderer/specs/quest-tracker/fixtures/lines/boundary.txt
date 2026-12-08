@@ -1,0 +1,7 @@
+## Session boundary lines: Async connecting to (host invented) and the log-opening header.
+## Invented names and ids only; line shapes measured on a real log (counts and masked shapes only).
+## Read notes/quest-tracker/SOURCES.md before updating.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] Async connecting to game.example.invalid:6112
+2026/01/02 03:00:00 ***** LOG FILE OPENING *****
+***** LOG FILE OPENING *****
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] @From Brannoch: Async connecting to game.example.invalid:6112

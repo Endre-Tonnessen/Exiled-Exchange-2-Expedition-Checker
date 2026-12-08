@@ -1,0 +1,5 @@
+## HTTP2 user-agent line (carries the game version) and a chat lookalike (null).
+## Invented names and ids only; line shapes measured on a real log (counts and masked shapes only).
+## Read notes/quest-tracker/SOURCES.md before updating.
+2026/01/02 03:00:01 111110000 a1b2c3d4 [INFO Client 4242] [HTTP2] User agent: PoE2_Release/tags/9.9.9 Testagent 1
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] @From Brannoch: User agent: PoE2_Release/tags/9.9.9
