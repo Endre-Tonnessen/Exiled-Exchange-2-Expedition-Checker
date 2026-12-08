@@ -59,12 +59,15 @@ Upstream's FAQ: <https://kvan7.github.io/Exiled-Exchange-2/faq>
 
    ![Edit the widget](./docs/reference-images/ExpeditionSetupStep2.png)
 
-3. Drag the green box over the reward text column of the panel, confirm the
-   hotkey (`Shift + M` by default), and **Save**. The default region does not
-   match every resolution and UI scale, so this step is required. Keep the region
-   tight to the text column: rune rows are recognised only where row height falls
-   between 8% and 40% of region width, so an over-wide region yields prices but
-   no runes.
+3. Drag the green box over the reward list — it must cover **both the rune glyph
+   column and the reward text beside it** — confirm the hotkey (`Shift + M` by
+   default), and **Save**. The default region does not match every resolution and
+   UI scale, so this step is required.
+
+   The glyphs are what rune tracking reads: a box drawn around the text alone
+   still prices every row, but finds no runes at all. Don't overshoot the panel
+   in the other direction either — a box much wider than the reward list drops
+   back to prices-only the same way.
 
    ![Calibrate region, set hotkey, save](./docs/reference-images/ExpeditionSetupStep3.png)
 
