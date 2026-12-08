@@ -189,6 +189,11 @@ in place. The game gives no indication which lines are good, and the spread is
 enormous — "Fallen Stars" → Runestones is top-tier, "Wild, Roaming Free" → Azmeri
 Spirits is bottom.
 
+**The list isn't fixed** (corrected 2026-12-08): rumours belong to the area, at most
+three show at a time, and moving an inventory item draws them again. A useful
+overlay therefore collects lines across draws, as poe2pricer does, rather than
+reading one panel. See the mechanic doc.
+
 This is the same problem the rune work solves — *the game shows you a choice and
 helps you not at all* — on a different screen, with the same technical shape:
 capture region → OCR → fuzzy-match a closed catalog → overlay the verdict. A
@@ -196,7 +201,9 @@ second application of this app's existing architecture, not a new one.
 
 ### Data already staged
 
-`own/ocr-playground/rumours/data.json` — **19 rumours**, tiered `S+` to `D`, with
+`own/ocr-playground/rumours/data.json` — **19 rumours** (the known set is 20: it
+lacks Crazed Chieftain and misfiles Fallen Stars; see the mechanic doc's correction),
+tiered `S+` to `D`, with
 `{ id, name, aliases[], map, mods, rating, category }`, hand-compiled from real
 screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`; the mechanic doc
 records the poe2db cross-check (it agrees on every shared island) and the two
