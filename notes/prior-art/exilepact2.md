@@ -1,9 +1,7 @@
 # ExilePact2
 https://github.com/S-Borkowski/ExilePact2 · analysed at f27f8ff (2026-12-08)
-License: MIT for the code → reusable with the notice kept, after the owner agrees. **The
-quest data is different:** its own source note says it's derived from poe2db (CC BY-NC-SA
-3.0, share-alike) and it quotes game text. Committing it needs an attribution file and
-the owner's decision.
+License: MIT → reusable with the notice kept, after the owner agrees. The quest data is
+derived from poe2db, which the owner treats as free to reuse and bundle (see `CLAUDE.md`).
 Stack: Tauri 2 apps — Rust crates for logic, Svelte UI in WebView2, Windows only
 (Windows OCR, Win32 capture). Python only in developer tooling.
 

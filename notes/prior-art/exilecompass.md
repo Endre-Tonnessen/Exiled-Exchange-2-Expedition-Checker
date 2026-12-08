@@ -1,7 +1,7 @@
 # ExileCompass
 https://github.com/juddisjudd/exilecompass · analysed at 3096e77 (2026-12-08)
-License: **AGPL-3.0** (the LICENSE file; `package.json` says MIT, which doesn't override
-it) → ideas only. Copying code or data would bind our whole app to AGPL.
+License: MIT, per `package.json` and the owner's decision (2026-12-08); the repo's
+LICENSE file holds AGPL-3.0 text → code and data may be borrowed with the notice kept.
 Stack: Tauri 2 (Rust in `src-tauri/`), SvelteKit SPA (`src/`), bun; Windows first
 
 Scope: headline features only. Voice control is its headline feature and is not wanted.
@@ -14,7 +14,7 @@ builder, crafting guides fetched from a CDN, build import and a run timer. A
 2-second poll of `Client.txt` moves a "you are here" marker and ticks rewards. The
 PoE1 levelling guide is vendored from [exile-leveling](exile-leveling.md). Young
 (first commit 2026-05), one main maintainer, active through November. Its value to us
-is the progress-inference design and the shape of its campaign data, not the code.
+is the progress-inference design and its PoE2 campaign data, which may be borrowed.
 
 ## Features
 
