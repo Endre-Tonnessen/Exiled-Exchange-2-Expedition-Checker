@@ -186,11 +186,12 @@ recipe-table refresh (§6) ← RS; a second price source
   across all three are in `ROADMAP.md` §11.
 - Pros: fixes a real friction (missed permanent rewards); upstream already tails and
   parses most of the needed log lines; EP's design (MIT) is complete and documented.
-- Cons: the data is hand-curated, goes stale each patch and has a licence question
-  (poe2db-derived, CC BY-NC-SA); +skill-level rewards aren't in the log; NPC-talk steps
-  stay manual.
-- Open: data source and licence; per-character tracking; how to handle skill-level
-  rewards. Check against a real campaign log, which must never be committed.
+- Cons: the data is hand-curated and goes stale each patch; +skill-level rewards aren't
+  in the log; NPC-talk steps stay manual.
+- Open: which data to start from (EP's `quests.json`, EC's per-act JSON, or our own
+  from poe2db; all reusable); per-character tracking; how to handle skill-level rewards.
+  Check against a real campaign log, which must never be committed. EP's synthetic log
+  fixtures (`apps/quest-tracker/fixtures/logs/`) are safe test input.
 
 ### C15 Side price panels
 - Sources: [BR](braseidon-exiled-exchange-2.md#side-price-panels-uncut-gem-ladder-currency-families).

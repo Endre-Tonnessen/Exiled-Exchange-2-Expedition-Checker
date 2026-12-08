@@ -506,7 +506,7 @@ rewards.
 (permanent resistances, skill points, +skill levels), so they're easy to miss.
 
 **Prior art:** [ExilePact2](notes/prior-art/exilepact2.md) (the most complete design,
-MIT) and [ExileCompass](notes/prior-art/exilecompass.md) (AGPL, ideas only) both do
+MIT) and [ExileCompass](notes/prior-art/exilecompass.md) (MIT) both do
 this for PoE2 from `Client.txt`. [exile-leveling](notes/prior-art/exile-leveling.md)
 is PoE1 only. None of this was checked against a real log here.
 
@@ -558,21 +558,28 @@ is PoE1 only. None of this was checked against a real log here.
     The only embedding is running its exe as a separate overlay, which is just using
     their app.
   - ExileCompass is Svelte on Tauri: an iframe would need its whole toolchain plus a
-    bridge for its native calls. It's also AGPL, which would bind our whole app.
+    bridge for its native calls. Its plain TypeScript (zone matching, log parsing) and
+    JSON data can be borrowed (MIT) instead.
   - exile-leveling is PoE1 and React.
 - **Building our own is the realistic path:** a Vue widget on upstream's log tailing and
   parser, with ExilePact2's engine design (MIT) ported to TypeScript. Its Rust engine is
   about 2,000 lines.
-- **The data is the hard part.** ExilePact2's `quests.json` (87 quests, signals, "worth
-  it" reasons) is the best start, but it's derived from poe2db (CC BY-NC-SA, share-alike)
-  and quotes game text. Committing it to the public repo needs an attribution file and
-  the owner's decision. Writing our own from poe2db carries the same licence question.
-  The data also inherits the §6 staleness problem.
+- **Data:** ExilePact2's `quests.json` (87 quests, signals, "worth it" reasons) is the
+  best start; ExileCompass's per-act JSON is the alternative. Both derive from poe2db,
+  which is free to reuse (`CLAUDE.md`). Keep each source's notice. The data inherits the
+  §6 staleness problem.
+
+**Where `Client.txt` lives:** in the game's `logs\` folder — `C:\Program Files
+(x86)\Grinding Gear Games\Path of Exile 2\logs\Client.txt` for the standalone client,
+`…\Steam\steamapps\common\Path of Exile 2\logs\Client.txt` for Steam (the defaults
+upstream's `GameLogWatcher.ts` tries). No clone ships a real one. ExilePact2 has
+hand-written synthetic lines with invented names (`apps/quest-tracker/fixtures/logs/`,
+MIT), which are safe as test input.
 
 **Next:** the owner marks verdicts in the three notes. Then plan the widget, with these
-decisions first: the data source and its licence, per-character tracking, and how
-skill-level rewards are handled. Use a real campaign log to check line shapes; it holds
-character names, so it must never be committed.
+decisions first: which data to start from, per-character tracking, and how skill-level
+rewards are handled. Use a real campaign log to check line shapes; it holds character
+names, so it must never be committed.
 
 ---
 
