@@ -106,6 +106,18 @@ Running the app needs two shells that both stay up — `renderer && npm run dev`
 first, then `main && npm run dev` (main loads the UI from localhost:5173). See
 README "Development".
 
+**Browser mode: seeing the UI without the game.** The tray menu's **Open in
+Browser** (upstream's, `main/src/AppTray.ts`) opens the same Vue UI in a normal
+browser at `http://localhost:<port>`. That makes it the way to look at widgets and
+settings, and click through them, when no game is running: in the DevVM, or while
+building a new widget (the quest helper, ROADMAP §11). The port is random in a
+packaged build and 8584 in dev; `--listen=127.0.0.1:<port>` fixes it
+(`main/src/server.ts`). Anything that needs the game — screenshots, OCR, hotkeys,
+the overlay over the game window — still doesn't happen there. Owner-confirmed
+2026-12-08 on the installed `v0.16.3-tonna.1` in the DevVM. A packaged build won't
+start from a VS Code terminal (`ELECTRON_RUN_AS_NODE`, see `RELEASING.md`); use
+Explorer or the Start menu.
+
 **Test baseline (2026-12-08, on `feature/expedition-check`, now `main`):** renderer 583
 passed, 2 skipped, **1 failing — `specs/Parser/augment.test.ts` "BFS > should
 not infinite loop2"**, not yet investigated or checked against upstream. (This
