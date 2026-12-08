@@ -16,6 +16,10 @@ export interface QuestLogFeedHandlers {
 export class QuestLogFeed {
   private generation: number | null = null;
   private next = 0;
+  // A snapshot answered while main was still replaying holds only part of the
+  // history, and the reset that ends that replay keeps the same generation, so
+  // the generation check alone would never ask again (found in review).
+  private partial = false;
 
   constructor(
     private clientId: string,
@@ -32,6 +36,7 @@ export class QuestLogFeed {
         if (msg.clientId !== this.clientId) return;
         this.generation = msg.generation;
         this.next = msg.lines.length;
+        this.partial = msg.status === "replaying";
         this.h.onReplay(msg.lines);
         this.h.onStatus(msg.status);
         return;
@@ -49,7 +54,9 @@ export class QuestLogFeed {
         return;
       }
       case "reset":
-        if (msg.generation !== this.generation) this.h.requestResync();
+        if (msg.generation !== this.generation || this.partial) {
+          this.h.requestResync();
+        }
         this.h.onStatus(msg.status);
     }
   }

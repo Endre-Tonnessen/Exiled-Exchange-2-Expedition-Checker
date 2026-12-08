@@ -102,7 +102,13 @@ export class QuestLogService {
     }
     await this.reader.open(path);
     this.unwatch = this.watch(path, async () => {
-      await this.reader.poll();
+      // The watchFile listener can't handle a rejection; a throwing onReset
+      // inside the reader's own catch would otherwise reach main unhandled.
+      try {
+        await this.reader.poll();
+      } catch (e) {
+        this.logger.write(`error [QuestLogService] ${(e as Error).message}`);
+      }
     });
   }
 

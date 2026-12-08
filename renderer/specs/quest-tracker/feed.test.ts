@@ -108,4 +108,28 @@ describe("QuestLogFeed", () => {
     expect(t.requestResync).toHaveBeenCalledTimes(2);
     expect(t.statuses.at(-1)).toBe("error");
   });
+
+  it("a snapshot taken mid-replay is refreshed by the same-generation reset", () => {
+    const t = setup();
+    t.feed.handle({
+      kind: "snapshot",
+      clientId: "me",
+      generation: 1,
+      status: "replaying",
+      lines: lines(0, 2),
+    });
+    t.feed.handle({ kind: "reset", generation: 1, status: "following" });
+    expect(t.requestResync).toHaveBeenCalledTimes(1);
+    t.feed.handle({
+      kind: "snapshot",
+      clientId: "me",
+      generation: 1,
+      status: "following",
+      lines: lines(0, 5),
+    });
+    expect(t.replays).toEqual([lines(0, 2), lines(0, 5)]);
+    // once complete, a same-generation reset no longer resyncs
+    t.feed.handle({ kind: "reset", generation: 1, status: "following" });
+    expect(t.requestResync).toHaveBeenCalledTimes(1);
+  });
 });
