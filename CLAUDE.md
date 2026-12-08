@@ -7,6 +7,16 @@ more beyond that mechanic are planned, with ideas drawn from other open-source
 tools (analysed under `notes/prior-art/`). `feature/expedition-check` is the
 fork's main branch for all features despite its name.
 
+## Read this repo with a critical eye
+
+The fork is old, and the owner was not fully happy with its docs, prompts and
+earlier agent work. **Existing ≠ intentional ≠ best.** Treat docs, comments,
+notes, skills and code here as claims to check, not settled decisions: when
+something looks dated, redundant, wrong or less effective than an alternative,
+say so and propose the better way rather than building on it. This applies
+equally to this file. (Upstream code is still left alone, see Conventions; the
+critique there goes into notes, not deletions.)
+
 ## Workspace layout
 
 The repo root is `W:\Exiled-Exchange-2`. Two gitignored folders sit inside it
@@ -40,29 +50,51 @@ An Electron app in two npm packages, `main/` (node/Electron) and `renderer/`
 (Vue 3 + Tailwind). No root package.json — run commands inside a package.
 
 ```shell
+# install (both packages; .npmrc sets ignore-scripts=true)
+cd renderer && npm ci && npm run make-index-files
+cd main && npm ci --legacy-peer-deps && npm rebuild electron --ignore-scripts=false
+
 # renderer
-cd renderer && npx vue-tsc --noEmit        # typecheck
-cd renderer && npx vitest run              # tests
+cd renderer && npx --no -- vue-tsc --noEmit # typecheck
+cd renderer && npx --no -- vitest run      # tests
 cd renderer && npm run lint
 
 # main
-cd main && npx tsc --noEmit                # typecheck (covers specs/ too)
-cd main && npx vitest run                  # tests
+cd main && npx --no -- tsc --noEmit        # typecheck (covers specs/ too)
+cd main && npx --no -- vitest run          # tests
 cd main && node build/script.mjs --prod    # bundle (incl. the vision worker)
 cd main && npm run lint
 ```
 
-`npm test` in either package starts **watch** mode — use `npx vitest run` for a
-one-shot. The rune-detection suite prints an accuracy table and fails only on a
+**Install scripts are off; the allowlist is `electron` alone.** Its postinstall
+downloads the Electron binary, which nothing else provides. The other packages
+with install scripts don't need them on Windows: `electron-overlay-window` and
+`uiohook-napi` ship `win32-x64` prebuilds that `node-gyp-build` loads at
+runtime; esbuild, vue-demi and unrs-resolver work without theirs; fsevents is
+macOS-only (checked 2026-12-08). Re-check when either native package is bumped.
+`main` needs `--legacy-peer-deps` because its lockfile, written by an older npm,
+lacks electron-builder's optional Windows-installer peers; npm 11 refuses `ci`
+otherwise. Always `npx --no -- <tool> <args>`: a bare `npx` with nothing
+installed silently downloads and runs whatever package has that name (`tsc` is
+a placeholder, not TypeScript), and without the `--` npx swallows flags like
+`--noEmit` itself, so `tsc` emits a `.js` beside every source file.
+
+`npm test` in either package starts **watch** mode — use `npx --no -- vitest run`
+for a one-shot. The rune-detection suite prints an accuracy table and fails only on a
 drop; see `main/specs/fixtures/README.md`.
 
 Running the app needs two shells that both stay up — `renderer && npm run dev`
 first, then `main && npm run dev` (main loads the UI from localhost:5173). See
 README "Development".
 
-**`renderer/specs/web/client-log.test.ts` has one pre-existing failure**,
-unrelated to the Expedition work. Verified against a clean parent commit. Don't
-chase it, and don't report it as a regression.
+**Test baseline (2026-12-08, on `feature/expedition-check`):** renderer 583
+passed, 2 skipped, **1 failing — `specs/Parser/augment.test.ts` "BFS > should
+not infinite loop2"**, not yet investigated or checked against upstream. (This
+file used to name a `client-log.test.ts` failure; that test passes now.) main:
+17 passed, 15 skipped — the rune-detection suite skips unless the OpenCV WASM
+the app downloads into `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr` exists
+(or `EE2_CV_BIN_DIR` points at it). In the DevVM `C:` resets every start, so
+run the app once per session before trusting a rune-accuracy number.
 
 ## The Expedition features
 

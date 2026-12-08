@@ -68,6 +68,9 @@ Turn a third-party clone in `external/<Name>` into a committed note in
 > `main/src/`, `renderer/src/web/<feature>/`, `ROADMAP.md` (planned and ruled
 > out), `notes/expedition/`. Use `<seed notes, if any, e.g. own/archive/CONTEXT_NOTES.md>`
 > as a head start but verify against the code.
+> Be critical of our side too: our implementation and docs are not presumed
+> intentional or best. Where theirs is better than what we have, say so
+> plainly ("already-have" is not a verdict if ours is worse).
 > Proposed verdicts only (take | skip | already-have | cross-ref ROADMAP §N, each
 > with a reason); the owner decides. Own words, no code or asset copied, no
 > personal details. Report at most `<N>` words in the template's shape, plus
