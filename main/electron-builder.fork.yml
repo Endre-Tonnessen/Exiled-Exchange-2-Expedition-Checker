@@ -7,9 +7,9 @@
 #
 # Why each override exists:
 # - appId / productName: a distinct identity, so the fork installs beside an
-#   upstream install instead of replacing it. productName drives the exe name,
-#   the install folder and %APPDATA%\<productName>; with upstream's name the
-#   NSIS installer would also close a running upstream by process name.
+#   upstream install instead of replacing it. productName drives the exe name
+#   and the install folder; with upstream's name the NSIS installer would also
+#   close a running upstream by process name.
 # - productName is ASCII on purpose. The OCR spawns powershell.exe on a script
 #   inside the install folder and OpenCV loads from %APPDATA%, so "ø" stays out
 #   of every path; it appears only in names Windows displays.
@@ -23,6 +23,21 @@ extends: ./electron-builder.yml
 
 appId: com.tonna.exiled-exchange-2
 productName: Tonna Exiled Exchange 2
+
+# The packaged package.json's `name` decides two folders (2026-12-08 dry build):
+# - %APPDATA%\<name>: the settings folder. electron-builder doesn't write
+#   productName into the packaged package.json, so Electron names userData after
+#   `name`; upstream's is %APPDATA%\exiled-exchange-2, and without this override
+#   the fork would share upstream's settings and single-instance lock.
+# - %LOCALAPPDATA%\<name>-updater: the updater's download cache.
+# `repository` is overridden only so the build carries no pointer to upstream;
+# the updater reads app-update.yml, not this. Objects merge, so upstream's
+# extraMetadata.main survives.
+extraMetadata:
+  name: tonna-exiled-exchange-2
+  repository:
+    type: git
+    url: https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker.git
 
 publish:
   provider: github
