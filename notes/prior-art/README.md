@@ -10,7 +10,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 
 | Project | What it is | Stack | License | Analysed at | Note |
 | --- | --- | --- | --- | --- | --- |
-| PoeAncientsPriceHelper (github.com/pedro-quiterio/PoeAncientsPriceHelper) | not yet analysed | not yet analysed | not yet analysed | not yet analysed | not yet analysed |
+| PoeAncientsPriceHelper (github.com/pedro-quiterio/PoeAncientsPriceHelper) | Expedition reward price overlay, plus Island Rumours and a ritual chime | C# / .NET 10, WPF + WinForms, Windows.Media.Ocr | none | acbff64 (2026-12-08) | [poe-ancients-price-helper.md](poe-ancients-price-helper.md) |
 | RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker) | not yet analysed | not yet analysed | not yet analysed | not yet analysed | not yet analysed |
 
 ## Note template
