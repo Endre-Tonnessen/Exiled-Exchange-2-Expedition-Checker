@@ -1,6 +1,6 @@
 # XileHUD (poe_overlay)
 https://github.com/XileHUD/poe_overlay · analysed at 179c514 (2026-12-08)
-License: GPL-3.0-only (copyleft) → ideas only; reusing any code would bind the whole app, so the owner decides. The bundled data (59 MB JSON) and images (78 MB) have no source note or data licence, and the images are game art.
+License: MIT → code may serve as an example with the notice kept. The bundled data has no source note; the images are game art, don't take them.
 Stack: Electron 28 + plain TypeScript (no framework; large HTML-string templates), Vite, uiohook-napi, electron-updater
 
 Scope: read in two halves (levelling, quests, planner and map regex; items, mods,
@@ -36,7 +36,7 @@ with no stated source, so it confirms rather than supplies.
   *reward* tracker. A route guide is a different, larger thing, and C14 doesn't cover it.
 - Proposed verdict: skip the route guide: a lot of hand-curated data that goes stale.
   Cross-ref ROADMAP §11 / C14 for missed permanent rewards.
-- Owner's verdict:
+- Owner's verdict: Take its ideas: reward totals, irreversible-choice warnings, jump-ahead, act follows the zone, recommended level per zone, a campaign-done state (DESIGN §7, §10). (2026-12-08)
 
 ### Log-driven progress
 - How they do it: the log is polled every 500 ms and only appended bytes are read
@@ -59,7 +59,7 @@ with no stated source, so it confirms rather than supplies.
 - Proposed verdict: cross-ref C14. Take the "expected next zone" match as a fallback
   for steps without a log line. Check that our watcher survives a shrinking log
   (the owner's log is 165 MB). Skip their watcher.
-- Owner's verdict:
+- Owner's verdict: Take the expected-next-zone / jump-ahead idea and shrink handling, in our own reader. (2026-12-08)
 
 ### Quest Passives Helper
 - How they do it: a hardcoded list per act, with free text and tags (Spirit,
@@ -69,7 +69,7 @@ with no stated source, so it confirms rather than supplies.
   rewards per character, which is better.
 - Proposed verdict: skip. Tag filtering is already in our plan, and ExilePact2's data
   (MIT, from poe2db) is the source C14 names.
-- Owner's verdict:
+- Owner's verdict: Skip; replaced by the Buffs view. (2026-12-08)
 
 ### Character planner (PoB, Maxroll, Mobalytics import, tree view, gem-to-quest)
 - How they do it: decodes PoB codes, fetching only from an exact allowlisted
