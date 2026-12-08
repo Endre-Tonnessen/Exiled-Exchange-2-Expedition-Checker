@@ -106,9 +106,14 @@ weren't captured.
 
 ## Inconsistencies with our side
 
-None is corrected yet. Each line gives: our location, the problem, the class, the
-confidence, the fix. "Staged data" is `own/ocr-playground/rumours/data.json`
-(gitignored).
+Each line gives: our location, the problem, the class, the confidence, the fix.
+"Staged data" is `own/ocr-playground/rumours/data.json` (gitignored, in the owner's
+playground repo).
+
+**Status (2026-12-08):** the high-confidence items are corrected in this repo's docs:
+3, 5 and 6 (docs only), 9, 10, 11, 16 and 18. The staged data for 5 and 6 is not yet
+corrected. Everything else is open. The process for the open items is in
+`notes/plans/session-prompts.md`.
 
 1. **Warm but risky / Wild Roaming Free labels swapped** in the staged data. It has "It's
    Warm" (alias Warm but risky) on Lush Island and "Wild, Roaming Free" on Grazed Prairie.

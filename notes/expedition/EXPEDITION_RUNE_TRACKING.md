@@ -96,10 +96,11 @@ produced.
 ### 2. Rune Identity Resolution
 **Intent.** Knowing *a* cell is gilded isn't enough on its own — value varies
 meaningfully by which specific rune it is (see the mechanic doc's tier table:
-`Opulent` alone is worth stacking, `Oath` is a trap pick despite also being gilded).
+`Opulent` alone is worth prioritising (the same rune doesn't stack), `Oath` is a trap
+pick despite also being gilded).
 
-**Scope.** Resolve each gilded cell to a specific rune, drawn from the 34-rune
-catalog.
+**Scope.** Resolve each gilded cell to a specific rune, drawn from the 33-rune
+catalog (`rune-combinations.json`).
 
 **Shipped, and the comparison below was settled by measurement.** Approach (b),
 reward-name table lookup, is what `rune-identity.ts` implements, and it names

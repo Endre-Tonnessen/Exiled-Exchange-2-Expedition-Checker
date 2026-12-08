@@ -274,20 +274,29 @@ UI each thing appears — should be verified before any code depends on them.
 
 - **Logbooks** are the consumable that reveals a new stretch of **Uncharted Waters** on
   the world map, unlocking further islands to run.
-- Each logbook carries up to **three Island Rumours**: short flavour-text lines such as
-  "Fallen Stars", "Cold as ice", or "Wild, Roaming Free". Each line corresponds to a
-  specific destination island with a specific modifier or reward set — "Fallen Stars"
-  leads to a Moor with Runestones, "Wild, Roaming Free" to a Grazed Prairie with Azmeri
-  Spirits.
+- **Island Rumours belong to an area of the waters, not to the logbook.** They are short
+  flavour-text lines such as "Fallen Stars" or "Cold as ice". Each corresponds to a
+  specific destination island with a specific modifier or reward set: "Fallen Stars"
+  leads to a Moor with Runestone 8–10, and "Cold as ice" to Frigid Bluffs with an Old
+  Expedition. The game shows **at most three** at a time, drawn from the area's fixed
+  set, and draws them again when an inventory item is moved or a Saga is activated.
+  The rumours seen across several draws give a lower bound on the area's special
+  islands. Fewer than three shown is the whole set. One rumour can stand for several
+  copies of its island. The logbook then reveals the islands. (Source: the Gnejs site
+  cross-check, `notes/prior-art/poe-gnejs-expedition.md`, 2026-12-08. The redraw
+  behaviour also matches poe2pricer's roll counting.)
 - **The game does not say which is which.** The rumour text is pure flavour; nothing on
   the panel indicates that one line is among the best outcomes available and another is
   near-worthless. This is the same shape of problem as §3's reward rows.
 - **Sagas appear to be a separate mechanism, not the thing that shows rumours.** A Saga
   is used on an unexplored area of the waters and forces a specific boss encounter —
   Olroth's Saga guarantees Olroth, and so on. **Aldur's Saga is the exception**: rather
-  than spawning a boss it grants a set of unusually strong map affixes to the zone it
-  unlocks. The reported optimal play is to use a Saga on waters that already carry three
-  good rumours, stacking both.
+  than spawning a boss, it adds one modifier to each Grand Expedition in the area. The
+  modifier is one of: all remnants at least 5, 6, 7 (rare) or 8 (very rare) runes; one
+  remnant at least 7, 8 (rare) or 9 (very rare); or remnants lucky (rune roll taken
+  twice, the better kept). The reported play is to use it on an area with 4+ Grand
+  Expeditions, as `EXPEDITION_STRATEGY.md` also says, and to sell it otherwise. (Gnejs
+  cross-check, 2026-12-08.)
 - **Sagas are themselves Expedition rewards**, which is the direct connection to the
   existing widget: this project's own captures include a single reward panel offering
   Aldur's, Olroth's, Vorana's, Uhtred's and Medved's Sagas as rows, meaning the price
@@ -306,6 +315,14 @@ Uhtred / Vorana / Medved.
 It is nonetheless **not complete**: poe2db lists *The Fractured Lake* (mirrored rare
 monsters, Fragmented Mirror) and *The Jade Isles* (three Manoki bosses), neither of
 which appears in the staged 19, and the staged file itself estimates 30+ exist.
+
+**Correction (2026-12-08, Gnejs cross-check):** the known set is **20**: 10 standard,
+5 unique-map and 5 boss rumours. The staged file lacks **Crazed Chieftain**, which
+leads to the Jade Isles, a boss that is not an expedition and can drop Rakiata's Flow.
+That accounts for poe2db's Jade Isles. The staged file also files **Fallen Stars** as
+standard with mod "Runestones", where it is a unique map with "Runestone 8–10". The
+staged file is not yet corrected. The open items, including two probably swapped
+rumour labels, are in `notes/prior-art/poe-gnejs-expedition.md`.
 
 ### One detail that matters disproportionately for OCR
 
