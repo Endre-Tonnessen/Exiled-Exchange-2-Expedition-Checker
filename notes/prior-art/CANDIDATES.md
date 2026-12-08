@@ -27,7 +27,19 @@ the tool notes it links to.
 | EL | exile-leveling (PoE1 only) | [exile-leveling.md](exile-leveling.md) |
 | EP | ExilePact2 | [exilepact2.md](exilepact2.md) |
 | BR | braseidon's Exiled Exchange 2 fork | [braseidon-exiled-exchange-2.md](braseidon-exiled-exchange-2.md) |
+| PP | poe2pricer | [poe2pricer.md](poe2pricer.md) |
+| RC | poe2-ritual-checker | [poe2-ritual-checker.md](poe2-ritual-checker.md) |
 | own | our own idea, no prior art yet | — |
+
+## Next: a consolidation pass, one feature at a time
+
+The notes have run ahead of this file. Most tool notes still have a blank "Owner's
+verdict", and PP and RC aren't merged into any entry below yet. One session per
+feature: read every tool note's section on that feature, gather what they know into
+its entry here (sources, pros, cons, measurements, open questions), have the owner
+mark the verdicts, then write a concrete implementation plan as a `ROADMAP.md`
+section. The quest tracker (C14) goes first. After it come the gilding and rune-chain
+entries (C2–C5, which PP bears on), Island Rumours (§5) and Ritual (§13, PP and RC).
 
 ## Index
 
