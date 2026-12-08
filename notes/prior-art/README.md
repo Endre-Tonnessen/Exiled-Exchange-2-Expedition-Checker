@@ -1,0 +1,39 @@
+# Prior art
+
+Notes on other open-source PoE2 tools, analysed for ideas we might borrow.
+Ideas only: nothing here is copied code or assets, and the notes are in our own words.
+
+A note is made by the `analyze-prior-art` skill (`.claude/skills/analyze-prior-art/SKILL.md`).
+Note files are named by the kebab-case of the project name (`RuneshapePriceChecker` becomes `runeshape-price-checker.md`).
+
+## Index
+
+| Project | What it is | Stack | License | Analysed at | Note |
+| --- | --- | --- | --- | --- | --- |
+| PoeAncientsPriceHelper (github.com/pedro-quiterio/PoeAncientsPriceHelper) | not yet analysed | not yet analysed | not yet analysed | not yet analysed | not yet analysed |
+| RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker) | not yet analysed | not yet analysed | not yet analysed | not yet analysed | not yet analysed |
+
+## Note template
+
+```markdown
+# <Project>
+<url> · analysed at <short-sha> (<date>)
+License: <name | none → ideas only, no code copied>
+Stack: <languages / frameworks>
+
+## In one paragraph
+## Features
+### <Feature>
+- How they do it: … (file:line refs into the clone)
+- How we do it today / what we lack: …
+- Proposed verdict: take | skip | already-have | cross-ref ROADMAP §N — reason
+- Owner's verdict: <blank until marked>
+## Ideas worth stealing (not features)
+## Not relevant to us
+```
+
+## Verdict flow
+
+1. The analysis proposes a verdict for each feature ("Proposed verdict").
+2. The owner fills in "Owner's verdict".
+3. Each "take" becomes a `ROADMAP.md` entry linking `notes/prior-art/<project>.md#<feature-anchor>`.

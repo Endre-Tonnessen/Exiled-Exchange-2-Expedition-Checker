@@ -189,6 +189,17 @@ code rather than in generated data, costs nothing at merge time.
   upstream already) and `tsc --noemit` is clean. Test-only; nothing verified in
   game.
 
+### 7. `own/` and `external/` ignored in `.gitignore`
+
+- **Files:** `.gitignore` (+3, appended at the end)
+- **Why it exists:** the workspace keeps the owner's side projects (`own/`) and
+  third-party clones (`external/`) inside the repo folder, and neither may be
+  committed.
+- **Drop it when:** never — this is the fork's workspace layout, and upstream
+  has no reason to add it.
+- **Careful:** a conflict means upstream edited the end of `.gitignore`; keep
+  both sides.
+
 ## When a conflict hits
 
 1. Find the row above for the file.

@@ -48,7 +48,7 @@ This has a real implication for how reward-text OCR itself should be called
 once both layers exist together: the current widget's approach (per its own
 `EXPEDITION_CHECK.md`) is one capture, one Windows OCR call, multiple lines
 back. That should stay exactly as-is — a first draft of the equivalent
-pipeline in `ocr-playground` initially made one OCR call *per detected row*
+pipeline in `own/ocr-playground` initially made one OCR call *per detected row*
 instead, which was both slower (repeated subprocess spawns) and not
 representative of the real approach; switching to one whole-panel call with
 each returned line matched to a detected row band by vertical position
@@ -57,7 +57,7 @@ combination-table lookup, Feature 2(b)), it should consume the *result* of
 the existing OCR call, never trigger a second one or change how the first
 one runs.
 
-Validated hands-on in `ocr-playground`'s "Analyze Panel" tab, which ships
+Validated hands-on in `own/ocr-playground`'s "Analyze Panel" tab, which ships
 exactly this as two genuinely independent toggles — see that project's
 README for how to try both in isolation.
 
@@ -135,7 +135,7 @@ only approach that covers generic currency rows at all.
 
 **Three identity techniques now worth comparing** (all explored as real prior
 art elsewhere; a hands-on
-comparison of all three now lives in the sibling `ocr-playground` project —
+comparison of all three now lives in the sibling `own/ocr-playground` project —
 see its README's "Rune fingerprint (gilded ID)" and "Combination table
 lookup" sections):
 
@@ -145,9 +145,9 @@ lookup" sections):
 | Covers | Every row (needs a labeled library) | Every row (needs a reference/template library) | Only rows with a named (non-currency) reward |
 | New OCR/capture needed | No | No | No — reuses the existing reward-text field |
 | Reference data needed | Yes — sprite library, build your own (see below) | Yes — same library | Yes — a combinations table; a real 211-entry poe2db.tw one is now available (see below) |
-| Already built here | Yes — `ocr-playground`'s "Rune fingerprint" tab | Yes — `ocr-playground`'s original "Template match" tab is content-agnostic; works for this today | Yes — `ocr-playground`'s "Combination table lookup" tab |
+| Already built here | Yes — `own/ocr-playground`'s "Rune fingerprint" tab | Yes — `own/ocr-playground`'s original "Template match" tab is content-agnostic; works for this today | Yes — `own/ocr-playground`'s "Combination table lookup" tab |
 
-**Testing infrastructure, 2026-09-13:** `ocr-playground` now has a structured test
+**Testing infrastructure, 2026-09-13:** `own/ocr-playground` now has a structured test
 suite rather than one-off manual checks — `npm test` runs pure-logic unit tests for
 the combination-table lookup (no screenshots needed, 22 tests covering
 normalization, fuzzy matching, ambiguity handling, and a regression test pinned to a
