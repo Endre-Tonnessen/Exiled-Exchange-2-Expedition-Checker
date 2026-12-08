@@ -44,8 +44,9 @@ gh pr create --base <current feature branch>
   based on an exact upstream release (the release notes name it).
 - **Never cherry-pick upstream commits.** A picked commit comes back as a
   duplicate or a conflict at the next tag merge.
-- **New file under `.github/workflows/`?** GitHub enables it here by default.
-  Disable it in the Actions tab (row 8) unless it should run in the fork.
+- **Upstream workflow files** (row 8): a modify/delete conflict on one means keep
+  it deleted (`git rm`); a new one merges in enabled, so delete it too unless it
+  should run in the fork.
 - `upstream/master...HEAD` means "everything that is mine": its merge base is the
   last upstream commit merged in. Several commands below rely on that.
 - **Merge, never rebase.** The divergence is ~23 commits; a rebase re-resolves
@@ -219,19 +220,21 @@ code rather than in generated data, costs nothing at merge time.
 - **Careful:** a conflict means upstream edited the end of `.gitignore`; keep
   both sides.
 
-### 8. Upstream's workflows are disabled in this repo
+### 8. Upstream's workflows are deleted
 
-- **Files:** none changed. `.github/workflows/main.yml`, `pages.yml`, `test.yml`
-  are upstream's, untouched, and set to *disabled* in the Actions tab (2026-12-08).
-  The fork's own workflows are `ci.yml` and `release.yml`.
+- **Files:** `.github/workflows/main.yml`, `pages.yml`, `test.yml` deleted
+  (2026-12-08). The fork's own workflows are `ci.yml` and `release.yml`.
 - **Why it exists:** upstream's workflows build, publish and deploy for upstream;
   run here they only waste minutes and fail (`main.yml` tries to publish to
-  Kvan7's repo, taken from `main/package.json`'s `repository`).
+  Kvan7's repo, taken from `main/package.json`'s `repository`). Deleted rather than
+  left disabled so `.github/workflows/` shows only what runs, and nothing depends
+  on a setting git never shows.
 - **Drop it when:** never.
-- **Careful:** this lives in repo settings, not in git, so a merge never shows it.
-  **A new workflow file from upstream is enabled by default** — check
-  `.github/workflows/` at every sync (see Syncing) and disable newcomers. Check the
-  state with `gh api repos/{owner}/{repo}/actions/workflows --jq '.workflows[]|"\(.path) \(.state)"'`.
+- **Careful:** upstream edits these files often (16 commits in the year to
+  2026-12), so a sync can show *modify/delete* conflicts on them. Resolve by keeping
+  them deleted: `git rm .github/workflows/<file>`. **A new upstream workflow file
+  merges in as a new file and is enabled by default**: check `.github/workflows/`
+  at every sync (see Syncing) and delete newcomers too.
 
 ### 9. Fork packaging identity and updater target
 

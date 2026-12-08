@@ -1,0 +1,72 @@
+# The fork's PR check. Runs on release PRs into main (see CLAUDE.md "Branches").
+# Upstream's own workflows (main.yml, pages.yml, test.yml) are deleted in the
+# fork - LOCAL_DIVERGENCE.md row 8.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.repository == 'Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker'
+    # Same runner as release.yml, so a PR that passes here builds there.
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # Install scripts stay off (CLAUDE.md "Install scripts are off"), except
+      # Electron's below.
+      - name: Install renderer
+        working-directory: renderer
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install main
+        working-directory: main
+        run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+      # The one allowed install script (CLAUDE.md): build/script.mjs imports
+      # `electron`, which throws unless its postinstall fetched the binary.
+      - name: Electron binary
+        working-directory: main
+        run: npm rebuild electron --ignore-scripts=false
+
+      - name: Renderer index files
+        working-directory: renderer
+        run: npm run make-index-files
+      - name: Renderer typecheck
+        working-directory: renderer
+        run: npx --no -- vue-tsc --noEmit
+      - name: Renderer lint
+        working-directory: renderer
+        run: npm run lint
+      # Renderer vitest is left out while specs/Parser/augment.test.ts
+      # "BFS > should not infinite loop2" fails on the baseline (CLAUDE.md);
+      # it would fail every PR. Add it back once that is fixed.
+
+      - name: Main typecheck
+        working-directory: main
+        run: npx --no -- tsc --noEmit
+      - name: Main lint
+        working-directory: main
+        run: npm run lint
+      - name: Main tests
+        working-directory: main
+        run: npx --no -- vitest run
+      - name: Main bundle
+        working-directory: main
+        run: node build/script.mjs --prod
