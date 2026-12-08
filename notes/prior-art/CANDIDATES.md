@@ -23,6 +23,10 @@ the tool notes it links to.
 | --- | --- | --- |
 | PA | PoeAncientsPriceHelper | [poe-ancients-price-helper.md](poe-ancients-price-helper.md) |
 | RS | RuneshapePriceChecker | [runeshape-price-checker.md](runeshape-price-checker.md) |
+| EC | ExileCompass | [exilecompass.md](exilecompass.md) |
+| EL | exile-leveling (PoE1 only) | [exile-leveling.md](exile-leveling.md) |
+| EP | ExilePact2 | [exilepact2.md](exilepact2.md) |
+| BR | braseidon's Exiled Exchange 2 fork | [braseidon-exiled-exchange-2.md](braseidon-exiled-exchange-2.md) |
 | own | our own idea, no prior art yet | — |
 
 ## Index
@@ -35,13 +39,17 @@ the tool notes it links to.
 | C4 | [Find the rune row by cell regularity](#c4-find-the-rune-row-by-cell-regularity) | idea | rune vision | RS | collecting |
 | C5 | [Per-run carried set](#c5-per-run-carried-set) | feature | runes | RS | collecting |
 | C6 | [Rune ladder and one top-pick row](#c6-rune-ladder-and-one-top-pick-row) | feature | runes | RS | collecting |
-| C7 | [Cheap pixel gate before OCR](#c7-cheap-pixel-gate-before-ocr) | idea | OCR cost | PA | collecting |
+| C7 | [Cheap pixel gate before OCR](#c7-cheap-pixel-gate-before-ocr) | idea | OCR cost | PA, EP | collecting |
 | C8 | [Turn the widget on by zone](#c8-turn-the-widget-on-by-zone) | idea | OCR cost | own | collecting |
-| C9 | ["Don't know" band instead of a guess](#c9-dont-know-band-instead-of-a-guess) | idea | rune vision, matching | RS | collecting |
+| C9 | ["Don't know" band instead of a guess](#c9-dont-know-band-instead-of-a-guess) | idea | rune vision, matching, quests | RS, EP | collecting |
 | C10 | [Robust price fetching](#c10-robust-price-fetching) | fix | prices | PA, RS | collecting |
 | C11 | [Pause on focus loss with a grace period](#c11-pause-on-focus-loss-with-a-grace-period) | idea | widget | PA | collecting |
 | C12 | [Release a dismissed panel on content](#c12-release-a-dismissed-panel-on-content) | idea | widget | PA | collecting |
 | C13 | [Pixel constants relative to the frame](#c13-pixel-constants-relative-to-the-frame) | idea | rune vision | RS | collecting |
+| C14 | [Campaign quest tracker](#c14-campaign-quest-tracker) | feature | new widget | EP, EC, EL | analysing |
+| C15 | [Side price panels](#c15-side-price-panels) | feature | price check | BR | collecting (owner's verdict pending) |
+| C16 | [Price-check filter tweaks and fixes](#c16-price-check-filter-tweaks-and-fixes) | fix | price check | BR | collecting (owner's verdict pending) |
+| C17 | [Conflict dry-run before an upstream merge](#c17-conflict-dry-run-before-an-upstream-merge) | idea | fork upkeep | BR | collecting (owner's verdict pending) |
 
 Already in `ROADMAP.md`, with prior-art evidence added rather than a new entry:
 debug view (§1) ← RS; OCR performance (§4) ← PA, RS; Island Rumours (§5) ← PA, RS;
@@ -116,6 +124,9 @@ recipe-table refresh (§6) ← RS; a second price source
   alone; adds a calibration value.
 - Open: measure our panel's brightness against busy backgrounds first; overlaps §4
   option A (skip OCR on unchanged pixels).
+- [EP](exilepact2.md#quest-tracker-hide-under-game-panels): a few small pixel patches
+  per game panel, with a vote (3 must match) instead of one average. More robust than
+  PA's single brightness value; the cost is re-measuring after a UI patch.
 
 ### C8 Turn the widget on by zone
 - Sources: own. Upstream already parses `Client.txt` into `load-zone` entries
@@ -133,6 +144,9 @@ recipe-table refresh (§6) ← RS; a second price source
 - Pros: a marginal call degrades visibly instead of being confidently wrong.
 - Cons: more "?" on screen; needs UI for the unknown state.
 - Open: apply to gilding first (pairs with C2), then near-matches.
+- [EP](exilepact2.md#ideas-worth-stealing-not-features): the same principle for quests
+  — "unknown" when the log can no longer show a quest, and "probably done" on inferred
+  results.
 
 ### C10 Robust price fetching
 - Sources: [PA](poe-ancients-price-helper.md#expedition-price-overlay),
@@ -164,3 +178,45 @@ recipe-table refresh (§6) ← RS; a second price source
 - Pros: resolution-independent by construction.
 - Cons: an audit of `main/src/vision/expedition-runes/`, not a feature.
 - Open: list our absolute pixel constants first.
+
+### C14 Campaign quest tracker
+- Sources: [EP](exilepact2.md#quest-tracker-log-driven-progress),
+  [EC](exilecompass.md#campaign-guide-poe2-with-auto-progress),
+  [EL](exile-leveling.md#route-script-and-compiler) (PoE1, approach only). The findings
+  across all three are in `ROADMAP.md` §11.
+- Pros: fixes a real friction (missed permanent rewards); upstream already tails and
+  parses most of the needed log lines; EP's design (MIT) is complete and documented.
+- Cons: the data is hand-curated, goes stale each patch and has a licence question
+  (poe2db-derived, CC BY-NC-SA); +skill-level rewards aren't in the log; NPC-talk steps
+  stay manual.
+- Open: data source and licence; per-character tracking; how to handle skill-level
+  rewards. Check against a real campaign log, which must never be committed.
+
+### C15 Side price panels
+- Sources: [BR](braseidon-exiled-exchange-2.md#side-price-panels-uncut-gem-ladder-currency-families).
+  An uncut gem shows its price at every level; currency shows its whole family's prices.
+- Pros: same codebase under MIT, so it's a cherry-pick; mostly new files; nothing on our
+  side or upstream's touches `RelatedItems.vue` since their base.
+- Cons: one more `LOCAL_DIVERGENCE.md` row to maintain; their rune grouping may not match
+  our recipe table.
+- Open: cherry-pick after the next upstream merge.
+
+### C16 Price-check filter tweaks and fixes
+- Sources: [BR](braseidon-exiled-exchange-2.md#filter-and-search-tweaks). Max Req.
+  Level, every resistance searchable, granted-skill implicits, fractured fill, small-roll
+  exact search, chat-linked items, a clickable rarity badge.
+- Pros: small commits, each with its own spec; the rarity badge would retire our ledger
+  row 2.
+- Cons: twelve files also changed upstream since their base, so expect manual conflict
+  resolution; each needs a ledger row and a check in game.
+- Open: which ones the owner actually wants.
+
+### C17 Conflict dry-run before an upstream merge
+- Sources: [BR](braseidon-exiled-exchange-2.md#ideas-worth-stealing-not-features).
+  `git merge-tree --write-tree` first; merge only if clean; rebuild the index files;
+  print the checks to run.
+- Pros: makes the `LOCAL_DIVERGENCE.md` sync procedure safer and faster; matters more as
+  cherry-picks (C15, C16) add ledger rows.
+- Cons: a script to maintain; ours must run on the `master` → feature-branch merge, not
+  on `master`.
+- Open: none beyond writing it.

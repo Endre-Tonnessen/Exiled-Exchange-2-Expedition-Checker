@@ -486,6 +486,10 @@ own section only once it has been analysed and planned.
 | C11 | Pause on focus loss with a grace period | idea |
 | C12 | Release a dismissed panel on content | idea |
 | C13 | Pixel constants relative to the frame | idea |
+| C14 | Campaign quest tracker (§11) | feature |
+| C15 | Side price panels (cherry-pick) | feature |
+| C16 | Price-check filter tweaks and fixes (cherry-pick) | fix |
+| C17 | Conflict dry-run before an upstream merge | idea |
 
 **Rune vision first needs failing fixtures.** The owner reports gilding works only
 sometimes in game, while the suite scores cage 87/87. C2–C4 can't be judged until
@@ -501,28 +505,74 @@ rewards.
 **Why:** the game barely signals which side quests give near-mandatory rewards
 (permanent resistances, skill points, +skill levels), so they're easy to miss.
 
-**Leads, none verified:**
+**Prior art:** [ExilePact2](notes/prior-art/exilepact2.md) (the most complete design,
+MIT) and [ExileCompass](notes/prior-art/exilecompass.md) (AGPL, ideas only) both do
+this for PoE2 from `Client.txt`. [exile-leveling](notes/prior-art/exile-leveling.md)
+is PoE1 only. None of this was checked against a real log here.
 
-- Upstream already reads `Client.txt` (`main/src/host-files/GameLogWatcher.ts`) and
-  parses it (`renderer/src/web/client-log/client-log-parser.ts`, format in
-  `docs/client-log-parser.md`). Its entry types include `load-zone`, `level-up`,
-  `permanent-bonus`, `skill-point` and `passive-tree` — possibly enough to infer
-  some completed rewards without OCR.
-- Upstream has a levelling widget (`renderer/src/web/leveling/WidgetXpTracker.vue`) to
-  look at before designing a new one.
+### How quest progress is read
 
-**Open questions:**
+- **`Client.txt` has a de facto format, not a documented one.** Each line has a
+  `YYYY/MM/DD HH:MM:SS` timestamp, a counter, an id, a `[LEVEL Client N]` tag and a
+  message. Both tools reverse-engineered the messages from their own play logs, on
+  English clients only.
+- **Messages that carry progress:**
+  - zone generation — the area code, which is the stable zone id;
+  - scene name (`Set Source [<name>]`);
+  - `<char> has received <stat>` — a permanent reward;
+  - `You have received N Passive Skill Points`;
+  - level-up, slain, party joined or left;
+  - NPC and boss lines `Speaker: text`, trusted only for allowlisted speakers, since
+    local chat looks the same.
+- **Upstream already parses most of them** (`renderer/src/web/client-log/client-log-parser.ts`:
+  rewards, skill points, scene names, slain, level-up; tailing in
+  `main/src/host-files/GameLogWatcher.ts`). We lack the speaker allowlist, party and
+  character inference, and the quest model.
+- **+skill level rewards are not in the log.** ExilePact2 measured its logs and never
+  saw one. Those quests need a manual tick, or OCR of the quest-complete banner.
+- **Talking to an NPC leaves no trace**, so some quest steps stay manual in both tools.
+- **Per character:** the log never says who is logged in. ExilePact2 infers it from
+  reward and level-up names, party lines and a new character's first zone, and stores
+  progress per character. ExileCompass keeps one global set.
+- **History:** both start from the end of the log or a saved position. Earlier progress
+  needs a full replay (ExilePact2 `--from-start`) or manual ticks.
 
-- Does the log record every reward type, especially +skill levels? Check against a
-  real `Client.txt` from a campaign run. It holds character names, so it must not be
-  committed.
-- Where does the quest and reward list come from, and how is it kept current? It
-  inherits the §6 staleness problem.
-- Per-character state: the log mixes characters, and history before the app started
-  is missing unless the whole log is read.
+### Does it update itself after a PoE2 patch?
 
-**First step:** find prior art (tools that already track campaign quests) and analyse
-it like the Expedition tools, into `notes/prior-art/CANDIDATES.md`.
+- **No, in either tool.** The quest list, rewards and "worth it" notes are curated by
+  hand from poe2db and play logs, compiled into the app, and change only with a release.
+- **Log parsing is more stable than the data.** It breaks only if the game rewords a
+  line or renumbers area codes, and then it fails silently: the quest stops advancing.
+- **New acts and quests always need hand-curated data.**
+- **For us, "an update" means `git pull` and a rebuild.** Keeping the quest data as a
+  JSON under `renderer/public/data/` (as with `rune-ratings.json`) would make it editable
+  without a rebuild.
+- **ExilePact2's safety nets are worth copying:** a validator that rejects unknown
+  areas or speakers, and a replay tool that runs the engine over a saved log to check a
+  patch.
+
+### Embed their app, or build our own?
+
+- **Embedding fits none of them.**
+  - ExilePact2's UI renders a view sent from its Rust core, so there's no reusable UI.
+    The only embedding is running its exe as a separate overlay, which is just using
+    their app.
+  - ExileCompass is Svelte on Tauri: an iframe would need its whole toolchain plus a
+    bridge for its native calls. It's also AGPL, which would bind our whole app.
+  - exile-leveling is PoE1 and React.
+- **Building our own is the realistic path:** a Vue widget on upstream's log tailing and
+  parser, with ExilePact2's engine design (MIT) ported to TypeScript. Its Rust engine is
+  about 2,000 lines.
+- **The data is the hard part.** ExilePact2's `quests.json` (87 quests, signals, "worth
+  it" reasons) is the best start, but it's derived from poe2db (CC BY-NC-SA, share-alike)
+  and quotes game text. Committing it to the public repo needs an attribution file and
+  the owner's decision. Writing our own from poe2db carries the same licence question.
+  The data also inherits the §6 staleness problem.
+
+**Next:** the owner marks verdicts in the three notes. Then plan the widget, with these
+decisions first: the data source and its licence, per-character tracking, and how
+skill-level rewards are handled. Use a real campaign log to check line shapes; it holds
+character names, so it must never be committed.
 
 ---
 
