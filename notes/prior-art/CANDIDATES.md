@@ -41,7 +41,7 @@ verdict", and PP and RC aren't merged into any entry below yet. One session per
 feature: read every tool note's section on that feature, gather what they know into
 its entry here (sources, pros, cons, measurements, open questions), have the owner
 mark the verdicts, then write a concrete implementation plan as a `ROADMAP.md`
-section. The quest tracker (C14) goes first. After it come the gilding and rune-chain
+section. The quest tracker (C14) went first and is done (2026-12-08). Next come the gilding and rune-chain
 entries (C2–C5, which PP bears on), Island Rumours (§5) and Ritual (§13, PP and RC).
 Ready-to-paste session prompts: `notes/plans/session-prompts.md`.
 
@@ -73,7 +73,7 @@ idea. **Licence question for the owner:** MW's NOTICE marks poe2db data as CC BY
 | C11 | [Pause on focus loss with a grace period](#c11-pause-on-focus-loss-with-a-grace-period) | idea | widget | PA | collecting |
 | C12 | [Release a dismissed panel on content](#c12-release-a-dismissed-panel-on-content) | idea | widget | PA | collecting |
 | C13 | [Pixel constants relative to the frame](#c13-pixel-constants-relative-to-the-frame) | idea | rune vision | RS | collecting |
-| C14 | [Campaign quest tracker](#c14-campaign-quest-tracker) | feature | new widget | EP, EC, EL | analysing |
+| C14 | [Campaign quest tracker](#c14-campaign-quest-tracker) | feature | new widget | EP, EC, EL, XH, MW | planned |
 | C15 | [Side price panels](#c15-side-price-panels) | feature | price check | BR | collecting (owner's verdict pending) |
 | C16 | [Price-check filter tweaks and fixes](#c16-price-check-filter-tweaks-and-fixes) | fix | price check | BR | collecting (owner's verdict pending) |
 | C17 | [Conflict dry-run before an upstream merge](#c17-conflict-dry-run-before-an-upstream-merge) | idea | fork upkeep | BR | collecting (owner's verdict pending) |
@@ -215,10 +215,21 @@ recipe-table refresh (§6) ← RS; a second price source
   parses most of the needed log lines; EP's design (MIT) is complete and documented.
 - Cons: the data is hand-curated and goes stale each patch; +skill-level rewards aren't
   in the log; NPC-talk steps stay manual.
-- Open: which data to start from (EP's `quests.json`, EC's per-act JSON, or our own
-  from poe2db; all reusable); per-character tracking; how to handle skill-level rewards.
-  Check against a real campaign log, which must never be committed. EP's synthetic log
-  fixtures (`apps/quest-tracker/fixtures/logs/`) are safe test input.
+- Also: [XH](xilehud.md#levelling-route-guide) (reward totals, jump-ahead, zone levels)
+  and [MW](mrw-overlay-poe2.md) (area-code keyed notes; login line as a character
+  boundary).
+- **Consolidated 2026-12-08.** The technical comparison and measured log facts are in
+  [notes/quest-tracker/PRIOR_ART_TECHNICAL.md](../quest-tracker/PRIOR_ART_TECHNICAL.md).
+- **Owner's verdicts:**
+  - **Take:** EP's evidence engine; EC's route, marker and rewards (re-keyed to area
+    codes, per character); EL's validated-data approach (on trial); XH's ideas.
+  - **Skip:** OCR, pixel panel checks, timers, XH's Quest Passives list.
+- **Decided:**
+  - data: EP quests + EC route + poe2db, all usable;
+  - per-character tracking: login boundary, first name, dropdown;
+  - skill-level rewards: not in the log, so a manual tick.
+- **Design:** [notes/quest-tracker/DESIGN.md](../quest-tracker/DESIGN.md) (approved).
+  Status: **planned**, in ROADMAP §11.
 
 ### C15 Side price panels
 - Sources: [BR](braseidon-exiled-exchange-2.md#side-price-panels-uncut-gem-ladder-currency-families).

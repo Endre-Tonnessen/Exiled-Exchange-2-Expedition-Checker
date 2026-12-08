@@ -30,7 +30,7 @@ comes from a separate companion app over a localhost websocket.
   tracker (`renderer/src/web/leveling/WidgetXpTracker.vue`).
 - Proposed verdict: cross-ref ROADMAP §11 — take the approach (authored route checked
   against generated tables), not the data.
-- Owner's verdict:
+- Owner's verdict: Take the approach, on trial: data validated against generated tables (DESIGN §8). (2026-12-08)
 
 ### Generated game data (areas, quests, gems)
 - How they do it: `seeding/src/seeding/{areas,quests,gems,characters}.ts` build JSON
@@ -40,7 +40,7 @@ comes from a separate companion app over a localhost websocket.
 - How we do it today / what we lack: none.
 - Proposed verdict: cross-ref ROADMAP §11 — schema ideas only. The pipeline assumes PoE1
   tables and wiki; retargeting it means rewriting the seeders.
-- Owner's verdict:
+- Owner's verdict: Schema ideas only (acts and areas tables). (2026-12-08)
 
 ### Auto-progress
 - How they do it: the web app listens on a localhost websocket and treats each message
@@ -50,13 +50,13 @@ comes from a separate companion app over a localhost websocket.
   (`main/src/host-files/GameLogWatcher.ts`) and could feed steps directly.
 - Proposed verdict: already-have for log reading; the "log event → route step" mapping
   goes to §11.
-- Owner's verdict:
+- Owner's verdict: Already have log reading; the quest tracker gets its own reader (DESIGN §5.1). (2026-12-08)
 
 ### Gem-link planner, PoB import, passive tree viewer
 - How they do it: `web/src/state/pob/`, `common/src/route-processing/gems.ts`,
   `seeding/src/build-tree/`.
 - Proposed verdict: skip — PoE1 mechanics, large.
-- Owner's verdict:
+- Owner's verdict: Skip. (2026-12-08)
 
 ## Patch updates and brittleness
 

@@ -593,15 +593,43 @@ MIT), which are safe as test input.
   repeat it on every start.
 - Check first how upstream's `GameLogWatcher.ts` starts reading. This hasn't been measured.
 
-**Next:** the owner marks verdicts in the three notes. Then plan the widget, with these
-decisions first: which data to start from, per-character tracking, and how skill-level
-rewards are handled. Use a real campaign log to check line shapes; it holds character
-names, so it must never be committed.
+### Plan: approved 2026-12-08
 
-**Seeing it without playing:** browser mode (CLAUDE.md "Browser mode") shows the UI in
-a normal browser with no game running. Plan the widget so it can be driven from saved
-or sample progress, the way the Expedition settings preview renders
-`ExpeditionRow.vue`. That way it can be looked at and clicked through in the DevVM.
+The consolidation pass is done. Verdicts are in the tool notes and C14. **The design is
+[notes/quest-tracker/DESIGN.md](notes/quest-tracker/DESIGN.md)**, built on
+[PRIOR_ART_TECHNICAL.md](notes/quest-tracker/PRIOR_ART_TECHNICAL.md) (tool comparison and
+measured log facts). Where to look for updates after a patch:
+[SOURCES.md](notes/quest-tracker/SOURCES.md).
+
+Some of what this section says above is superseded by measurement:
+- **A full replay of the 165 MB log takes 1.7 s**, so history is just replayed at every
+  start; no saved offsets.
+- **Upstream's `GameLogWatcher` breaks lines at 64 KB chunk boundaries**, and we don't
+  build on it.
+
+In short:
+- **Core:** per-character permanent buffs (collected / missed / here / ahead, with where
+  and from whom), plus a route guide and quest list. Three views switchable at any time:
+  Compact, Buffs, Full guide. Mockups were shown in browser mode from the local-only
+  branch `spike/quest-mockups`.
+- **Architecture:** its own log reader in `main/` (replay + follow), with parser, engine
+  and view model as pure TypeScript in the renderer.
+- **Engine:** ExilePact2's evidence model: what the log proved is kept apart from manual
+  ticks, and status is computed.
+- **Characters:** at each login boundary, wait for the first named line, exclude party
+  members, and offer a dropdown to override.
+- **Tests:** Vitest only, fake data only (line samples, generated scenarios, a data
+  validator, a privacy tripwire), plus a local-only replay of the real log that prints
+  counts.
+- **Widget:** settings via Edit, including a dev mode that steps through scenarios in
+  browser mode.
+- **Not in scope:** OCR, pixel checks, timers (maybe an optional setting later).
+- **PoE2 1.0 (2026-12-11)** removes the interludes and adds Act 5. Acts and areas are
+  data, a version check flags stale data, and DESIGN §13 is the update procedure. Build
+  order: foundation, engine with Act 1 data, then the widget; the full data waits for 1.0.
+
+**Next:** an implementation plan from DESIGN.md (one plan per phase), then Phase 1 on a
+feature branch off `feat/0.16.3-tonna.1`.
 
 ---
 
