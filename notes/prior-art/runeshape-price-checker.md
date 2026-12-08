@@ -51,7 +51,7 @@ mechanic doc sets — is built there and not here.
 - Proposed verdict: take — the outside-ring contrast and the panel-session latch, tried
   against a hovered-row fixture first (ROADMAP §2); the placement score as a later,
   separate experiment. This is the "obvious next thing to improve" in CLAUDE.md.
-- Owner's verdict:
+- Owner's verdict: take (2026-12-08) → CANDIDATES.md [C2](CANDIDATES.md#c2-gilding-compare-with-the-ring-outside-the-cell), [C3](CANDIDATES.md#c3-gilding-latch-for-the-panel-session), [C4](CANDIDATES.md#c4-find-the-rune-row-by-cell-regularity). The owner confirms gilding works only sometimes in game.
 
 ### Rune identity from the combinations table
 - How they do it: `RuneCombinationTable.Lookup(rowText, cellCount, cellIndex)`
@@ -79,7 +79,7 @@ mechanic doc sets — is built there and not here.
 - Proposed verdict: take — it turns rune flags into the answer the player needs. Start
   with a mark hotkey and a reset; tooltip-reading marks later (they need OCR beyond our
   one-shot capture).
-- Owner's verdict:
+- Owner's verdict: take (2026-12-08) → [CANDIDATES.md C5](CANDIDATES.md#c5-per-run-carried-set)
 
 ### Rune priority ladder and top-pick badge
 - How they do it: the player keeps an ordered list of wanted runes; weight comes only
@@ -93,7 +93,7 @@ mechanic doc sets — is built there and not here.
   "which row do I take", and it isn't the player's own order.
 - Proposed verdict: take — a player-ordered ladder (seeded from our ratings) and a
   single top-pick row. Needs a small settings UI and a place to store the order.
-- Owner's verdict:
+- Owner's verdict: take (2026-12-08) → [CANDIDATES.md C6](CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row)
 
 ### Island Rumours
 - How they do it: a 19-entry closed catalogue (src/Rumours/RumourTable.cs,

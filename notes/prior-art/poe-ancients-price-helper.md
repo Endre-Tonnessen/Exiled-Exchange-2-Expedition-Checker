@@ -73,7 +73,7 @@ direct evidence for the open question in ROADMAP §5.
   `y`/`height` fractions we already carry per line.
 - Proposed verdict: take — the idea most directly hardening the feature that must
   keep working. Reproduce the flicker on recorded OCR sequences first.
-- Owner's verdict:
+- Owner's verdict: take (2026-12-08) → [CANDIDATES.md C1](CANDIDATES.md#c1-row-stability-for-the-price-check)
 
 ### Localised clients
 - How they do it: per-language JSON maps item names to English price keys

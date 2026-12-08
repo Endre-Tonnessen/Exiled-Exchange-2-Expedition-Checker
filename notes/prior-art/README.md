@@ -36,4 +36,8 @@ Stack: <languages / frameworks>
 
 1. The analysis proposes a verdict for each feature ("Proposed verdict").
 2. The owner fills in "Owner's verdict".
-3. Each "take" becomes a `ROADMAP.md` entry linking `notes/prior-art/<project>.md#<feature-anchor>`.
+3. Each "take", and each idea worth trying from "Ideas worth stealing", goes to
+   [CANDIDATES.md](CANDIDATES.md): a new entry, or a new source with pros and cons on
+   an existing one.
+4. Once enough tools are compared, an entry is analysed and planned, and only then
+   becomes a `ROADMAP.md` section. `CANDIDATES.md` describes the stages.

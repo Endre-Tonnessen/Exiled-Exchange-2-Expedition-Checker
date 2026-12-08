@@ -16,6 +16,7 @@ Existing docs this defers to, rather than repeating:
 | `notes/expedition/EXPEDITION_RUNE_PORT_PLAN.md` | what was ported from the playground, and what deliberately wasn't |
 | `notes/expedition/EXPEDITION_OCR_PERFORMANCE.md` | **the** performance analysis — measured numbers, ranked options, one dead end |
 | `notes/prior-art/README.md` | index of analysed third-party tools and their proposed/owner verdicts |
+| `notes/prior-art/CANDIDATES.md` | every feature, fix or idea taken from prior art, with pros and cons across tools |
 | `LOCAL_DIVERGENCE.md` | every change this fork makes to upstream's own files |
 | `main/specs/fixtures/README.md` | how to add a rune-detection fixture |
 
@@ -138,6 +139,13 @@ Specific gaps, roughly in order of value:
 measured breakdown, five ranked options, a "do not redo" list, and one option
 (D — capturing a sub-region) that is *blocked and closed*: `electron-overlay-window`'s
 `screenshot()` takes no arguments, so there is no sub-region capture to be had.
+
+**The cost is felt in play, not only measured.** Running OCR often is noticeable,
+so the owner turns the widget on for Expedition content and off otherwise. Any
+option here should be judged by whether it makes leaving the widget on acceptable.
+Prior art adds two candidates: a cheap pixel gate before OCR
+(`notes/prior-art/CANDIDATES.md` C7) and turning the widget on by zone from the
+client log (C8).
 
 Short version of what's open, in the doc's own order:
 
@@ -450,6 +458,68 @@ naming.
 `rumours/data.json` is the other thing still living there (see 5). Unlike the
 sprite sets it has a clear future use, so the playground cannot be fully retired
 until Island Rumours is either built here or written off.
+
+---
+
+## 10. Candidates from prior art
+
+Every owner "take" and every idea worth trying from analysed tools lives in
+`notes/prior-art/CANDIDATES.md`, with pros and cons gathered across tools. **None is
+planned yet.** The owner is still adding tools to compare; an entry moves here as its
+own section only once it has been analysed and planned.
+
+| ID | Candidate | Kind |
+| --- | --- | --- |
+| C1 | Row stability for the price check | fix |
+| C2 | Gilding: compare with the ring outside the cell | fix |
+| C3 | Gilding: latch for the panel session | fix |
+| C4 | Find the rune row by cell regularity | idea |
+| C5 | Per-run carried set | feature |
+| C6 | Rune ladder and one top-pick row | feature |
+| C7 | Cheap pixel gate before OCR (§4) | idea |
+| C8 | Turn the widget on by zone (§4) | idea |
+| C9 | "Don't know" band instead of a guess | idea |
+| C10 | Robust price fetching | fix |
+| C11 | Pause on focus loss with a grace period | idea |
+| C12 | Release a dismissed panel on content | idea |
+| C13 | Pixel constants relative to the frame | idea |
+
+**Rune vision first needs failing fixtures.** The owner reports gilding works only
+sometimes in game, while the suite scores cage 87/87. C2–C4 can't be judged until
+§2 adds the frames that fail, hovered rows first.
+
+---
+
+## 11. Campaign quest helper — a new widget
+
+**What:** show which campaign quests the character hasn't done, and what each one
+rewards.
+
+**Why:** the game barely signals which side quests give near-mandatory rewards
+(permanent resistances, skill points, +skill levels), so they're easy to miss.
+
+**Leads, none verified:**
+
+- Upstream already reads `Client.txt` (`main/src/host-files/GameLogWatcher.ts`) and
+  parses it (`renderer/src/web/client-log/client-log-parser.ts`, format in
+  `docs/client-log-parser.md`). Its entry types include `load-zone`, `level-up`,
+  `permanent-bonus`, `skill-point` and `passive-tree` — possibly enough to infer
+  some completed rewards without OCR.
+- Upstream has a levelling widget (`renderer/src/web/leveling/WidgetXpTracker.vue`) to
+  look at before designing a new one.
+
+**Open questions:**
+
+- Does the log record every reward type, especially +skill levels? Check against a
+  real `Client.txt` from a campaign run. It holds character names, so it must not be
+  committed.
+- Where does the quest and reward list come from, and how is it kept current? It
+  inherits the §6 staleness problem.
+- Per-character state: the log mixes characters, and history before the app started
+  is missing unless the whole log is read.
+
+**First step:** find prior art (tools that already track campaign quests) and analyse
+it like the Expedition tools, into `notes/prior-art/CANDIDATES.md`.
 
 ---
 
