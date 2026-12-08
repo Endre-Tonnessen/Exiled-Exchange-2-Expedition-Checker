@@ -233,6 +233,30 @@ code rather than in generated data, costs nothing at merge time.
   `.github/workflows/` at every sync (see Syncing) and disable newcomers. Check the
   state with `gh api repos/{owner}/{repo}/actions/workflows --jq '.workflows[]|"\(.path) \(.state)"'`.
 
+### 9. Fork packaging identity and updater target
+
+- **Files:** `main/electron-builder.fork.yml` (new; `extends` upstream's
+  `electron-builder.yml`, which stays untouched).
+- **Why it exists:** gives fork builds their own app ID, name, install and settings
+  folders, and points the updater at this repo instead of Kvan7's. See the file's
+  header and `RELEASING.md`.
+- **Drop it when:** never.
+- **Careful:** it can't conflict, but it silently depends on upstream's config.
+  `extends` **concatenates arrays**, so if upstream adds a list-valued key the fork
+  also overrides, both survive. After any upstream change to
+  `main/electron-builder.yml` (or an electron-builder bump), build once and check
+  `resources/app-update.yml` names only this repo (`RELEASING.md` "Checking a
+  build").
+
+### 10. About page names and links the fork
+
+- **Files:** `renderer/src/web/settings/about.vue` (4 lines: the title and the three
+  releases/issues URLs).
+- **Why it exists:** otherwise a fork user reading "About" or clicking "report a
+  bug" lands on upstream's tracker with a fork problem.
+- **Drop it when:** never.
+- **Careful:** on conflict take upstream's file and re-apply the four lines.
+
 ## When a conflict hits
 
 1. Find the row above for the file.
