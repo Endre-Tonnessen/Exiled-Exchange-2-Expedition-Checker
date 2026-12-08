@@ -40,6 +40,9 @@ its entry here (sources, pros, cons, measurements, open questions), have the own
 mark the verdicts, then write a concrete implementation plan as a `ROADMAP.md`
 section. The quest tracker (C14) goes first. After it come the gilding and rune-chain
 entries (C2–C5, which PP bears on), Island Rumours (§5) and Ritual (§13, PP and RC).
+Ready-to-paste session prompts: `notes/plans/session-prompts.md`.
+
+Cloned, not yet analysed: `external/poe_overlay` (XileHUD, GPL-3.0, 179c514).
 
 ## Index
 
