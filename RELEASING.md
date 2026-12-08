@@ -174,8 +174,9 @@ electron-builder bump:
 
 - `main/dist/win-unpacked/resources/app-update.yml` names `Endre-Tonnessen` and this
   repo, `updaterCacheDirName: tonna-exiled-exchange-2-updater`, and
-  `grep -ci kvan7` on it prints `0`. The release workflow fails on the same `kvan7`
-  check against `latest.yml`.
+  `grep -ci kvan7` on it prints `0`. The release workflow's "Check fork identity in
+  the build" step fails the run on this and on the packaged name below.
+  (`latest.yml` can't be checked for this: it carries no repo.)
 - The packaged `package.json` (inside `resources/app.asar`) has
   `name: tonna-exiled-exchange-2`, the `-tonna.N` version, and `main: main.js`:
   `node -e "const a=require('@electron/asar');console.log(a.extractFile('dist/win-unpacked/resources/app.asar','package.json').toString())"`.

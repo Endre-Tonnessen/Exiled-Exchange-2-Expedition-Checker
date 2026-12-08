@@ -100,6 +100,26 @@ jobs:
           --publish never
           -c.extraMetadata.version="$VERSION"
 
+      # The installed app updates from whatever app-update.yml names, and keeps
+      # its settings in %APPDATA%\<packaged name>. Both silently follow upstream
+      # if an upstream change to electron-builder.yml or an electron-builder bump
+      # breaks the fork config's overrides (`extends` concatenates arrays), so
+      # check the built output itself. latest.yml can't tell: it carries no repo.
+      - name: Check fork identity in the build
+        working-directory: main
+        run: |
+          UPD=dist/win-unpacked/resources/app-update.yml
+          cat "$UPD"
+          if grep -qi kvan7 "$UPD" \
+            || ! grep -qx 'owner: Endre-Tonnessen' "$UPD" \
+            || ! grep -qx 'repo: Exiled-Exchange-2-Expedition-Checker' "$UPD"; then
+            echo "::error::app-update.yml does not point at this repo only"; exit 1
+          fi
+          NAME=$(node -p "JSON.parse(require('@electron/asar').extractFile('dist/win-unpacked/resources/app.asar','package.json')).name")
+          if [ "$NAME" != tonna-exiled-exchange-2 ]; then
+            echo "::error::packaged name is '$NAME', which would share upstream's settings folder"; exit 1
+          fi
+
       - name: Collect files and checksums
         run: |
           mkdir -p out/assets out/meta
@@ -109,9 +129,6 @@ jobs:
           # electron-updater on a pre-release version (…-tonna.N) asks for
           # tonna.yml first and only falls back to latest.yml; ship both.
           cp main/dist/latest.yml out/assets/tonna.yml
-          if grep -qi kvan7 out/assets/latest.yml; then
-            echo "::error::latest.yml mentions upstream"; exit 1
-          fi
           # sha256sum's "<hash>  <name>" format; written by hand so the Windows
           # build of coreutils can't add a binary-mode '*'.
           (cd out/assets && for f in "$SETUP" "$PORTABLE"; do
@@ -150,8 +167,11 @@ jobs:
           VERSION=$(cat out/meta/VERSION)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "UPSTREAM_VERSION=$(cat out/meta/UPSTREAM_VERSION)" >> "$GITHUB_ENV"
-          # Catches an earlier draft for this version, which has no tag yet.
-          if gh release view "v$VERSION" --repo "$REPO" >/dev/null 2>&1; then
+          # Catches an earlier draft for this version, which has no tag yet, so
+          # the build job's tag check can't see it. `release list` includes
+          # drafts; `release view <tag>` may resolve through the tags API, which
+          # doesn't (unverified either way, so don't rely on it).
+          if gh release list --repo "$REPO" --limit 200 --json tagName -q '.[].tagName' | grep -qx "v$VERSION"; then
             echo "::error::a release v$VERSION already exists (maybe a draft) - delete it or pick the next fork_build"; exit 1
           fi
 
