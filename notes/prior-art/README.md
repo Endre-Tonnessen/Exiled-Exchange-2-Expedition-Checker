@@ -11,7 +11,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 | Project | What it is | Stack | License | Analysed at | Note |
 | --- | --- | --- | --- | --- | --- |
 | PoeAncientsPriceHelper (github.com/pedro-quiterio/PoeAncientsPriceHelper) | Expedition reward price overlay, plus Island Rumours and a ritual chime | C# / .NET 10, WPF + WinForms, Windows.Media.Ocr | none | acbff64 (2026-12-08) | [poe-ancients-price-helper.md](poe-ancients-price-helper.md) |
-| RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker) | not yet analysed | not yet analysed | not yet analysed | not yet analysed | not yet analysed |
+| RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker) | Expedition reward price overlay with gilded-rune detection, rune ladder, per-run carried set and Island Rumours | C# / .NET, WPF + WinForms, Windows OCR / Tesseract | none | 70498f4 (2026-12-08) | [runeshape-price-checker.md](runeshape-price-checker.md) |
 
 ## Note template
 
