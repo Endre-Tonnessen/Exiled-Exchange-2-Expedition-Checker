@@ -859,5 +859,8 @@ function getConfigForHost(): HostConfig {
     libraryOutputPath: library.libraryOutputPath,
     initialDelay: priceCheck.initialDelay,
     hideOverlayOnBlur: config.hideOverlayOnBlur,
+    questTracker: {
+      enabled: config.widgets.some((w) => w.wmType === "quest-tracker"),
+    },
   };
 }
