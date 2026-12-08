@@ -1,0 +1,8 @@
+## Engine noise, continuation lines and whispers: all null.
+## Invented names and ids only; line shapes measured on a real log (counts and masked shapes only).
+## Read notes/quest-tracker/SOURCES.md before updating.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] Tile hash: 1234567890 (Testa)
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] Doodad hash: 987654321
+    continuation line with no prefix 9
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] [LOADING SCREEN] (Testaville) Duration = 3 s
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] @From Brannoch: Testa has received +30 to [Spirit|Spirit].

@@ -1,0 +1,8 @@
+## Zone entry lines (Generating level) and lookalikes. One parser input per line.
+## Invented names and ids only; line shapes measured on a real log (counts and masked shapes only).
+## Read notes/quest-tracker/SOURCES.md before updating.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] Generating level 15 area "G1_town" with seed 1
+2026/01/02 03:10:41 222222222 a1b2c3d4 [DEBUG Client 4242] Generating level 68 area "G3_10_Airlock" with seed 987654321
+2026/01/02 03:11:00 222222333 a1b2c3d4 [INFO Client 4242] Generating level 1 area "Hideout_Shrine" with seed 77
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] Generating level 15 area "G1_town"
+Brannoch: Generating level 15 area "G1_town" with seed 1
