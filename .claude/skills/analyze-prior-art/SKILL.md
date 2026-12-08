@@ -50,8 +50,8 @@ Turn a third-party clone in `external/<Name>` into a committed note in
    proposals only. Add or update the project's row in the index.
 5. **Branch and PR.** Branch `docs/prior-art-<project-kebab>`. Commit only the
    note and index row. Check the staged diff for personal details and third-party
-   content first. Open the PR with `--base feature/expedition-check` (the repo
-   default is `master`; `gh` would pick it otherwise). No `Co-Authored-By`
+   content first. Open the PR into the current feature branch (`--base feat/…`),
+   not `main`, which only takes release PRs (CLAUDE.md). No `Co-Authored-By`
    trailers and no agent attribution in commits or the PR body.
 6. **Owner marks verdicts** in "Owner's verdict". Then each "take" and each idea
    worth trying goes to `notes/prior-art/CANDIDATES.md`, linking

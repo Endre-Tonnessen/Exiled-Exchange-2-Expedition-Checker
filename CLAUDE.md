@@ -2,8 +2,8 @@
 
 PoE2 overlay, forked from Kvan7/Exiled-Exchange-2 (itself from Awakened PoE
 Trade). **This is the live environment** — the one actually played with. Most of
-the tree is upstream code. `feature/expedition-check` is the fork's main branch
-for all features despite its name.
+the tree is upstream code. `main` is the fork's default branch (renamed from
+`feature/expedition-check` on 2026-12-08). Releases: `RELEASING.md`.
 
 ## The goal
 
@@ -106,7 +106,7 @@ Running the app needs two shells that both stay up — `renderer && npm run dev`
 first, then `main && npm run dev` (main loads the UI from localhost:5173). See
 README "Development".
 
-**Test baseline (2026-12-08, on `feature/expedition-check`):** renderer 583
+**Test baseline (2026-12-08, on `feature/expedition-check`, now `main`):** renderer 583
 passed, 2 skipped, **1 failing — `specs/Parser/augment.test.ts` "BFS > should
 not infinite loop2"**, not yet investigated or checked against upstream. (This
 file used to name a `client-log.test.ts` failure; that test passes now.) main:
@@ -186,21 +186,24 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - Upstream code is upstream — keep fork changes additive and localised where
   practical, so merges stay cheap.
 - **`LOCAL_DIVERGENCE.md` is the ledger of what this fork changes in upstream's
-  own files.** Read it before merging `upstream/master` in, and update it in the
+  own files.** Read it before merging an upstream release in, and update it in the
   same commit that adds, changes or retires a local divergence. It deliberately
   records only each row's expiry condition ("did upstream just fix this
   themselves?") and its merge hazard — the reasoning stays in the commit
   messages, so the two cannot drift apart. The sync procedure is there too:
-  `master` is a pristine mirror of upstream and is never committed to.
+  upstream comes in through the `upstream` git remote, one release tag at a time;
+  no upstream mirror branch lives on GitHub.
 - Comments here explain **why**, usually citing a measurement or a failure that
   was actually observed. Match that; don't strip them.
-- Short-lived branches, no enterprise-weight process — it's a hobby project.
-  `feature/expedition-rune-tracking` builds on `feature/expedition-check`.
-- **Every change lands by PR into `feature/expedition-check`, never `master`.**
-  `master` is a pristine mirror of upstream and is never committed to, so a PR
-  opened against it would show every local commit this fork has ever made. `gh`
-  is on PATH; pass `--base feature/expedition-check` explicitly, because the
-  repo's default branch is `master` and `gh` will otherwise pick it.
+- No enterprise-weight process — it's a hobby project.
+- **Branches:** work collects on a feature branch (`feat/…`, fixes and features
+  together); smaller branches PR into it. When it's ready, **one release PR goes
+  into `main`**, merged with a **merge commit, not squash**
+  (`gh pr merge --merge`) so the per-commit reasoning survives. `main` changes
+  only through release PRs; `.github/workflows/ci.yml` checks them. Upstream
+  syncs (`sync/<tag>`) merge into the current feature branch.
+- **`git … main` is ambiguous here** because of the `main/` package folder:
+  write `main --` or `refs/heads/main` (e.g. `git log main --`).
 - **Measure, don't assert.** This work has repeatedly punished confident
   guesses: an image-resolution diagnosis, a "gold hue" range, and a browser-cache
   theory were all wrong and all retracted.
