@@ -13,7 +13,7 @@ Turn a third-party clone in `external/<Name>` into a committed note in
 
 - **Never build, run, install or execute anything in a clone.** No npm, dotnet,
   python, scripts, no opening binaries. Allowed: read, grep, glob, and
-  `git log/show/diff/fetch/pull`.
+  `git log/show/diff/fetch/pull --ff-only`.
 - **Never write inside a clone** beyond the clone/`pull` in step 1. Never reset,
   clean or discard its local state.
 - **Ideas only.** Write in our own words. No copied code, no copied assets, no
