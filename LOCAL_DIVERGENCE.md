@@ -13,22 +13,42 @@ So: no reasoning here that a commit message already carries. Point at the commit
 
 ## Syncing
 
-One-time:
+Upstream comes in **one release tag at a time**, through a PR. There is no
+upstream mirror branch on GitHub (the old `master` mirror was deleted on
+2026-12-08): a pushed mirror ran upstream's workflows in this repo.
+
+One-time, per clone:
 
 ```sh
 git remote add upstream https://github.com/Kvan7/Exiled-Exchange-2.git
+git config remote.upstream.tagOpt --no-tags
+git config --add remote.upstream.fetch '+refs/tags/*:refs/tags/upstream/*'
+gh repo set-default Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 ```
 
-Then, whenever upstream moves:
+Upstream's tags land as `upstream/vX.Y.Z`, so they never mix with the fork's own
+`v…-tonna.N` tags or get pushed with `git push --tags`. `gh repo set-default`
+stops `gh` from picking upstream once that remote exists.
+
+Then, when upstream publishes a release:
 
 ```sh
 git fetch upstream
-git switch master && git merge --ff-only upstream/master   # master is a pristine mirror
-git switch feature/expedition-check && git merge master
+git switch -c sync/v0.16.4 <current feature branch>
+git merge upstream/v0.16.4                     # resolve with the ledger below
+git diff --name-status HEAD^1 HEAD -- .github/workflows
+gh pr create --base <current feature branch>
 ```
 
-- **Never commit to `master`.** It exists so that `origin/master...HEAD` always
-  means "everything that is mine". Several commands below rely on that.
+- **Merge release tags, not upstream's `master` tip**, so each fork release is
+  based on an exact upstream release (the release notes name it).
+- **Never cherry-pick upstream commits.** A picked commit comes back as a
+  duplicate or a conflict at the next tag merge.
+- **Upstream workflow files** (row 8): a modify/delete conflict on one means keep
+  it deleted (`git rm`); a new one merges in enabled, so delete it too unless it
+  should run in the fork.
+- `upstream/master...HEAD` means "everything that is mine": its merge base is the
+  last upstream commit merged in. Several commands below rely on that.
 - **Merge, never rebase.** The divergence is ~23 commits; a rebase re-resolves
   every conflict every time, a merge resolves each one once and remembers it.
 - After any merge that touched `renderer/public/data/`, run
@@ -42,7 +62,7 @@ Most of this fork is new files, which upstream cannot conflict with. Only the
 files below are *modifications* to upstream's own:
 
 ```sh
-git diff --numstat --diff-filter=M origin/master...HEAD
+git diff --numstat --diff-filter=M upstream/master...HEAD
 ```
 
 Keep it that way where there's a choice: a change that lives in a new file, or in
@@ -95,7 +115,7 @@ code rather than in generated data, costs nothing at merge time.
   `renderer/src/web/overlay/widgets.ts`, `.../widget-registry.ts`,
   `renderer/src/web/background/Prices.ts`,
   `renderer/src/web/settings/SettingsWindow.vue`
-- **Commits:** `git log --oneline origin/master..HEAD --grep=Expedition`
+- **Commits:** `git log --oneline upstream/master..HEAD --grep=Expedition`
 - **Why it exists:** it is the reason this fork exists. See `notes/expedition/EXPEDITION_CHECK.md`,
   `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md`, `notes/expedition/EXPEDITION_RUNE_TRACKING.md`.
 - **Drop it when:** never, unless upstream ships the same feature.
@@ -199,6 +219,46 @@ code rather than in generated data, costs nothing at merge time.
   has no reason to add it.
 - **Careful:** a conflict means upstream edited the end of `.gitignore`; keep
   both sides.
+
+### 8. Upstream's workflows are deleted
+
+- **Files:** `.github/workflows/main.yml`, `pages.yml`, `test.yml` deleted
+  (2026-12-08). The fork's own workflows are `ci.yml` and `release.yml`.
+- **Why it exists:** upstream's workflows build, publish and deploy for upstream;
+  run here they only waste minutes and fail (`main.yml` tries to publish to
+  Kvan7's repo, taken from `main/package.json`'s `repository`). Deleted rather than
+  left disabled so `.github/workflows/` shows only what runs, and nothing depends
+  on a setting git never shows.
+- **Drop it when:** never.
+- **Careful:** upstream edits these files often (16 commits in the year to
+  2026-12), so a sync can show *modify/delete* conflicts on them. Resolve by keeping
+  them deleted: `git rm .github/workflows/<file>`. **A new upstream workflow file
+  merges in as a new file and is enabled by default**: check `.github/workflows/`
+  at every sync (see Syncing) and delete newcomers too.
+
+### 9. Fork packaging identity and updater target
+
+- **Files:** `main/electron-builder.fork.yml` (new; `extends` upstream's
+  `electron-builder.yml`, which stays untouched).
+- **Why it exists:** gives fork builds their own app ID, name, install and settings
+  folders, and points the updater at this repo instead of Kvan7's. See the file's
+  header and `RELEASING.md`.
+- **Drop it when:** never.
+- **Careful:** it can't conflict, but it silently depends on upstream's config.
+  `extends` **concatenates arrays**, so if upstream adds a list-valued key the fork
+  also overrides, both survive. After any upstream change to
+  `main/electron-builder.yml` (or an electron-builder bump), build once and check
+  `resources/app-update.yml` names only this repo (`RELEASING.md` "Checking a
+  build").
+
+### 10. About page names and links the fork
+
+- **Files:** `renderer/src/web/settings/about.vue` (4 lines: the title and the three
+  releases/issues URLs).
+- **Why it exists:** otherwise a fork user reading "About" or clicking "report a
+  bug" lands on upstream's tracker with a fork problem.
+- **Drop it when:** never.
+- **Careful:** on conflict take upstream's file and re-apply the four lines.
 
 ## When a conflict hits
 

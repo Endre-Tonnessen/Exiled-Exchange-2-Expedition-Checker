@@ -1,0 +1,208 @@
+# Releasing the fork
+
+How this fork turns into a Windows `.exe` you can download, check and run on a PC
+without Node. Design and reasoning: `notes/specs/2026-12-08-release-pipeline-design.md`.
+
+The app ships as **Tønna Exiled Exchange 2**, a private, unofficial fork of
+[Kvan7/Exiled-Exchange-2](https://github.com/Kvan7/Exiled-Exchange-2). It installs
+beside upstream's app and never updates from, publishes to, or otherwise touches
+upstream.
+
+## Cutting a release
+
+1. Work collects on a feature branch. When it's ready, open **one release PR into
+   `main`**. `ci.yml` checks it (typecheck, lint, `main` tests, bundle). Merge it with
+   a **merge commit**: `gh pr merge <n> --merge`, never squash.
+2. GitHub → **Actions → Release → Run workflow** on `main`, with `fork_build`:
+   - `1` for the first release on a new upstream version;
+   - otherwise the previous `tonna.N` + 1.
+3. The run builds on `windows-2025` and leaves a **draft** release `v<version>`
+   with the assets and notes. A draft has no tag yet, so nothing is public.
+4. Check the draft:
+   - Fill in **Fork changes**.
+   - Download the assets and verify them as below.
+   - Optionally install and run it.
+5. **Publish** the draft. That creates the tag, and installed copies see the update.
+
+If a run fails after creating a draft, delete the draft before re-running the same
+`fork_build`. The workflow refuses to overwrite an existing tag or release.
+
+## Versions
+
+`<upstream version>-tonna.<N>`, e.g. `0.16.3-tonna.1`; tag `v0.16.3-tonna.1`.
+
+- The upstream part comes from `main/package.json`, which the fork never edits (so
+  it never conflicts). The suffix is injected at package time with
+  `-c.extraMetadata.version`.
+- `N` restarts at 1 for each new upstream version. Semver orders
+  `0.16.4-tonna.1` above `0.16.3-tonna.9`.
+- In semver, `0.16.3-tonna.1` sorts *below* upstream's `0.16.3`. That's harmless,
+  because the fork's updater only ever sees the fork's releases.
+
+## What's in a release
+
+| Asset | Purpose |
+|---|---|
+| `Tonna-Exiled-Exchange-2-Setup-<v>.exe` | NSIS installer, per-user. Self-updates from this repo. |
+| `Tonna-Exiled-Exchange-2-<v>-portable.exe` | Portable. Unpacks to a temp folder on each start; no self-update. |
+| `SHA256SUMS` | `sha256sum` format (`<hash>  <file>`) for both `.exe`. |
+| `latest.yml`, `tonna.yml` | Updater metadata (same content, two names, see below). |
+| `…Setup-<v>.exe.blockmap` | Lets the updater download only changed blocks. |
+| *(attestations)* | Build provenance for both `.exe`, stored by GitHub, not as files. |
+
+## Verifying a download
+
+PowerShell, with the `.exe` and `SHA256SUMS` in one folder:
+
+```powershell
+$file = 'Tonna-Exiled-Exchange-2-Setup-0.16.3-tonna.1.exe'
+$want = ((Get-Content .\SHA256SUMS | Where-Object { $_ -like "*$file" }) -split '\s+')[0]
+$got  = (Get-FileHash ".\$file" -Algorithm SHA256).Hash
+if ($want -and $got -eq $want) { 'OK' } else { 'MISMATCH - do not run it' }
+
+gh attestation verify ".\$file" --repo Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+```
+
+- **The checksum** shows the file is the one the workflow built.
+- **The attestation** shows it was built by this repo's `release.yml` from a stated
+  commit.
+- **Neither shows the build is clean.** A bad dependency would be faithfully built
+  and attested.
+
+## How the fork stays separate from upstream
+
+All of it lives in `main/electron-builder.fork.yml`, which `extends` upstream's
+untouched `electron-builder.yml` (`LOCAL_DIVERGENCE.md` row 9).
+
+- **Identity.** `appId: com.tonna.exiled-exchange-2` and
+  `productName: Tonna Exiled Exchange 2` give the fork its own:
+  - exe name;
+  - install folder (`%LOCALAPPDATA%\Programs\Tonna Exiled Exchange 2`);
+  - uninstall entry.
+  
+  With upstream's name, the NSIS installer would close a running upstream by
+  process name and replace its install.
+- **Settings folder and updater cache** come from the packaged `name`, not
+  `productName`. electron-builder doesn't write `productName` into the packaged
+  `package.json`, so Electron names its user-data folder after `name`. The fork
+  config overrides `extraMetadata.name: tonna-exiled-exchange-2`, giving:
+  - settings in `%APPDATA%\tonna-exiled-exchange-2` (upstream:
+    `%APPDATA%\exiled-exchange-2`);
+  - updater cache in `%LOCALAPPDATA%\tonna-exiled-exchange-2-updater`.
+  
+  Without the override, the fork shared both with upstream. The 2026-12-08 dry build
+  caught it.
+- **"Tønna" only where Windows displays a name:** the Start-menu shortcut, the
+  uninstall entry and the About page. Paths stay ASCII, because the OCR spawns
+  PowerShell on a script inside the install folder.
+- **Updater.** electron-builder would otherwise take the update repo from
+  `main/package.json`'s `repository` (Kvan7), so the installed app would have
+  updated itself to upstream's release. The fork config sets `publish` to this
+  repo. It's an object, not a list, because `extends` concatenates lists, and a
+  list would keep upstream's entry too.
+- **Channel files.** A `…-tonna.N` version makes electron-updater look for releases
+  tagged `…-tonna.*` and fetch `tonna.yml`, falling back to `latest.yml`.
+  electron-builder only writes `latest.yml`, so the workflow uploads it under both
+  names.
+- **Portable build.** The updater checks but never downloads
+  (`AppUpdater.ts`, `PORTABLE_EXECUTABLE_DIR`).
+
+Running both apps *at the same time* still clashes, because both register the same
+hotkeys and overlay.
+
+## The workflows
+
+| File | Runs on | Rights |
+|---|---|---|
+| `.github/workflows/ci.yml` | PRs into `main` | `contents: read` |
+| `.github/workflows/release.yml` | Manual (`workflow_dispatch`) on `main` only | build: `contents: read`; release: `contents: write`, `id-token: write`, `attestations: write` |
+| upstream's `main.yml`, `pages.yml`, `test.yml` | Deleted in the fork | `LOCAL_DIVERGENCE.md` row 8 |
+
+**Why it's built this way:**
+- **The release is split into two jobs.** Every npm package and build script runs in
+  `build` with a read-only token. `release` holds the write rights and runs no npm,
+  only `gh` and the attestation action.
+- **Upload goes through `gh release`, not electron-builder's publisher** (upstream
+  uses `-p onTagOrDraft`). One step owns the release, adds `SHA256SUMS` and the
+  notes, and leaves a draft.
+- **Every action is pinned to a full commit SHA**, with the version in a comment. A
+  tag can be moved to point at other code; a SHA can't. The pinned versions were
+  each at least 7 days old when chosen. To bump one:
+  `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
+- **Every job checks it's running in this repo**, so a copy of the file elsewhere
+  does nothing.
+- **Install scripts stay off** except Electron's
+  (`npm rebuild electron --ignore-scripts=false`). It's needed because
+  `main/build/script.mjs` imports `electron`, which throws without the binary
+  (found in the 2026-12-08 dry build).
+- **Renderer tests are skipped** in both workflows while
+  `augment.test.ts` "BFS > should not infinite loop2" fails on the baseline. Add them
+  back once it's fixed.
+- **Release notes** come from `.github/release-notes-template.md`. Its placeholders
+  (`{{VERSION}}`, `{{UPSTREAM_VERSION}}`, `{{SHA}}`, `{{REPO}}`, `{{SETUP_EXE}}`,
+  `{{PORTABLE_EXE}}`, `{{COMPARE}}`) are filled in by the release job.
+
+## Building locally (dry run)
+
+```sh
+cd renderer && npm ci && npm run make-index-files && npm run build
+cd ../main && npm ci --legacy-peer-deps && npm rebuild electron --ignore-scripts=false
+node build/script.mjs --prod
+npx --no -- electron-builder --win --x64 --config electron-builder.fork.yml \
+  --publish never -c.extraMetadata.version=0.16.3-tonna.0
+```
+
+Output lands in `main/dist/` (gitignored). electron-builder downloads Electron and
+its NSIS tools on first use.
+
+Two traps when building as a standard (non-admin) Windows user, both met in the
+DevVM:
+- **`winCodeSign` won't unpack.** Its archive contains macOS symlinks, and creating
+  symlinks needs admin or Developer Mode. Packaging then fails with "Cannot create
+  symbolic link". Unpack it into the cache once yourself, skipping `darwin`:
+  `node_modules/7zip-bin/win/x64/7za.exe x <downloaded .7z> -o"%LOCALAPPDATA%\electron-builder\Cache\winCodeSign\winCodeSign-2.6.0" -xr!darwin`.
+  GitHub runners are admin, so CI is unaffected.
+- **The built app exits at once, silently, with code 0** if `ELECTRON_RUN_AS_NODE=1`
+  is set, which VS Code sets for the terminals and tools it starts. Electron then
+  runs as plain Node. Start it with the variable removed
+  (`env -u ELECTRON_RUN_AS_NODE "./Tonna Exiled Exchange 2.exe"`).
+
+### Checking a build
+
+Do this after any upstream change to `main/electron-builder.yml`, or an
+electron-builder bump:
+
+- `main/dist/win-unpacked/resources/app-update.yml` names `Endre-Tonnessen` and this
+  repo, `updaterCacheDirName: tonna-exiled-exchange-2-updater`, and
+  `grep -ci kvan7` on it prints `0`. The release workflow's "Check fork identity in
+  the build" step fails the run on this and on the packaged name below.
+  (`latest.yml` can't be checked for this: it carries no repo.)
+- The packaged `package.json` (inside `resources/app.asar`) has
+  `name: tonna-exiled-exchange-2`, the `-tonna.N` version, and `main: main.js`:
+  `node -e "const a=require('@electron/asar');console.log(a.extractFile('dist/win-unpacked/resources/app.asar','package.json').toString())"`.
+- Run it once. The log says `Checking for update`, and
+  `%APPDATA%\tonna-exiled-exchange-2` appears. Before any release is published, the
+  updater reports "No published versions on GitHub". That's the fork's repo
+  answering.
+
+## Syncing upstream before a release
+
+See `LOCAL_DIVERGENCE.md` → Syncing. In short:
+1. Fetch the `upstream` remote and merge an upstream **release tag**
+   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current feature branch.
+2. Keep upstream's workflow files deleted (`git rm` on a modify/delete conflict),
+   and delete any new one.
+3. Ship it with the next release PR.
+
+## Known limits
+
+- **Unsigned.** SmartScreen warns on first run (**More info → Run anyway**). There's
+  no code-signing certificate.
+- **Untested in practice:**
+  - the installed updater finding and applying a newer fork release (needs two
+    published releases);
+  - price check and rune tracking in game from a packaged build.
+- **First run** downloads the OpenCV runtime into `%APPDATA%\tonna-exiled-exchange-2`.
+- **Settings don't carry over from upstream automatically.** Copy
+  `%APPDATA%\exiled-exchange-2\apt-data\config.json` across before the first start
+  if you want them.

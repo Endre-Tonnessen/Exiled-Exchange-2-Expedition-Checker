@@ -1,0 +1,208 @@
+# Manual release of the private "Tønna" fork build. How to use it: RELEASING.md.
+#
+# Two jobs on purpose:
+# - build runs every npm package and build script, with a read-only token.
+# - release holds the write, OIDC and attestation rights, and runs no npm and no
+#   project code: it only attests, renders the notes and calls `gh`.
+# So a compromised dependency never touches a token that can write.
+#
+# Upload goes through `gh release`, not electron-builder's publisher (upstream's
+# `-p onTagOrDraft`): one step owns the release, adds SHA256SUMS and the notes,
+# and the release stays a draft until the owner publishes it by hand.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      fork_build:
+        description: "Fork build number N in <upstream version>-tonna.N (restart at 1 for each new upstream version)"
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Version
+        env:
+          FORK_BUILD: ${{ inputs.fork_build }}
+        run: |
+          if ! [[ "$FORK_BUILD" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::fork_build must be a positive integer, got '$FORK_BUILD'"; exit 1
+          fi
+          # Upstream's version stays in main/package.json (never edited in the
+          # fork); the fork suffix is injected at package time.
+          UPSTREAM_VERSION=$(node -p "require('./main/package.json').version")
+          VERSION="$UPSTREAM_VERSION-tonna.$FORK_BUILD"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null; then
+            echo "::error::tag v$VERSION already exists - pick the next fork_build"; exit 1
+          fi
+          echo "UPSTREAM_VERSION=$UPSTREAM_VERSION" >> "$GITHUB_ENV"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Building $VERSION"
+
+      # Install scripts stay off (CLAUDE.md "Install scripts are off"), except
+      # Electron's below.
+      - name: Install renderer
+        working-directory: renderer
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install main
+        working-directory: main
+        run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+      # The one allowed install script (CLAUDE.md): build/script.mjs imports
+      # `electron`, which throws unless its postinstall fetched the binary.
+      - name: Electron binary
+        working-directory: main
+        run: npm rebuild electron --ignore-scripts=false
+
+      - name: Build renderer
+        working-directory: renderer
+        run: |
+          npm run make-index-files
+          npx --no -- vue-tsc --noEmit
+          npm run lint
+          npm run build
+      # Renderer vitest is left out while the known augment.test.ts failure
+      # stands (CLAUDE.md test baseline); see ci.yml.
+
+      - name: Build main
+        working-directory: main
+        run: |
+          npx --no -- tsc --noEmit
+          npm run lint
+          npx --no -- vitest run
+          node build/script.mjs --prod
+
+      - name: Package
+        working-directory: main
+        run: >
+          npx --no -- electron-builder --win --x64
+          --config electron-builder.fork.yml
+          --publish never
+          -c.extraMetadata.version="$VERSION"
+
+      # The installed app updates from whatever app-update.yml names, and keeps
+      # its settings in %APPDATA%\<packaged name>. Both silently follow upstream
+      # if an upstream change to electron-builder.yml or an electron-builder bump
+      # breaks the fork config's overrides (`extends` concatenates arrays), so
+      # check the built output itself. latest.yml can't tell: it carries no repo.
+      - name: Check fork identity in the build
+        working-directory: main
+        run: |
+          UPD=dist/win-unpacked/resources/app-update.yml
+          cat "$UPD"
+          if grep -qi kvan7 "$UPD" \
+            || ! grep -qx 'owner: Endre-Tonnessen' "$UPD" \
+            || ! grep -qx 'repo: Exiled-Exchange-2-Expedition-Checker' "$UPD"; then
+            echo "::error::app-update.yml does not point at this repo only"; exit 1
+          fi
+          NAME=$(node -p "JSON.parse(require('@electron/asar').extractFile('dist/win-unpacked/resources/app.asar','package.json')).name")
+          if [ "$NAME" != tonna-exiled-exchange-2 ]; then
+            echo "::error::packaged name is '$NAME', which would share upstream's settings folder"; exit 1
+          fi
+
+      - name: Collect files and checksums
+        run: |
+          mkdir -p out/assets out/meta
+          SETUP="Tonna-Exiled-Exchange-2-Setup-$VERSION.exe"
+          PORTABLE="Tonna-Exiled-Exchange-2-$VERSION-portable.exe"
+          cp "main/dist/$SETUP" "main/dist/$SETUP.blockmap" "main/dist/$PORTABLE" main/dist/latest.yml out/assets/
+          # electron-updater on a pre-release version (…-tonna.N) asks for
+          # tonna.yml first and only falls back to latest.yml; ship both.
+          cp main/dist/latest.yml out/assets/tonna.yml
+          # sha256sum's "<hash>  <name>" format; written by hand so the Windows
+          # build of coreutils can't add a binary-mode '*'.
+          (cd out/assets && for f in "$SETUP" "$PORTABLE"; do
+            printf '%s  %s\n' "$(sha256sum "$f" | cut -d' ' -f1)" "$f"
+          done > SHA256SUMS)
+          cat out/assets/SHA256SUMS
+          cp .github/release-notes-template.md out/meta/
+          echo "$VERSION" > out/meta/VERSION
+          echo "$UPSTREAM_VERSION" > out/meta/UPSTREAM_VERSION
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: out
+
+      - name: Check no release exists yet
+        run: |
+          VERSION=$(cat out/meta/VERSION)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "UPSTREAM_VERSION=$(cat out/meta/UPSTREAM_VERSION)" >> "$GITHUB_ENV"
+          # Catches an earlier draft for this version, which has no tag yet, so
+          # the build job's tag check can't see it. `release list` includes
+          # drafts; `release view <tag>` may resolve through the tags API, which
+          # doesn't (unverified either way, so don't rely on it).
+          if gh release list --repo "$REPO" --limit 200 --json tagName -q '.[].tagName' | grep -qx "v$VERSION"; then
+            echo "::error::a release v$VERSION already exists (maybe a draft) - delete it or pick the next fork_build"; exit 1
+          fi
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/assets/*.exe
+
+      - name: Create draft release
+        run: |
+          SETUP="Tonna-Exiled-Exchange-2-Setup-$VERSION.exe"
+          PORTABLE="Tonna-Exiled-Exchange-2-$VERSION-portable.exe"
+          PREV=$(gh release list --repo "$REPO" --exclude-drafts --limit 50 --json tagName \
+            -q '[.[] | select(.tagName | test("-tonna\\.[0-9]+$"))][0].tagName // ""')
+          if [ -n "$PREV" ]; then
+            COMPARE="Changes since $PREV: https://github.com/$REPO/compare/$PREV...$GITHUB_SHA"
+          else
+            COMPARE="First fork release."
+          fi
+          notes=$(cat out/meta/release-notes-template.md)
+          notes=${notes//'{{VERSION}}'/$VERSION}
+          notes=${notes//'{{UPSTREAM_VERSION}}'/$UPSTREAM_VERSION}
+          notes=${notes//'{{SHA}}'/$GITHUB_SHA}
+          notes=${notes//'{{REPO}}'/$REPO}
+          notes=${notes//'{{SETUP_EXE}}'/$SETUP}
+          notes=${notes//'{{PORTABLE_EXE}}'/$PORTABLE}
+          notes=${notes//'{{COMPARE}}'/$COMPARE}
+          printf '%s\n' "$notes" > notes.md
+          # A draft creates no tag; publishing it does.
+          gh release create "v$VERSION" out/assets/* \
+            --repo "$REPO" \
+            --draft \
+            --target "$GITHUB_SHA" \
+            --title "Tønna Exiled Exchange 2 v$VERSION" \
+            --notes-file notes.md

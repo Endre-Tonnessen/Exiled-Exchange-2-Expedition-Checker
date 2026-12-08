@@ -1,0 +1,53 @@
+# Fork-only packaging config: the private "Tønna" build of this fork.
+# Used by .github/workflows/release.yml and RELEASING.md:
+#   electron-builder --win --x64 --config electron-builder.fork.yml ...
+#
+# Why a separate file: upstream's electron-builder.yml and package.json stay
+# untouched, so upstream merges stay cheap (LOCAL_DIVERGENCE.md row 9).
+#
+# Why each override exists:
+# - appId / productName: a distinct identity, so the fork installs beside an
+#   upstream install instead of replacing it. productName drives the exe name
+#   and the install folder; with upstream's name the NSIS installer would also
+#   close a running upstream by process name.
+# - productName is ASCII on purpose. The OCR spawns powershell.exe on a script
+#   inside the install folder and OpenCV loads from %APPDATA%, so "ø" stays out
+#   of every path; it appears only in names Windows displays.
+# - publish: without it electron-builder takes owner/repo from package.json's
+#   `repository` (Kvan7) before the git remote, and the installed app's updater
+#   would install upstream's release over the fork. It must be an object, not a
+#   list: `extends` concatenates arrays (builder-util deepAssign), so a list
+#   would keep upstream's "github" entry next to this one.
+
+extends: ./electron-builder.yml
+
+appId: com.tonna.exiled-exchange-2
+productName: Tonna Exiled Exchange 2
+
+# The packaged package.json's `name` decides two folders (2026-12-08 dry build):
+# - %APPDATA%\<name>: the settings folder. electron-builder doesn't write
+#   productName into the packaged package.json, so Electron names userData after
+#   `name`; upstream's is %APPDATA%\exiled-exchange-2, and without this override
+#   the fork would share upstream's settings and single-instance lock.
+# - %LOCALAPPDATA%\<name>-updater: the updater's download cache.
+# `repository` is overridden only so the build carries no pointer to upstream;
+# the updater reads app-update.yml, not this. Objects merge, so upstream's
+# extraMetadata.main survives.
+extraMetadata:
+  name: tonna-exiled-exchange-2
+  repository:
+    type: git
+    url: https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker.git
+
+publish:
+  provider: github
+  owner: Endre-Tonnessen
+  repo: Exiled-Exchange-2-Expedition-Checker
+
+nsis:
+  shortcutName: Tønna Exiled Exchange 2
+  uninstallDisplayName: Tønna Exiled Exchange 2
+  artifactName: Tonna-Exiled-Exchange-2-Setup-${version}.${ext}
+
+portable:
+  artifactName: Tonna-Exiled-Exchange-2-${version}-portable.${ext}

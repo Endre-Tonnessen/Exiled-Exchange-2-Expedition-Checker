@@ -218,6 +218,6 @@ recipe-table refresh (§6) ← RS; a second price source
   print the checks to run.
 - Pros: makes the `LOCAL_DIVERGENCE.md` sync procedure safer and faster; matters more as
   cherry-picks (C15, C16) add ledger rows.
-- Cons: a script to maintain; ours must run on the `master` → feature-branch merge, not
-  on `master`.
+- Cons: a script to maintain; ours must run on the `sync/<tag>` merge of an upstream
+  tag (no `master` mirror since 2026-12-08; see `LOCAL_DIVERGENCE.md`).
 - Open: none beyond writing it.

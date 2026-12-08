@@ -10,7 +10,8 @@ Scope: grouped from their `FORK-CHANGES.md` plus commit stats and a few key diff
 commit diffs were not read and nothing was built. Commit shas are theirs. To compare,
 fetch their master into a local ref, for example
 `git fetch external/Exiled-Exchange-2 master:refs/prior-art/braseidon`; the comparison
-base is `origin/master`.
+base is `upstream/master` (it was `origin/master` before the mirror branch was
+deleted on 2026-12-08).
 
 ## In one paragraph
 
@@ -106,7 +107,7 @@ needs re-checking against current upstream. Because it's the same code under MIT
 - **A conflict dry-run before an upstream merge.** Their `sync-upstream.sh` runs
   `git merge-tree --write-tree` first, merges only if clean, rebuilds the
   `*.index.bin` files and prints the checks to run. For us the dry-run belongs on the
-  `master` → feature-branch merge, since our `master` stays a pristine mirror.
+  `sync/<tag>` merge of an upstream release tag (see `LOCAL_DIVERGENCE.md` Syncing).
 - **One spec file per fix**, with the changelog line in a separate commit after
   verification. Our two price-check ledger rows have little test coverage.
 - **Our ledger is the better half.** They have no per-change "drop it when" condition,

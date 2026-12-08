@@ -596,38 +596,17 @@ names, so it must never be committed.
 ## 12. Release pipeline — a downloadable .exe with checksums
 
 **What:** a release made by hand that produces a Windows `.exe` the owner downloads
-and runs on their own PC, which has no Node. A `SHA256SUMS` file sits beside it so the
-download can be checked (`Get-FileHash <file> -Algorithm SHA256`).
+and runs on their own PC, which has no Node, with a `SHA256SUMS` file beside it.
 
 **Why:** today the fork only runs as two dev servers, which need Node.
 
-**Already in the tree (upstream's):**
-- `main/electron-builder.yml` builds `nsis` (installer) and `portable` for Windows.
-  `npm run package` in `main/` runs it.
-- `.github/workflows/main.yml` builds on pushes to `master` only, so it never builds
-  the fork's branch. It publishes to GitHub with `-p onTagOrDraft`.
-
-**Hazard to fix first — the auto-updater points at upstream.**
-- `main/package.json` names `Kvan7/exiled-exchange-2` as the repository, and
-  `electron-builder.yml` publishes to `github`.
-- So an installed build's updater (`main/src/AppUpdater.ts`) would most likely find
-  upstream's newer release and replace the fork with it, losing Expedition. This is
-  inferred from the config and not tested.
-- The portable build turns off auto-download (`PORTABLE_EXECUTABLE_DIR`), but may still
-  announce updates.
-- Fix: point the updater at the fork, or turn it off in fork builds. Either way it's a
-  `LOCAL_DIVERGENCE.md` row. Also give the fork its own version suffix (e.g.
-  `0.16.3-ee2fork.1`) so a fork build is never mistaken for upstream's.
-
-**Two ways to build:**
-1. **In the DevVM, by hand** (preferred to start): build the renderer, build `main`, then
-   `electron-builder --win portable --publish never`. Hash the output, then publish it
-   with `gh release create … --target feature/expedition-check` and the `.exe` and
-   `SHA256SUMS` attached, or put it in `W:\outbox\`.
-   - Unverified: electron-builder downloads its NSIS and signing helpers at build time.
-   - Ask the owner whether making a GitHub release is within the agent's allowance.
-2. **A GitHub Actions workflow on a manual trigger** (`workflow_dispatch`): agents may
-   not change workflows in the DevVM, so the owner would add it from the host.
+**Status (2026-12-08): being built.** Design:
+`notes/specs/2026-12-08-release-pipeline-design.md`; plan:
+`notes/plans/2026-12-08-release-pipeline.md`; how to release: `RELEASING.md`.
+In short: a fork-only electron-builder config (own app ID and name, updater pointed
+at this repo), a manual `release.yml` that builds a draft release with checksums
+and attestations, and `ci.yml` on release PRs. The owner allowed workflow edits for
+this work.
 
 **Limits to state honestly:**
 - The exe is unsigned, so Windows SmartScreen will warn on first run.
