@@ -576,10 +576,81 @@ upstream's `GameLogWatcher.ts` tries). No clone ships a real one. ExilePact2 has
 hand-written synthetic lines with invented names (`apps/quest-tracker/fixtures/logs/`,
 MIT), which are safe as test input.
 
+**The log is large: plan for it.** The owner's `Client.txt` measured 165 MB on
+2026-12-08 (the game never trims it). Never read it whole or into memory:
+- **Live:** start at the end of the file, keep the byte offset, and read only what's
+  appended. ExileCompass also caps catch-up at 2 MB and treats a smaller file as a reset.
+- **Backfill** (progress made before the widget existed): a one-off streaming scan that
+  drops every line without a known marker (`Set Source`, `has received`, `Skill Points`,
+  `is now level`) before parsing, run off the UI thread and saved as progress. Don't
+  repeat it on every start.
+- Check first how upstream's `GameLogWatcher.ts` starts reading. This hasn't been measured.
+
 **Next:** the owner marks verdicts in the three notes. Then plan the widget, with these
 decisions first: which data to start from, per-character tracking, and how skill-level
 rewards are handled. Use a real campaign log to check line shapes; it holds character
 names, so it must never be committed.
+
+---
+
+## 12. Release pipeline — a downloadable .exe with checksums
+
+**What:** a release made by hand that produces a Windows `.exe` the owner downloads
+and runs on their own PC, which has no Node. A `SHA256SUMS` file sits beside it so the
+download can be checked (`Get-FileHash <file> -Algorithm SHA256`).
+
+**Why:** today the fork only runs as two dev servers, which need Node.
+
+**Already in the tree (upstream's):**
+- `main/electron-builder.yml` builds `nsis` (installer) and `portable` for Windows.
+  `npm run package` in `main/` runs it.
+- `.github/workflows/main.yml` builds on pushes to `master` only, so it never builds
+  the fork's branch. It publishes to GitHub with `-p onTagOrDraft`.
+
+**Hazard to fix first — the auto-updater points at upstream.**
+- `main/package.json` names `Kvan7/exiled-exchange-2` as the repository, and
+  `electron-builder.yml` publishes to `github`.
+- So an installed build's updater (`main/src/AppUpdater.ts`) would most likely find
+  upstream's newer release and replace the fork with it, losing Expedition. This is
+  inferred from the config and not tested.
+- The portable build turns off auto-download (`PORTABLE_EXECUTABLE_DIR`), but may still
+  announce updates.
+- Fix: point the updater at the fork, or turn it off in fork builds. Either way it's a
+  `LOCAL_DIVERGENCE.md` row. Also give the fork its own version suffix (e.g.
+  `0.16.3-ee2fork.1`) so a fork build is never mistaken for upstream's.
+
+**Two ways to build:**
+1. **In the DevVM, by hand** (preferred to start): build the renderer, build `main`, then
+   `electron-builder --win portable --publish never`. Hash the output, then publish it
+   with `gh release create … --target feature/expedition-check` and the `.exe` and
+   `SHA256SUMS` attached, or put it in `W:\outbox\`.
+   - Unverified: electron-builder downloads its NSIS and signing helpers at build time.
+   - Ask the owner whether making a GitHub release is within the agent's allowance.
+2. **A GitHub Actions workflow on a manual trigger** (`workflow_dispatch`): agents may
+   not change workflows in the DevVM, so the owner would add it from the host.
+
+**Limits to state honestly:**
+- The exe is unsigned, so Windows SmartScreen will warn on first run.
+- A checksum proves the download matches what was built, not that the build is clean.
+- On first run the app still downloads its OpenCV runtime into `%APPDATA%`.
+
+---
+
+## 13. Ritual price check — the favour window
+
+**What:** price every item in the Ritual favour window at once, like the Expedition
+check does for the reward column.
+
+**Why:** the window holds many items, and checking them one by one is slow.
+
+**The one question that decides the cost:** does the window show item *names*, or only
+icons whose names appear on hover?
+- With names, it reuses the Expedition pipeline: screenshot, Windows OCR, then the
+  existing price lookup.
+- With icons only, it needs image matching or a hover loop, which is far more work.
+
+Answer it from a screenshot of the window before designing anything. Not checked yet.
+Look for prior art too (`analyze-prior-art`).
 
 ---
 
