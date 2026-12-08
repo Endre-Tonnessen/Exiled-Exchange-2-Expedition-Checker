@@ -660,6 +660,19 @@ names it the definitive reference for how Expedition works as a mechanic, from h
 3. Write the knowledge base under `notes/` from it. Check
    `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md` against it point by point.
 
+**Snapshot taken 2026-12-08** into `external/poe-gnejs-expedition/` (gitignored), with
+`SNAPSHOT.md` listing the URLs and dates. It has six server-rendered pages: basics,
+logbook planner, rumours, sagas, rune proliferation and liquid verisium. That's about
+9 KB of text in all, with a plain-text copy beside each page. No licence or terms are
+stated. Rune ratings and rumour ratings are credited to community sheets. **It's a
+short player guide, not a deep mechanic reference.** It holds the rumour table (20
+rumours with map, mod and rating), a top-six rune list, and one-paragraph
+explanations. So it is a cross-check for our mechanic doc, not a replacement. Two
+checks from it:
+- It pairs "Something Fishy" with Bleached Shoals, where poe2pricer says the
+  community sheet swaps two island names.
+- It says the same rune doesn't stack.
+
 **Watch:** the mechanic doc holds corrections measured in play that published guides
 got wrong (several gilded runes per row). Where the site and an observed fact
 disagree, record both and ask the owner. Don't overwrite either one silently.

@@ -29,6 +29,7 @@ the tool notes it links to.
 | BR | braseidon's Exiled Exchange 2 fork | [braseidon-exiled-exchange-2.md](braseidon-exiled-exchange-2.md) |
 | PP | poe2pricer | [poe2pricer.md](poe2pricer.md) |
 | RC | poe2-ritual-checker | [poe2-ritual-checker.md](poe2-ritual-checker.md) |
+| XH | XileHUD | [xilehud.md](xilehud.md) |
 | own | our own idea, no prior art yet | — |
 
 ## Next: a consolidation pass, one feature at a time
@@ -42,7 +43,9 @@ section. The quest tracker (C14) goes first. After it come the gilding and rune-
 entries (C2–C5, which PP bears on), Island Rumours (§5) and Ritual (§13, PP and RC).
 Ready-to-paste session prompts: `notes/plans/session-prompts.md`.
 
-Cloned, not yet analysed: `external/poe_overlay` (XileHUD, GPL-3.0, 179c514).
+XH (analysed 2026-12-08) is also not merged into any entry yet. It bears on C14 and on
+the stash-search builder, and raises two new ideas: a mod tier/weight panel and a
+local sales-history archive.
 
 ## Index
 
