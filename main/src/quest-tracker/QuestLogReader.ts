@@ -39,7 +39,11 @@ export class QuestLogReader {
   private readonly chunkSize: number;
 
   constructor(private opts: QuestLogReaderOptions) {
-    this.chunkSize = opts.chunkSize ?? 1024 * 1024;
+    // 256 KiB, not the plan's 1 MiB: on the real 165 MB log, 1 MiB chunks held
+    // the event loop up to 41 ms (five runs, 16–41), too near the 50 ms bar the
+    // price check is protected by; 256 KiB measured 12 ms max at no visible cost
+    // in replay time (~0.8 s either way).
+    this.chunkSize = opts.chunkSize ?? 256 * 1024;
   }
 
   get status(): QuestLogStatus {
