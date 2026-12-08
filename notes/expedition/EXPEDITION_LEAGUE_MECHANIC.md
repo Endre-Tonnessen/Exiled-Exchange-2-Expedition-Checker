@@ -1,5 +1,9 @@
 # Expedition / Runes of Aldur — league mechanic reference
 
+> **Definitive source from here on:** <https://poe.gnejs.app/poe2/expedition> (owner's
+> decision, 2026-12-08). It isn't checked against this doc yet. ROADMAP §14 plans
+> the snapshot and the comparison.
+
 Background reading for whoever (human or agent) next extends this fork's Expedition
 tooling. This is **game-knowledge**, not code documentation — see
 [EXPEDITION_CHECK.md](./EXPEDITION_CHECK.md) for the widget that OCRs the panel this
