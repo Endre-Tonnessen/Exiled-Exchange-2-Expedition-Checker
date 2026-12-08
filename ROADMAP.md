@@ -20,8 +20,11 @@ Existing docs this defers to, rather than repeating:
 | `LOCAL_DIVERGENCE.md` | every change this fork makes to upstream's own files |
 | `main/specs/fixtures/README.md` | how to add a rune-detection fixture |
 
-The overarching direction: **the feature, its tests, and its tooling should all
-live in this repo.** `own/ocr-playground/` was the prototyping sandbox; every reason
+The project goal (see `CLAUDE.md`): **combine the best of many community PoE2 tools
+into one private tool for the owner.** New features come from `notes/prior-art/`.
+
+Within that, **each feature, its tests, and its tooling should all live in this
+repo.** `own/ocr-playground/` was the prototyping sandbox; every reason
 to open it should eventually become a reason to open this app instead.
 
 ---

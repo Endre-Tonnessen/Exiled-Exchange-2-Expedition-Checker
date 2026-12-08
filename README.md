@@ -6,6 +6,9 @@ poe.ninja price next to each reward row.
 
 It adds a price & rune type checker, enabling quick estimation of reward valuation & good/dangerous rune modifiers.
 
+The aim is one personal tool that combines the best features of many community PoE2
+tools. It isn't distributed; the repo is public only for GitHub's features.
+
 ## Expedition Price Check
 
 Reward rows are matched against poe.ninja and priced in the game window, on a
