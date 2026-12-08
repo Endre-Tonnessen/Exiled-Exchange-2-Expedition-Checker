@@ -1,0 +1,7 @@
+## has lost lines (swapped rewards) and chat lookalikes (null).
+## Invented names and ids only; line shapes measured on a real log (counts and masked shapes only).
+## Read notes/quest-tracker/SOURCES.md before updating.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : Testa has lost +10% to [Resistances|Cold Resistance].
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : Ölvir has lost +1 [Charm] Slot.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] $Brannoch: Testa has lost +10% to [Resistances|Cold Resistance].
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] @From Brannoch: Testa has lost +1 [Charm] Slot.

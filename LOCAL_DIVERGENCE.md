@@ -260,6 +260,21 @@ code rather than in generated data, costs nothing at merge time.
 - **Drop it when:** never.
 - **Careful:** on conflict take upstream's file and re-apply the four lines.
 
+### 11. Quest tracker
+
+- **Files:** new files under `main/src/quest-tracker/`, `renderer/src/web/quest-tracker/`,
+  `ipc/quest-log.ts` and their specs, plus additive hooks into upstream files:
+  `ipc/types.ts` (the `questTracker` field of `HostConfig`, two IPC events),
+  `main/src/main.ts` (the service, restarted in the `update-host-config` handler),
+  `renderer/src/web/Config.ts` (`getConfigForHost` sends the field). Later phases add
+  more files to this row.
+- **Why it exists:** a quest tracker built from the game's Client.txt. See
+  `notes/quest-tracker/DESIGN.md`.
+- **Drop it when:** never; it's a fork feature.
+- **Careful:** the `HostConfig` field must stay optional-read in main
+  (`cfg.questTracker?.enabled === true`), so an older renderer that doesn't send it
+  leaves the tracker off. On a conflict, re-add the hooks on top of upstream's version.
+
 ## When a conflict hits
 
 1. Find the row above for the file.
