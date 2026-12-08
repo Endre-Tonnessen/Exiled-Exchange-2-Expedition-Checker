@@ -591,6 +591,11 @@ decisions first: which data to start from, per-character tracking, and how skill
 rewards are handled. Use a real campaign log to check line shapes; it holds character
 names, so it must never be committed.
 
+**Seeing it without playing:** browser mode (CLAUDE.md "Browser mode") shows the UI in
+a normal browser with no game running. Plan the widget so it can be driven from saved
+or sample progress, the way the Expedition settings preview renders
+`ExpeditionRow.vue`. That way it can be looked at and clicked through in the DevVM.
+
 ---
 
 ## 12. Release pipeline — a downloadable .exe with checksums
@@ -600,7 +605,10 @@ and runs on their own PC, which has no Node, with a `SHA256SUMS` file beside it.
 
 **Why:** today the fork only runs as two dev servers, which need Node.
 
-**Status (2026-12-08): being built.** Design:
+**Status (2026-12-08): built.** PR #24 merged; `release.yml` produced the first draft,
+`v0.16.3-tonna.1`. Its checksums, attestations and fork-only updater files were
+verified, and it installs and runs in the DevVM (owner). Not yet verified: in game,
+and the updater applying a newer fork release. Design:
 `notes/specs/2026-12-08-release-pipeline-design.md`; plan:
 `notes/plans/2026-12-08-release-pipeline.md`; how to release: `RELEASING.md`.
 In short: a fork-only electron-builder config (own app ID and name, updater pointed
