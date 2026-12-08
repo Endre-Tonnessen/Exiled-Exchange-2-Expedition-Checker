@@ -7,7 +7,7 @@ written for whoever (human or agent) picks this feature up next.
 **OCR engine history, read this first:** the OCR step was originally built on
 Tesseract.js/OpenCV.js (the same WASM engine `HeistGemFinder.ts` still uses), then
 **replaced entirely with Windows' native OCR** (`Windows.Media.Ocr`) after a
-side-by-side comparison tool (`ocr-playground/`, a standalone repo — see its README)
+side-by-side comparison tool (`own/ocr-playground/`, a standalone repo — see its README)
 showed it read every real item name correctly, including ones the Tesseract pipeline's
 confidence scoring couldn't safely separate from icon-glyph noise, and produced zero
 garbage text from the icon glyphs themselves — with no image preprocessing at all. That
@@ -185,7 +185,7 @@ confidence score at all, unlike Tesseract); localization (English-only parsing/m
 There is no more image-preprocessing tuning UI (dark-edge-trim, threshold mode,
 upscale, HSV mask, PSM mode, character whitelist) - it was removed along with the
 Tesseract engine it existed to tune, since Windows OCR needs none of it. If a future
-engine swap needs similar tuning again, `ocr-playground/` (a separate repo) is the
+engine swap needs similar tuning again, `own/ocr-playground/` (a separate repo) is the
 place to build and validate it interactively before wiring it back into settings UI -
 that's exactly what it's for, and it's how this replacement itself was validated.
 

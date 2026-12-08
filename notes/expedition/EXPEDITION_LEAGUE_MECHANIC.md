@@ -184,7 +184,7 @@ confirmed by the source above: Adaptive, Arcane, Bait, Bloodletting, Celestial, 
 Cyclonic, Death, Earth, Electrocuting, Fire, Life, Lightning, Momentum, Moon,
 Prismatic, Protective, Rebirth, Soul, Tempest, Tidal, Toxic, Wisdom. (Sky was in this
 unconfirmed list too until 2026-09-13, when it was cross-checked directly against real
-screenshots — see `ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` — and moved into
+screenshots — see `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` — and moved into
 the confirmed table above as blue-tier, the first tier entry confirmed this way rather
 than from a secondhand guide.) Bait is
 notable as the one Runeshape that reportedly never appears in a normal Combinations
@@ -293,7 +293,7 @@ UI each thing appears — should be verified before any code depends on them.
 
 A hand-compiled tier list of **19 rumours** (`S+` down to `D`, each with its destination
 island and modifier set) is staged in the sibling playground project at
-`ocr-playground/rumours/`; its `SOURCE.md` has the provenance. Cross-checking it against
+`own/ocr-playground/rumours/`; its `SOURCE.md` has the provenance. Cross-checking it against
 poe2db on 2026-09-17 found **agreement on every island the two sources share** —
 Castaway → Gold, Untainted Paradise → Experience, Moment of Zen → travelling merchant,
 and Obscure Island / Secluded Temple / Mournful Cliffside / Sprawling Jungle → Olroth /
@@ -359,4 +359,4 @@ directly relevant prior art for building the equivalent feature here.
 - [Sportskeeda — All Island Rumors (Expedition mapping guide)](https://www.sportskeeda.com/mmo/all-island-rumors-path-exile-2-expedition-mapping-guide)
 - [aoeah.com — PoE 2 Best Island Rumors Tier List, How to Get & Use](https://www.aoeah.com/news/4666--poe-2-best-island-rumors-tier-list-how-to-get--use)
 - [Mobalytics — Grand Expeditions and Logbooks](https://mobalytics.gg/poe-2/profile/lolcohol/guides/grand-expeditions-and-logbooks)
-- `ocr-playground/rumours/data.json` + `SOURCE.md` (hand-compiled tier list, 19 entries)
+- `own/ocr-playground/rumours/data.json` + `SOURCE.md` (hand-compiled tier list, 19 entries)

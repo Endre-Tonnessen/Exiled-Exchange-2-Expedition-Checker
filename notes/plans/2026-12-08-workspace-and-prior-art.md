@@ -20,7 +20,7 @@ Tasks 5–6 dispatch their analysis subagents through the skill.
 
 ## Global Constraints
 
-- Repo is **public**: no secrets, no personal details (names beyond the git identity, emails, account/character names, machine paths such as `C:\Users\...` or `d:\Hobby\...`). Check `git diff --cached` before every commit.
+- Repo is **public**: no secrets, no personal details (names beyond the git identity, emails, account/character names, machine paths such as `C:\Users\<name>\...` or an old machine path). Check `git diff --cached` before every commit.
 - No `Co-Authored-By:` or other agent attribution in commits, PRs or docs.
 - Every change lands by PR with `--base feature/expedition-check`; merge own PR when checks pass.
 - Upstream dead code is not touched. `.gitignore` edit gets a `LOCAL_DIVERGENCE.md` row in the same commit.
@@ -32,7 +32,7 @@ Tasks 5–6 dispatch their analysis subagents through the skill.
 
 1. **Uncommitted sibling work lost in the move** (`own/ocr-playground` has 8 dirty files, no remote; `POE2-Crafting-Helper` isn't git) → Task 4 compares `git status --short` and file counts before/after.
 2. **Ignored folders leak into tooling** (root search, pre-commit, eslint/prettier) → Task 4 step checks `git status` and `git check-ignore`.
-3. **A personal path slips into a commit** (outer `tasks.json` names `d:\Hobby\POE2`; `CONTEXT_NOTES.md` may name the machine) → each commit step greps the staged diff.
+3. **A personal path slips into a commit** (outer `tasks.json` names an old machine path; `CONTEXT_NOTES.md` may name the machine) → each commit step greps the staged diff.
 4. **The inner folder can't be removed** because VS Code or a shell holds a handle → Task 4 tolerates it: leave it empty and tell the owner.
 5. **Skill doesn't trigger** on "I cloned X into external" phrasing → Task 5 starts by invoking it the way the owner would phrase it.
 

@@ -15,11 +15,12 @@ Existing docs this defers to, rather than repeating:
 | `notes/expedition/EXPEDITION_RUNE_TRACKING.md` | rune-feature scoping, features 1–5 in build order |
 | `notes/expedition/EXPEDITION_RUNE_PORT_PLAN.md` | what was ported from the playground, and what deliberately wasn't |
 | `notes/expedition/EXPEDITION_OCR_PERFORMANCE.md` | **the** performance analysis — measured numbers, ranked options, one dead end |
+| `notes/prior-art/README.md` | index of analysed third-party tools and their proposed/owner verdicts |
 | `LOCAL_DIVERGENCE.md` | every change this fork makes to upstream's own files |
 | `main/specs/fixtures/README.md` | how to add a rune-detection fixture |
 
 The overarching direction: **the feature, its tests, and its tooling should all
-live in this repo.** `ocr-playground/` was the prototyping sandbox; every reason
+live in this repo.** `own/ocr-playground/` was the prototyping sandbox; every reason
 to open it should eventually become a reason to open this app instead.
 
 ---
@@ -45,7 +46,7 @@ below `main/specs/fixtures/baseline.json`. Re-record after an improvement with
 
 ## 1. Debug / visualisation view inside the app
 
-**Goal:** replace the reason to open `ocr-playground/` — load a capture, see the
+**Goal:** replace the reason to open `own/ocr-playground/` — load a capture, see the
 detected rows and cells drawn on it, see why a cell was classified the way it
 was, without leaving the app.
 
@@ -184,9 +185,9 @@ second application of this app's existing architecture, not a new one.
 
 ### Data already staged
 
-`ocr-playground/rumours/data.json` — **19 rumours**, tiered `S+` to `D`, with
+`own/ocr-playground/rumours/data.json` — **19 rumours**, tiered `S+` to `D`, with
 `{ id, name, aliases[], map, mods, rating, category }`, hand-compiled from real
-screenshots. Provenance in `ocr-playground/rumours/SOURCE.md`; the mechanic doc
+screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`; the mechanic doc
 records the poe2db cross-check (it agrees on every shared island) and the two
 islands poe2db has that this set lacks.
 
@@ -215,7 +216,7 @@ existing bridge answers it:
   than the rune layer was.
 - **If it doesn't** — the cost changes category. It needs a Tesseract path with
   real preprocessing, which means pixel work in `main/`, a second engine, and its
-  own fixture suite. `ocr-playground/preprocess.js` has prior art. Worth knowing
+  own fixture suite. `own/ocr-playground/preprocess.js` has prior art. Worth knowing
   *before* committing, not after.
 
 ### Sketch, assuming the cheap path
@@ -436,7 +437,7 @@ decides whether the frame channel is worth detecting at all:
 
 ## 9. Retiring the playground
 
-Not a single task — the end state of the items above. `ocr-playground/` stops
+Not a single task — the end state of the items above. `own/ocr-playground/` stops
 being needed once: the debug view (1) covers visual troubleshooting, the fixture
 suite (2) covers regression measurement, and any remaining detector work happens
 against `main/specs/fixtures/`. The playground's `rune-sightings/` (46 labelled

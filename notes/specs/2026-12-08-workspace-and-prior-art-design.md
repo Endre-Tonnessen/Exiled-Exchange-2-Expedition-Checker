@@ -58,7 +58,7 @@ repeatable:
   names, machine paths, screenshots showing them). The merged `CLAUDE.md` and
   the skill both state this, and the staged diff is checked before every
   commit. Anything moved in from the outer folder (e.g. `tasks.json`, which
-  names a `d:\Hobby\...` path) stays untracked or is scrubbed first.
+  names an old machine path) stays untracked or is scrubbed first.
 - Owner is sole author: no agent trailers or attribution anywhere.
 - Context budgets: orchestrator < 270k tokens, each subagent < 210k.
 

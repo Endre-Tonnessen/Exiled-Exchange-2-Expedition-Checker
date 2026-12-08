@@ -21,7 +21,7 @@ one exactly. See `rune-identity.ts`.
 This is a **fact about the game** and can be re-derived from poe2db at any
 time. It goes stale when GGG changes recipes, so re-scrape after a major patch
 rather than trusting it indefinitely. It arrived here by way of
-`ocr-playground/rune-combinations/`, which records the fetch details and the
+`own/ocr-playground/rune-combinations/`, which records the fetch details and the
 one-time authorization under which the original copy was taken.
 
 ## `rune-ratings.json` — opinion, and meant to be edited
@@ -40,7 +40,7 @@ build**. Bundling it would put it out of reach of the person most likely to
 disagree with it. Each entry carries a `why`, a `source`, and an honest
 `confidence`; the full provenance, including which claims are well-supported
 and which came from search summaries behind a 403, is in
-`ocr-playground/rune-value/SOURCE.md`.
+`own/ocr-playground/rune-value/SOURCE.md`.
 
 Expect ratings to shift between patches — the `oath` entry already notes a
 signalled rework. Re-check after a major update.

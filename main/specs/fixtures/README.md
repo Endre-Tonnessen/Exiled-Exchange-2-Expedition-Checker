@@ -125,11 +125,11 @@ partial signal is what you want while iterating.
 
 ## Provenance
 
-The 11 files here were ported from `ocr-playground/fixtures/ground-truth/`, whose
+The 11 files here were ported from `own/ocr-playground/fixtures/ground-truth/`, whose
 own README has the longer account of how the dictation was done and what was
 cross-checked against the poe2db recipe table. Three files there are not ported:
 they were never verified (`"skip": true`) on that side either.
 
-`ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
+`own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.

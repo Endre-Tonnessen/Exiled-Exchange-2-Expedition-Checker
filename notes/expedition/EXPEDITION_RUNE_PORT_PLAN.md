@@ -1,4 +1,4 @@
-# Porting rune tracking from `ocr-playground` — build plan
+# Porting rune tracking from `own/ocr-playground` — build plan
 
 Branch: `feature/expedition-rune-tracking`, cut from `feature/expedition-check`
 at `c892993a` (which is therefore a clean fallback point — it contains the
@@ -70,7 +70,7 @@ unrelated.
 
 **What has NOT been verified:** the feature running against the live game. That
 needs Path of Exile 2 open on the Combinations panel, which cannot be done from
-here. So the detection accuracy numbers quoted below come from ocr-playground's
+here. So the detection accuracy numbers quoted below come from own/ocr-playground's
 fixtures, not from this codebase, and the first real run should be treated as
 the actual test. In particular the BGRA/RGBA change (see above) is the kind of
 thing that typechecks perfectly while being visibly wrong on screen — if every
@@ -84,7 +84,7 @@ Each phase is committable on its own and leaves the app working.
 ### Phase 1 — the detection core ✅
 What landed, and where it ended up:
 
-| From `ocr-playground` | To | Notes |
+| From `own/ocr-playground` | To | Notes |
 |---|---|---|
 | `rune-vision.js` | `main/src/vision/expedition-runes/rune-vision.ts` | hue bands only; BGRA |
 | `panel-detector.js` | `main/src/vision/expedition-runes/panel-detector.ts` | rows, cells, tier/cage |

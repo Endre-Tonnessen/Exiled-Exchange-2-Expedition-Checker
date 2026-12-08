@@ -167,7 +167,7 @@ Context is the scarce resource here. What actually helps:
 
   It prints one JSON object including `elapsedMs` (engine only) and per-word
   bounding boxes. Time the whole invocation externally to get the wall figure.
-  Real panel captures live in the `ocr-playground` sandbox under
+  Real panel captures live in the `own/ocr-playground` sandbox under
   `fixtures/images/` — that project is not part of this repo and is not needed
   for anything except supplying test images.
 
