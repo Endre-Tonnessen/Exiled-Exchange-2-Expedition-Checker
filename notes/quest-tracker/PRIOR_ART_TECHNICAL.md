@@ -113,8 +113,7 @@ holds the technical detail the design needs. Paths are relative to each clone.
 ## 4. Data and licence status
 
 - **Licences: all five tools are MIT.** Their code may serve as examples where relevant,
-  with the notice kept. Don't check the clones' upstream remotes: that code hasn't been
-  safety-audited.
+  with the notice kept.
 - **poe2db data (owner's decision, 2026-12-08): usable in this private hobby project.**
   This settles the CC BY-NC-SA 3.0 note in EP's `source_note` and the question MW raised.
   Keep a source note with any data taken.
