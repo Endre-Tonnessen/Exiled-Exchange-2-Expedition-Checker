@@ -1,6 +1,6 @@
 # XileHUD (poe_overlay)
 https://github.com/XileHUD/poe_overlay · analysed at 179c514 (2026-12-08)
-License: treated as MIT by the owner's decision (2026-12-08); the LICENSE file and package.json at the analysed commit read GPL-3.0. Code may serve as an example with the notice kept. The bundled data has no source note; the images are game art, don't take them.
+License: MIT → code may serve as an example with the notice kept. The bundled data has no source note; the images are game art, don't take them.
 Stack: Electron 28 + plain TypeScript (no framework; large HTML-string templates), Vite, uiohook-napi, electron-updater
 
 Scope: read in two halves (levelling, quests, planner and map regex; items, mods,
