@@ -347,6 +347,13 @@
     "jump": "Tick {0} skipped steps?",
     "yes": "Yes",
     "undo": "Undo",
+    "dismiss": "Dismiss",
+    "jump_done": "Ticked {0} skipped steps.",
+    "playing": "(playing)",
+    "badge_log": "log",
+    "badge_hand": "hand",
+    "log_off": "The game log is not being read, so no character can be found.",
+    "log_no_file": "The game log file was not found, so no character can be found.",
     "optional": "optional",
     "league": "league",
     "unknown_tick": "unknown, tick it by hand",
@@ -373,7 +380,7 @@
     "forget": "Forget",
     "forgotten": "Forgotten characters",
     "restore": "Restore",
-    "characters_notice": "Reset and Forget take effect when you save."
+    "characters_notice": "Reset and Forget take effect when you save. A forgotten character stays hidden when it plays again, until you restore it."
   },
   "notepad": {
     "name": "Notepad",

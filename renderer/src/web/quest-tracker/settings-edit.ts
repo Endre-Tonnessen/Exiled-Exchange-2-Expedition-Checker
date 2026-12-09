@@ -34,3 +34,10 @@ export function restoreCharacter(w: Edited, name: string): void {
 export function activeCharacters(w: Pick<Edited, "known" | "forgotten">): string[] {
   return w.known.filter((n) => !w.forgotten.includes(n));
 }
+
+/** Union of the saved names and a session's, existing names first. A replay while
+ * `replaying`, or after a log reset, can carry only part of the history; it must not
+ * shrink the list the settings page shows. */
+export function mergeKnown(existing: string[], incoming: string[]): string[] {
+  return [...new Set([...existing, ...incoming])];
+}

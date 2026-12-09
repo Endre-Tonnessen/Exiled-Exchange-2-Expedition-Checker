@@ -53,7 +53,7 @@
             v-if="b.confirm"
             class="text-xs text-gray-500"
             :title="t(b.confirm === 'log' ? ':confirm_log' : ':confirm_hand')"
-            >{{ b.confirm }}</span
+            >{{ t(b.confirm === "log" ? ":badge_log" : ":badge_hand") }}</span
           >
         </div>
       </template>

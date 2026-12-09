@@ -98,3 +98,9 @@ export function totalChips(engine: QuestEngine, name: string): TotalChip[] {
     .filter(([, t]) => t.campaign > 0)
     .map(([kind, t]) => ({ kind, ...t }));
 }
+
+/** What the dropdown stores for a pick: null for the character being played, so the
+ * view follows whoever plays next; any other name is kept until picked away from. */
+export function selectionFor(engine: QuestEngine, name: string): string | null {
+  return engine.active().name === name ? null : name;
+}

@@ -105,6 +105,29 @@ describe("QuestTrackerSession", () => {
     expect(t.session.undo()).toBe(false);
   });
 
+  it("acceptJump pushes one undo entry; undo restores the pre-jump overrides and resyncs", () => {
+    const t = setup();
+    const head = base(new ScenarioLog()).lines();
+    t.session.handle(t.snapshot(head));
+    const live = new ScenarioLog().enter("G1_3").lines();
+    t.session.handle({
+      kind: "live",
+      generation: 1,
+      from: head.length,
+      lines: live,
+    });
+    const before = JSON.stringify(t.session.engine.overrides());
+    expect(t.session.engine.jumpOffer("Testa")).not.toBeNull();
+    t.session.acceptJump("Testa");
+    expect(t.session.engine.jumpOffer("Testa")).toBeNull();
+    expect(JSON.stringify(t.session.engine.overrides())).not.toBe(before);
+    t.requestResync.mockClear();
+    expect(t.session.undo()).toBe(true);
+    expect(JSON.stringify(t.session.engine.overrides())).toBe(before);
+    expect(t.requestResync).toHaveBeenCalledTimes(1);
+    expect(t.session.undo()).toBe(false); // exactly one entry was pushed
+  });
+
   it("keeps at most 20 undo steps", () => {
     const t = setup();
     t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));

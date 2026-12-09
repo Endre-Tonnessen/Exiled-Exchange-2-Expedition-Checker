@@ -15,6 +15,12 @@
           @pin="(n) => current?.pin(n)"
           @set-view="setView"
         />
+        <div
+          v-if="!view.character && logHint"
+          class="px-2 py-1 text-xs text-gray-400"
+        >
+          {{ t(":" + logHint) }}
+        </div>
         <QtCompact v-if="viewId === 'compact'" :view="view" />
         <QtBuffs
           v-else-if="viewId === 'buffs'"
@@ -30,8 +36,10 @@
           @tick="tick"
           @toggle-quest="toggleQuest"
           @assign="assign"
+          :jump-banner="jumpBannerVm"
           @accept-jump="acceptJump"
-          @undo="current?.undo()"
+          @dismiss-jump="dismissJump"
+          @undo="undo"
           @set-tab="setTab"
         />
         <QtDevStrip
@@ -95,6 +103,10 @@ import { describeEvent, summariseDrift } from "./dev/summary";
 import { browserFetchJson } from "./data/load";
 import { buildView } from "./view/build";
 import type { QuestView, ViewId } from "./view/types";
+import { selectionFor } from "./view/header";
+import { jumpBanner, reconcileJumpUi, type JumpUi } from "./view/jump-banner";
+import { mergeKnown } from "./settings-edit";
+import type { QuestLogStatus } from "@ipc/quest-log";
 import QtHeader from "./components/QtHeader.vue";
 import QtCompact from "./components/QtCompact.vue";
 import QtBuffs from "./components/QtBuffs.vue";
@@ -129,6 +141,24 @@ let devApi: {
   move: (m: DevMove) => void;
 } | null = null;
 type DevMove = "back" | "step" | "toEnd" | "reset";
+// Widget-only state of the Guide's jump banner; reconciled on every rebuild.
+const jumpUi = ref<JumpUi>({ done: null, dismissed: null });
+const jumpBannerVm = computed(() =>
+  jumpBanner(
+    view.value?.jump ?? null,
+    view.value?.character ?? null,
+    jumpUi.value,
+  ),
+);
+// Why there is no character, when the log reader is the reason.
+const logStatus = ref<QuestLogStatus>("off");
+const logHint = computed(() =>
+  logStatus.value === "off"
+    ? "log_off"
+    : logStatus.value === "no-file"
+      ? "log_no_file"
+      : null,
+);
 // What the views show and what actions go to.
 const current = computed(() => devSession.value ?? session.value);
 const devPos = computed(() => {
@@ -151,8 +181,12 @@ const devDrift = computed(() => {
 function select(name: string) {
   // Dev mode has its own, unsaved selection: its characters are scenario names and must
   // not overwrite the real saved one.
-  if (devSession.value) devSelected.value = name;
-  else props.config.selected = name; // the config watch rebuilds the view
+  // `selectionFor` stores null for the character being played, so the view follows play.
+  const s = current.value;
+  if (!s) return;
+  const stored = selectionFor(s.engine, name);
+  if (devSession.value) devSelected.value = stored;
+  else props.config.selected = stored; // the config watch rebuilds the view
 }
 function setView(id: ViewId) {
   viewId.value = id; // not saved: each start begins at `defaultView`
@@ -160,21 +194,39 @@ function setView(id: ViewId) {
 function setTab(tab: QuestTrackerWidget["guideTab"]) {
   props.config.guideTab = tab;
 }
+// The "ticked N steps, undo" notice ends at the next action of any kind.
+function endJumpNotice() {
+  jumpUi.value = { ...jumpUi.value, done: null };
+}
 function tick(id: string) {
   const n = view.value?.character;
+  endJumpNotice();
   if (n) current.value?.tickObjective(n, id);
 }
 function toggleQuest(id: string) {
   const n = view.value?.character;
+  endJumpNotice();
   if (n) current.value?.toggleQuestDone(n, id);
 }
 function assign(key: string, buffId: string) {
   const n = view.value?.character;
+  endJumpNotice();
   if (n) current.value?.assign(n, key, buffId);
+}
+function undo() {
+  endJumpNotice();
+  current.value?.undo();
 }
 function acceptJump() {
   const n = view.value?.character;
-  if (n) current.value?.acceptJump(n);
+  const count = view.value?.jump?.count;
+  if (!n || count === undefined) return;
+  current.value?.acceptJump(n); // pushes the undo entry the notice's Undo uses
+  jumpUi.value = { ...jumpUi.value, done: { character: n, count } };
+}
+function dismissJump() {
+  const count = view.value?.jump?.count;
+  if (count !== undefined) jumpUi.value = { ...jumpUi.value, dismissed: count };
 }
 
 // A second copy removes itself and must do nothing else: no data load, no listener,
@@ -205,7 +257,9 @@ if (isOnlyCopy) {
     const s = current.value;
     if (!s) return;
     view.value = buildView(s.engine, s.index, {
-      // Written by `select` below; saved, so the choice survives a restart (decision 4).
+      // Written by `select`: null follows whoever is playing, a name is a deliberate pick
+      // of another character. Saved outside dev mode (so it survives a restart); dev mode
+      // keeps its own unsaved one.
       selected: devSession.value ? devSelected.value : props.config.selected,
       forgotten: props.config.forgotten,
       settings: {
@@ -214,6 +268,12 @@ if (isOnlyCopy) {
         collapseFinished: props.config.collapseFinished,
       },
     });
+    logStatus.value = s.status;
+    jumpUi.value = reconcileJumpUi(
+      jumpUi.value,
+      view.value.jump,
+      view.value.character,
+    );
   }
 
   function devReplay() {
@@ -272,7 +332,7 @@ if (isOnlyCopy) {
       const next = view.value?.compact.next;
       if (name && next) s.tickObjective(name, next.id);
     } else if (target === "quest-tracker:undo") {
-      s.undo();
+      undo();
     }
   }
 
@@ -290,13 +350,7 @@ if (isOnlyCopy) {
           // The session's own clone, as-is: it compares its last save by JSON string,
           // so writing the same object back is what stops a save -> reload loop.
           props.config.overrides = overrides;
-          // Union, existing names first. A replay while `replaying`, or after a log
-          // reset, can carry only part of the history; it must not shrink the list
-          // Settings shows.
-          props.config.known = [
-            ...props.config.known,
-            ...known.filter((n) => !props.config.known.includes(n)),
-          ];
+          props.config.known = mergeKnown(props.config.known, known);
         },
         onChange: rebuild,
       },

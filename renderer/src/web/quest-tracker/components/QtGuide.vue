@@ -13,16 +13,24 @@
     </div>
 
     <div
-      v-if="view.jump"
+      v-if="jumpBanner"
       class="mx-2 mb-1 px-2 py-1 rounded bg-yellow-900/50 border border-yellow-700 text-xs flex items-center gap-2"
     >
-      <span>{{ t(":jump", [view.jump.count]) }}</span>
-      <button class="px-1 rounded bg-gray-700" @click="emit('acceptJump')">
-        {{ t(":yes") }}
-      </button>
-      <button class="px-1 rounded bg-gray-700" @click="emit('undo')">
-        {{ t(":undo") }}
-      </button>
+      <template v-if="jumpBanner.kind === 'offer'">
+        <span>{{ t(":jump", [jumpBanner.count]) }}</span>
+        <button class="px-1 rounded bg-gray-700" @click="emit('acceptJump')">
+          {{ t(":yes") }}
+        </button>
+        <button class="px-1 rounded bg-gray-700" @click="emit('dismissJump')">
+          {{ t(":dismiss") }}
+        </button>
+      </template>
+      <template v-else>
+        <span>{{ t(":jump_done", [jumpBanner.count]) }}</span>
+        <button class="px-1 rounded bg-gray-700" @click="emit('undo')">
+          {{ t(":undo") }}
+        </button>
+      </template>
     </div>
 
     <div v-if="tab === 'route'">
@@ -117,19 +125,26 @@
 // spike mockup.
 // Read notes/quest-tracker/SOURCES.md before updating.
 import { useI18nNs } from "@/web/i18n";
+import type { JumpBanner } from "../view/jump-banner";
 import type { QuestView } from "../view/types";
 import QtBuffs from "./QtBuffs.vue";
 import { useBuffLabels } from "./use-labels";
 
 type Tab = "route" | "quests" | "buffs";
 
-defineProps<{ view: QuestView; tab: Tab; collapseFinished: boolean }>();
+defineProps<{
+  view: QuestView;
+  tab: Tab;
+  collapseFinished: boolean;
+  // What the banner shows; decided by the widget (see view/jump-banner.ts).
+  jumpBanner: JumpBanner;
+}>();
 const emit = defineEmits<{
   // Call signatures: Vue 3.2 does not read the named-tuple form.
   // tick carries an objective id, toggleQuest a quest id.
   (e: "tick" | "toggleQuest", id: string): void;
   (e: "assign", key: string, buffId: string): void;
-  (e: "acceptJump" | "undo"): void;
+  (e: "acceptJump" | "dismissJump" | "undo"): void;
   (e: "setTab", tab: Tab): void;
 }>();
 const { t } = useI18nNs("quest_tracker");

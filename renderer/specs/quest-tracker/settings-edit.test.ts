@@ -7,6 +7,7 @@ import {
   forgetCharacter,
   restoreCharacter,
   activeCharacters,
+  mergeKnown,
 } from "@/web/quest-tracker/settings-edit";
 
 function make() {
@@ -52,5 +53,18 @@ describe("settings-edit", () => {
     resetTicks(w, "Ölvir");
     restoreCharacter(w, "Ölvir");
     expect(Object.keys(w.overrides)).toHaveLength(2);
+  });
+});
+
+describe("mergeKnown", () => {
+  it("keeps existing names first, appends new ones, no duplicates", () => {
+    expect(mergeKnown(["Testa", "Brannoch"], ["Brannoch", "Ölvir", "Ölvir"])).toEqual([
+      "Testa",
+      "Brannoch",
+      "Ölvir",
+    ]);
+  });
+  it("does not shrink the list when the incoming one is partial", () => {
+    expect(mergeKnown(["Testa", "Brannoch"], [])).toEqual(["Testa", "Brannoch"]);
   });
 });

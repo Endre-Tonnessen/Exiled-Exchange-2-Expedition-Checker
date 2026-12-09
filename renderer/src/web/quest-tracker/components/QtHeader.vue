@@ -27,7 +27,8 @@
         @change="emit('select', ($event.target as HTMLSelectElement).value)"
       >
         <option v-for="c in view.characters" :key="c.name" :value="c.name">
-          {{ c.name }}
+          {{ c.name }}{{ c.active ? " " + t(":playing") : ""
+          }}{{ c.pinned ? " 📌" : "" }}
         </option>
       </select>
       <span v-else class="text-gray-400">{{ t(":no_character") }}</span>

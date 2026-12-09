@@ -9,6 +9,7 @@ import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
 import {
   buildHeader,
   characterOptions,
+  selectionFor,
   shownCharacter,
   totalChips,
   versionBanner,
@@ -217,5 +218,19 @@ describe("totalChips", () => {
     expect(Object.keys(all).length).toBeGreaterThan(
       totalChips(e, "Testa").length,
     );
+  });
+});
+
+describe("selectionFor", () => {
+  const e = engineFor(two);
+  it("stores null for the active character so the view follows play again", () => {
+    expect(e.active().name).toBe("Ölvir");
+    expect(selectionFor(e, "Ölvir")).toBeNull();
+  });
+  it("stores the name of any other character", () => {
+    expect(selectionFor(e, "Testa")).toBe("Testa");
+  });
+  it("stores the name when nobody is active", () => {
+    expect(selectionFor(engineFor(() => {}), "Testa")).toBe("Testa");
   });
 });
