@@ -311,6 +311,10 @@
     "rune_preview_legend": "Row 1: a gilded great rune. Row 2: a gilded trap, alongside a second gilded rune - a row can have more than one. Row 3: a great rune that is NOT gilded, so it won't propagate and is dimmed.",
     "rune_ratings_notice": "Ratings are opinion, not game data, and most runes are deliberately unrated. Edit data/expedition/rune-ratings.json to change them."
   },
+  "quest_tracker": {
+    "name": "Quest tracker",
+    "load_error": "Could not load the quest data: {0}"
+  },
   "notepad": {
     "name": "Notepad",
     "placeholder": "Type your notes here…",

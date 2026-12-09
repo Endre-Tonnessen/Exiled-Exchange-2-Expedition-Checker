@@ -266,7 +266,10 @@ code rather than in generated data, costs nothing at merge time.
   `ipc/quest-log.ts` and their specs, plus additive hooks into upstream files:
   `ipc/types.ts` (the `questTracker` field of `HostConfig`, two IPC events),
   `main/src/main.ts` (the service, restarted in the `update-host-config` handler),
-  `renderer/src/web/Config.ts` (`getConfigForHost` sends the field). Later phases add
+  `renderer/src/web/Config.ts` (`getConfigForHost` sends the field, and its widget loop
+  has a `quest-tracker` case for the three `trigger-event` hotkeys),
+  `renderer/src/web/overlay/widget-registry.ts` (registers `WidgetQuestTracker`),
+  `renderer/public/data/en/app_i18n.json` (the `quest_tracker` block). Later phases add
   more files to this row.
 - **Why it exists:** a quest tracker built from the game's Client.txt. See
   `notes/quest-tracker/DESIGN.md`.
