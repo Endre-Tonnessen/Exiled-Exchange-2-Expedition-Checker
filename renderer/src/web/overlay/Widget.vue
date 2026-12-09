@@ -6,7 +6,7 @@
       @mousedown="
         !isMoving &&
           moveHandles !== 'none' &&
-          startBackgroundDrag($event, config.anchor)
+          startBackgroundDrag($event, config.anchor, shownHandles)
       "
     >
       <slot :isEditing="isEditing" :isMoving="isMoving" />
@@ -311,6 +311,7 @@ export default defineComponent({
       },
       startMove,
       startBackgroundDrag,
+      shownHandles,
       isMoving,
       isEditing,
       isHandleShown(pos: string) {
