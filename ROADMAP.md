@@ -624,14 +624,28 @@ In short:
 - **Widget:** settings via Edit, including a dev mode that steps through scenarios in
   browser mode.
 - **Not in scope:** OCR, pixel checks, timers (maybe an optional setting later).
-- **PoE2 1.0 (2026-12-11)** removes the interludes and adds Act 5. Acts and areas are
+- **PoE2 1.0 (2026-12-11)** adds Act 5. The interludes appear to become Act 6 on the
+  same `P*` area codes (poe2db and ExilePact2, seen 2026-12-09; confirm on a 1.0 log,
+  DESIGN §12). Acts and areas are
   data, a version check flags stale data, and DESIGN §13 is the update procedure. Build
   order: foundation, engine with Act 1 data, then the widget; the full data waits for 1.0.
 
 **Plans:** [notes/quest-tracker/plans/](notes/quest-tracker/plans/), one per phase.
 Phase 1 (foundation: parser, scenario builder, privacy tripwire, main-side reader, IPC)
-is built on `feat/quest-tracker-foundation`. **Next:** Phase 2 (engine with Act 1 data):
-expand `PHASE_2_ENGINE.md` into a full plan first.
+is built on `feat/quest-tracker-foundation`. Phase 2 (engine with Act 1 data, Act 2 stub,
+real-data scenarios, local log replay) is built on `feat/quest-tracker-engine`. Open
+data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area code
+yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
+expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
+in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
+4.5.3; plan `PHASE_4A_ACTS_2_4.md`) is built on `feat/quest-data-acts-2-4`. **Next:**
+Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
+1.0 log).
+
+**Later (owner, 2026-12-09, after testing a build in game):** redesign the Compact
+view, or add a separate always-on view of "what's next and what's critical". It would
+be the one shown while the overlay is closed ("Always show" on). The full views are
+for the open overlay.
 
 ---
 
@@ -716,6 +730,47 @@ agreement between them proves nothing. Settle it in game.
 **Watch:** the mechanic doc holds corrections measured in play that published guides
 got wrong (several gilded runes per row). Where the site and an observed fact
 disagree, record both and ask the owner. Don't overwrite either one silently.
+
+---
+
+## 15. README and release text revamp — last, after everything else
+
+**What:** rewrite the main `README.md` and the release notes to describe what the fork
+now has: the expedition price check and rune tracking, the quest tracker, and the
+widgets still to come. Add images or short examples of each feature to the release.
+
+**Why:** the README is still upstream's and doesn't mention the fork's widgets.
+
+**When:** at the very end, once the planned features are built (owner, 2026-12-09).
+Doing it earlier means rewriting it again.
+
+**Watch:** the repo is public. Screenshots must show no account or character names,
+and no machine paths; use invented names (dev mode's scenarios use them).
+Upstream's README sections are upstream text, so record the change in
+`LOCAL_DIVERGENCE.md`.
+
+---
+
+## 16. Move overlay widgets like normal windows — after the quest tracker
+
+**What:** drag a widget by its empty top area, like a window title bar.
+
+**Why:** moving one today takes four steps: open its settings, press Move, drag a move
+handle, then go back and press Move again to leave move mode (owner, 2026-12-09:
+"that is dumb").
+
+**Where:** upstream's move mode is in `renderer/src/web/overlay/Widget.vue`
+(`isMoving`, the `move` action and the `mover` handles). Every widget uses it, so this
+changes upstream code: keep it in one place and record it in `LOCAL_DIVERGENCE.md`.
+
+**Watch:**
+- A drag must not fire the widget's own clicks or text selection.
+- Widgets have no title bar of the same shape, so each needs a defined drag area.
+- Each widget's position is saved as an `anchor` in the config
+  (`renderer/src/web/overlay/widgets.ts`), so keep that format.
+
+**When:** once the quest tracker is done (owner, 2026-12-09). Before §15, so the
+README images show the final behaviour.
 
 ---
 

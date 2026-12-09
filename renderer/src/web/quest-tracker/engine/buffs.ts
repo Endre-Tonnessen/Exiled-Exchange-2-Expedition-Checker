@@ -1,0 +1,181 @@
+// Buff resolution: which buff a reward line collects, unassigned rewards, choice
+// groups and a buff's status. Rules are DESIGN §7 and plan Decisions 8 and 9.
+// Origin: own code. Nothing here names an act, a zone or a reward (§13).
+// Read notes/quest-tracker/SOURCES.md before updating.
+
+import type { BuffDef } from "../data/types";
+import type { QuestIndex } from "../data/index";
+import type { QuestLogEvent } from "../log/events";
+import type { CharacterOverrides, CharacterState, Unassigned } from "./state";
+
+export type BuffStatus = "collected" | "here" | "missed" | "ahead";
+
+type RewardEvent = Extract<QuestLogEvent, { kind: "received" | "points" }>;
+
+export type RewardResult =
+  | { buff: string }
+  | { unassigned: Unassigned }
+  | { ignored: "no-campaign-area" | "no-text-match" };
+
+/** `<at>|<text or pool:amount>|<n>`, n counting identical keys before it
+ * (Decision 9). `base` is the key without n, for the per-character counter. */
+function eventKeyOf(
+  ch: CharacterState,
+  ev: RewardEvent,
+): { key: string; base: string } {
+  const what = ev.kind === "received" ? ev.stat : `${ev.pool}:${ev.amount}`;
+  const base = `${ev.at ?? ""}|${what}`;
+  return { key: `${base}|${ch.keyCounts.get(base) ?? 0}`, base };
+}
+
+function candidates(index: QuestIndex, ev: RewardEvent): BuffDef[] {
+  if (ev.kind === "received") return index.buffsByText.get(ev.stat) ?? [];
+  return index.pointBuffs.filter(
+    (b) => b.points?.pool === ev.pool && b.points.amount === ev.amount,
+  );
+}
+
+export function resolveReward(
+  ch: CharacterState,
+  ev: RewardEvent,
+  index: QuestIndex,
+  eventKey: string,
+): RewardResult {
+  const all = candidates(index, ev);
+  if (ev.kind === "received" && all.length === 0)
+    return { ignored: "no-text-match" };
+
+  // Points outside a campaign area (maps, hideout) are ignored.
+  const here = ch.area === null ? null : index.areaAct(ch.area);
+  if (ev.kind === "points" && here === null)
+    return { ignored: "no-campaign-area" };
+  const act =
+    here ?? (ch.campaignArea === null ? null : index.areaAct(ch.campaignArea));
+  if (act === null) return { ignored: "no-campaign-area" };
+
+  const open = all.filter((b) => !ch.collected.has(b.id));
+  const byArea = open.find(
+    (b) => ch.area !== null && b.areas.includes(ch.area),
+  );
+  if (byArea) return { buff: byArea.id };
+  const inAct = open.filter((b) => b.act === act);
+  if (inAct.length === 1) return { buff: inAct[0].id };
+
+  return {
+    unassigned:
+      ev.kind === "received"
+        ? { key: eventKey, act, text: ev.stat }
+        : {
+            key: eventKey,
+            act,
+            points: {
+              pool: ev.pool as "passive" | "weapon-set",
+              amount: ev.amount,
+            },
+          },
+  };
+}
+
+/** What drift counting needs from an applied event (choice options aren't drift). */
+export type BuffOutcome =
+  | { drift: "no-text-match"; text: string }
+  | { drift: "unassigned-points" }
+  | null;
+
+/** Applies a received, lost or points event to a character's buff state. */
+export function applyBuffEvent(
+  ch: CharacterState,
+  ev: QuestLogEvent,
+  index: QuestIndex,
+  assign: Record<string, string> = {},
+): BuffOutcome {
+  if (ev.kind === "lost") {
+    // Losing another option changes nothing.
+    const plain: BuffDef[] = [];
+    for (const b of index.buffsByText.get(ev.stat) ?? []) {
+      if (b.choiceGroup) {
+        if (ch.choice.get(b.choiceGroup) === b.id)
+          ch.choice.set(b.choiceGroup, null);
+      } else if (ch.collected.has(b.id)) plain.push(b);
+    }
+    // A plain buff lost with a choice (e.g. the fixed +1 Charm Slot beside the altar's
+    // options) is granted again on the swap; un-collect it so that re-grant finds its
+    // buff instead of becoming unassigned. Measured: Act 2, Valley of the Titans.
+    // When the text belongs to several collected buffs, the one for the current area
+    // goes first, then the latest collected. Not re-granted: stays uncollected, as an
+    // option does (its pick is null).
+    if (plain.length > 0) {
+      const order = [...ch.collected.keys()];
+      const lost =
+        plain.find((b) => ch.area !== null && b.areas.includes(ch.area)) ??
+        plain.reduce((a, b) =>
+          order.indexOf(b.id) > order.indexOf(a.id) ? b : a,
+        );
+      ch.collected.delete(lost.id);
+    }
+    return null;
+  }
+  if (ev.kind !== "received" && ev.kind !== "points") return null;
+
+  if (ev.kind === "received") {
+    const opt = (index.buffsByText.get(ev.stat) ?? []).find(
+      (b) => b.choiceGroup,
+    );
+    if (opt?.choiceGroup) {
+      // Bypasses resolveReward on purpose: no campaign-area gate, and the drift
+      // counter doesn't see it.
+      const k = eventKeyOf(ch, ev);
+      ch.choice.set(opt.choiceGroup, opt.id);
+      if (!ch.collected.has(opt.id)) ch.collected.set(opt.id, k.key);
+      ch.keyCounts.set(k.base, (ch.keyCounts.get(k.base) ?? 0) + 1);
+      return null;
+    }
+  }
+  const { key, base } = eventKeyOf(ch, ev);
+  const res = resolveReward(ch, ev, index, key);
+  let outcome: BuffOutcome = null;
+  if ("buff" in res) ch.collected.set(res.buff, key);
+  else if ("unassigned" in res) {
+    if (ev.kind === "points") outcome = { drift: "unassigned-points" };
+    // Kept in the list so a saved assignment can be cleared again; the engine's
+    // unassigned() hides assigned keys. A saved assignment collects in log order,
+    // so later identical events see that buff as taken (replay-stable).
+    ch.unassigned.push(res.unassigned);
+    const chosen = assign[key];
+    if (chosen !== undefined) ch.collected.set(chosen, key);
+  } else {
+    return res.ignored === "no-text-match" && ev.kind === "received"
+      ? { drift: "no-text-match", text: ev.stat }
+      : null;
+  }
+  ch.keyCounts.set(base, (ch.keyCounts.get(base) ?? 0) + 1);
+  return outcome;
+}
+
+export function choicePick(ch: CharacterState, group: string): string | null {
+  return ch.choice.get(group) ?? null;
+}
+
+export function buffStatus(
+  ch: CharacterState,
+  ov: CharacterOverrides | undefined,
+  index: QuestIndex,
+  buff: BuffDef,
+): BuffStatus {
+  const done = ov?.items[`buff:${buff.id}`]?.done ?? null;
+  const has =
+    ch.collected.has(buff.id) ||
+    ch.unassigned.some((u) => ov?.assign[u.key] === buff.id);
+  // A choice option counts only while it is the current pick.
+  const picked = buff.choiceGroup
+    ? ch.choice.get(buff.choiceGroup) === buff.id
+    : true;
+  if (done === true || (done !== false && has && picked)) return "collected";
+  if (ch.area !== null && buff.areas.includes(ch.area)) return "here";
+  const cur = ch.campaignArea === null ? null : index.areaAct(ch.campaignArea);
+  const curOrder = cur === null ? undefined : index.actOrder.get(cur);
+  const buffOrder = index.actOrder.get(buff.act);
+  if (curOrder !== undefined && buffOrder !== undefined && curOrder > buffOrder)
+    return "missed";
+  return "ahead";
+}

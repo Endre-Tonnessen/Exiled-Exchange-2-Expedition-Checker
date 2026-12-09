@@ -39,9 +39,10 @@ polish.
 - OCR or any pixel checking (owner: no). This includes hiding the widget under game
   panels.
 - Timers and act splits. Possibly an optional setting later.
-- Content the game hasn't shipped yet, and endgame. PoE2 1.0 (2026-12-11) removes the
-  interludes and adds Act 5. That's handled as a data update (§13), and the full data
-  is written against 1.0, not before it **(designer's call)**.
+- Content the game hasn't shipped yet, and endgame. PoE2 1.0 (2026-12-11) adds Act 5
+  and appears to move the interludes into Act 6 (see §12). That's handled as a data
+  update (§13), and the full data is written against 1.0, not before it
+  **(designer's call)**.
 - Cruel difficulty (`C_G1_*` codes seen, Act 1 only). Ignored.
 - Gem planning, build import, stash regex.
 - Render-level (component or screenshot) tests. Playwright is a possible later phase.
@@ -202,7 +203,9 @@ name).
    tick may land on a different character than before. Acceptable for a private tool
    **(designer's call)**.
 
-Not verified: whether `has received` ever appears for a party member's reward. The
+Checked 2026-12-09 on the owner's log (12,618 forwarded lines, 24 characters): the local
+replay's `excludedReceived` is **0**, so no `has received` line for a party member's
+reward showed up. Not verified beyond that one log: the engine still handles it. The
 scenarios cover both cases; the local replay reports a received-name that is also
 excluded.
 
@@ -252,7 +255,10 @@ crates/qt-engine/src/engine.rs`, `data.rs`).
      shown in the Buffs view for a one-click choice. The choice is saved as an override.
   Points earned outside campaign areas (maps) are ignored.
 - **Choice rewards:** a buff group with options. The latest `received` option is the
-  current pick; a `lost` line clears that option. The Buffs view shows the current pick.
+  current pick; a `lost` line clears that option. A `lost` line also un-collects any
+  plain buff with that text (the area's, else the latest collected), so the re-grant after
+  a swap, e.g. the fixed +1 Charm Slot beside the Valley altar's options, finds its buff;
+  with no collected buff it does nothing. The Buffs view shows the current pick.
 - **Route marker:** the "you are here" position in the route, from `area` events only.
   Use ExileCompass's rule set (`external/exilecompass/src/lib/campaignEdges.ts`
   `matchScene`) on **area codes**:
@@ -355,7 +361,13 @@ more than it catches, drop it.
 
 ## 10. The widget (`renderer/src/web/quest-tracker/`)
 
-One widget type, `quest-tracker`, single instance. A pure **view model** turns engine
+One widget type, `quest-tracker`, at most one copy. It's added from the widget menu's
+"+" like expedition-check; a newer copy removes itself on mount
+(`overlay/keep-one-copy.ts`). On = the widget exists, off = it's deleted, and deleting
+it forgets hand ticks. **Visibility:** shown only while the overlay is open
+(`invisible-on-blur`) unless the `alwaysShow` setting is on (default off). Hotkeys are global and
+still act while it is hidden. The panel is opaque while the overlay is open and see-through
+(background only) just when `alwaysShow` shows it over the game (`panelBackground`). A pure **view model** turns engine
 state into rows; the Vue files only display.
 
 **Header (all views):** character ▾ (dropdown; "unsure" marker while held) · class ·
@@ -379,19 +391,36 @@ shown for quests the log can no longer judge.
 **Settings, via Edit on the widget** (own `settings-quest-tracker.vue`, routed like
 `expedition-check`):
 - default view;
-- hotkeys: cycle view, tick next, undo;
+- hotkeys: cycle view, tick next;
 - show optional and league content;
 - collapse finished acts;
 - per-character: reset ticks, forget the character;
 - **Dev mode**: on/off, scenario picker, step back / step / run to end, show raw events
-  and unknown-code counters. In dev mode the real log feed is detached and the scenario
-  drives a **separate, in-memory engine**. Dev mode never reads or writes the saved
-  per-character overrides, so scenarios can't pollute real characters
-  **(designer's call)**.
+  and unknown-code counters. Dev mode runs a **second session** whose engine replays
+  the scenario; the real session keeps running underneath, so leaving dev mode is
+  instant. Dev mode never reads or writes the saved overrides or selection, so
+  scenarios can't pollute real characters **(designer's call)**.
 
-**Persistence:** per-character overrides and the known-character list live in the
-widget's config object, which saves on overlay blur. Evidence is never saved; it's
-rebuilt by the replay at each start.
+**Persistence:** the widget's config object (saved on overlay blur) holds the
+per-character overrides, `selected` (null = follow the playing character), `forgotten`,
+the settings and hotkeys, and `known`. `known` lists characters for Settings without
+an engine; it only grows (a partial replay must not shrink it). Not saved: evidence
+(rebuilt by the replay at each start), the pin, the current view, undo history and the
+dev player.
+
+**Settings reach a running widget through the config.** Save replaces the config; the
+widget reloads overrides that differ from its own last save and asks for a resync.
+Known limits:
+- Ticks made while Settings is open are overwritten by Save (upstream edits a clone).
+- Hotkeys reach every window, and each window runs its own session, so tick-next with
+  the overlay and a browser tab both open ticks in both.
+
+**Undo** takes back your own last hand action (tick, quest done, reward assignment,
+accepted jump); log-derived state is never undone. It's a header button (↶, tooltip
+names the action), not a hotkey (owner, 2026-12-09), over one stack of override
+snapshots (depth 20, per session). The widget body scrolls past about 70% of the
+screen height. The jump offer
+shows [Yes] [Dismiss]; after Yes, "Ticked N skipped steps [Undo]" undoes the jump.
 
 ## 11. Integration and docs
 
@@ -415,9 +444,18 @@ rebuilt by the replay at each start.
 
 ## 12. Build order (phases)
 
-PoE2 1.0 is due on 2026-12-11. It removes the interludes and adds Act 5, possibly more
-(§13). So everything that doesn't depend on campaign content comes first, and the full
-data waits for 1.0 **(designer's call)**.
+PoE2 1.0 is due on 2026-12-11. It adds Act 5, and the interludes appear to become
+Act 6 rather than being removed. Seen 2026-12-09:
+- poe2db's Quest page files the interlude quests under Act 6;
+- ExilePact2's Act 6 quests are the interlude ones (Recruit the Ezomytes / Maraketh /
+  Vaal, Oswin, Qimah Boons, Lythara) on the same `P1_*`–`P3_*` area codes;
+- Act 5 (The Siege of Oriath, …) has no measured area codes yet; no `G5_*` code has
+  appeared in a log.
+
+Confirm both on a 1.0 log. Since an area's act comes from `areas.json`, not from its
+code prefix, "Act 6 = the `P*` zones" is a data entry (§13). So everything that doesn't
+depend on campaign content comes first, and the full data waits for 1.0
+**(designer's call)**.
 
 1. **Foundation:** parser + line fixtures, scenario builder, privacy tripwire, main
    reader (+ `main` tests), IPC events. Scoped CI step (after the owner's OK).
@@ -425,9 +463,13 @@ data waits for 1.0 **(designer's call)**.
    marker, totals, version check (§13). Act 1 data only, as the working sample, since
    it's the act least likely to change. Validator, local replay.
 3. **Widget:** view model, views A/B/C, header and dropdown, settings via Edit, dev mode.
-4. **Data, after 1.0:** first run §13's procedure against a 1.0 log, then fill all acts
-   (`acts`, `areas`, `buffs`, `route`, `quests`, `speakers`). `SOURCES.md`, header
-   comments, run skill, ledger rows.
+4. **Data.** Split on 2026-12-09:
+   - **4a, done** (`plans/PHASE_4A_ACTS_2_4.md`): Acts 2-4 on the pre-1.0 game (4.5.3),
+     data only, no code change. Writing them now makes 4b a diff, not a rewrite.
+   - **4b, after 1.0:** run §13's procedure against a 1.0 log; interludes (Act 6, if the
+     `P*` zones are relabelled), Act 5, speaker forwarding if still wanted, and a
+     validator check that the weapon-set points sum to 24. Then `SOURCES.md`, header
+     comments, run skill, ledger rows.
 
 Each phase ends with typecheck, lint and tests green and is reviewable on its own.
 Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.
@@ -450,7 +492,8 @@ Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.
   They're shown in dev mode and printed by the local replay. Lines logged under older
   client versions are counted separately, so old history never raises a false alarm.
 - **Old characters survive:** evidence from pre-1.0 lines for areas that no longer exist
-  (interludes) is simply unmatched. Those characters still show the buffs that remain.
+  is simply unmatched. If the interludes live on as Act 6 with the same `P*` codes
+  (§12), their old evidence still matches. Those characters still show the buffs that remain.
   Removed acts disappear from the views because `acts.json` no longer lists them for the
   current version.
 
@@ -467,8 +510,8 @@ agents):
      their agent-instruction files, per `CLAUDE.md`. Diff their data files (ExilePact2
      `data/quests.json`, ExileCompass `src/lib/data/campaign/*.json` and `rewards.json`,
      XileHUD `data/poe2/Leveling/*.json`) against what we have.
-4. **Update the data:** `acts.json` first (add Act 5, retire the interludes for the new
-   version), then `areas`, `buffs`, `route`, `quests`, `speakers`. Bump `game_version`
+4. **Update the data:** `acts.json` first (add Act 5; for 1.0, re-label the interludes
+   as Act 6 if the log confirms it, else retire them for the new version), then `areas`, `buffs`, `route`, `quests`, `speakers`. Bump `game_version`
    and `_source` dates. New reward texts start as `verified: "source"`.
 5. **Add a scenario** for the new content (e.g. "Act 5: enter, collect a buff") and run
    validator + tests. Commit with the source dates in the message.
