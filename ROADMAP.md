@@ -772,6 +772,10 @@ changes upstream code: keep it in one place and record it in `LOCAL_DIVERGENCE.m
 **When:** once the quest tracker is done (owner, 2026-12-09). Before §15, so the
 README images show the final behaviour.
 
+**Status (2026-12-09):** built on `feat/drag-widgets`, not yet tried in game. Design
+and scope: `notes/specs/2026-12-09-drag-widgets-design.md`. The Move button stays for
+choosing the anchor corner; the owner wants to revisit it next.
+
 ---
 
 ## Adding to this file

@@ -3,6 +3,11 @@
     <div
       :class="[$style.widget, { 'opacity-75': isMoving }]"
       :style="widgetPosition"
+      @mousedown="
+        !isMoving &&
+          moveHandles !== 'none' &&
+          startBackgroundDrag($event, config.anchor)
+      "
     >
       <slot :isEditing="isEditing" :isMoving="isMoving" />
       <div
@@ -113,6 +118,7 @@
 import { defineComponent, PropType, computed, inject, ref } from "vue";
 import { Widget, Anchor, WidgetManager } from "./interfaces";
 import { useI18n } from "vue-i18n";
+import { startBackgroundDrag } from "./background-drag";
 
 function useRemovable(remove: () => void) {
   const isRemoving = ref(false);
@@ -304,6 +310,7 @@ export default defineComponent({
         }
       },
       startMove,
+      startBackgroundDrag,
       isMoving,
       isEditing,
       isHandleShown(pos: string) {

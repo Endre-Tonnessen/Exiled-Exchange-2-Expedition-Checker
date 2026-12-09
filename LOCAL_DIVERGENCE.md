@@ -281,6 +281,16 @@ code rather than in generated data, costs nothing at merge time.
   (`cfg.questTracker?.enabled === true`), so an older renderer that doesn't send it
   leaves the tracker off. On a conflict, re-add the hooks on top of upstream's version.
 
+### 12. Drag widgets by their background
+
+- **Files:** `renderer/src/web/overlay/Widget.vue` (one `@mousedown` on the widget
+  box, an import, one name in setup's return), calling the fork file
+  `renderer/src/web/overlay/background-drag.ts`.
+- **Why it exists:** ROADMAP §16. See `notes/specs/2026-12-09-drag-widgets-design.md`.
+- **Drop it when:** upstream ships its own way to drag widgets.
+- **Careful:** on a conflict in `Widget.vue`, re-add the handler on upstream's widget
+  box; it must stay off in Move mode and for `move-handles="none"`.
+
 ## When a conflict hits
 
 1. Find the row above for the file.
