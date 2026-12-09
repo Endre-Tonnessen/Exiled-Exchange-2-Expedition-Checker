@@ -9,6 +9,17 @@
   <div class="flex flex-col gap-4 p-2 max-w-md">
     <HotkeysGeneric :hotkeys="hotkeys" />
 
+    <!-- The same value as Settings > General (`config.clientLog`), not a second setting. -->
+    <div class="flex flex-col gap-1">
+      <div class="text-xs text-gray-500">{{ t("settings.poe_log_file") }}</div>
+      <input
+        v-model.trim="clientLog"
+        class="rounded bg-gray-900 px-1 block w-full font-sans text-sm"
+        placeholder="E:\Games\SteamLibrary\steamapps\common\Path of Exile 2\logs"
+      />
+      <div class="text-gray-500 text-xs">{{ t(":log_path_help") }}</div>
+    </div>
+
     <div class="flex flex-col gap-1">
       <div class="text-xs text-gray-500">{{ t(":default_view") }}</div>
       <div class="flex gap-3">
@@ -23,6 +34,7 @@
       <UiCheckbox v-model="showOptional">{{ t(":show_optional") }}</UiCheckbox>
       <UiCheckbox v-model="showLeague">{{ t(":show_league") }}</UiCheckbox>
       <UiCheckbox v-model="collapseFinished">{{ t(":collapse_finished") }}</UiCheckbox>
+      <UiCheckbox v-model="alwaysShow">{{ t(":always_show") }}</UiCheckbox>
       <UiCheckbox v-model="dev">{{ t(":dev_mode") }}</UiCheckbox>
     </div>
 
@@ -110,10 +122,12 @@ const hotkeys = computed<HotkeySchema[]>(() => [
   },
 ]);
 
+const clientLog = configModelValue(() => props.config, "clientLog");
 const defaultView = configModelValue(() => props.configWidget, "defaultView");
 const showOptional = configModelValue(() => props.configWidget, "showOptional");
 const showLeague = configModelValue(() => props.configWidget, "showLeague");
 const collapseFinished = configModelValue(() => props.configWidget, "collapseFinished");
+const alwaysShow = configModelValue(() => props.configWidget, "alwaysShow");
 const dev = configModelValue(() => props.configWidget, "dev");
 
 const active = computed(() => activeCharacters(props.configWidget));

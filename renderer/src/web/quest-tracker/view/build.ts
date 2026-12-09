@@ -47,6 +47,22 @@ function actCounts(rows: BuffRow[], buffs: BuffDef[]) {
   return { collected, total: unit.size, missed };
 }
 
+/** Missed rows for the compact list. Like actCounts, a choice group is one unit:
+ * taking one option leaves the others "not taken", not missed. */
+function missedRows(rows: BuffRow[], buffs: BuffDef[]): BuffRow[] {
+  const groupOf = new Map(buffs.map((b) => [b.id, b.choiceGroup]));
+  const taken = new Set(
+    rows
+      .filter((r) => r.status === "collected")
+      .map((r) => groupOf.get(r.id))
+      .filter((g) => g !== undefined),
+  );
+  return rows.filter((r) => {
+    const g = groupOf.get(r.id);
+    return r.status === "missed" && !(g !== undefined && taken.has(g));
+  });
+}
+
 function buffActs(
   engine: QuestEngine,
   index: QuestIndex,
@@ -151,7 +167,7 @@ export function buildView(
     totals: totalChips(engine, name),
     compact: {
       next: nextObjective(engine, index, name, input.settings),
-      missed: allRows.filter((r) => r.status === "missed"),
+      missed: missedRows(allRows, index.data.buffs),
       coming: comingBuff(allRows, index),
     },
     buffActs: acts,

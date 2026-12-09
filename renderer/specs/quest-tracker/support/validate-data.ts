@@ -10,8 +10,9 @@ type Obj = Record<string, any>;
 
 const SOURCE_KEYS = ["origin", "date", "game_version", "read_before_editing"];
 const FILES: QuestDataFile[] = ["acts", "areas", "buffs", "quests", "route", "speakers"];
-// Reward stat texts as `parseLine` yields them: signed number, no markup, no final dot.
-const TEXT_RE = /^[+-]\d+%? \S.*[^.\]]$/;
+// Reward stat texts as `parseLine` yields them: a signed number (or a bare percentage,
+// as in "30% increased Charm Charges gained"), no markup, no final dot.
+const TEXT_RE = /^(?:[+-]\d+%?|\d+%) \S.*[^.\]]$/;
 
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null;
 
@@ -125,6 +126,27 @@ export function validateQuestData(files: Record<QuestDataFile, unknown>): string
     (b.texts ?? []).forEach((t: Obj, ti: number) =>
       checkText("buffs", `${p}.texts[${ti}].text`, t?.text),
     );
+  });
+
+  // 6. Every passive points reward comes with the same number of weapon-set points
+  // (owner, 2026-12-09: 24 weapon-set points across the campaign, each paired with 2
+  // passive points), so each points buff has a twin in the other pool: same quest,
+  // amount and areas.
+  const pointsKey = (b: Obj) =>
+    JSON.stringify([b.quest, b.points?.amount, [...(b.areas ?? [])].sort()]);
+  const pools = new Map<string, Set<string>>();
+  for (const b of buffs) {
+    if (!b.points) continue;
+    const k = pointsKey(b);
+    if (!pools.has(k)) pools.set(k, new Set());
+    pools.get(k)!.add(b.points.pool);
+  }
+  buffs.forEach((b, i) => {
+    if (!b.points) return;
+    const other = b.points.pool === "passive" ? "weapon-set" : "passive";
+    if (!pools.get(pointsKey(b))?.has(other)) {
+      err("buffs", `buffs[${i}].points`, `no ${other} twin for "${String(b.id)}"`);
+    }
   });
 
   function checkText(file: QuestDataFile, path: string, text: unknown) {

@@ -124,6 +124,52 @@ describe("choices", () => {
   });
 });
 
+describe("lost lines on plain buffs", () => {
+  it("a lost line un-collects the buff, so a re-grant attributes to it again", () => {
+    const { e } = engineFor((s) =>
+      base(s)
+        .enter("G1_2")
+        .receive("Testa", "+10% to Cold Resistance")
+        .lose("Testa", "+10% to Cold Resistance")
+        .receive("Testa", "+10% to Cold Resistance"),
+    );
+    expect(e.buffStatus("Testa", "cold")).toBe("collected");
+    expect(e.unassigned("Testa")).toEqual([]);
+  });
+
+  it("lost without a re-grant leaves the buff not collected, like a choice option", () => {
+    const { e } = engineFor((s) =>
+      base(s)
+        .enter("G1_2")
+        .receive("Testa", "+10% to Cold Resistance")
+        .lose("Testa", "+10% to Cold Resistance"),
+    );
+    expect(e.buffStatus("Testa", "cold")).not.toBe("collected");
+  });
+
+  it("a lost line with no collected buff behind it does nothing", () => {
+    const { e } = engineFor((s) =>
+      base(s)
+        .enter("G1_2")
+        .lose("Testa", "+10% to Cold Resistance")
+        .lose("Testa", "+99 to Nothing"),
+    );
+    expect(e.characters().get("Testa")!.collected.size).toBe(0);
+    expect(e.unassigned("Testa")).toEqual([]);
+  });
+
+  it("another character's lost line leaves this one alone", () => {
+    const { e } = engineFor((s) =>
+      base(s)
+        .enter("G1_2")
+        .receive("Testa", "+10% to Cold Resistance")
+        .levelUp("Brannoch", "Monk", 1)
+        .lose("Brannoch", "+10% to Cold Resistance"),
+    );
+    expect(e.buffStatus("Testa", "cold")).toBe("collected");
+  });
+});
+
 describe("buff status", () => {
   it("missed after the next act, here when back, collected when taken", () => {
     const { e } = engineFor((s) => base(s).enter("G2_1"));

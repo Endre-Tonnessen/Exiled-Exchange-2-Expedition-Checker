@@ -7,6 +7,7 @@
 import path from "path";
 import { app } from "electron";
 import { guessFileLocation } from "../host-files/utils";
+import { clientLogFile } from "./client-log-file";
 
 const POSSIBLE_PATH =
   process.platform === "win32"
@@ -34,10 +35,11 @@ const POSSIBLE_PATH =
           ]
         : [];
 
-/** The configured path, else the single guessed install path, else null. */
+/** The configured path (a Client.txt or a folder holding it), else the single guessed
+ * install path, else null. */
 export async function resolveQuestLogPath(
   clientLog: string,
 ): Promise<string | null> {
-  if (clientLog.length) return clientLog;
+  if (clientLog.length) return await clientLogFile(clientLog);
   return (await guessFileLocation(POSSIBLE_PATH)) ?? null;
 }

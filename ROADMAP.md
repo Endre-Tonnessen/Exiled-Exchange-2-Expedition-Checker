@@ -637,8 +637,15 @@ real-data scenarios, local log replay) is built on `feat/quest-tracker-engine`. 
 data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area code
 yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
 expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
-in browser mode, not yet over the game. **Next:** Phase 4 (Acts 2+ data and speaker
-forwarding, after 1.0 with a 1.0 log).
+in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
+4.5.3; plan `PHASE_4A_ACTS_2_4.md`) is built on `feat/quest-data-acts-2-4`. **Next:**
+Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
+1.0 log).
+
+**Later (owner, 2026-12-09, after testing a build in game):** redesign the Compact
+view, or add a separate always-on view of "what's next and what's critical". It would
+be the one shown while the overlay is closed ("Always show" on). The full views are
+for the open overlay.
 
 ---
 
@@ -741,6 +748,29 @@ Doing it earlier means rewriting it again.
 and no machine paths; use invented names (dev mode's scenarios use them).
 Upstream's README sections are upstream text, so record the change in
 `LOCAL_DIVERGENCE.md`.
+
+---
+
+## 16. Move overlay widgets like normal windows — after the quest tracker
+
+**What:** drag a widget by its empty top area, like a window title bar.
+
+**Why:** moving one today takes four steps: open its settings, press Move, drag a move
+handle, then go back and press Move again to leave move mode (owner, 2026-12-09:
+"that is dumb").
+
+**Where:** upstream's move mode is in `renderer/src/web/overlay/Widget.vue`
+(`isMoving`, the `move` action and the `mover` handles). Every widget uses it, so this
+changes upstream code: keep it in one place and record it in `LOCAL_DIVERGENCE.md`.
+
+**Watch:**
+- A drag must not fire the widget's own clicks or text selection.
+- Widgets have no title bar of the same shape, so each needs a defined drag area.
+- Each widget's position is saved as an `anchor` in the config
+  (`renderer/src/web/overlay/widgets.ts`), so keep that format.
+
+**When:** once the quest tracker is done (owner, 2026-12-09). Before §15, so the
+README images show the final behaviour.
 
 ---
 
