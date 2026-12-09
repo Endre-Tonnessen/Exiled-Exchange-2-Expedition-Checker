@@ -122,6 +122,7 @@ const player = shallowRef<ScenarioPlayer | null>(null);
 const devScenarioId = ref(DEV_SCENARIOS[0].id);
 // The player is a plain class, so the strip re-reads it when this changes.
 const devTick = ref(0);
+const devSelected = ref<string | null>(null);
 // Filled in below, only for the one copy: the strip's handlers are template-level.
 let devApi: {
   pick: (id: string) => void;
@@ -148,7 +149,10 @@ const devDrift = computed(() => {
 // shows, so a click lands on the one on screen. They only fire from the views, which
 // exist only for the one copy.
 function select(name: string) {
-  props.config.selected = name; // the config watch rebuilds the view
+  // Dev mode has its own, unsaved selection: its characters are scenario names and must
+  // not overwrite the real saved one.
+  if (devSession.value) devSelected.value = name;
+  else props.config.selected = name; // the config watch rebuilds the view
 }
 function setView(id: ViewId) {
   viewId.value = id; // not saved: each start begins at `defaultView`
@@ -202,7 +206,7 @@ if (isOnlyCopy) {
     if (!s) return;
     view.value = buildView(s.engine, s.index, {
       // Written by `select` below; saved, so the choice survives a restart (decision 4).
-      selected: props.config.selected,
+      selected: devSession.value ? devSelected.value : props.config.selected,
       forgotten: props.config.forgotten,
       settings: {
         showOptional: props.config.showOptional,
@@ -226,6 +230,7 @@ if (isOnlyCopy) {
     const data = real.index.data; // already loaded: dev mode never fetches
     const lines = scenario.build(data);
     devScenarioId.value = scenarioId;
+    devSelected.value = null;
     player.value = new ScenarioPlayer(lines, real.index.speakers);
     if (!devSession.value) {
       const deps: SessionDeps = {
@@ -241,6 +246,7 @@ if (isOnlyCopy) {
   }
 
   function stopDev() {
+    devSelected.value = null;
     devSession.value = null;
     player.value = null;
     rebuild();
@@ -333,6 +339,7 @@ if (isOnlyCopy) {
   watch(
     () => [
       props.config.selected,
+      devSelected.value,
       props.config.forgotten,
       props.config.showOptional,
       props.config.showLeague,
