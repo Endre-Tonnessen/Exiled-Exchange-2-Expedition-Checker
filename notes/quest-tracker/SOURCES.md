@@ -100,9 +100,10 @@ Open items in the data:
 - ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).
 
 Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
-unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 14
-rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4, 2
-"+1 Charm Slot" in Act 2: repeats beyond the buffs' one grant). Engine time 58 ms for
+unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 12
+rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4: the
+interlude completion Book, see the open item above; the 2 "+1 Charm Slot" repeats in Act 2
+are gone since a `lost` line un-collects a buff). Engine time 58 ms for
 12,618 lines. Scenarios on this data: `renderer/specs/quest-tracker/scenarios-act{1,2,3,4}.test.ts`.
 
 ## In code

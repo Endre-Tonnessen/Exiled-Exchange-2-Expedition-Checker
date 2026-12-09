@@ -138,4 +138,26 @@ describe("Act 2 scenarios (real data)", () => {
     for (const b of pts) expect(e.buffStatus(NAME, b.id)).toBe("collected");
     expect(e.unassigned(NAME)).toEqual([]);
   });
+
+  it("swapping the altar's option re-grants the fixed Charm Slot: not unassigned", () => {
+    // Measured: a swap logs "lost" for the old option and for +1 Charm Slot, then
+    // grants the new option and the slot again.
+    const slot = data.buffs.find((b) => b.id === "charm-slot-valley")!;
+    const [a, b] = data.buffs.filter((x) => x.choiceGroup === "charm-valley");
+    const slotText = slot.texts![0].text;
+    const text = (x: typeof a) => x.texts![0].text;
+    const s = start();
+    s.enter(slot.areas[0])
+      .receive(NAME, slotText)
+      .receive(NAME, text(a))
+      .lose(NAME, text(a))
+      .lose(NAME, slotText)
+      .receive(NAME, text(b))
+      .receive(NAME, slotText);
+    const e = replay(s);
+    expect(e.buffStatus(NAME, slot.id)).toBe("collected");
+    expect(e.choicePick(NAME, "charm-valley")).toBe(b.id);
+    expect(e.buffStatus(NAME, b.id)).toBe("collected");
+    expect(e.unassigned(NAME)).toEqual([]);
+  });
 });

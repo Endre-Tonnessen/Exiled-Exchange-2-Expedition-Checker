@@ -255,7 +255,10 @@ crates/qt-engine/src/engine.rs`, `data.rs`).
      shown in the Buffs view for a one-click choice. The choice is saved as an override.
   Points earned outside campaign areas (maps) are ignored.
 - **Choice rewards:** a buff group with options. The latest `received` option is the
-  current pick; a `lost` line clears that option. The Buffs view shows the current pick.
+  current pick; a `lost` line clears that option. A `lost` line also un-collects any
+  plain buff with that text (the area's, else the latest collected), so the re-grant after
+  a swap, e.g. the fixed +1 Charm Slot beside the Valley altar's options, finds its buff;
+  with no collected buff it does nothing. The Buffs view shows the current pick.
 - **Route marker:** the "you are here" position in the route, from `area` events only.
   Use ExileCompass's rule set (`external/exilecompass/src/lib/campaignEdges.ts`
   `matchScene`) on **area codes**:

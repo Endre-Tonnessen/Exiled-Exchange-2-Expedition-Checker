@@ -91,9 +91,27 @@ export function applyBuffEvent(
 ): BuffOutcome {
   if (ev.kind === "lost") {
     // Losing another option changes nothing.
+    const plain: BuffDef[] = [];
     for (const b of index.buffsByText.get(ev.stat) ?? []) {
-      if (b.choiceGroup && ch.choice.get(b.choiceGroup) === b.id)
-        ch.choice.set(b.choiceGroup, null);
+      if (b.choiceGroup) {
+        if (ch.choice.get(b.choiceGroup) === b.id)
+          ch.choice.set(b.choiceGroup, null);
+      } else if (ch.collected.has(b.id)) plain.push(b);
+    }
+    // A plain buff lost with a choice (e.g. the fixed +1 Charm Slot beside the altar's
+    // options) is granted again on the swap; un-collect it so that re-grant finds its
+    // buff instead of becoming unassigned. Measured: Act 2, Valley of the Titans.
+    // When the text belongs to several collected buffs, the one for the current area
+    // goes first, then the latest collected. Not re-granted: stays uncollected, as an
+    // option does (its pick is null).
+    if (plain.length > 0) {
+      const order = [...ch.collected.keys()];
+      const lost =
+        plain.find((b) => ch.area !== null && b.areas.includes(ch.area)) ??
+        plain.reduce((a, b) =>
+          order.indexOf(b.id) > order.indexOf(a.id) ? b : a,
+        );
+      ch.collected.delete(lost.id);
     }
     return null;
   }
