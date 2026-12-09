@@ -206,15 +206,15 @@ export class QuestEngine {
   }
 
   private applyNameless(ev: QuestLogEvent, live: boolean): void {
-    if (this.held) {
+    // §6.5: a live pin receives everything, even while held.
+    const pinned =
+      live && this.pinned !== null && this.chars.has(this.pinned) ? this.pinned : null;
+    if (this.held && pinned === null) {
       this.queue.push(ev);
       if (ev.kind === "area" && ev.code === this.index.firstArea) this.maybeNew = true;
       return;
     }
-    const target =
-      live && this.pinned !== null && this.chars.has(this.pinned)
-        ? this.pinned
-        : this.activeName;
+    const target = pinned ?? this.activeName;
     const ch = target === null ? undefined : this.chars.get(target);
     if (ch) this.applyToCharacter(ch, ev, live);
   }

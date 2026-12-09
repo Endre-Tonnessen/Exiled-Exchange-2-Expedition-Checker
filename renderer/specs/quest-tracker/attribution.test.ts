@@ -148,14 +148,26 @@ describe("character attribution (DESIGN §6)", () => {
     const e = run((s) =>
       s
         .launch()
-        .enter("G1_2")
         .points(1)
         .relog()
         .levelUp("Testa", "Witch", 2),
     );
+    expect(e.snapshot().queued).toBe(0);
     expect(e.characters().get("Testa")!.area).toBeNull();
-    const snap = JSON.stringify(e.snapshot());
-    expect(snap).toContain("Testa");
+  });
+
+  it("a live pin receives nameless events even while held", () => {
+    const s = new ScenarioLog();
+    s.launch().enter("G1_1").levelUp("Brannoch", "Monk", 2);
+    const e = new QuestEngine(miniData());
+    e.applyLines(s.lines(), { live: false });
+    e.pin("Brannoch");
+    const t = new ScenarioLog();
+    t.relog().enter("G1_2");
+    e.applyLines(t.lines(), { live: true });
+    expect(e.active().held).toBe(true);
+    expect(e.characters().get("Brannoch")!.area).toBe("G1_2");
+    expect(e.snapshot().queued).toBe(0);
   });
 
   it("pin is live only", () => {
