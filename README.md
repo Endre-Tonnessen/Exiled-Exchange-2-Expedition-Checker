@@ -60,10 +60,10 @@ character, which buffs were collected, which were missed, and where to get the r
 | --- | --- |
 | ![Quest tracker, Buffs view](./docs/reference-images/QuestTrackerBuffs.png) | ![Quest tracker, Full guide view](./docs/reference-images/QuestTrackerGuide.png) |
 
-- **Three views,** switchable at any time: **Compact**, **Buffs** and **Full guide**
+- **Three views,** with different detail levels: **Compact**, **Buffs** and **Full guide**
   (route, quests and buffs).
-- **Per character:** follows whoever is playing, or pick one from the header.
 - **Missed buffs** are shown with where they're still reachable.
+- **Per character:** follows whoever is playing, or pick one from the header.
 
 **Setup and settings:** [Quest tracker guide](./guides/quest-tracker.md).
 
