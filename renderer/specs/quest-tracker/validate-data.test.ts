@@ -51,6 +51,15 @@ describe("quest-tracker data validator", () => {
     expect(errors.some((e) => e.startsWith("buffs.json: buffs[0]"))).toBe(true);
   });
 
+  it("reports a passive points buff without its weapon-set twin", async () => {
+    const f = await files();
+    f.buffs.buffs = f.buffs.buffs.filter((b: { id: string }) => b.id !== "weapon-set-lute");
+    const errors = validateQuestData(f);
+    expect(
+      errors.some((e) => e.startsWith("buffs.json:") && e.includes("no weapon-set twin")),
+    ).toBe(true);
+  });
+
   it("reports a missing _source", async () => {
     const f = await files();
     delete f.acts._source;

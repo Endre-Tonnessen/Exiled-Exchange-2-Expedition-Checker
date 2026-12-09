@@ -80,6 +80,22 @@
       "quest": "the-crowbell"
     },
     {
+      "id": "weapon-set-crowbell",
+      "act": "act1",
+      "areas": [
+        "G1_11"
+      ],
+      "source": "The Crowbell",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "the-crowbell",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
       "id": "points-lute",
       "act": "act1",
       "areas": [

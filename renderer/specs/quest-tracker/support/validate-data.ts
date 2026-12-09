@@ -128,6 +128,27 @@ export function validateQuestData(files: Record<QuestDataFile, unknown>): string
     );
   });
 
+  // 6. Every passive points reward comes with the same number of weapon-set points
+  // (owner, 2026-12-09: 24 weapon-set points across the campaign, each paired with 2
+  // passive points), so each points buff has a twin in the other pool: same quest,
+  // amount and areas.
+  const pointsKey = (b: Obj) =>
+    JSON.stringify([b.quest, b.points?.amount, [...(b.areas ?? [])].sort()]);
+  const pools = new Map<string, Set<string>>();
+  for (const b of buffs) {
+    if (!b.points) continue;
+    const k = pointsKey(b);
+    if (!pools.has(k)) pools.set(k, new Set());
+    pools.get(k)!.add(b.points.pool);
+  }
+  buffs.forEach((b, i) => {
+    if (!b.points) return;
+    const other = b.points.pool === "passive" ? "weapon-set" : "passive";
+    if (!pools.get(pointsKey(b))?.has(other)) {
+      err("buffs", `buffs[${i}].points`, `no ${other} twin for "${String(b.id)}"`);
+    }
+  });
+
   function checkText(file: QuestDataFile, path: string, text: unknown) {
     if (typeof text !== "string" || !TEXT_RE.test(text)) {
       err(file, path, "reward text does not match the stat-text shape");

@@ -239,6 +239,8 @@ reward rows, `campaign/act4.json`.
 
 - Speaker forwarding in main (Decision 1).
 - Interludes / Act 6, Act 5, and the 1.0 diff (Phase 4b, after a 1.0 log; §13).
+  Once all acts are in, add a validator check that the weapon-set points sum to 24
+  (owner, 2026-12-09); the twin rule (validator rule 6) already holds per buff.
 - In-game check. Tests and the replay prove the data matches the log history, not
   that the widget reads right while playing Act 2–4. The owner's next playthrough is
   that check.
