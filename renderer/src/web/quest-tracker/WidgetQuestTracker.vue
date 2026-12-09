@@ -3,7 +3,7 @@
     <div
       v-if="isOnlyCopy"
       class="widget-default-style text-gray-100 text-sm"
-      style="width: 23rem"
+      :style="{ width: '23rem', background: panelBg ?? undefined }"
     >
       <div v-if="error" class="p-3 text-red-400">{{ error }}</div>
       <div v-else-if="!view" class="p-3 text-gray-400">{{ t(":loading") }}</div>
@@ -97,7 +97,12 @@ import { Host } from "@/web/background/IPC";
 import type { WidgetManager } from "../overlay/interfaces";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
-import { fillDefaults, visibilityFlags, type QuestTrackerWidget } from "./widget";
+import {
+  fillDefaults,
+  panelBackground,
+  visibilityFlags,
+  type QuestTrackerWidget,
+} from "./widget";
 import {
   createSession,
   QuestTrackerSession,
@@ -244,6 +249,9 @@ function dismissJump() {
 // A second copy removes itself and must do nothing else: no data load, no listener,
 // no host push ("off means no cost").
 const isOnlyCopy = keepOneCopy(props.config, wm);
+const panelBg = computed(() =>
+  panelBackground(wm.active.value, props.config.alwaysShow),
+);
 
 if (isOnlyCopy) {
   const freshlyCreated = props.config.wmFlags[0] === "uninitialized";

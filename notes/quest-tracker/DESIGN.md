@@ -366,7 +366,8 @@ One widget type, `quest-tracker`, at most one copy. It's added from the widget m
 (`overlay/keep-one-copy.ts`). On = the widget exists, off = it's deleted, and deleting
 it forgets hand ticks. **Visibility:** shown only while the overlay is open
 (`invisible-on-blur`) unless the `alwaysShow` setting is on (default off). Hotkeys are global and
-still act while it is hidden. A pure **view model** turns engine
+still act while it is hidden. The panel is opaque while the overlay is open and see-through
+(background only) just when `alwaysShow` shows it over the game (`panelBackground`). A pure **view model** turns engine
 state into rows; the Vue files only display.
 
 **Header (all views):** character ▾ (dropdown; "unsure" marker while held) · class ·

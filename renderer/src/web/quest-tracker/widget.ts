@@ -31,6 +31,17 @@ export function visibilityFlags(alwaysShow: boolean): string[] {
   return alwaysShow ? [] : ["invisible-on-blur"];
 }
 
+/** The panel's background. Opaque (null: keep the stock `widget-default-style` colour)
+ * while the overlay is open; see-through only when the widget is shown over the game
+ * without it, so the game stays visible behind. Only the background is alpha: text and
+ * borders keep full strength. rgb is Tailwind gray-900, the stock colour. */
+export function panelBackground(
+  overlayActive: boolean,
+  alwaysShow: boolean,
+): string | null {
+  return !overlayActive && alwaysShow ? "rgba(26, 32, 44, 0.7)" : null;
+}
+
 /** Fills each field that is `undefined`, so configs saved by older versions load.
  * Mutates in place, like the other widgets' defaults, because the config is reactive. */
 export function fillDefaults(w: QuestTrackerWidget): void {

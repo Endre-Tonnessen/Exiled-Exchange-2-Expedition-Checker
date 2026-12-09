@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="flex gap-1 p-1 bg-gray-900 border-b border-gray-700">
+    <div class="flex gap-1 p-1 border-b border-gray-700">
       <button
         v-for="v in VIEWS"
         :key="v"
