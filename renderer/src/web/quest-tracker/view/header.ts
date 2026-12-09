@@ -13,16 +13,18 @@ function visibleNames(engine: QuestEngine, input: ViewInput): string[] {
   );
 }
 
-/** The selection when it is still visible, else the engine's active character. */
+/** The selection when it is still visible, else the engine's active character
+ * when that is visible too; hidden names are never shown (plan Decision 9), so
+ * a forgotten or excluded active name gives null (an empty view). */
 export function shownCharacter(
   engine: QuestEngine,
   input: ViewInput,
 ): string | null {
   const { selected } = input;
-  if (selected !== null && visibleNames(engine, input).includes(selected)) {
-    return selected;
-  }
-  return engine.active().name;
+  const visible = visibleNames(engine, input);
+  if (selected !== null && visible.includes(selected)) return selected;
+  const active = engine.active().name;
+  return active !== null && visible.includes(active) ? active : null;
 }
 
 export function characterOptions(
@@ -58,7 +60,7 @@ export function buildHeader(
       underLevel: false,
     };
   }
-  const { held, pinned } = engine.active();
+  const { name: activeName, held, pinned } = engine.active();
   const area = ch.campaignArea;
   const actId = area === null ? null : index.areaAct(area);
   const act =
@@ -69,7 +71,8 @@ export function buildHeader(
   const zoneLevel = def?.level ?? null;
   return {
     name,
-    unsure: held && pinned === null,
+    // Doubt is about who is playing, so only the active character can be unsure.
+    unsure: name === activeName && held && pinned === null,
     pinned: pinned === name,
     cls: ch.cls,
     act,

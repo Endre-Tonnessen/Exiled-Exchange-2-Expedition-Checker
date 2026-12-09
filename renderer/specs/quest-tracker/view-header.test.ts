@@ -36,6 +36,7 @@ const two = (s: ScenarioLog) =>
     .launch()
     .enter("G1_1")
     .levelUp("Testa", "Witch", 3)
+    .relog() // a boundary, so the next name becomes the active one
     .newCharacter()
     .enter("G1_1")
     .levelUp("Ölvir", "Warrior", 2);
@@ -47,9 +48,10 @@ describe("shownCharacter", () => {
   });
   it("falls back to the active name", () => {
     const active = e.active().name;
-    expect(active).not.toBeNull();
+    expect(active).toBe("Ölvir");
     expect(shownCharacter(e, input())).toBe(active);
     expect(shownCharacter(e, input({ selected: "Nobody" }))).toBe(active);
+    // Selected differs from the active name, so this can't pass trivially.
     expect(
       shownCharacter(e, input({ selected: "Testa", forgotten: ["Testa"] })),
     ).toBe(active);
@@ -65,9 +67,23 @@ describe("shownCharacter", () => {
         .levelUp("Testa", "Witch", 4),
     );
     expect(x.excludedNames().has("Brannoch")).toBe(true);
-    expect(shownCharacter(x, input({ selected: "Brannoch" }))).toBe(
-      x.active().name,
+    expect(x.active().name).toBe("Testa");
+    expect(shownCharacter(x, input({ selected: "Brannoch" }))).toBe("Testa");
+  });
+  it("never falls back to a hidden active name", () => {
+    expect(
+      shownCharacter(e, input({ selected: "Testa", forgotten: ["Ölvir"] })),
+    ).toBe("Testa");
+    expect(shownCharacter(e, input({ forgotten: ["Ölvir"] }))).toBeNull();
+    expect(
+      shownCharacter(e, input({ selected: "Nobody", forgotten: ["Ölvir"] })),
+    ).toBeNull();
+    // Active but excluded as a party member: hidden too.
+    const x = engineFor((s) =>
+      s.launch().enter("G1_1").levelUp("Testa", "Witch", 3).partyJoin("Testa"),
     );
+    expect(x.excludedNames().has("Testa")).toBe(true);
+    expect(shownCharacter(x, input())).toBeNull();
   });
   it("is null with no characters", () => {
     expect(shownCharacter(new QuestEngine(miniData()), input())).toBeNull();
@@ -78,6 +94,7 @@ describe("characterOptions", () => {
   it("leaves out party members and forgotten names, sorted, with flags", () => {
     const e = engineFor((s) =>
       two(s)
+        .relog()
         .newCharacter()
         .enter("G1_1")
         .levelUp("Mira Vale", "Ranger", 2)
@@ -110,6 +127,22 @@ describe("buildHeader", () => {
     const h = buildHeader(e, index, "Testa");
     expect(h.unsure).toBe(false);
     expect(h.pinned).toBe(true);
+  });
+  it("is unsure only for the active character", () => {
+    const e = engineFor((s) =>
+      s
+        .launch()
+        .enter("G1_1")
+        .levelUp("Testa", "Witch", 3)
+        .relog()
+        .newCharacter()
+        .enter("G1_1")
+        .levelUp("Ölvir", "Warrior", 2)
+        .relog(),
+    );
+    expect(e.active()).toMatchObject({ name: "Ölvir", held: true });
+    expect(buildHeader(e, index, "Ölvir").unsure).toBe(true);
+    expect(buildHeader(e, index, "Testa").unsure).toBe(false);
   });
   it("uses display names for act and zone", () => {
     const e = engineFor((s) =>
