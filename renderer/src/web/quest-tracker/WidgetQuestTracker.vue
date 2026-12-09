@@ -15,33 +15,37 @@
           @pin="(n) => current?.pin(n)"
           @set-view="setView"
         />
-        <div
-          v-if="!view.character && logHint"
-          class="px-2 py-1 text-xs text-gray-400"
-        >
-          {{ t(":" + logHint) }}
+        <!-- Only the body scrolls: the header, view switch and dev strip stay in reach
+             when the Full guide is taller than the screen. -->
+        <div class="overflow-y-auto" style="max-height: 70vh">
+          <div
+            v-if="!view.character && logHint"
+            class="px-2 py-1 text-xs text-gray-400"
+          >
+            {{ t(":" + logHint) }}
+          </div>
+          <QtCompact v-if="viewId === 'compact'" :view="view" />
+          <QtBuffs
+            v-else-if="viewId === 'buffs'"
+            :view="view"
+            :collapse-finished="config.collapseFinished"
+            @assign="assign"
+          />
+          <QtGuide
+            v-else
+            :view="view"
+            :tab="config.guideTab"
+            :collapse-finished="config.collapseFinished"
+            @tick="tick"
+            @toggle-quest="toggleQuest"
+            @assign="assign"
+            :jump-banner="jumpBannerVm"
+            @accept-jump="acceptJump"
+            @dismiss-jump="dismissJump"
+            @undo="undo"
+            @set-tab="setTab"
+          />
         </div>
-        <QtCompact v-if="viewId === 'compact'" :view="view" />
-        <QtBuffs
-          v-else-if="viewId === 'buffs'"
-          :view="view"
-          :collapse-finished="config.collapseFinished"
-          @assign="assign"
-        />
-        <QtGuide
-          v-else
-          :view="view"
-          :tab="config.guideTab"
-          :collapse-finished="config.collapseFinished"
-          @tick="tick"
-          @toggle-quest="toggleQuest"
-          @assign="assign"
-          :jump-banner="jumpBannerVm"
-          @accept-jump="acceptJump"
-          @dismiss-jump="dismissJump"
-          @undo="undo"
-          @set-tab="setTab"
-        />
         <QtDevStrip
           v-if="devSession && player"
           :scenarios="DEV_SCENARIOS"
