@@ -30,6 +30,10 @@ Upstream's tags land as `upstream/vX.Y.Z`, so they never mix with the fork's own
 `v…-tonna.N` tags or get pushed with `git push --tags`. `gh repo set-default`
 stops `gh` from picking upstream once that remote exists.
 
+**Before the next merge, read [notes/upstream/NEXT_MERGE.md](notes/upstream/NEXT_MERGE.md)**
+if it exists: a survey of what upstream changed since the last merged tag, per ledger
+row, and which fork tests show whether upstream fixed a row itself.
+
 Then, when upstream publishes a release:
 
 ```sh
@@ -205,7 +209,9 @@ code rather than in generated data, costs nothing at merge time.
 
 - **Files:** `renderer/specs/web/client-log.test.ts`
 - **Commit:** `ae298591` (merged as `69e26c0d`)
-- **Why it exists:** `FullCampaign.txt` is stored with CRLF and the test split it
+- **Why it exists:** `FullCampaign.txt` is stored in git with LF, but a Windows
+  checkout converts it to CRLF (no `.gitattributes` rule pins it; upstream's CI runs
+  on Linux, so it never fails there). The test split it
   on `"\n"` alone, so every line reached `handleLine` with a trailing `"\r"` and
   `LogRegex`'s closing `(?<text>.*)$` matched none of the 13,570. It now trims
   and drops empties, as `GameLogWatcher.readToEOF` already does.
