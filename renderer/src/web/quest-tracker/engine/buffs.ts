@@ -147,7 +147,7 @@ export function buffStatus(
   const done = ov?.items[`buff:${buff.id}`]?.done ?? null;
   const has =
     ch.collected.has(buff.id) ||
-    Object.values(ov?.assign ?? {}).includes(buff.id);
+    ch.unassigned.some((u) => ov?.assign[u.key] === buff.id);
   // A choice option counts only while it is the current pick.
   const picked = buff.choiceGroup
     ? ch.choice.get(buff.choiceGroup) === buff.id

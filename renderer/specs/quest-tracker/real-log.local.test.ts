@@ -11,6 +11,7 @@ import path from "path";
 import { createInterface } from "readline";
 import { QUEST_LOG_MARKERS, isQuestLogMarker } from "@ipc/quest-log";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
+import { compareVersions } from "@/web/quest-tracker/data/version";
 import { loadQuestDataFromDisk } from "./support/disk-data";
 import { parseLine } from "@/web/quest-tracker/log/parse-line";
 import {
@@ -116,7 +117,10 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
     // The log's newest version may have no campaign events yet (no drift entry):
     // then report the newest version that has one.
     const drift = engine.drift();
-    const versions = Object.keys(drift);
+    // drift() orders keys by compareVersions with "unknown" first, so the last is newest.
+    const versions = Object.keys(drift).sort((a, b) =>
+      a === b ? 0 : a === "unknown" ? -1 : b === "unknown" ? 1 : compareVersions(a, b),
+    );
     const latest = vc.log !== null && drift[vc.log] ? vc.log : versions[versions.length - 1];
     out(`drift versions=${versions.join(",")}`);
     out(`drift latest=${latest} ${JSON.stringify(drift[latest])}`);

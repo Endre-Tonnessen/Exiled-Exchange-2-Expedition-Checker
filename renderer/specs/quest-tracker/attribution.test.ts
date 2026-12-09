@@ -1,3 +1,7 @@
+// Tests for character attribution: names, party exclusion, archive on reuse (DESIGN §6).
+// Origin: written for this fork; names and lines are invented.
+// Read notes/quest-tracker/SOURCES.md before updating.
+
 import { describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
 import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";

@@ -2,6 +2,8 @@
 // Origin: own code. The campaign-looking regex is the one allowed heuristic.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
+import { compareVersions } from "../data/version";
+
 export interface DriftCounts {
   unknownCodes: Record<string, number>;
   unmatchedTexts: Record<string, number>;
@@ -63,7 +65,9 @@ export class DriftTracker {
       Object.fromEntries(Object.entries(r).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
     return Object.fromEntries(
       [...this.byVersion]
-        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .sort(([a], [b]) =>
+          a === b ? 0 : a === "unknown" ? -1 : b === "unknown" ? 1 : compareVersions(a, b),
+        )
         .map(([v, c]) => [
           v,
           {

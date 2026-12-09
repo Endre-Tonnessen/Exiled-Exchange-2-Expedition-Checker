@@ -160,6 +160,8 @@ export class QuestEngine {
     this.pinned = name;
   }
 
+  /** Call before the replay: saved assignments take effect at event time only
+   * during apply, so setting them after a replay doesn't re-resolve later events. */
   setOverrides(all: Record<string, CharacterOverrides>): void {
     this.overridesByName = all;
   }
@@ -438,9 +440,10 @@ export class QuestEngine {
    * offer for the skipped, unticked, non-optional objectives (Decision 10). */
   private updateRoute(ch: CharacterState, code: string, live: boolean): void {
     this.offers.delete(ch.name);
-    this.undoJumps.delete(ch.name);
     const to = matchArea(this.index, ch.routeIndex, code);
     if (to === null) return;
+    // Undo lives until the marker moves; a hideout portal doesn't end it.
+    this.undoJumps.delete(ch.name);
     const from = ch.routeIndex;
     ch.routeIndex = to;
     if (!live || from === null || to - from <= 1) return;

@@ -46,6 +46,15 @@ describe("route marker", () => {
     expect(e.overrides()["Testa"].items["route:o-G1_town"]).toBeUndefined();
   });
 
+  it("entering the hideout after accepting a jump keeps undo", () => {
+    const e = run((s) => s.enter("G1_1").enter("G1_3"), { live: true });
+    e.acceptJump("Testa");
+    e.applyLines(new ScenarioLog().enter("Hideout1").lines(), { live: true });
+    expect(e.routeObjectiveDone("Testa", "o-G1_2")).toBe(true);
+    e.undoJump("Testa");
+    expect(e.routeObjectiveDone("Testa", "o-G1_2")).toBe(false);
+  });
+
   it("optional objectives are not offered", () => {
     const e = run((s) => s.enter("G1_1").enter("G1_5"), { live: true });
     expect(e.jumpOffer("Testa")?.objectives).toEqual([

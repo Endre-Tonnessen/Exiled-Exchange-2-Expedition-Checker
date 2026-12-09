@@ -1,3 +1,7 @@
+// Tests for the data loader, version compare and quest index (DESIGN §5).
+// Origin: written for this fork; data is the invented mini-data.
+// Read notes/quest-tracker/SOURCES.md before updating.
+
 import { describe, expect, it } from "vitest";
 import { compareVersions } from "@/web/quest-tracker/data/version";
 import { loadQuestData } from "@/web/quest-tracker/data/load";

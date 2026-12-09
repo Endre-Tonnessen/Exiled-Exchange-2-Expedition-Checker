@@ -89,6 +89,21 @@ describe("drift", () => {
     expect(e.snapshot().drift).toEqual(d);
   });
 
+  it("orders version keys with compareVersions, unknown first", () => {
+    const e = engineFor((s) => {
+      s.launch("4.10.0").enter("G1_97");
+      s.launch("4.9.9").enter("G1_98");
+      s.launch("4.9.10").enter("G1_96");
+    });
+    const keys = Object.keys(e.drift());
+    expect(keys.indexOf("4.9.9")).toBeLessThan(keys.indexOf("4.9.10"));
+    expect(keys[keys.length - 1]).toBe("4.10.0");
+    const u = new QuestEngine(miniData());
+    u.applyLines(new ScenarioLog().enter("G1_95").launch("1.0").enter("G1_94").lines());
+    const uk = Object.keys(u.drift());
+    if (uk.includes("unknown")) expect(uk[0]).toBe("unknown");
+  });
+
   it("counts unassigned points and points dropped from a held queue", () => {
     const e = engineFor((s) =>
       base(s)

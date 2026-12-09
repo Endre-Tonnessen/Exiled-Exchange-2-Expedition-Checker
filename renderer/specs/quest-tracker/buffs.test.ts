@@ -77,6 +77,23 @@ describe("buff resolution", () => {
     );
     expect(e.buffStatus("Testa", "cold")).toBe("collected");
     expect(e.unassigned("Testa")).toEqual([]);
+    expect(e.drift()["9.9.9"]?.unattributedPoints ?? 0).toBe(0);
+  });
+
+  it("a saved assignment of an archived record does not count for a reused name", () => {
+    const s = new ScenarioLog();
+    base(s).enter("G1_town").points(2);
+    const first = s.lines().length;
+    const e = new QuestEngine(miniData());
+    e.applyLines(s.lines());
+    const key = e.unassigned("Testa")[0].key;
+    e.assignUnassigned("Testa", key, "pts-b");
+    expect(e.buffStatus("Testa", "pts-b")).toBe("collected");
+    s.relog().newCharacter().levelUp("Testa", "Witch", 2);
+    e.applyLines(s.lines().slice(first));
+    expect([...e.characters().keys()].sort()).toEqual(["Testa", "Testa (earlier)"]);
+    expect(e.buffStatus("Testa", "pts-b")).not.toBe("collected");
+    expect(e.unassigned("Testa (earlier)").map((u) => u.key)).toEqual([key]);
   });
 
   it("a text no buff has is ignored", () => {

@@ -48,7 +48,9 @@ describe("Act 1 scenarios (real data)", () => {
     for (const b of act1Buffs()) expect(e.buffStatus(NAME, b.id)).toBe("collected");
     expect(e.unassigned(NAME)).toEqual([]);
     expect(idx(e)).toBe(zones().length - 1);
-    expect(e.questStatus(NAME, "reaching-clearfell")).toBe("done");
+    const firstQuest = data.route[0].zones[0].objectives.flatMap((o) => o.quests ?? [])[0];
+    expect(firstQuest).toBeDefined();
+    expect(e.questStatus(NAME, firstQuest)).toBe("done");
     for (const d of Object.values(e.snapshot().drift)) {
       expect(d.unknownCodes).toEqual({});
       expect(d.unmatchedTexts).toEqual({});
@@ -74,8 +76,8 @@ describe("Act 1 scenarios (real data)", () => {
   });
 
   it("missed buff after entering Act 2", () => {
-    const missed = data.buffs.find((b) => b.kind === "spirit" && b.act === "act1")!;
-    const area2 = Object.entries(data.areas).find(([, a]) => a.act === "act2")![0];
+    const missed = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
+    const area2 = Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
     const s = start();
     for (const z of zones()) {
       s.enter(z.area);
