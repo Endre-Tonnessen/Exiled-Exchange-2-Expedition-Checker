@@ -358,7 +358,10 @@ more than it catches, drop it.
 
 ## 10. The widget (`renderer/src/web/quest-tracker/`)
 
-One widget type, `quest-tracker`, single instance. A pure **view model** turns engine
+One widget type, `quest-tracker`, at most one copy. It's added from the widget menu's
+"+" like expedition-check; a newer copy removes itself on mount
+(`overlay/keep-one-copy.ts`). On = the widget exists, off = it's deleted, and deleting
+it forgets hand ticks. A pure **view model** turns engine
 state into rows; the Vue files only display.
 
 **Header (all views):** character ▾ (dropdown; "unsure" marker while held) · class ·
@@ -382,19 +385,36 @@ shown for quests the log can no longer judge.
 **Settings, via Edit on the widget** (own `settings-quest-tracker.vue`, routed like
 `expedition-check`):
 - default view;
-- hotkeys: cycle view, tick next, undo;
+- hotkeys: cycle view, tick next;
 - show optional and league content;
 - collapse finished acts;
 - per-character: reset ticks, forget the character;
 - **Dev mode**: on/off, scenario picker, step back / step / run to end, show raw events
-  and unknown-code counters. In dev mode the real log feed is detached and the scenario
-  drives a **separate, in-memory engine**. Dev mode never reads or writes the saved
-  per-character overrides, so scenarios can't pollute real characters
-  **(designer's call)**.
+  and unknown-code counters. Dev mode runs a **second session** whose engine replays
+  the scenario; the real session keeps running underneath, so leaving dev mode is
+  instant. Dev mode never reads or writes the saved overrides or selection, so
+  scenarios can't pollute real characters **(designer's call)**.
 
-**Persistence:** per-character overrides and the known-character list live in the
-widget's config object, which saves on overlay blur. Evidence is never saved; it's
-rebuilt by the replay at each start.
+**Persistence:** the widget's config object (saved on overlay blur) holds the
+per-character overrides, `selected` (null = follow the playing character), `forgotten`,
+the settings and hotkeys, and `known`. `known` lists characters for Settings without
+an engine; it only grows (a partial replay must not shrink it). Not saved: evidence
+(rebuilt by the replay at each start), the pin, the current view, undo history and the
+dev player.
+
+**Settings reach a running widget through the config.** Save replaces the config; the
+widget reloads overrides that differ from its own last save and asks for a resync.
+Known limits:
+- Ticks made while Settings is open are overwritten by Save (upstream edits a clone).
+- Hotkeys reach every window, and each window runs its own session, so tick-next with
+  the overlay and a browser tab both open ticks in both.
+
+**Undo** takes back your own last hand action (tick, quest done, reward assignment,
+accepted jump); log-derived state is never undone. It's a header button (↶, tooltip
+names the action), not a hotkey (owner, 2026-12-09), over one stack of override
+snapshots (depth 20, per session). The widget body scrolls past about 70% of the
+screen height. The jump offer
+shows [Yes] [Dismiss]; after Yes, "Ticked N skipped steps [Undo]" undoes the jump.
 
 ## 11. Integration and docs
 
