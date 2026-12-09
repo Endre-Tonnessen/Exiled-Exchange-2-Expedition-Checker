@@ -94,4 +94,14 @@ describe("quest-tracker data validator", () => {
       expect(data.areas[zone.area]?.act).toBe("act2");
     }
   });
+
+  it("act 3 counts", async () => {
+    const data = await loadQuestDataFromDisk();
+    // ExilePact2's 10; poe2db's Act 3 table adds none that Act 1 lacks (Ancient
+    // Beacons and The Runeseeker are in the Act 1 data).
+    expect(data.quests.filter((q) => q.act === "act3")).toHaveLength(10);
+    for (const zone of data.route.find((r) => r.act === "act3")!.zones) {
+      expect(data.areas[zone.area]?.act).toBe("act3");
+    }
+  });
 });

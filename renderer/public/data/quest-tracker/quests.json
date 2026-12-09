@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Act 1 and Act 2 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-3 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09.",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
@@ -2916,6 +2916,1183 @@
       "detection": "auto",
       "source_url": "https://poe2db.tw/us/Quest",
       "notes": "Done on the reward line in The Spires of Deshar. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "legacy-of-the-vaal",
+      "name": "Legacy of the Vaal",
+      "act": "act3",
+      "poe2db_type": "Normal",
+      "giver": "The Hooded One",
+      "zones": [
+        "G3_1",
+        "G3_town",
+        "G3_3",
+        "G3_2_1",
+        "G3_5",
+        "G3_6_1",
+        "G3_6_2",
+        "G3_2_2",
+        "G3_8",
+        "G3_11",
+        "G3_12",
+        "G3_14",
+        "G3_16",
+        "G3_17"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Waystone (Tier 1)"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One about what do to next.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find the Ziggurat",
+          "text": "Only one seat of Vaal civilisation remains unlooted: the Sunken City of Utzaal. Explore the Sandswept Marsh in search of its most prominent Ziggurat.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore Ziggurat Encampment",
+          "text": "You have found a group of treasure hunters already camped on a ziggurat in the middle of a lake. Explore their camp to find out more.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Talk to the Hooded One",
+          "text": "The Sunken City of Utzaal appears to live up to its name. Ask the Hooded One about potentially lowering the water to reveal the city.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Search for The Matlan Waterways",
+          "text": "Somewhere in the region are canals that could potentially be used to lower the water and reveal the city. Find The Matlan Waterways.",
+          "tip": "Talk to the explorers at camps; they mark the next area on your minimap.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_3"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "title": "Ask Alva for advice",
+          "text": "You have discovered a stone altar that seems to be a control mechanism for a canal. Summon Alva to ask her for advice on this ancient mechanism.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Talk to Servi",
+          "text": "The stone altar in Infested Barrens requires a large Soul Core for power. Ask Servi if she or her tribe know where one might be found.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Find the Chimeral Wetlands",
+          "text": "Servi has told you the tale of a ruin where a large Soul Core might be found. Find the Chimeral Wetlands, and cross it in search of the Machinarium.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_2_1"
+            }
+          ]
+        },
+        {
+          "id": "step-12",
+          "title": "Search for the Machinarium",
+          "text": "Servi has told you the tale of a ruin where a large Soul Core might be found. Search for the Machinarium within the Chimeral Wetlands.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_5"
+            }
+          ]
+        },
+        {
+          "id": "step-13",
+          "title": "Defeat Xyclucian, the Chimera",
+          "text": "A massive beast seems to be guarding the entrance to the Machinarium. Defeat it.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Enter Jiquani's Machinarium",
+          "text": "You have defeated the Machinarium's guardian chimera. Enter the facility.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_6_1"
+            }
+          ]
+        },
+        {
+          "id": "step-15",
+          "title": "Search for a large Soul Core",
+          "text": "You have found an ancient Vaal facility. Search within for a large Soul Core.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Ask Alva for advice",
+          "text": "You have discovered another stone altar. Summon Alva for advice about how to activate it.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Search for a small Soul Core",
+          "text": "Your way is blocked by a massive stone door. The operating mechanism requires a small Soul Core. Find one in the vicinity.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Activate the Stone Altar",
+          "text": "You have found a small Soul Core. Take it to the Stone Altar to proceed deeper into the ruin.",
+          "signals": []
+        },
+        {
+          "id": "step-20",
+          "title": "Find Jiquani's Sanctum",
+          "text": "You have found a small Soul Core and opened the door of the Machinarium. Proceed deeper into the ruin.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Explore Jiquani's Sanctum",
+          "text": "You have found Jiquani's Sanctum. Explore it in search of the large Soul Core.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_6_2"
+            }
+          ]
+        },
+        {
+          "id": "step-22",
+          "title": "Summon Alva",
+          "text": "You've found a mysterious symbol on the floor. Summon Alva to learn more about what is going on here.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "Speak to Alva",
+          "text": "You've found a mysterious symbol on the floor. Speak to Alva to learn more about what is going on here.",
+          "signals": []
+        },
+        {
+          "id": "step-24",
+          "title": "Activate two Generators",
+          "text": "To retrieve the large Soul Core you need, Alva has advised you that you must find two medium Soul Cores and use them to activate two Generators in Jiquani's Sanctum.",
+          "signals": []
+        },
+        {
+          "id": "step-25",
+          "title": "Retrieve the Large Soul Core",
+          "text": "The Large Soul Core near Alva is now retrievable. Collect it.",
+          "signals": []
+        },
+        {
+          "id": "step-26",
+          "title": "Defeat Zicoatl",
+          "text": "Defeat Zicoatl, Warden of the Core to obtain the Large Soul Core.",
+          "signals": []
+        },
+        {
+          "id": "step-27",
+          "title": "Pick up the Large Soul Core",
+          "text": "You have defeated Zicoatl, Warden of the Core. Pick up the Large Soul Core.",
+          "signals": []
+        },
+        {
+          "id": "step-28",
+          "title": "Return to Jungle Ruins",
+          "text": "You have retrieved the large Soul Core. Return to Jungle Ruins and activate the Stone Altar to gain passage to The Matlan Waterways.",
+          "signals": []
+        },
+        {
+          "id": "step-29",
+          "title": "Enter The Matlan Waterways",
+          "text": "You have gained access to The Matlan Waterways. Enter the area, find the control mechanisms and drain the area.",
+          "signals": []
+        },
+        {
+          "id": "step-30",
+          "title": "Activate The Matlan Waterways",
+          "text": "You have gained access to The Matlan Waterways. Find the control mechanisms and drain the area.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_2_2"
+            }
+          ]
+        },
+        {
+          "id": "step-31",
+          "title": "Talk to Alva",
+          "text": "You have lowered the water and revealed the Sunken City of Utzaal. Return to town and go down the southwestern stairs to enter it.",
+          "signals": []
+        },
+        {
+          "id": "step-32",
+          "title": "Enter The Drowned City",
+          "text": "The entrance to the Temple of the Sun God is locked. Search for a key in the Aggorat beyond The Drowned City.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_8"
+            }
+          ]
+        },
+        {
+          "id": "step-33",
+          "title": "Explore The Drowned City",
+          "text": "The entrance to the Temple of the Sun God is locked. Search for a key in the Aggorat beyond The Drowned City.",
+          "signals": []
+        },
+        {
+          "id": "step-34",
+          "title": "Enter the Apex of Filth",
+          "text": "You have found the entrance to Aggorat. Enter it and seek out a key to unlock the entrance to the Temple of the Sun God.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_11"
+            }
+          ]
+        },
+        {
+          "id": "step-35",
+          "title": "Explore the Apex of Filth",
+          "text": "Explore Aggorat in search of a key to unlock the entrance to the Temple of the Sun God.",
+          "signals": []
+        },
+        {
+          "id": "step-36",
+          "title": "Defeat the Queen of Filth",
+          "text": "You have found the Queen of Filth. Defeat her as she may contain the key you are looking for.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Queen of Filth",
+              "area": "G3_11"
+            }
+          ]
+        },
+        {
+          "id": "step-37",
+          "title": "Pick up the Temple Door Idol",
+          "text": "You have defeated the Queen of Filth and she has dropped a Temple Door Idol. It looks like it would fit into the door to the Temple of the Sun God. Pick it up.",
+          "signals": []
+        },
+        {
+          "id": "step-38",
+          "title": "Return to Alva with the Temple Door Idol",
+          "text": "You have found a key to the Temple of Kopec underneath the treasure hunter encampment. Open the door and enter it.",
+          "signals": []
+        },
+        {
+          "id": "step-39",
+          "title": "Open the door to the Temple of Kopec",
+          "text": "You have shown the Temple Door Idol to Alva. She wants you to open the door to the Temple of Kopec.",
+          "signals": []
+        },
+        {
+          "id": "step-40",
+          "title": "Enter the Temple of Kopec",
+          "text": "You have used the key to open the entrance to the Temple of Kopec. Enter it and seek out the Vaal repository of knowledge.",
+          "signals": []
+        },
+        {
+          "id": "step-41",
+          "title": "Explore the Temple of Kopec",
+          "text": "You have finally gained access to the Temple of Kopec. Explore it in search of the Vaal repository of knowledge.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_12"
+            }
+          ]
+        },
+        {
+          "id": "step-42",
+          "title": "Defeat Ketzuli, High Priest of the Sun",
+          "text": "Defeat Ketzuli, High Priest of the Sun.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Ketzuli, High Priest of the Sun",
+              "area": "G3_12"
+            }
+          ]
+        },
+        {
+          "id": "step-43",
+          "title": "Summon Alva",
+          "text": "Alva may have an interest in what happened in the Temple of Kopec. Summon her and let her know.",
+          "signals": []
+        },
+        {
+          "id": "step-44",
+          "title": "Complete the Ritual",
+          "text": "Complete the Ritual before summoning Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-45",
+          "title": "Speak to Alva",
+          "text": "Speak to Alva about the significance of this chamber.",
+          "signals": []
+        },
+        {
+          "id": "step-46",
+          "title": "Ride the Elevator",
+          "text": "Alva has activated an elevator that appears to go up into Ziggurat Encampment. Ride it up.",
+          "signals": []
+        },
+        {
+          "id": "step-47",
+          "title": "Enter the Time Portal",
+          "text": "Enter the Time Portal to go back in time to the past.",
+          "signals": []
+        },
+        {
+          "id": "step-48",
+          "title": "Enter Utzaal in the past",
+          "text": "You have entered the Time Portal and have been taken back in time. Enter Utzaal.",
+          "signals": []
+        },
+        {
+          "id": "step-49",
+          "title": "Explore Utzaal in the past",
+          "text": "You have somehow traveled to the past! You are no longer looking for an ancient repository. Search for knowledge about the Beast from the living Vaal themselves.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_14"
+            }
+          ]
+        },
+        {
+          "id": "step-50",
+          "title": "Defeat Viper Napuatzi",
+          "text": "Viper Napuatzi has had Alva taken to Doryani. Defeat Viper Napuatzi to open the path forward and free Alva.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Viper Napuatzi",
+              "area": "G3_14"
+            }
+          ]
+        },
+        {
+          "id": "step-51",
+          "title": "Rescue Alva",
+          "text": "Alva has been taken to Aggorat. Find her before it's too late.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_16"
+            }
+          ]
+        },
+        {
+          "id": "step-52",
+          "title": "Enter Aggorat",
+          "text": "You have found Aggorat. Enter it and seek out the Black Chambers to free Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-53",
+          "title": "Fight through Aggorat",
+          "text": "Fight your way through Aggorat and find the Black Chambers to free Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-54",
+          "title": "Find Doryani in the Black Chambers",
+          "text": "Doryani was the Vaal's foremost expert on the Beast and corruption. Find him and free Alva.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_17"
+            }
+          ]
+        },
+        {
+          "id": "step-55",
+          "title": "Capture Doryani",
+          "text": "Doryani was the Vaal's foremost expert on the Beast and corruption. Capture him, so that you may interrogate him.",
+          "signals": []
+        },
+        {
+          "id": "step-56",
+          "title": "Speak to Doryani in Ziggurat Encampment",
+          "text": "Speak to Doryani in Ziggurat Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-57",
+          "title": "Use the Gateway",
+          "text": "Use the Gateway in the Ziggurat Encampment to travel to the Past.",
+          "signals": []
+        },
+        {
+          "id": "step-58",
+          "title": "Survive the Cataclysm",
+          "text": "Survive the Cataclysm.",
+          "signals": []
+        },
+        {
+          "id": "step-59",
+          "title": "Use the Gateway",
+          "text": "Use the Gateway in the Ziggurat Encampment to travel to the Present.",
+          "signals": []
+        },
+        {
+          "id": "step-60",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-61",
+          "title": "Speak to Alva",
+          "text": "Speak to Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-62",
+          "title": "Travel to Kingsmarch",
+          "text": "You have captured the foremost Vaal expert on the Beast, and brought him to the present to aid you now. Speak to Alva to travel with her and Doryani to Kingsmarch.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Legacy_of_the_Vaal",
+      "notes": "Done on reaching Kingsmarch (G4_town), the quest's last step."
+    },
+    {
+      "id": "the-slithering-dead",
+      "name": "The Slithering Dead",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": "Servi",
+      "zones": [
+        "G3_4",
+        "G3_town"
+      ],
+      "rewards": [
+        {
+          "category": "other_stat",
+          "text": "Venom Draught of Stone"
+        },
+        {
+          "category": "other_stat",
+          "text": "Venom Draught of the Veil"
+        },
+        {
+          "category": "other_stat",
+          "text": "Venom Draught of Clarity"
+        },
+        {
+          "category": "item",
+          "text": "Artificer's Orb"
+        },
+        {
+          "category": "other_stat",
+          "text": "25% increased Stun Threshold"
+        },
+        {
+          "category": "other_stat",
+          "text": "25% increased Mana Regeneration Rate"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Venom Draught of Stone; Venom Draught of the Veil; Venom Draught of Clarity; 25% increased Stun Threshold; 25% increased Mana Regeneration Rate.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the source of the Orok poison",
+          "text": "Servi has told you about the Orok. Search for the source of their poison.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Explore The Venom Crypts",
+          "text": "Servi may find uses for materials found in The Venom Crypts. Explore it in search of something useful.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_4"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Search the Corpse",
+          "text": "You have discovered a corpse in The Venom Crypts. Search it.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Take the Corpse-snake Venom",
+          "text": "Pick up the Corpse-snake Venom you found in The Venom Crypts.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to Servi",
+          "text": "Return to Servi and ask her about the venom vial you found.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Take a Venom Draught",
+          "text": "Take a Venom Draught from Servi.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Consume the Venom Draught",
+          "text": "Consume the Venom Draught that Servi made for you.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_4"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "25% increased Stun Threshold",
+          "area": "G3_town"
+        },
+        {
+          "kind": "reward",
+          "text": "25% increased Mana Regeneration Rate",
+          "area": "G3_town"
+        },
+        {
+          "kind": "reward",
+          "text": "30% increased Elemental Ailment Threshold",
+          "area": "G3_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/The_Slithering_Dead",
+      "notes": "Done on the draught's stat line in Ziggurat Encampment; the choice cannot be changed later. Done on the Servi choice (one of three measured stat lines in G3_town)."
+    },
+    {
+      "id": "treasures-of-utzaal",
+      "name": "Treasures of Utzaal",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": "Oswald",
+      "zones": [
+        "G3_8",
+        "G3_9",
+        "G3_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 11)"
+        },
+        {
+          "category": "item",
+          "text": "Artificer's Orb"
+        },
+        {
+          "category": "item",
+          "text": "1000 Gold"
+        },
+        {
+          "category": "unlock",
+          "text": "Reforging Bench"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Search for The Molten Vault",
+          "text": "Oswald has told you to keep a look out for buildings with Monkey statues on them. Search for The Molten Vault.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_8"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Summon Oswald",
+          "text": "You have spotted some monkey statues just ahead. Summon Oswald and speak to him for more information.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Speak to Oswald",
+          "text": "Speak to Oswald about the monkey statues.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Enter The Molten Vault",
+          "text": "Oswald wants you to enter The Molten Vault and clear it out, looking for riches while you do so.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_9"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Clear out The Molten Vault",
+          "text": "You have entered The Molten Vault. Clear it out in search of riches.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Defeat Mektul, the Forgemaster",
+          "text": "You have encountered the forgemaster, Mektul. Defeat him.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Mektul, the Forgemaster",
+              "area": "G3_9"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "title": "Pick up The Hammer of Kamasa",
+          "text": "The Forgemaster has dropped a Hammer. This could be of interest to Oswald. Pick it up and bring it back to Oswald in Ziggurat Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Speak to Oswald in Ziggurat Encampment",
+          "text": "You have defeated the Forgemaster. Return to Ziggurat Encampment and speak to Oswald.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Bring The Hammer of Kamasa to Oswald in Ziggurat Encampment",
+          "text": "The Hammer of Kamasa could be of interest to Oswald. Bring it back to him in Ziggurat Encampment.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_8"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Treasures_of_Utzaal"
+    },
+    {
+      "id": "tribal-vengeance",
+      "name": "Tribal Vengeance",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": "Servi",
+      "zones": [
+        "G3_2_2",
+        "G3_7",
+        "G3_town"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Thawing Charm"
+        },
+        {
+          "category": "item",
+          "text": "Staunching Charm"
+        },
+        {
+          "category": "item",
+          "text": "Antidote Charm"
+        },
+        {
+          "category": "item",
+          "text": "Dousing Charm"
+        },
+        {
+          "category": "item",
+          "text": "Grounding Charm"
+        },
+        {
+          "category": "spirit",
+          "text": "+30 to Spirit"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +30 to Spirit.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the Azak Village",
+          "text": "Servi has asked you to slay Ignagduk, the Bog Witch and free the spirits of her tribe's stolen children. Search for the Azak Village beyond the Waterways.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_2_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Hunt down Ignagduk",
+          "text": "Servi has asked you to enter the Azak Village and slay Ignagduk, the Bog Witch and free the spirits of her tribe's stolen children.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_7"
+            },
+            {
+              "kind": "npc",
+              "speaker": "Ignagduk, the Bog Witch",
+              "area": "G3_7"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Kill Ignagduk",
+          "text": "You have found Ignagduk, the Bog Witch. Slay her and free the spirits of the children she has stolen.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Ignagduk, the Bog Witch",
+              "area": "G3_7"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Pick up Ignagduk's Ghastly Spear",
+          "text": "Ignagduk's Ghastly Spear would serve well as proof that you've killed her. Pick it up.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to Servi",
+          "text": "You have slain Ignagduk, the Bog Witch and freed the spirits of the children she stole. Talk to Servi and tell her the good news.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Take the Reward",
+          "text": "Take the Reward from Servi.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_2_2"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+30 to Spirit",
+          "area": "G3_7"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Tribal_Vengeance"
+    },
+    {
+      "id": "the-trials-of-chaos",
+      "name": "The Trials of Chaos",
+      "act": "act3",
+      "poe2db_type": "Important",
+      "giver": null,
+      "zones": [
+        "G3_5"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Chimeral Inscribed Ultimatum"
+        },
+        {
+          "category": "ascendancy",
+          "text": "Ascendancy Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Ascendancy: the character's ascendancy passive points come from it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel to the Temple of Chaos",
+          "text": "Bring the Inscribed Ultimatum to the Temple of Chaos to participate in a Trial of Chaos.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_5"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find a use for the Inscribed Ultimatum",
+          "text": "You've found the Temple of Chaos. Find a use for the Inscribed Ultimatum.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_10_Airlock"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Take a new Inscribed Ultimatum from The Trialmaster",
+          "text": "The Trialmaster awaits your next attempt in the entrance to The Temple of Chaos. Take the Inscribed Ultimatum from him.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Place the Inscribed Ultimatum in the Temple Offering",
+          "text": "Place the Inscribed Ultimatum in the Temple Offering to undertake the Trialmaster's Challenges.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Complete the Trialmaster's Challenges",
+          "text": "Enter The Trial of Chaos and complete the Trialmaster's Challenges.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_10"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_5"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Trials_of_Chaos"
+    },
+    {
+      "id": "savage-wilds",
+      "name": "Savage Wilds",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Savage_Wilds"
+    },
+    {
+      "id": "blood-offerings",
+      "name": "Blood Offerings",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Blood_Offerings"
+    },
+    {
+      "id": "mighty-silverfist",
+      "name": "Mighty Silverfist",
+      "act": "act3",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G3_3"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Jungle Ruins",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_3"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G3_3"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the passive points line in Jungle Ruins. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "blackjaw-the-remnant",
+      "name": "Blackjaw, the Remnant",
+      "act": "act3",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G3_6_1"
+      ],
+      "rewards": [
+        {
+          "category": "resistance",
+          "text": "+10% to Fire Resistance",
+          "element": "fire"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +10% to Fire Resistance.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Jiquani's Machinarium",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_6_1"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "title": "Find Blackjaw, the Remnant",
+          "text": "",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "BlackJaw",
+              "area": "G3_6_1"
+            }
+          ]
+        },
+        {
+          "id": "fight",
+          "title": "Defeat Blackjaw, the Remnant",
+          "text": "",
+          "signals": []
+        },
+        {
+          "id": "use",
+          "title": "Use any item left after the fight",
+          "text": "The Fire Resistance line came 5 to 21 s after BlackJaw's last line, not with it. Beira's reward comes on using an item she drops; whether Blackjaw drops one is not established. If no reward came at the kill, look for an item to use where he fell.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+10% to Fire Resistance",
+          "area": "G3_6_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the reward line in Jiquani's Machinarium. Listed in poe2db's community table of permanent rewards, not as a quest page. BlackJaw's lines are \"Find Blackjaw, the Remnant\"; no line marking his defeat is known, so \"Defeat Blackjaw, the Remnant\" has no log signal: tick it when he falls (the same split as Beira's, 2026-10-25), or, with the opt-in screen reading on, his boss bar going ticks it (by analogy with Beira's; his bar text is not measured, and the short name matches the full title by containment). The last step exists because the reward line follows BlackJaw's last line by 5 to 21 s, which fits a player action after the kill; like Beira's, inferred to be the use of an item the boss dropped. The log records nothing of that use, so the step has no signal and the reward line finishes the quest from either step. Progress an older build stored, when his lines were the fight step, matches no signal now and is ignored. poe2db does not name the item."
+    },
+    {
+      "id": "sacrificial-heart",
+      "name": "Sacrificial Heart",
+      "act": "act3",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G3_16"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Aggorat",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_16"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G3_16"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the passive points line in Aggorat. Listed in poe2db's community table of permanent rewards, not as a quest page."
     }
   ]
 }

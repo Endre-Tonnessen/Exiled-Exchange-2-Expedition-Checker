@@ -326,6 +326,8 @@
       "lightning-res": "Lightning res",
       "charm-slot": "Charm slot",
       "charm-choice": "Charm choice",
+      "fire-res": "Fire res",
+      "servi-choice": "Servi choice",
       "weapon-set": "Weapon set"
     },
     "unsure": "Not sure which character this is",

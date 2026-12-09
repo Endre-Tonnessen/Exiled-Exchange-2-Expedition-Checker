@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Act 2 from campaign/act2.json.",
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2 and 3 from campaign/act2.json and act3.json.",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
@@ -1007,6 +1007,607 @@
             {
               "id": "cve_2",
               "text": "Return, talk to Sekhema Asala → \"Travel to the Sandswept Marsh\" for Act 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act3",
+      "zones": [
+        {
+          "id": "act3_marsh",
+          "area": "G3_1",
+          "objectives": [
+            {
+              "id": "swm_1",
+              "text": "Talk to The Hooded One",
+              "quests": [
+                "legacy-of-the-vaal"
+              ]
+            },
+            {
+              "id": "swm_2",
+              "text": "Kill Rootdredge",
+              "optional": true
+            },
+            {
+              "id": "swm_3",
+              "text": "Basket at the Orok Campsite",
+              "optional": true
+            },
+            {
+              "id": "swm_4",
+              "text": "Hanging tree corpse",
+              "optional": true
+            },
+            {
+              "id": "swm_5",
+              "text": "Enter the Ziggurat Encampment"
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat1",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zg1_1",
+              "text": "Talk to Alva, Oswald, and The Hooded One"
+            },
+            {
+              "id": "zg1_3",
+              "text": "Lvl 30 flask upgrade at Servi (increased recovery + charges)"
+            },
+            {
+              "id": "zg1_4",
+              "text": "Enter Jungle Ruins (top exit)",
+              "notes": "Farrow doesn't have a quest here this league — he's waiting at the start of the Jungle Ruins instead"
+            }
+          ]
+        },
+        {
+          "id": "act3_jungle",
+          "area": "G3_3",
+          "objectives": [
+            {
+              "id": "jng_5",
+              "text": "Talk to Farrow at the start",
+              "notes": "Starts the Runeseeker chain — collect all 3 Runestones (Jungle Ruins, Venom Crypts, Azak Bog), then clear the Mystic Refuge off Infested Barrens to unlock Unique Verisium Runeforging",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "jng_7",
+              "text": "Find the Runestone (1 of 3), summon Farrow",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "jng_6",
+              "text": "Clear the Vaal Beacon pack (1 of 6)",
+              "notes": "A red-stone ring empowers the pack around it — that dense corrupted pack is the warning. Clearing it lights a crystal toward the six needed to open the Vaal Ruins.",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "jng_1",
+              "text": "Kill Mighty Silverfist",
+              "notes": "Dodge the slam SIDEWAYS (not backwards) — the wave travels in the attack direction",
+              "quests": [
+                "mighty-silverfist"
+              ],
+              "buffs": [
+                "points-silverfist",
+                "weapon-set-silverfist"
+              ]
+            },
+            {
+              "id": "jng_2",
+              "text": "Jungle Grave (ravaged corpse) → Servi",
+              "notes": "Talk to the explorers at the camps — they reveal the next area on your minimap"
+            },
+            {
+              "id": "jng_3",
+              "text": "Field vendor",
+              "optional": true
+            },
+            {
+              "id": "jng_4",
+              "text": "Find the waypoint near Venom Crypts, then enter The Venom Crypts"
+            }
+          ]
+        },
+        {
+          "id": "act3_venom",
+          "area": "G3_4",
+          "objectives": [
+            {
+              "id": "vnm_3",
+              "text": "Clear the Vaal Beacon pack (2 of 6)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "vnm_1",
+              "text": "Sarcophagus event",
+              "optional": true
+            },
+            {
+              "id": "vnm_4",
+              "text": "Find the Runestone (2 of 3), summon Farrow",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "vnm_2",
+              "text": "Find the corpse, loot the Orok Poison, head to the safe zone (A Reprieve), then TP to town",
+              "quests": [
+                "the-slithering-dead"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat2",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zg2_1",
+              "text": "Hand the Orok Poison to Servi — PERMANENT CHOICE",
+              "notes": "Cannot be changed later: +25% Stun Threshold (popular), +30% Elemental Ailment Threshold, or +25% Mana Regen",
+              "quests": [
+                "the-slithering-dead"
+              ],
+              "buffs": [
+                "servi-stun-threshold",
+                "servi-mana-regen",
+                "servi-ailment-threshold"
+              ]
+            },
+            {
+              "id": "zg2_2",
+              "text": "Head to Infested Barrens (via the Jungle Ruins for now)"
+            }
+          ]
+        },
+        {
+          "id": "act3_infested1",
+          "area": "G3_2_1",
+          "objectives": [
+            {
+              "id": "inf1_5",
+              "text": "Clear the Vaal Beacon pack (3 of 6)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "inf1_1",
+              "text": "Find and talk to Alva, take the waypoint near her"
+            },
+            {
+              "id": "inf1_2",
+              "text": "Troubled Camp (Sebastian Carroway)",
+              "optional": true
+            },
+            {
+              "id": "inf1_4",
+              "text": "Enter Chimeral Wetlands"
+            }
+          ]
+        },
+        {
+          "id": "act3_chimeral",
+          "area": "G3_5",
+          "objectives": [
+            {
+              "id": "chm_6",
+              "text": "Clear the Vaal Beacon pack (4 of 6)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "chm_1",
+              "text": "Ravaged Camp → Lost Temple Logbook (reveals the Temple of Chaos) + gold chest",
+              "optional": true
+            },
+            {
+              "id": "chm_2",
+              "text": "Toxic Bloom point of interest (Noxious Behemoth)",
+              "optional": true
+            },
+            {
+              "id": "chm_7",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "chm_3",
+              "text": "Enter Temple of Chaos → take waypoint → return",
+              "notes": "Run the Trial of Chaos for your 2nd Ascendancy whenever ready",
+              "quests": [
+                "the-trials-of-chaos"
+              ]
+            },
+            {
+              "id": "chm_4",
+              "text": "Kill Xyclucian, the Chimera, loot the Inscribed Ultimatum"
+            },
+            {
+              "id": "chm_5",
+              "text": "Enter Jiquani's Machinarium (behind the boss)"
+            }
+          ]
+        },
+        {
+          "id": "act3_trial",
+          "area": "G3_10",
+          "objectives": [
+            {
+              "id": "tch_1",
+              "text": "Use the Inscribed Ultimatum at the trial entrance",
+              "quests": [
+                "the-trials-of-chaos"
+              ]
+            },
+            {
+              "id": "tch_2",
+              "text": "Pick favorable mods (avoid lightning runes if low Lightning Res)",
+              "notes": "Soul Core skip: dodge roll between the slam and twist of the placement animation — duplicates the core into all sockets"
+            },
+            {
+              "id": "tch_3",
+              "text": "Complete the trial",
+              "quests": [
+                "the-trials-of-chaos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act3_machinarium",
+          "area": "G3_6_1",
+          "objectives": [
+            {
+              "id": "mch_1",
+              "text": "Summon/talk to Alva, loot a Small Soul Core, use it on the Stone Altar",
+              "notes": "Layout is a squared U-shape, generators at opposite tips"
+            },
+            {
+              "id": "mch_2",
+              "text": "Loot 3 Small Soul Cores to open doors"
+            },
+            {
+              "id": "mch_3",
+              "text": "Open the door, kill Blackjaw, use the Flame Core",
+              "quests": [
+                "blackjaw-the-remnant"
+              ],
+              "buffs": [
+                "res-fire-blackjaw"
+              ]
+            },
+            {
+              "id": "mch_4",
+              "text": "Open another door, enter Jiquani's Sanctum"
+            }
+          ]
+        },
+        {
+          "id": "act3_sanctum",
+          "area": "G3_6_2",
+          "objectives": [
+            {
+              "id": "snc_1",
+              "text": "Summon/talk to Alva"
+            },
+            {
+              "id": "snc_2",
+              "text": "Loot 2 Medium Soul Cores, place them in the Generators"
+            },
+            {
+              "id": "snc_5",
+              "text": "Clear the Vaal Beacon pack (5 of 6)",
+              "notes": "Paquate's Mechanism (a corruption altar, Vaal-orb-style item corruption) also sits in the Sanctum — use it while you clear",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "snc_3",
+              "text": "Back to start → click the Large Soul Core → kill Zicoatl, Warden of the Core → loot the core"
+            },
+            {
+              "id": "snc_4",
+              "text": "TP to the Jungle Ruins"
+            }
+          ]
+        },
+        {
+          "id": "act3_infested2",
+          "area": "G3_3",
+          "objectives": [
+            {
+              "id": "inf2_1",
+              "text": "Use the Large Soul Core on the Stone Altar to resurface the Matlan Waterways entrance"
+            },
+            {
+              "id": "inf2_2",
+              "text": "Enter The Matlan Waterways"
+            }
+          ]
+        },
+        {
+          "id": "act3_matlan",
+          "area": "G3_2_2",
+          "objectives": [
+            {
+              "id": "mtl_4",
+              "text": "Narag's Hut → kill Narag of the Vile Word",
+              "optional": true
+            },
+            {
+              "id": "mtl_1",
+              "text": "Walk over the pressure pads (auto-activate on contact), proceed to the end",
+              "notes": "Levers became walk-over pads and the final canal is pre-drained — just walk straight through"
+            },
+            {
+              "id": "mtl_5",
+              "text": "Clear the final Vaal Beacon pack (6 of 6)",
+              "notes": "Completes the set and opens the portal to the Vaal Ruins — enter promptly, since the entrance can disappear and stall the quest. The storyline continues in the Interludes.",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "mtl_2",
+              "text": "Hut → kill the rare",
+              "optional": true
+            },
+            {
+              "id": "mtl_6",
+              "text": "Ravaged Corpse at the Azak Bog entrance → summon Servi",
+              "notes": "Servi only appears here, at the entrance — not inside Azak Bog",
+              "optional": true
+            },
+            {
+              "id": "mtl_3",
+              "text": "Take the Azak Bog side entrance (off the Waterways)"
+            }
+          ]
+        },
+        {
+          "id": "act3_azak",
+          "area": "G3_7",
+          "objectives": [
+            {
+              "id": "azk_5",
+              "text": "Talk to Farrow at the start",
+              "notes": "Farrow holds this act's Runestone here, not Servi",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "azk_2",
+              "text": "Flameskin rituals",
+              "notes": "Boss arena is always top-right; reset-farm magic packs around the fire shrine for XP",
+              "optional": true
+            },
+            {
+              "id": "azk_3",
+              "text": "Kill Ignagduk, the Bog Witch, use the Gemrot Skull",
+              "quests": [
+                "tribal-vengeance"
+              ],
+              "buffs": [
+                "spirit-ignagduk"
+              ]
+            },
+            {
+              "id": "azk_6",
+              "text": "Activate the Runestone (3 of 3)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "azk_4",
+              "text": "Return Ignagduk's Ghastly Spear to Servi in town, then TP back to town",
+              "quests": [
+                "tribal-vengeance"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat3",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zg3_1",
+              "text": "Downstairs → talk to Alva"
+            },
+            {
+              "id": "zg3_2",
+              "text": "Enter The Drowned City (bottom exit)"
+            }
+          ]
+        },
+        {
+          "id": "act3_drowned",
+          "area": "G3_8",
+          "objectives": [
+            {
+              "id": "drn_1",
+              "text": "Scout exits to Apex of Filth and The Molten Vault",
+              "notes": "Enter each, take the waypoint, then return Layout mirrors Utzaal — the post-bridge chokepoint here is where Viper later ambushes in Utzaal"
+            },
+            {
+              "id": "drn_2",
+              "text": "TP to The Molten Vault (1st char) or town"
+            }
+          ]
+        },
+        {
+          "id": "act3_molten",
+          "area": "G3_9",
+          "objectives": [
+            {
+              "id": "mlv_1",
+              "text": "Kill Mektul, the Forgemaster (1st char only)",
+              "notes": "Return the Hammer of Kamasa to Oswald in town to unlock the bench; skip on alts Has a roughly 4-minute molten-flood timer — bring Fire Resistance"
+            },
+            {
+              "id": "mlv_3",
+              "text": "Frost Cores → Stone Altars clear the Molten Flow blockages",
+              "optional": true
+            },
+            {
+              "id": "mlv_2",
+              "text": "TP back to town, talk to Oswald, then TP to Apex of Filth"
+            }
+          ]
+        },
+        {
+          "id": "act3_apex",
+          "area": "G3_11",
+          "objectives": [
+            {
+              "id": "apx_1",
+              "text": "Find 3 Mushrooms → use the Cauldron",
+              "notes": "The Cauldron Keeper is also a secret vendor — caster gear + jewellery",
+              "optional": true
+            },
+            {
+              "id": "apx_2",
+              "text": "Kill the Queen of Filth, loot the Temple Door Idol",
+              "notes": "Stay close to her — moving away triggers her rolling slam ultimate"
+            },
+            {
+              "id": "apx_3",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act3_kopec",
+          "area": "G3_12",
+          "objectives": [
+            {
+              "id": "tpm_1",
+              "text": "Downstairs in town → talk to Alva → door behind her → enter Temple of Kopec"
+            },
+            {
+              "id": "tpm_2",
+              "text": "Kill Ketzuli, High Priest of the Sun (upstairs)",
+              "notes": "Each floor is a triangle — the far corner has a 50% chance of being correct; check it first Indoors, sunlight stacks a burning debuff — stay in the shade between packs"
+            },
+            {
+              "id": "tpm_3",
+              "text": "Talk to Alva, wait for the lore"
+            }
+          ]
+        },
+        {
+          "id": "act3_utzaal",
+          "area": "G3_14",
+          "objectives": [
+            {
+              "id": "utz_1",
+              "text": "In town take the Gateway, then downstairs → enter Utzaal",
+              "notes": "Same layout as the Drowned City — follow the paved road, it leads to Viper"
+            },
+            {
+              "id": "utz_2",
+              "text": "Farm the Sacrificial Heart from Vaal Goliaths (canister on shoulder)",
+              "notes": "Can also drop in Aggorat — only this monster type drops it",
+              "optional": true,
+              "quests": [
+                "sacrificial-heart"
+              ]
+            },
+            {
+              "id": "utz_6",
+              "text": "Chaos Statue",
+              "notes": "Grants an Inscribed Ultimatum, usable at the Temple of Chaos",
+              "optional": true
+            },
+            {
+              "id": "utz_7",
+              "text": "Side doors for idols",
+              "notes": "Sell idols to Oswald for gold",
+              "optional": true
+            },
+            {
+              "id": "utz_4",
+              "text": "Kill Viper Napuatzi",
+              "notes": "Highly mobile and evasive — bait her first attack cycle to predict her"
+            },
+            {
+              "id": "utz_5",
+              "text": "Enter Aggorat"
+            }
+          ]
+        },
+        {
+          "id": "act3_aggorat",
+          "area": "G3_16",
+          "objectives": [
+            {
+              "id": "agg_1",
+              "text": "Find the Sacrificial Altar (top right of map)",
+              "notes": "Town crier chanting points you the right way; edge of the pyramid = boss"
+            },
+            {
+              "id": "agg_2",
+              "text": "Place the Sacrificial Heart, stab it with the Dagger",
+              "quests": [
+                "sacrificial-heart"
+              ],
+              "buffs": [
+                "points-heart",
+                "weapon-set-heart"
+              ]
+            },
+            {
+              "id": "agg_3",
+              "text": "League mechanic (Crag Tooth)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "agg_4",
+              "text": "Enter The Black Chambers (top left of map)"
+            }
+          ]
+        },
+        {
+          "id": "act3_chambers",
+          "area": "G3_17",
+          "objectives": [
+            {
+              "id": "cmb_1",
+              "text": "Kill Doryani, Royal Thaumaturge (Act Boss)",
+              "notes": "Three phases: caster → Doryani's Triumph mechanic below 50% life (rage gives him a fortifying buff before engaging) → airborne phase"
+            },
+            {
+              "id": "cmb_2",
+              "text": "Wait for loot (~30s), then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat_end",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zge_1",
+              "text": "Talk to Doryani, then again after the cataclysm"
+            },
+            {
+              "id": "zge_2",
+              "text": "Talk to Alva → The Hooded One → Alva to travel to Act 4 (Karui Archipelago)",
+              "quests": [
+                "legacy-of-the-vaal"
+              ]
             }
           ]
         }

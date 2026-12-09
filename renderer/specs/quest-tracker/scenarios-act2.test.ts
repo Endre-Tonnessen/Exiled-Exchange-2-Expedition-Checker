@@ -47,7 +47,12 @@ describe("Act 2 scenarios (real data)", () => {
         expect(e.buffStatus(NAME, b.id)).toBe("collected");
     }
     // A choice group has one pick: the options not taken are not collected.
-    const groups = new Set(data.buffs.map((b) => b.choiceGroup).filter(Boolean));
+    const groups = new Set(
+      data.buffs
+        .filter((b) => b.act === ACT1 || b.act === ACT2)
+        .map((b) => b.choiceGroup)
+        .filter(Boolean),
+    );
     for (const g of groups) {
       const options = data.buffs.filter((b) => b.choiceGroup === g);
       expect(options.filter((b) => e.buffStatus(NAME, b.id) === "collected")).toHaveLength(

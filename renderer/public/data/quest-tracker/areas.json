@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-2 from it; G3_1 and G3_town are stub areas so \"entering Act 3\" is recognised until Act 3 data lands.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-3 from it; G4_1_1 and G4_town are stub areas so \"entering Act 4\" is recognised until Act 4 data lands.",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
@@ -161,9 +161,86 @@
       "name": "Sandswept Marsh",
       "act": "act3"
     },
+    "G3_10": {
+      "name": "The Trial of Chaos",
+      "act": "act3"
+    },
+    "G3_10_Airlock": {
+      "name": "The Temple of Chaos",
+      "act": "act3"
+    },
+    "G3_11": {
+      "name": "Apex of Filth",
+      "act": "act3"
+    },
+    "G3_12": {
+      "name": "Temple of Kopec",
+      "act": "act3"
+    },
+    "G3_14": {
+      "name": "Utzaal",
+      "act": "act3"
+    },
+    "G3_16": {
+      "name": "Aggorat",
+      "act": "act3"
+    },
+    "G3_17": {
+      "name": "The Black Chambers",
+      "act": "act3"
+    },
+    "G3_2_1": {
+      "name": "Infested Barrens",
+      "act": "act3"
+    },
+    "G3_2_2": {
+      "name": "The Matlan Waterways",
+      "act": "act3"
+    },
+    "G3_3": {
+      "name": "Jungle Ruins",
+      "act": "act3"
+    },
+    "G3_4": {
+      "name": "The Venom Crypts",
+      "act": "act3"
+    },
+    "G3_5": {
+      "name": "Chimeral Wetlands",
+      "act": "act3"
+    },
+    "G3_6_1": {
+      "name": "Jiquani's Machinarium",
+      "act": "act3"
+    },
+    "G3_6_2": {
+      "name": "Jiquani's Sanctum",
+      "act": "act3"
+    },
+    "G3_7": {
+      "name": "The Azak Bog",
+      "act": "act3"
+    },
+    "G3_8": {
+      "name": "The Drowned City",
+      "act": "act3"
+    },
+    "G3_9": {
+      "name": "The Molten Vault",
+      "act": "act3"
+    },
     "G3_town": {
       "name": "Ziggurat Encampment",
       "act": "act3",
+      "town": true
+    },
+    "G4_1_1": {
+      "name": "Isle of Kin",
+      "act": "act4"
+    },
+    "G4_town": {
+      "name": "Kingsmarch",
+      "act": "act4",
       "town": true
     }
   }

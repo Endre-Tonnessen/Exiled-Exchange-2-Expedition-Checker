@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/rewards.json (Act 1 and Act 2 rows) and ExilePact2 Act 1 and Act 2 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
+    "origin": "ExileCompass src/lib/data/rewards.json (Act 1, 2 and 3 rows) and ExilePact2 Act 1, 2 and 3 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
@@ -264,6 +264,169 @@
       "choiceGroup": "charm-valley",
       "quest": "ancient-vows",
       "note": "Changeable at the altar; the latest option received is the pick."
+    },
+    {
+      "id": "points-silverfist",
+      "act": "act3",
+      "areas": [
+        "G3_3",
+        "G3_4"
+      ],
+      "source": "Mighty Silverfist",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "mighty-silverfist",
+      "note": "Points lines carry no text; measured only as the area (7 lines in G3_3, 1 in G3_4)."
+    },
+    {
+      "id": "weapon-set-silverfist",
+      "act": "act3",
+      "areas": [
+        "G3_3",
+        "G3_4"
+      ],
+      "source": "Mighty Silverfist",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "mighty-silverfist",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "res-fire-blackjaw",
+      "act": "act3",
+      "areas": [
+        "G3_6_1",
+        "G3_town"
+      ],
+      "source": "Blackjaw, the Remnant",
+      "kind": "fire-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Fire Resistance",
+          "verified": "measured"
+        }
+      ],
+      "quest": "blackjaw-the-remnant",
+      "note": "Measured 3x in G3_6_1 and 2x in G3_town (received after teleporting out)."
+    },
+    {
+      "id": "spirit-ignagduk",
+      "act": "act3",
+      "areas": [
+        "G3_7",
+        "G3_town"
+      ],
+      "source": "Ignagduk, the Bog Witch",
+      "kind": "spirit",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "+30 to Spirit",
+          "verified": "measured"
+        }
+      ],
+      "quest": "tribal-vengeance",
+      "note": "Measured 3x in G3_7 and 3x in G3_town."
+    },
+    {
+      "id": "points-heart",
+      "act": "act3",
+      "areas": [
+        "G3_16",
+        "G3_town"
+      ],
+      "source": "Sacrificial Heart",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "sacrificial-heart",
+      "note": "Points lines carry no text; measured only as the area (7 lines in G3_16, 1 in G3_town)."
+    },
+    {
+      "id": "weapon-set-heart",
+      "act": "act3",
+      "areas": [
+        "G3_16",
+        "G3_town"
+      ],
+      "source": "Sacrificial Heart",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "sacrificial-heart",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "servi-stun-threshold",
+      "act": "act3",
+      "areas": [
+        "G3_town"
+      ],
+      "source": "Servi's venom vial choice (The Slithering Dead)",
+      "kind": "servi-choice",
+      "amount": 25,
+      "texts": [
+        {
+          "text": "25% increased Stun Threshold",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "servi-venom",
+      "quest": "the-slithering-dead",
+      "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
+    },
+    {
+      "id": "servi-mana-regen",
+      "act": "act3",
+      "areas": [
+        "G3_town"
+      ],
+      "source": "Servi's venom vial choice (The Slithering Dead)",
+      "kind": "servi-choice",
+      "amount": 25,
+      "texts": [
+        {
+          "text": "25% increased Mana Regeneration Rate",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "servi-venom",
+      "quest": "the-slithering-dead",
+      "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
+    },
+    {
+      "id": "servi-ailment-threshold",
+      "act": "act3",
+      "areas": [
+        "G3_town"
+      ],
+      "source": "Servi's venom vial choice (The Slithering Dead)",
+      "kind": "servi-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Elemental Ailment Threshold",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "servi-venom",
+      "quest": "the-slithering-dead",
+      "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
     }
   ]
 }
