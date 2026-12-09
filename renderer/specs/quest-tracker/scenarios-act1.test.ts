@@ -5,6 +5,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
 import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import { indexQuestData } from "@/web/quest-tracker/data/index";
+import { buildView } from "@/web/quest-tracker/view/build";
 import type { BuffDef, QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
 
@@ -47,6 +49,16 @@ describe("Act 1 scenarios (real data)", () => {
     const e = replay(s);
     for (const b of act1Buffs()) expect(e.buffStatus(NAME, b.id)).toBe("collected");
     expect(e.unassigned(NAME)).toEqual([]);
+    // The view agrees: the first act is complete and nothing is missed.
+    const v = buildView(e, indexQuestData(data), {
+      selected: null,
+      forgotten: [],
+      settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    });
+    expect(v.buffActs[0].collected).toBe(v.buffActs[0].total);
+    expect(v.buffActs[0].total).toBeGreaterThan(0);
+    expect(v.buffActs[0].missed).toBe(0);
+    expect(v.compact.missed).toEqual([]);
     expect(idx(e)).toBe(zones().length - 1);
     const firstQuest = data.route[0].zones[0].objectives.flatMap((o) => o.quests ?? [])[0];
     expect(firstQuest).toBeDefined();

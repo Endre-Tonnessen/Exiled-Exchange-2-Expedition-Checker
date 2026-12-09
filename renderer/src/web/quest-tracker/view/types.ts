@@ -2,6 +2,9 @@
 // Origin: own code. Nothing here names an act, a zone or a reward: labels come from data.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
+import type { QuestStatus } from "../data/types";
+import type { BuffStatus } from "../engine/buffs";
+
 export type ViewId = "compact" | "buffs" | "guide";
 
 export interface ViewSettings {
@@ -42,3 +45,81 @@ export interface TotalChip {
 }
 
 export type Confirm = "log" | "hand" | null;
+
+export interface BuffRow {
+  id: string;
+  text: string | null; // null: the widget shows "+<amount> <kind label>"
+  kind: string;
+  amount: number;
+  where: string; // areas.json names of the buff's areas, joined
+  source: string;
+  status: BuffStatus;
+  confirm: Confirm;
+  choice: boolean;
+  goBack: string | null; // missed only: areas.json name of areas[0]
+}
+
+export interface BuffActVm {
+  id: string;
+  name: string;
+  collected: number;
+  total: number;
+  missed: number;
+  finished: boolean;
+  rows: BuffRow[];
+}
+
+export interface ObjectiveRow {
+  id: string;
+  text: string;
+  done: boolean;
+  optional: boolean;
+  league: boolean;
+  buffs: BuffRow[];
+}
+
+export interface RouteZoneVm {
+  id: string;
+  area: string;
+  name: string;
+  level: number | null;
+  state: "done" | "here" | "ahead";
+  objectives: ObjectiveRow[];
+}
+
+export interface QuestRow {
+  id: string;
+  name: string;
+  status: QuestStatus;
+  worth: string;
+  worthReason: string | null;
+  confirm: Confirm;
+}
+
+export interface UnassignedVm {
+  key: string;
+  act: string;
+  text: string | null;
+  points: { pool: string; amount: number } | null;
+  candidates: BuffRow[];
+}
+
+export interface CompactVm {
+  next: (ObjectiveRow & { zone: string }) | null;
+  missed: BuffRow[];
+  coming: BuffRow | null;
+}
+
+export interface QuestView {
+  character: string | null;
+  header: HeaderVm;
+  characters: CharacterOption[];
+  banner: { log: string; data: string } | null;
+  totals: TotalChip[];
+  compact: CompactVm;
+  buffActs: BuffActVm[];
+  route: { act: string | null; zones: RouteZoneVm[] };
+  quests: QuestRow[];
+  unassigned: UnassignedVm[];
+  jump: { count: number } | null;
+}
