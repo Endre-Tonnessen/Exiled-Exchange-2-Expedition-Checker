@@ -76,50 +76,62 @@ export function resolveReward(
   };
 }
 
+/** What drift counting needs from an applied event (choice options aren't drift). */
+export type BuffOutcome =
+  | { drift: "no-text-match"; text: string }
+  | { drift: "unassigned-points" }
+  | null;
+
 /** Applies a received, lost or points event to a character's buff state. */
 export function applyBuffEvent(
   ch: CharacterState,
   ev: QuestLogEvent,
   index: QuestIndex,
   assign: Record<string, string> = {},
-): void {
+): BuffOutcome {
   if (ev.kind === "lost") {
     // Losing another option changes nothing.
     for (const b of index.buffsByText.get(ev.stat) ?? []) {
       if (b.choiceGroup && ch.choice.get(b.choiceGroup) === b.id)
         ch.choice.set(b.choiceGroup, null);
     }
-    return;
+    return null;
   }
-  if (ev.kind !== "received" && ev.kind !== "points") return;
+  if (ev.kind !== "received" && ev.kind !== "points") return null;
 
   if (ev.kind === "received") {
     const opt = (index.buffsByText.get(ev.stat) ?? []).find(
       (b) => b.choiceGroup,
     );
     if (opt?.choiceGroup) {
-      // Bypasses resolveReward on purpose: no campaign-area gate, and Task 7's
-      // drift counter doesn't see it.
+      // Bypasses resolveReward on purpose: no campaign-area gate, and the drift
+      // counter doesn't see it.
       const k = eventKeyOf(ch, ev);
       ch.choice.set(opt.choiceGroup, opt.id);
       if (!ch.collected.has(opt.id)) ch.collected.set(opt.id, k.key);
       ch.keyCounts.set(k.base, (ch.keyCounts.get(k.base) ?? 0) + 1);
-      return;
+      return null;
     }
   }
   const { key, base } = eventKeyOf(ch, ev);
   const res = resolveReward(ch, ev, index, key);
+  let outcome: BuffOutcome = null;
   if ("buff" in res) ch.collected.set(res.buff, key);
   else if ("unassigned" in res) {
+    if (ev.kind === "points") outcome = { drift: "unassigned-points" };
     // Kept in the list so a saved assignment can be cleared again; the engine's
     // unassigned() hides assigned keys. A saved assignment collects in log order,
     // so later identical events see that buff as taken (replay-stable).
     ch.unassigned.push(res.unassigned);
     const chosen = assign[key];
     if (chosen !== undefined) ch.collected.set(chosen, key);
+  } else {
+    return res.ignored === "no-text-match" && ev.kind === "received"
+      ? { drift: "no-text-match", text: ev.stat }
+      : null;
   }
-  else return; // Task 7 counts `ignored` results as drift.
   ch.keyCounts.set(base, (ch.keyCounts.get(base) ?? 0) + 1);
+  return outcome;
 }
 
 export function choicePick(ch: CharacterState, group: string): string | null {

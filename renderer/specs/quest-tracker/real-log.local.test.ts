@@ -11,24 +11,14 @@ import path from "path";
 import { createInterface } from "readline";
 import { QUEST_LOG_MARKERS } from "@ipc/quest-log";
 import { parseLine } from "@/web/quest-tracker/log/parse-line";
+import {
+  classifyUnparsed,
+  textAfterPrefix,
+} from "@/web/quest-tracker/log/marker-check";
 
 const logPath =
   process.env.EE2_QT_LOG ??
   path.resolve(__dirname, "../../../own/Logs/Client.txt");
-
-// Same prefix as parse-line.ts; only used to find the text after it.
-const PREFIX =
-  /^\d{4}\/\d{2}\/\d{2} \d{2}:\d{2}:\d{2} \d+ [a-f0-9]+ \[\S+ \S+ \S+\] (.*)$/;
-// Kinds whose real lines always start with ": " after the prefix; anything else
-// carrying their phrase is chat quoting it.
-const SYSTEM_MARKERS = new Set([
-  "has received",
-  "has lost",
-  "Skill Point",
-  "is now level",
-  "has joined the area",
-  "has left the area",
-]);
 
 function mask(text: string, marker: string): string {
   return text
@@ -66,16 +56,12 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
         c.parsed++;
         continue;
       }
-      const text = PREFIX.exec(line)?.[1] ?? line;
-      if (
-        /^[#$%@&]/.test(text) ||
-        (SYSTEM_MARKERS.has(marker) && !text.startsWith(": "))
-      ) {
+      if (classifyUnparsed(line) === "chat") {
         c.chatLike++;
         continue;
       }
       c.failed++;
-      if (c.shapes.length < 3) c.shapes.push(mask(text, marker));
+      if (c.shapes.length < 3) c.shapes.push(mask(textAfterPrefix(line), marker));
     }
 
     let failed = 0;

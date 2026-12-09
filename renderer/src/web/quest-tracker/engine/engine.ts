@@ -23,6 +23,9 @@ import {
   type BuffStatus,
 } from "./buffs";
 import { matchArea } from "./route";
+import { DriftTracker, type Drift } from "./drift";
+import { computeTotals, versionCheck, type Totals } from "./totals";
+import { classifyUnparsed } from "../log/marker-check";
 
 export interface CharacterSnapshot {
   name: string;
@@ -50,6 +53,8 @@ export interface EngineSnapshot {
   buffs: Record<string, Record<string, BuffStatus>>;
   choices: Record<string, Record<string, string | null>>;
   unassigned: Record<string, CharacterState["unassigned"]>;
+  drift: Drift;
+  versionCheck: { log: string | null; data: string; newer: boolean };
 }
 
 type NamedEvent = Extract<
@@ -68,6 +73,7 @@ export class QuestEngine {
   private pinned: string | null = null;
   private version: string | null = null;
   private excludedReceived = 0;
+  private driftTracker = new DriftTracker();
   private overridesByName: Record<string, CharacterOverrides> = {};
 
   // Live-only (Decision 10): never in snapshot(), cleared on the next area event.
@@ -85,12 +91,14 @@ export class QuestEngine {
     this.compiled = new Map(data.quests.map((q) => [q.id, compileSignals(q)]));
   }
 
-  /** Parses with the data's speakers; null lines go to drift (Task 7). */
+  /** Parses with the data's speakers; unparsed system-shaped lines count as
+   * parser failures. */
   applyLines(lines: string[], opts: { live?: boolean } = {}): void {
     for (const line of lines) {
       const ev = parseLine(line, this.index.speakers);
       if (ev) this.apply(ev, opts);
-      // Task 7: count unparsed lines that look like campaign lines as drift.
+      else if (classifyUnparsed(line) === "failure")
+        this.driftTracker.parserFailure(this.version);
     }
   }
 
@@ -117,6 +125,9 @@ export class QuestEngine {
       case "area":
       case "points":
       case "npc":
+        // Counted here, not per character, so attribution can't hide or repeat it.
+        if (ev.kind === "area" && this.index.areaAct(ev.code) === null)
+          this.driftTracker.unknownCode(this.version, ev.code);
         this.applyNameless(ev, live);
         break;
     }
@@ -132,6 +143,7 @@ export class QuestEngine {
     this.excluded = new Set();
     this.version = null;
     this.excludedReceived = 0;
+    this.driftTracker.clear();
     this.offers = new Map();
     this.undoJumps = new Map();
   }
@@ -248,6 +260,28 @@ export class QuestEngine {
       );
   }
 
+  /** Collected, so-far and campaign sums per act and `all`, by buff kind. */
+  totals(name: string): Totals {
+    const ch = this.chars.get(name);
+    const act =
+      ch?.campaignArea == null ? null : this.index.areaAct(ch.campaignArea);
+    return computeTotals(
+      this.index,
+      (id) => this.buffStatus(name, id),
+      (g) => this.choicePick(name, g),
+      act,
+      this.version,
+    );
+  }
+
+  versionCheck(): { log: string | null; data: string; newer: boolean } {
+    return versionCheck(this.version, this.index.data.gameVersion);
+  }
+
+  drift(): Drift {
+    return this.driftTracker.result();
+  }
+
   stats(): { excludedReceived: number } {
     return { excludedReceived: this.excludedReceived };
   }
@@ -279,6 +313,8 @@ export class QuestEngine {
       queued: this.queue.length,
       version: this.version,
       excludedReceived: this.excludedReceived,
+      drift: this.drift(),
+      versionCheck: this.versionCheck(),
       buffs: Object.fromEntries(
         characters.map((c) => [
           c.name,
@@ -318,8 +354,10 @@ export class QuestEngine {
   }
 
   /** Held events that never got a name are dropped at the next boundary
-   * (Decision 7). Task 7 counts the dropped `points` events as unattributed. */
+   * (Decision 7); dropped `points` events count as unattributed points. */
   private dropHeld(): void {
+    for (const q of this.queue)
+      if (q.kind === "points") this.driftTracker.unattributed(this.version);
     this.queue = [];
   }
 
@@ -488,7 +526,16 @@ export class QuestEngine {
       default:
         break;
     }
-    applyBuffEvent(ch, ev, this.index, this.overridesByName[ch.name]?.assign);
+    const out = applyBuffEvent(
+      ch,
+      ev,
+      this.index,
+      this.overridesByName[ch.name]?.assign,
+    );
+    if (out?.drift === "no-text-match")
+      this.driftTracker.unmatchedText(this.version, out.text);
+    else if (out?.drift === "unassigned-points")
+      this.driftTracker.unattributed(this.version);
     applyEvidence(ch, ev, this.compiled);
   }
 }
