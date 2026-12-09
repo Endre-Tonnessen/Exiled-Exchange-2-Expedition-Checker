@@ -334,6 +334,9 @@ if (isOnlyCopy) {
       // The view already applies the marker position and the optional/league filters.
       const name = view.value?.character;
       const next = view.value?.compact.next;
+      // Ends the jump notice like the click paths do: its Undo would otherwise revert
+      // this tick while the notice still says "jump".
+      endJumpNotice();
       if (name && next) s.tickObjective(name, next.id);
     } else if (target === "quest-tracker:undo") {
       undo();
