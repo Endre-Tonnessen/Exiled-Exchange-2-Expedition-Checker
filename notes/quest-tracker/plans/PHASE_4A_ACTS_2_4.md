@@ -50,8 +50,8 @@ format on more than one act before Act 5 arrives.
 - Invented names only in tests (`Testa`, `Brannoch`, `Ölvir`, `Mira Vale`).
 - Commits: the owner is the sole author. **No `Co-Authored-By` trailer, no agent
   attribution.** Check the staged diff for names and paths before each commit.
-- **At most one subagent at a time** (owner's token limit, 2026-12-09). Tasks run in
-  order; there are no parallel waves.
+- Subagents ran one at a time, tasks in order, no parallel waves (owner's token limit,
+  2026-12-09; the limit was lifted later that day).
 
 ## Decisions this plan makes
 
@@ -130,7 +130,7 @@ cross-check (report every mismatch; add poe2db-only quests with
 `has received` stat text (stripped) with the last area code entered before it, as
 counts. Matching texts become `measured` with their dominant areas added.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   - `validate-data.test.ts` → `act 2 counts`: the `act2` quest count equals
     ExilePact2's 15 plus the poe2db-only quests added (state the number in the
     commit message); every `act2` route edge's area resolves to `act2`.
@@ -141,15 +141,15 @@ counts. Matching texts become `measured` with their dominant areas added.
     - `missed buff after entering Act 3`: skip one Act 2 text buff, enter the first
       Act 3 code (`G3_1`, add it as a stub area in `act3` if Task 2 isn't done; Task 2
       replaces it). That buff is `missed`; the rest stay `collected`.
-- [ ] **Step 2:** Run `npx --no -- vitest run specs/quest-tracker/validate-data.test.ts specs/quest-tracker/scenarios-act2.test.ts`.
+- [x] **Step 2:** Run `npx --no -- vitest run specs/quest-tracker/validate-data.test.ts specs/quest-tracker/scenarios-act2.test.ts`.
   Expected: FAIL (counts and scenarios).
-- [ ] **Step 3:** Write `walk.ts`, switch `scenarios-act1.test.ts` to it, then the data
+- [x] **Step 3:** Write `walk.ts`, switch `scenarios-act1.test.ts` to it, then the data
   (conversion script + measured scan).
-- [ ] **Step 4:** Run `npx --no -- vitest run specs/quest-tracker`. Expected: PASS,
+- [x] **Step 4:** Run `npx --no -- vitest run specs/quest-tracker`. Expected: PASS,
   including `scenarios-act1`, `validate-data` and `privacy`. A scenario failure is a
   data or engine bug: find which with superpowers:systematic-debugging, don't loosen
   the assertion. An engine bug: stop and report.
-- [ ] **Step 5:** Commit `Quest tracker: Act 2 data (ExilePact2, ExileCompass, measured texts)`.
+- [x] **Step 5:** Commit `Quest tracker: Act 2 data (ExilePact2, ExileCompass, measured texts)`.
   The message records the source commits (from `SOURCES.md`), the quest count, the
   poe2db mismatches, which texts are measured, and the unmapped zone names.
 
@@ -165,7 +165,7 @@ Same as Task 1 with `act === 3` / `act3`: 10 ExilePact2 quests, 19 `G3_*` codes,
 
 **Interfaces:** consumes `walkAct` from Task 1.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   - `act 3 counts`, as in Task 1.
   - `clean Act 3` (Acts 1–3 walked) and `missed buff after entering Act 4` (stub
     `G4_1` in `act4` if Task 3 isn't done).
@@ -175,12 +175,12 @@ Same as Task 1 with `act === 3` / `act3`: 10 ExilePact2 quests, 19 `G3_*` codes,
   - `an earlier act's town does not drag the marker back` (Review focus 4): at an
     Act 3 zone, enter `G2_town`, then the Act 3 zone again. `routeIndex` is unchanged
     at the end.
-- [ ] **Step 2:** Run the two files. Expected: FAIL.
-- [ ] **Step 3:** The data.
-- [ ] **Step 4:** Run `npx --no -- vitest run specs/quest-tracker`. Expected: PASS.
+- [x] **Step 2:** Run the two files. Expected: FAIL.
+- [x] **Step 3:** The data.
+- [x] **Step 4:** Run `npx --no -- vitest run specs/quest-tracker`. Expected: PASS.
   If the return-zone test fails, that's an engine finding: stop and report with the
   edge indices; don't change `route.ts` in this task.
-- [ ] **Step 5:** Commit `Quest tracker: Act 3 data (…)`, message as Task 1.
+- [x] **Step 5:** Commit `Quest tracker: Act 3 data (…)`, message as Task 1.
 
 ---
 
@@ -192,7 +192,7 @@ reward rows, `campaign/act4.json`.
 **Files:** the six JSON files, `validate-data.test.ts` (`act 4 counts`),
 `scenarios-act4.test.ts` (create).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
   - `act 4 counts`.
   - `clean Act 4` (Acts 1–4 walked). Zero drift; `routeIndex` the last Act 4 edge.
   - `an interlude code after Act 4 counts as drift`: after the walk, enter `P1_1`.
@@ -202,10 +202,10 @@ reward rows, `campaign/act4.json`.
     buffs of two different acts, receive it in each buff's area; both buffs are
     `collected` and there are no unassigned rewards. If no text repeats across acts,
     say so in the report and skip the test.
-- [ ] **Step 2:** Run the file. Expected: FAIL.
-- [ ] **Step 3:** The data.
-- [ ] **Step 4:** Run `npx --no -- vitest run specs/quest-tracker`. Expected: PASS.
-- [ ] **Step 5:** Commit `Quest tracker: Act 4 data (…)`, message as Task 1.
+- [x] **Step 2:** Run the file. Expected: FAIL.
+- [x] **Step 3:** The data.
+- [x] **Step 4:** Run `npx --no -- vitest run specs/quest-tracker`. Expected: PASS.
+- [x] **Step 5:** Commit `Quest tracker: Act 4 data (…)`, message as Task 1.
 
 ---
 
@@ -221,14 +221,14 @@ reward rows, `campaign/act4.json`.
   still wanted)
 - Modify: `ROADMAP.md` §11 status line, if it lists phases.
 
-- [ ] **Step 1:** Change the replay's unknown-code tally from `/^G1_/` to
+- [x] **Step 1:** Change the replay's unknown-code tally from `/^G1_/` to
   `/^G[1-4]_/`, printed per act prefix.
-- [ ] **Step 2:** Run `npx --no -- vitest run specs/quest-tracker/real-log.local.test.ts`
+- [x] **Step 2:** Run `npx --no -- vitest run specs/quest-tracker/real-log.local.test.ts`
   locally. Record in the commit message: unmatched reward texts per act, unknown
   `G1_`–`G4_` codes, engine time. Unmatched Act 2–4 texts or unknown codes mean a data
   fix in the act's files (promote to `measured`), in this task.
-- [ ] **Step 3:** Update the docs listed above.
-- [ ] **Step 4: Verify the branch** in `renderer/`: `npx --no -- vue-tsc --noEmit`,
+- [x] **Step 3:** Update the docs listed above.
+- [x] **Step 4: Verify the branch** in `renderer/`: `npx --no -- vue-tsc --noEmit`,
   `npm run lint`, `npx --no -- vitest run`. Expected: clean except the known
   `specs/Parser/augment.test.ts` "BFS > should not infinite loop2" failure. Check the
   staged diff for names and paths.

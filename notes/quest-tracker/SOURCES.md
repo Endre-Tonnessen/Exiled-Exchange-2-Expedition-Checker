@@ -58,7 +58,7 @@ Run `git -C external/<clone> log <analysed commit>..HEAD -- <path>` after a
 
 ## What our data files map to
 
-Built in Phase 2 (Act 1 on real data, Act 2 a stub). Format in `DESIGN.md` §8. All live in
+Built in Phases 2 and 4a (Acts 1-4 on real data, game 4.5.3). Format in `DESIGN.md` §8. All live in
 `renderer/public/data/quest-tracker/`.
 
 | File | Fed by |
@@ -77,10 +77,26 @@ Open items in the data:
 - The points buffs (`points-crowbell`, `points-lute`, `weapon-set-lute`) are
   `source`-verified: points lines carry no text, so no measured text exists.
   `weapon-set-lute` shares quest and areas with `points-lute`.
+- **Act 2:** "The Heart of Keth" and "Trial of the Sekhemas" have no area code, so they
+  are not in `route.json`. `G2_3a` shares the name Halani Gates with `G2_3`; the route
+  uses `G2_3`.
+- **Act 3:** "Infested Barrens → Mystic Refuge (Runeseeker)" is unmapped.
+- **Act 4:** "Kingsmarch - Hideout" has no G4 code. `G4_8a`/`G4_8b` and
+  `G4_11_1a`/`G4_11_1b` can't be told apart by name, so both are route edges. The
+  real-run order (8b, then Excavation; 11_1b, then Heart of the Tribe) was read off log
+  transitions: medium confidence.
+- **Act 4:** the three "+5 to attribute" tattoo texts are `source`-only (never in the log).
+- **Siege of Oriath's Book of Specialisation** is left out: unmeasured. Campaign
+  weapon-set points: 16 in Acts 1-4, 8 expected in the interludes, 24 in all.
+- poe2db's second Dark Mists entry (Mist-shrouded Tome, 7500 Gold, gem level 13) is not
+  added.
+- ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).
 
-Checked on the owner's log 2026-12-09 (local replay, counts only): 0 Act 1 reward texts
-unmatched, 0 unknown `G1_` codes. Scenarios on this data:
-`renderer/specs/quest-tracker/scenarios-act1.test.ts`.
+Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
+unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 14
+rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4, 2
+"+1 Charm Slot" in Act 2: repeats beyond the buffs' one grant). Engine time 58 ms for
+12,618 lines. Scenarios on this data: `renderer/specs/quest-tracker/scenarios-act{1,2,3,4}.test.ts`.
 
 ## In code
 

@@ -457,9 +457,13 @@ depend on campaign content comes first, and the full data waits for 1.0
    marker, totals, version check (§13). Act 1 data only, as the working sample, since
    it's the act least likely to change. Validator, local replay.
 3. **Widget:** view model, views A/B/C, header and dropdown, settings via Edit, dev mode.
-4. **Data, after 1.0:** first run §13's procedure against a 1.0 log, then fill all acts
-   (`acts`, `areas`, `buffs`, `route`, `quests`, `speakers`). `SOURCES.md`, header
-   comments, run skill, ledger rows.
+4. **Data.** Split on 2026-12-09:
+   - **4a, done** (`plans/PHASE_4A_ACTS_2_4.md`): Acts 2-4 on the pre-1.0 game (4.5.3),
+     data only, no code change. Writing them now makes 4b a diff, not a rewrite.
+   - **4b, after 1.0:** run §13's procedure against a 1.0 log; interludes (Act 6, if the
+     `P*` zones are relabelled), Act 5, speaker forwarding if still wanted, and a
+     validator check that the weapon-set points sum to 24. Then `SOURCES.md`, header
+     comments, run skill, ledger rows.
 
 Each phase ends with typecheck, lint and tests green and is reviewable on its own.
 Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.

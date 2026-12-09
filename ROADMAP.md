@@ -637,8 +637,10 @@ real-data scenarios, local log replay) is built on `feat/quest-tracker-engine`. 
 data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area code
 yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
 expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
-in browser mode, not yet over the game. **Next:** Phase 4 (Acts 2+ data and speaker
-forwarding, after 1.0 with a 1.0 log).
+in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
+4.5.3; plan `PHASE_4A_ACTS_2_4.md`) is built on `feat/quest-data-acts-2-4`. **Next:**
+Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
+1.0 log).
 
 ---
 
