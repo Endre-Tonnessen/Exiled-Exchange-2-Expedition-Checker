@@ -328,6 +328,10 @@
       "charm-choice": "Charm choice",
       "fire-res": "Fire res",
       "servi-choice": "Servi choice",
+      "mana": "Mana",
+      "defences": "Defences",
+      "tattoo-choice": "Tattoo choice",
+      "flask-choice": "Flask choice",
       "weapon-set": "Weapon set"
     },
     "unsure": "Not sure which character this is",

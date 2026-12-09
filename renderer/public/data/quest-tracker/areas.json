@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-3 from it; G4_1_1 and G4_town are stub areas so \"entering Act 4\" is recognised until Act 4 data lands.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-4.",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
@@ -234,8 +234,80 @@
       "act": "act3",
       "town": true
     },
+    "G4_10": {
+      "name": "The Excavation",
+      "act": "act4"
+    },
+    "G4_11_1a": {
+      "name": "Ngakanu",
+      "act": "act4"
+    },
+    "G4_11_1b": {
+      "name": "Ngakanu",
+      "act": "act4"
+    },
+    "G4_11_2": {
+      "name": "Heart of the Tribe",
+      "act": "act4"
+    },
+    "G4_13": {
+      "name": "Plunder's Point",
+      "act": "act4"
+    },
     "G4_1_1": {
       "name": "Isle of Kin",
+      "act": "act4"
+    },
+    "G4_1_2": {
+      "name": "Volcanic Warrens",
+      "act": "act4"
+    },
+    "G4_2_1": {
+      "name": "Kedge Bay",
+      "act": "act4"
+    },
+    "G4_2_2": {
+      "name": "Journey's End",
+      "act": "act4"
+    },
+    "G4_3_1": {
+      "name": "Whakapanu Island",
+      "act": "act4"
+    },
+    "G4_3_2": {
+      "name": "Singing Caverns",
+      "act": "act4"
+    },
+    "G4_4_1": {
+      "name": "Eye of Hinekora",
+      "act": "act4"
+    },
+    "G4_4_2": {
+      "name": "Halls of the Dead",
+      "act": "act4"
+    },
+    "G4_4_3": {
+      "name": "Trial of the Ancestors",
+      "act": "act4"
+    },
+    "G4_5_1": {
+      "name": "Abandoned Prison",
+      "act": "act4"
+    },
+    "G4_5_2": {
+      "name": "Solitary Confinement",
+      "act": "act4"
+    },
+    "G4_7": {
+      "name": "Shrike Island",
+      "act": "act4"
+    },
+    "G4_8a": {
+      "name": "Arastas",
+      "act": "act4"
+    },
+    "G4_8b": {
+      "name": "Arastas",
       "act": "act4"
     },
     "G4_town": {

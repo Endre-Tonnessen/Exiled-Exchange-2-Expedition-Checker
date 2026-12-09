@@ -104,4 +104,14 @@ describe("quest-tracker data validator", () => {
       expect(data.areas[zone.area]?.act).toBe("act3");
     }
   });
+
+  it("act 4 counts", async () => {
+    const data = await loadQuestDataFromDisk();
+    // ExilePact2 lists 24; its The Runeseeker is already in the Act 1 data (poe2db),
+    // so Act 4 holds 23. poe2db adds no other Act 4 quest.
+    expect(data.quests.filter((q) => q.act === "act4")).toHaveLength(23);
+    for (const zone of data.route.find((r) => r.act === "act4")!.zones) {
+      expect(data.areas[zone.area]?.act).toBe("act4");
+    }
+  });
 });

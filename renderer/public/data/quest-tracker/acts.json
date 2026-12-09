@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "Act list (names from poe2db). Act 4 is a stub so \"entering Act 4\" can be recognised (phase 4a plan, Task 3 replaces it).",
+    "origin": "Act list (names from poe2db).",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",

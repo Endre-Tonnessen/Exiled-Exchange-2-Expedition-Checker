@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2 and 3 from campaign/act2.json and act3.json.",
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json.",
     "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
@@ -1608,6 +1608,485 @@
               "quests": [
                 "legacy-of-the-vaal"
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act4",
+      "zones": [
+        {
+          "id": "act4_kingsmarch",
+          "area": "G4_town",
+          "objectives": [
+            {
+              "id": "kng_1",
+              "text": "Talk to Doryani, then Alva (with Rog)",
+              "quests": [
+                "the-search"
+              ]
+            },
+            {
+              "id": "kng_5",
+              "text": "Talk to Tujen, accept his quest"
+            },
+            {
+              "id": "kng_3",
+              "text": "Talk to Farrow, accept his quest",
+              "notes": "Unlocks the 13 Ancient Runes (weapon-type-specific), crafted at Remnant encounters Farrow does nothing further here for now — his quest only completes later, at the Plunder's Point Deserted Post",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "kng_4",
+              "text": "Talk to Makoru on the ship, choose a destination",
+              "notes": "Rog doesn't handle the boat charter this league — Makoru does Weapon Fragments and Matiki are randomized across the four islands each league — Kingsmarch dialogue tells you which"
+            }
+          ]
+        },
+        {
+          "id": "act4_whakapanu",
+          "area": "G4_3_1",
+          "objectives": [
+            {
+              "id": "wkp_1",
+              "text": "Petrified Pirate on the coast",
+              "optional": true,
+              "quests": [
+                "whakapanu-island"
+              ]
+            },
+            {
+              "id": "wkp_2",
+              "text": "Shark Pit → kill the Great White One",
+              "optional": true
+            },
+            {
+              "id": "wkp_5",
+              "text": "Hand the Shark Fin to Kaimana to complete Tribal Medicine",
+              "notes": "Kaimana is at Ngakanu early, or on the docks after Tavakai if the islands are already corrupted",
+              "optional": true
+            },
+            {
+              "id": "wkp_3",
+              "text": "Crabshell Cavern → kill Clawcrunch",
+              "optional": true
+            },
+            {
+              "id": "wkp_4",
+              "text": "Enter Singing Caverns"
+            }
+          ]
+        },
+        {
+          "id": "act4_singing",
+          "area": "G4_3_2",
+          "objectives": [
+            {
+              "id": "sng_1",
+              "text": "Beckoning Clam → Humming Pearl (give to Rog)",
+              "optional": true
+            },
+            {
+              "id": "sng_2",
+              "text": "Kill Diamora, Song of Death (may drop a Fragment)"
+            },
+            {
+              "id": "sng_3",
+              "text": "Talk to The Hooded One, TP to town"
+            }
+          ]
+        },
+        {
+          "id": "act4_shrike",
+          "area": "G4_7",
+          "objectives": [
+            {
+              "id": "shk_1",
+              "text": "Corpse Nest (Impaled Karui)",
+              "optional": true,
+              "quests": [
+                "shrike-island"
+              ]
+            },
+            {
+              "id": "shk_2",
+              "text": "Kill Scourge of the Skies (may drop a Fragment)"
+            },
+            {
+              "id": "shk_3",
+              "text": "Talk to The Hooded One, TP and sail next"
+            }
+          ]
+        },
+        {
+          "id": "act4_prison",
+          "area": "G4_5_1",
+          "objectives": [
+            {
+              "id": "prn_1",
+              "text": "Kill mobs until the Chapel Key drops",
+              "quests": [
+                "abandoned-prison"
+              ],
+              "buffs": [
+                "flask-life-prison",
+                "flask-mana-prison"
+              ]
+            },
+            {
+              "id": "prn_2",
+              "text": "Open the Chapel, kill Forael, use the Goddess of Justice",
+              "quests": [
+                "abandoned-prison"
+              ]
+            },
+            {
+              "id": "prn_3",
+              "text": "Enter Solitary Confinement"
+            }
+          ]
+        },
+        {
+          "id": "act4_solitary",
+          "area": "G4_5_2",
+          "objectives": [
+            {
+              "id": "sol_1",
+              "text": "Kill The Prisoner (may drop a Fragment)",
+              "quests": [
+                "the-prisoner"
+              ]
+            },
+            {
+              "id": "sol_2",
+              "text": "Talk to The Hooded One, sail to Isle of Kin"
+            }
+          ]
+        },
+        {
+          "id": "act4_isle",
+          "area": "G4_1_1",
+          "objectives": [
+            {
+              "id": "ilk_1",
+              "text": "Flayed Sailor near the shore",
+              "optional": true,
+              "quests": [
+                "land-of-the-kin"
+              ]
+            },
+            {
+              "id": "ilk_6",
+              "text": "Doomed Mine (an abandoned delving site — Fossilised Formation)",
+              "optional": true
+            },
+            {
+              "id": "ilk_2",
+              "text": "Beast Pen",
+              "optional": true
+            },
+            {
+              "id": "ilk_3",
+              "text": "Kill Mimok the Enslaved"
+            },
+            {
+              "id": "ilk_4",
+              "text": "Primal Arena → kill the Blind Beast",
+              "optional": true
+            },
+            {
+              "id": "ilk_5",
+              "text": "Enter Volcanic Warrens"
+            }
+          ]
+        },
+        {
+          "id": "act4_volcanic",
+          "area": "G4_1_2",
+          "objectives": [
+            {
+              "id": "vlc_1",
+              "text": "Volcanic Nest → Magma Twins",
+              "notes": "Kill order matters: Lightning first → Ruby Ring; Fire first → Topaz Ring",
+              "optional": true
+            },
+            {
+              "id": "vlc_2",
+              "text": "Kill Krutog, Lord of Kin (the Tyrant Throne)"
+            },
+            {
+              "id": "vlc_3",
+              "text": "Click the cage, free Matiki, then TP to Kingsmarch"
+            }
+          ]
+        },
+        {
+          "id": "act4_hinekora",
+          "area": "G4_4_1",
+          "objectives": [
+            {
+              "id": "eye_1",
+              "text": "Talk to Matiki at the well, click the well",
+              "notes": "Matiki waits at the well itself, not in town",
+              "quests": [
+                "navalis-rest"
+              ],
+              "buffs": [
+                "mana-navali"
+              ]
+            },
+            {
+              "id": "eye_2",
+              "text": "Chest behind the waterfall",
+              "optional": true
+            },
+            {
+              "id": "eye_3",
+              "text": "Complete the 3 Tests: Fire, Nature, Cold"
+            },
+            {
+              "id": "eye_4",
+              "text": "Silent Hall altar (Pay Respects), talk to Navali"
+            },
+            {
+              "id": "eye_5",
+              "text": "Enter Halls of the Dead"
+            }
+          ]
+        },
+        {
+          "id": "act4_halls",
+          "area": "G4_4_2",
+          "objectives": [
+            {
+              "id": "hll_1",
+              "text": "Trial of Ngakanu (3 tests in a clover-leaf), loot the Tattoos",
+              "notes": "Choose +5% Fire/Cold/Lightning Resistance (recommended for most builds) or +5 Str/Dex/Int",
+              "quests": [
+                "tawhoas-test"
+              ]
+            },
+            {
+              "id": "hll_2",
+              "text": "Fight Yama the White (low life pool — easy stun)"
+            },
+            {
+              "id": "hll_3",
+              "text": "Enter Trial of the Ancestors"
+            }
+          ]
+        },
+        {
+          "id": "act4_ancestors",
+          "area": "G4_4_3",
+          "objectives": [
+            {
+              "id": "anc_1",
+              "text": "Talk to Navali and Hinekora",
+              "quests": [
+                "trial-of-the-ancestors"
+              ],
+              "buffs": [
+                "points-hinekora",
+                "weapon-set-hinekora"
+              ]
+            },
+            {
+              "id": "anc_3",
+              "text": "TP, sail to Kedge Bay"
+            }
+          ]
+        },
+        {
+          "id": "act4_kedge",
+          "area": "G4_2_1",
+          "objectives": [
+            {
+              "id": "kdg_1",
+              "text": "Dead Man's Chest / Smuggler's Stash",
+              "optional": true,
+              "quests": [
+                "dark-mists"
+              ]
+            },
+            {
+              "id": "kdg_3",
+              "text": "Abandoned Ship",
+              "optional": true
+            },
+            {
+              "id": "kdg_4",
+              "text": "Tidal Cay → kill Tombgrowl",
+              "optional": true
+            },
+            {
+              "id": "kdg_5",
+              "text": "Doran, the Deft — near the entrance",
+              "notes": "A challenging, highly mobile Rogue Exile",
+              "optional": true
+            },
+            {
+              "id": "kdg_2",
+              "text": "Enter Journey's End"
+            }
+          ]
+        },
+        {
+          "id": "act4_journey",
+          "area": "G4_2_2",
+          "objectives": [
+            {
+              "id": "jny_1",
+              "text": "Talk to Tujen",
+              "quests": [
+                "dark-mists"
+              ],
+              "buffs": [
+                "points-tujen",
+                "weapon-set-tujen"
+              ]
+            },
+            {
+              "id": "jny_2",
+              "text": "Kill Captain Harlin, loot the Verisium"
+            },
+            {
+              "id": "jny_3",
+              "text": "TP to start, talk to Freya Hartlin"
+            },
+            {
+              "id": "jny_4",
+              "text": "Town → Dannig → Verisium Spikes, then return and talk to Freya"
+            },
+            {
+              "id": "jny_5",
+              "text": "Totem → kill Omniphobia"
+            },
+            {
+              "id": "jny_6",
+              "text": "Talk to Tujen in town for the reward"
+            }
+          ]
+        },
+        {
+          "id": "act4_plunder",
+          "area": "G4_13",
+          "objectives": [
+            {
+              "id": "pln_1",
+              "text": "Give all 4 Torn Map Pieces to Makoru, sail to Dannig, start the Expedition",
+              "notes": "Only unlocks once all 4 Torn Maps are turned in — from Whakapanu, Shrike, Isle of Kin, and Kedge Bay",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "pln_2",
+              "text": "Reach the Deserted Post, summon Farrow",
+              "notes": "The most-skipped leg of the Runeseeker chain — skip it and you forgo Ancient Runes entirely",
+              "optional": true,
+              "league": true
+            }
+          ]
+        },
+        {
+          "id": "act4_arastas",
+          "area": "G4_8a",
+          "objectives": [
+            {
+              "id": "ars_1",
+              "text": "Talk to Missionari Lorandis, follow, destroy the shield",
+              "quests": [
+                "utopia"
+              ]
+            },
+            {
+              "id": "ars_2",
+              "text": "Evening / Morning Bells",
+              "optional": true
+            },
+            {
+              "id": "ars_3",
+              "text": "Kill Torvian, enter The Excavation",
+              "notes": "Let Torvian throw stones at the 2 priests above to break the fight open"
+            }
+          ]
+        },
+        {
+          "id": "act4_arastas_2",
+          "area": "G4_8b",
+          "objectives": []
+        },
+        {
+          "id": "act4_excavation",
+          "area": "G4_10",
+          "objectives": [
+            {
+              "id": "exc_1",
+              "text": "Kill Benedictus (the Precursor Forge), talk to The Hooded One"
+            },
+            {
+              "id": "exc_3",
+              "text": "Excavated Cache at the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "exc_2",
+              "text": "Sail to Ngakanu"
+            }
+          ]
+        },
+        {
+          "id": "act4_ngakanu",
+          "area": "G4_11_1a",
+          "objectives": [
+            {
+              "id": "nga_4",
+              "text": "Abyss → Abyssal Depths",
+              "optional": true
+            },
+            {
+              "id": "nga_5",
+              "text": "Mad Butcher in the large hut",
+              "optional": true,
+              "quests": [
+                "tribal-medicine"
+              ],
+              "buffs": [
+                "defences-tribal"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act4_ngakanu_2",
+          "area": "G4_11_1b",
+          "objectives": []
+        },
+        {
+          "id": "act4_ngakanu_3",
+          "area": "G4_11_2",
+          "objectives": [
+            {
+              "id": "nga_1",
+              "text": "Enter Heart of the Tribe"
+            },
+            {
+              "id": "nga_6",
+              "text": "Meeting House has chests to loot",
+              "optional": true
+            },
+            {
+              "id": "nga_2",
+              "text": "Kill Tavakai (Final Act 4 Boss), talk to him",
+              "quests": [
+                "follow-tavakai"
+              ]
+            },
+            {
+              "id": "nga_3",
+              "text": "Return, talk to The Hooded One — unlocks the Interludes"
             }
           ]
         }
