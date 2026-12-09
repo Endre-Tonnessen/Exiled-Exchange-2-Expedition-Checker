@@ -1,0 +1,19 @@
+import { describe, expect, it } from "vitest";
+import { buffText, kindLabel } from "@/web/quest-tracker/view/labels";
+
+const lookup = (k: string) => (k === "testa" ? "Testa points" : null);
+
+describe("labels", () => {
+  it("uses the translation, else the kind id", () => {
+    expect(kindLabel("testa", lookup)).toBe("Testa points");
+    expect(kindLabel("brannoch", lookup)).toBe("brannoch");
+  });
+  it("prefers the data text over the generated one", () => {
+    expect(
+      buffText({ text: "Mira Vale", amount: 3, kind: "testa" }, lookup),
+    ).toBe("Mira Vale");
+    expect(buffText({ text: null, amount: 3, kind: "testa" }, lookup)).toBe(
+      "+3 Testa points",
+    );
+  });
+});

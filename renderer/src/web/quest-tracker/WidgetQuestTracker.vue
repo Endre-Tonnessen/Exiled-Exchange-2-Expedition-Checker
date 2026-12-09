@@ -1,9 +1,40 @@
 <template>
   <Widget :config="config" move-handles="corners" :inline-edit="false">
-    <!-- Task 6 replaces this body with the real views. -->
-    <div v-if="isOnlyCopy" class="widget-default-style p-3 text-gray-100">
-      <div v-if="error" class="text-sm text-red-400">{{ error }}</div>
-      <div v-else>{{ view?.header.name ?? t(":name") }}</div>
+    <div
+      v-if="isOnlyCopy"
+      class="widget-default-style text-gray-100 text-sm"
+      style="width: 23rem"
+    >
+      <div v-if="error" class="p-3 text-red-400">{{ error }}</div>
+      <div v-else-if="!view" class="p-3 text-gray-400">{{ t(":loading") }}</div>
+      <template v-else>
+        <QtHeader
+          :view="view"
+          :view-id="viewId"
+          @select="select"
+          @pin="(n) => session?.pin(n)"
+          @set-view="setView"
+        />
+        <QtCompact v-if="viewId === 'compact'" :view="view" />
+        <QtBuffs
+          v-else-if="viewId === 'buffs'"
+          :view="view"
+          :collapse-finished="config.collapseFinished"
+          @assign="assign"
+        />
+        <QtGuide
+          v-else
+          :view="view"
+          :tab="config.guideTab"
+          :collapse-finished="config.collapseFinished"
+          @tick="tick"
+          @toggle-quest="toggleQuest"
+          @assign="assign"
+          @accept-jump="acceptJump"
+          @undo="session?.undo()"
+          @set-tab="setTab"
+        />
+      </template>
     </div>
   </Widget>
 </template>
@@ -45,6 +76,10 @@ import { createSession, type QuestTrackerSession } from "./session";
 import { browserFetchJson } from "./data/load";
 import { buildView } from "./view/build";
 import type { QuestView, ViewId } from "./view/types";
+import QtHeader from "./components/QtHeader.vue";
+import QtCompact from "./components/QtCompact.vue";
+import QtBuffs from "./components/QtBuffs.vue";
+import QtGuide from "./components/QtGuide.vue";
 
 const props = defineProps<{
   config: QuestTrackerWidget;
@@ -55,11 +90,39 @@ const { t } = useI18nNs("quest_tracker");
 
 const VIEW_ORDER: ViewId[] = ["compact", "buffs", "guide"];
 
-// Used by the view components (Tasks 6 and 8).
 const view = shallowRef<QuestView | null>(null);
 const viewId = ref<ViewId>("compact");
 const session = shallowRef<QuestTrackerSession | null>(null);
 const error = ref<string | null>(null);
+
+// Template handlers, so outside the `if` below. Actions name the character the view
+// shows, so a click lands on the one on screen. They only fire from the views, which
+// exist only for the one copy.
+function select(name: string) {
+  props.config.selected = name; // the config watch rebuilds the view
+}
+function setView(id: ViewId) {
+  viewId.value = id; // not saved: each start begins at `defaultView`
+}
+function setTab(tab: QuestTrackerWidget["guideTab"]) {
+  props.config.guideTab = tab;
+}
+function tick(id: string) {
+  const n = view.value?.character;
+  if (n) session.value?.tickObjective(n, id);
+}
+function toggleQuest(id: string) {
+  const n = view.value?.character;
+  if (n) session.value?.toggleQuestDone(n, id);
+}
+function assign(key: string, buffId: string) {
+  const n = view.value?.character;
+  if (n) session.value?.assign(n, key, buffId);
+}
+function acceptJump() {
+  const n = view.value?.character;
+  if (n) session.value?.acceptJump(n);
+}
 
 // A second copy removes itself and must do nothing else: no data load, no listener,
 // no host push ("off means no cost").
@@ -89,7 +152,7 @@ if (isOnlyCopy) {
     const s = session.value;
     if (!s) return;
     view.value = buildView(s.engine, s.index, {
-      // The header (Task 6) will emit `select`; until then it comes from the config.
+      // Written by `select` below; saved, so the choice survives a restart (decision 4).
       selected: props.config.selected,
       forgotten: props.config.forgotten,
       settings: {
@@ -141,21 +204,29 @@ if (isOnlyCopy) {
         onChange: rebuild,
       },
       clientId,
-    )
-      .then((s) => {
+    ).then(
+      (s) => {
         if (disposed) return;
         session.value = s;
         // Listeners only now: before the data loads there is nothing to feed.
         listeners.push(
           Host.onEvent("MAIN->CLIENT::quest-log", (m) => s.handle(m)),
-          Host.onEvent("MAIN->CLIENT::widget-action", (e) => onAction(e.target)),
+          Host.onEvent("MAIN->CLIENT::widget-action", (e) =>
+            onAction(e.target),
+          ),
         );
         s.start();
         rebuild();
-      })
-      .catch((e: unknown) => {
-        error.value = t(":load_error", [e instanceof Error ? e.message : String(e)]);
-      });
+      },
+      // then(a, b), not .catch(): only a failed load is a load error; an exception
+      // thrown in the success body must not be relabelled as one.
+      (e: unknown) => {
+        if (disposed) return;
+        error.value = t(":load_error", [
+          e instanceof Error ? e.message : String(e),
+        ]);
+      },
+    );
   });
 
   watch(
