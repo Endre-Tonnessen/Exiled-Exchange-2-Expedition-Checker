@@ -3,7 +3,7 @@
 // Tasks 4-7 add status, buffs, route and drift through `applyToCharacter`.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
-import type { QuestData } from "../data/types";
+import type { QuestData, QuestStatus } from "../data/types";
 import { indexQuestData, type QuestIndex } from "../data/index";
 import { parseLine } from "../log/parse-line";
 import type { QuestLogEvent } from "../log/events";
@@ -11,7 +11,11 @@ import {
   newCharacter,
   type CharacterOverrides,
   type CharacterState,
+  type ItemKey,
+  type ItemOverrides,
 } from "./state";
+import { applyEvidence, compileSignals, type CompiledSignal } from "./evidence";
+import { firedSteps, questStatus } from "./status";
 
 export interface CharacterSnapshot {
   name: string;
@@ -35,9 +39,13 @@ export interface EngineSnapshot {
   queued: number;
   version: string | null;
   excludedReceived: number;
+  quests: Record<string, Record<string, QuestStatus>>;
 }
 
-type NamedEvent = Extract<QuestLogEvent, { kind: "received" | "lost" | "level" }>;
+type NamedEvent = Extract<
+  QuestLogEvent,
+  { kind: "received" | "lost" | "level" }
+>;
 
 export class QuestEngine {
   private readonly index: QuestIndex;
@@ -51,9 +59,11 @@ export class QuestEngine {
   private version: string | null = null;
   private excludedReceived = 0;
   private overridesByName: Record<string, CharacterOverrides> = {};
+  private readonly compiled: Map<string, CompiledSignal[]>;
 
   constructor(data: QuestData) {
     this.index = indexQuestData(data);
+    this.compiled = new Map(data.quests.map((q) => [q.id, compileSignals(q)]));
   }
 
   /** Parses with the data's speakers; null lines go to drift (Task 7). */
@@ -125,6 +135,54 @@ export class QuestEngine {
     return this.overridesByName;
   }
 
+  questStatus(name: string, questId: string): QuestStatus {
+    const ch = this.chars.get(name);
+    if (!ch) return "locked";
+    return questStatus(
+      ch,
+      this.overridesByName[name],
+      this.index,
+      this.compiled,
+      questId,
+    );
+  }
+
+  firedSteps(name: string, questId: string): string[] {
+    const ch = this.chars.get(name);
+    if (!ch) return [];
+    return firedSteps(
+      ch,
+      this.overridesByName[name],
+      this.index,
+      this.compiled,
+      questId,
+    );
+  }
+
+  setItemOverride(
+    name: string,
+    key: ItemKey,
+    patch: Partial<ItemOverrides>,
+  ): void {
+    const co = (this.overridesByName[name] ??= { items: {}, assign: {} });
+    co.items[key] = {
+      done: null,
+      skipped: false,
+      ticks: [],
+      ...co.items[key],
+      ...patch,
+    };
+  }
+
+  /** Clears that item's overrides only. */
+  resetItem(name: string, key: ItemKey): void {
+    const co = this.overridesByName[name];
+    if (co)
+      co.items = Object.fromEntries(
+        Object.entries(co.items).filter(([k]) => k !== key),
+      );
+  }
+
   stats(): { excludedReceived: number } {
     return { excludedReceived: this.excludedReceived };
   }
@@ -156,6 +214,17 @@ export class QuestEngine {
       queued: this.queue.length,
       version: this.version,
       excludedReceived: this.excludedReceived,
+      quests: Object.fromEntries(
+        characters.map((c) => [
+          c.name,
+          Object.fromEntries(
+            this.index.data.quests.map((q) => [
+              q.id,
+              this.questStatus(c.name, q.id),
+            ]),
+          ),
+        ]),
+      ),
     };
   }
 
@@ -191,7 +260,9 @@ export class QuestEngine {
       this.maybeNew &&
       existing &&
       (existing.visitedOtherThanFirst ||
-        (ev.kind === "level" && existing.level !== null && ev.level < existing.level))
+        (ev.kind === "level" &&
+          existing.level !== null &&
+          ev.level < existing.level))
     ) {
       this.archive(existing);
     }
@@ -208,10 +279,13 @@ export class QuestEngine {
   private applyNameless(ev: QuestLogEvent, live: boolean): void {
     // §6.5: a live pin receives everything, even while held.
     const pinned =
-      live && this.pinned !== null && this.chars.has(this.pinned) ? this.pinned : null;
+      live && this.pinned !== null && this.chars.has(this.pinned)
+        ? this.pinned
+        : null;
     if (this.held && pinned === null) {
       this.queue.push(ev);
-      if (ev.kind === "area" && ev.code === this.index.firstArea) this.maybeNew = true;
+      if (ev.kind === "area" && ev.code === this.index.firstArea)
+        this.maybeNew = true;
       return;
     }
     const target = pinned ?? this.activeName;
@@ -242,8 +316,12 @@ export class QuestEngine {
 
   /** The per-character update hook. Tasks 4-7 add evidence, buffs, route and
    * totals here; routing above never touches a record's fields. */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- `live` is used from Task 5 on
-  private applyToCharacter(ch: CharacterState, ev: QuestLogEvent, live: boolean): void {
+  private applyToCharacter(
+    ch: CharacterState,
+    ev: QuestLogEvent,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- `live` is used from Task 5 on
+    live: boolean,
+  ): void {
     switch (ev.kind) {
       case "level":
         ch.cls = ev.cls;
@@ -259,5 +337,6 @@ export class QuestEngine {
       default:
         break;
     }
+    applyEvidence(ch, ev, this.compiled);
   }
 }
