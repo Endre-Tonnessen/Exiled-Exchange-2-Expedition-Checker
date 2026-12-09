@@ -9,7 +9,9 @@ import { describe, it, expect } from "vitest";
 import { createReadStream, existsSync } from "fs";
 import path from "path";
 import { createInterface } from "readline";
-import { QUEST_LOG_MARKERS } from "@ipc/quest-log";
+import { QUEST_LOG_MARKERS, isQuestLogMarker } from "@ipc/quest-log";
+import { QuestEngine } from "@/web/quest-tracker/engine/engine";
+import { loadQuestDataFromDisk } from "./support/disk-data";
 import { parseLine } from "@/web/quest-tracker/log/parse-line";
 import {
   classifyUnparsed,
@@ -73,5 +75,72 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
       for (const s of c.shapes) console.log(`[real-log]   shape: ${s}`);
     }
     expect(failed).toBe(0);
+  }, 120_000);
+
+  // Replays the whole forwarded log through the engine (plan Task 8). COUNTS only:
+  // characters print as #1..#n, never names; area codes and game reward texts are
+  // game data and may appear in the drift counts.
+  it("engine replay prints counts only", async () => {
+    const data = await loadQuestDataFromDisk();
+    const forwarded: string[] = [];
+    const lines = createInterface({
+      input: createReadStream(logPath, { encoding: "utf8" }),
+      crlfDelay: Infinity,
+    });
+    for await (const line of lines) if (isQuestLogMarker(line)) forwarded.push(line);
+
+    const engine = new QuestEngine(data);
+    const t0 = performance.now();
+    engine.applyLines(forwarded);
+    const ms = Math.round(performance.now() - t0);
+
+    const chars = [...engine.characters().values()];
+    const archived = chars.filter((c) => / \(earlier( \d+)?\)$/.test(c.name)).length;
+    const out = (s: string) => console.log(`[real-log] ${s}`);
+    out(`forwarded lines=${forwarded.length} engine ms=${ms}`);
+    out(`characters=${chars.length} archived=${archived}`);
+    chars.forEach((c, i) => {
+      const perAct: Record<string, number> = {};
+      for (const id of c.collected.keys()) {
+        const act = data.buffs.find((b) => b.id === id)?.act ?? "?";
+        perAct[act] = (perAct[act] ?? 0) + 1;
+      }
+      out(
+        `  #${i + 1}: level=${c.level} routeIndex=${c.routeIndex} collected=${JSON.stringify(perAct)}`,
+      );
+    });
+    out(`unassigned=${chars.reduce((n, c) => n + c.unassigned.length, 0)}`);
+    out(`excludedReceived=${engine.stats().excludedReceived}`);
+    const vc = engine.versionCheck();
+    out(`versionCheck log=${vc.log} data=${vc.data} newer=${vc.newer}`);
+    // The log's newest version may have no campaign events yet (no drift entry):
+    // then report the newest version that has one.
+    const drift = engine.drift();
+    const versions = Object.keys(drift);
+    const latest = vc.log !== null && drift[vc.log] ? vc.log : versions[versions.length - 1];
+    out(`drift versions=${versions.join(",")}`);
+    out(`drift latest=${latest} ${JSON.stringify(drift[latest])}`);
+    // Unmatched texts received while in an Act 1 area, by reward text: the ones a
+    // buffs.json fix would cover. Tracks the last area event.
+    const act1Unmatched: Record<string, number> = {};
+    const known = new Set(data.buffs.flatMap((b) => b.texts?.map((t) => t.text) ?? []));
+    let area = "";
+    for (const line of forwarded) {
+      const ev = parseLine(line);
+      if (ev?.kind === "area") area = ev.code;
+      if (ev?.kind === "received" && area.startsWith("G1_") && !known.has(ev.stat))
+        act1Unmatched[ev.stat] = (act1Unmatched[ev.stat] ?? 0) + 1;
+    }
+    out(`act1 area unmatched texts=${JSON.stringify(act1Unmatched)}`);
+    // Across every version: what the data still misses.
+    const unmatched: Record<string, number> = {};
+    const unknownG1: Record<string, number> = {};
+    for (const dv of Object.values(drift)) {
+      for (const [t, n] of Object.entries(dv.unmatchedTexts)) unmatched[t] = (unmatched[t] ?? 0) + n;
+      for (const [c, n] of Object.entries(dv.unknownCodes))
+        if (/^G1_/.test(c)) unknownG1[c] = (unknownG1[c] ?? 0) + n;
+    }
+    out(`all versions: unmatchedTexts=${JSON.stringify(unmatched)} unknownG1=${JSON.stringify(unknownG1)}`);
+    expect(drift[latest]?.parserFailures ?? 0).toBe(0);
   }, 120_000);
 });

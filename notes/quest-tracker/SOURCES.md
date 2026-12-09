@@ -58,7 +58,7 @@ Run `git -C external/<clone> log <analysed commit>..HEAD -- <path>` after a
 
 ## What our data files map to
 
-Planned in `DESIGN.md` §8; **these files do not exist yet.** All live in
+Built in Phase 2 (Act 1 on real data, Act 2 a stub). Format in `DESIGN.md` §8. All live in
 `renderer/public/data/quest-tracker/`.
 
 | File | Fed by |
@@ -69,6 +69,18 @@ Planned in `DESIGN.md` §8; **these files do not exist yet.** All live in
 | `quests.json` | ExilePact2 `quests.json`, poe2db |
 | `route.json` | ExileCompass act files, re-keyed to area codes |
 | `speakers.json` | ExilePact2 NPC allowlist, measured speakers |
+
+Open items in the data:
+- **"Lost Catacombs"** is an ExileCompass zone left out of `route.json`: it has no
+  area code in our sources. Add it once a log line gives the code.
+- `res-cold-beira` lists `G1_3` from ExilePact2; our log never received it there.
+- The points buffs (`points-crowbell`, `points-lute`, `weapon-set-lute`) are
+  `source`-verified: points lines carry no text, so no measured text exists.
+  `weapon-set-lute` shares quest and areas with `points-lute`.
+
+Checked on the owner's log 2026-12-09 (local replay, counts only): 0 Act 1 reward texts
+unmatched, 0 unknown `G1_` codes. Scenarios on this data:
+`renderer/specs/quest-tracker/scenarios-act1.test.ts`.
 
 ## In code
 

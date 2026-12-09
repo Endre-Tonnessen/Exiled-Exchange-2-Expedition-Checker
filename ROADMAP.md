@@ -630,8 +630,10 @@ In short:
 
 **Plans:** [notes/quest-tracker/plans/](notes/quest-tracker/plans/), one per phase.
 Phase 1 (foundation: parser, scenario builder, privacy tripwire, main-side reader, IPC)
-is built on `feat/quest-tracker-foundation`. **Next:** Phase 2 (engine with Act 1 data):
-expand `PHASE_2_ENGINE.md` into a full plan first.
+is built on `feat/quest-tracker-foundation`. Phase 2 (engine with Act 1 data, Act 2 stub,
+real-data scenarios, local log replay) is built on `feat/quest-tracker-engine`. Open
+data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area code
+yet; see SOURCES.md). **Next:** Phase 3 (the widget).
 
 ---
 

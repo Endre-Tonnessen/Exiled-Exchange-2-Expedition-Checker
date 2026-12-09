@@ -202,7 +202,9 @@ name).
    tick may land on a different character than before. Acceptable for a private tool
    **(designer's call)**.
 
-Not verified: whether `has received` ever appears for a party member's reward. The
+Checked 2026-12-09 on the owner's log (12,618 forwarded lines, 24 characters): the local
+replay's `excludedReceived` is **0**, so no `has received` line for a party member's
+reward showed up. Not verified beyond that one log: the engine still handles it. The
 scenarios cover both cases; the local replay reports a received-name that is also
 excluded.
 
