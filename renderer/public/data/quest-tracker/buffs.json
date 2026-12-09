@@ -1,0 +1,689 @@
+{
+  "_source": {
+    "origin": "ExileCompass src/lib/data/rewards.json (Act 1-4 rows) and ExilePact2 Act 1-4 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
+    "date": "2026-12-09",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "buffs": [
+    {
+      "id": "res-cold-beira",
+      "act": "act1",
+      "areas": [
+        "G1_2",
+        "G1_7",
+        "G1_4",
+        "G1_3"
+      ],
+      "source": "Beira of the Rotten Pack",
+      "kind": "cold-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Cold Resistance",
+          "verified": "measured"
+        }
+      ],
+      "quest": "beira-of-the-rotten-pack",
+      "note": "Comes when the dropped item is used, so often after leaving Clearfell. G1_3 is from ExilePact2, not our log."
+    },
+    {
+      "id": "spirit-mists",
+      "act": "act1",
+      "areas": [
+        "G1_12",
+        "G1_town"
+      ],
+      "source": "The King in the Mists",
+      "kind": "spirit",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "+30 to Spirit",
+          "verified": "measured"
+        }
+      ],
+      "quest": "ominous-altars"
+    },
+    {
+      "id": "life-candlemass",
+      "act": "act1",
+      "areas": [
+        "G1_15",
+        "G1_town"
+      ],
+      "source": "Candlemass, the Living Rite",
+      "kind": "life",
+      "amount": 20,
+      "texts": [
+        {
+          "text": "+20 to maximum Life",
+          "verified": "measured"
+        }
+      ],
+      "quest": "candlemass"
+    },
+    {
+      "id": "points-crowbell",
+      "act": "act1",
+      "areas": [
+        "G1_11"
+      ],
+      "source": "The Crowbell",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "the-crowbell"
+    },
+    {
+      "id": "weapon-set-crowbell",
+      "act": "act1",
+      "areas": [
+        "G1_11"
+      ],
+      "source": "The Crowbell",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "the-crowbell",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-lute",
+      "act": "act1",
+      "areas": [
+        "G1_13_1",
+        "G1_town"
+      ],
+      "source": "Una's Lute",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "the-lost-lute",
+      "note": "The points line comes in Clearfell Encampment."
+    },
+    {
+      "id": "weapon-set-lute",
+      "act": "act1",
+      "areas": [
+        "G1_13_1",
+        "G1_town"
+      ],
+      "source": "Book of Specialisation (The Lost Lute)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "the-lost-lute",
+      "note": "Used from the inventory; amount from the item text on poe2db."
+    },
+    {
+      "id": "points-kabala",
+      "act": "act2",
+      "areas": [
+        "G2_4_1"
+      ],
+      "source": "Kabala, Constrictor Queen",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "kabala-constrictor-queen",
+      "note": "Points lines carry no text; measured only as the area (9 lines in G2_4_1)."
+    },
+    {
+      "id": "weapon-set-kabala",
+      "act": "act2",
+      "areas": [
+        "G2_4_1"
+      ],
+      "source": "Kabala, Constrictor Queen",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "kabala-constrictor-queen",
+      "note": "Measured: a \"2 Weapon Set Passive Skill Points\" line follows every passive points line (9 in G2_4_1), though neither ExilePact2 nor ExileCompass lists it."
+    },
+    {
+      "id": "points-shambrin",
+      "act": "act2",
+      "areas": [
+        "G2_town"
+      ],
+      "source": "Shambrin (Tradition's Toll)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "traditions-toll",
+      "note": "Comes in town when the letter from Deshar is handed in (10 lines in G2_town)."
+    },
+    {
+      "id": "weapon-set-shambrin",
+      "act": "act2",
+      "areas": [
+        "G2_town"
+      ],
+      "source": "Book of Specialisation (Tradition's Toll)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "traditions-toll",
+      "note": "Measured as a weapon set points line next to each passive line in G2_town (10)."
+    },
+    {
+      "id": "res-lightning-sisters",
+      "act": "act2",
+      "areas": [
+        "G2_9_2"
+      ],
+      "source": "Sisters of Garukhan",
+      "kind": "lightning-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Lightning Resistance",
+          "verified": "measured"
+        }
+      ],
+      "quest": "sisters-of-garukhan"
+    },
+    {
+      "id": "charm-slot-valley",
+      "act": "act2",
+      "areas": [
+        "G2_6"
+      ],
+      "source": "Valley of the Titans altar",
+      "kind": "charm-slot",
+      "amount": 1,
+      "texts": [
+        {
+          "text": "+1 Charm Slot",
+          "verified": "measured"
+        }
+      ],
+      "quest": "ancient-vows"
+    },
+    {
+      "id": "charm-charges-valley",
+      "act": "act2",
+      "areas": [
+        "G2_6"
+      ],
+      "source": "Valley of the Titans altar (choice)",
+      "kind": "charm-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Charm Charges gained",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "charm-valley",
+      "quest": "ancient-vows",
+      "note": "Changeable at the altar; the latest option received is the pick."
+    },
+    {
+      "id": "charm-duration-valley",
+      "act": "act2",
+      "areas": [
+        "G2_6"
+      ],
+      "source": "Valley of the Titans altar (choice)",
+      "kind": "charm-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Charm Effect Duration",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "charm-valley",
+      "quest": "ancient-vows",
+      "note": "Changeable at the altar; the latest option received is the pick."
+    },
+    {
+      "id": "points-silverfist",
+      "act": "act3",
+      "areas": [
+        "G3_3",
+        "G3_4"
+      ],
+      "source": "Mighty Silverfist",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "mighty-silverfist",
+      "note": "Points lines carry no text; measured only as the area (7 lines in G3_3, 1 in G3_4)."
+    },
+    {
+      "id": "weapon-set-silverfist",
+      "act": "act3",
+      "areas": [
+        "G3_3",
+        "G3_4"
+      ],
+      "source": "Mighty Silverfist",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "mighty-silverfist",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "res-fire-blackjaw",
+      "act": "act3",
+      "areas": [
+        "G3_6_1",
+        "G3_town"
+      ],
+      "source": "Blackjaw, the Remnant",
+      "kind": "fire-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Fire Resistance",
+          "verified": "measured"
+        }
+      ],
+      "quest": "blackjaw-the-remnant",
+      "note": "Measured 3x in G3_6_1 and 2x in G3_town (received after teleporting out)."
+    },
+    {
+      "id": "spirit-ignagduk",
+      "act": "act3",
+      "areas": [
+        "G3_7",
+        "G3_town"
+      ],
+      "source": "Ignagduk, the Bog Witch",
+      "kind": "spirit",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "+30 to Spirit",
+          "verified": "measured"
+        }
+      ],
+      "quest": "tribal-vengeance",
+      "note": "Measured 3x in G3_7 and 3x in G3_town."
+    },
+    {
+      "id": "points-heart",
+      "act": "act3",
+      "areas": [
+        "G3_16",
+        "G3_town"
+      ],
+      "source": "Sacrificial Heart",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "sacrificial-heart",
+      "note": "Points lines carry no text; measured only as the area (7 lines in G3_16, 1 in G3_town)."
+    },
+    {
+      "id": "weapon-set-heart",
+      "act": "act3",
+      "areas": [
+        "G3_16",
+        "G3_town"
+      ],
+      "source": "Sacrificial Heart",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "sacrificial-heart",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "servi-stun-threshold",
+      "act": "act3",
+      "areas": [
+        "G3_town"
+      ],
+      "source": "Servi's venom vial choice (The Slithering Dead)",
+      "kind": "servi-choice",
+      "amount": 25,
+      "texts": [
+        {
+          "text": "25% increased Stun Threshold",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "servi-venom",
+      "quest": "the-slithering-dead",
+      "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
+    },
+    {
+      "id": "servi-mana-regen",
+      "act": "act3",
+      "areas": [
+        "G3_town"
+      ],
+      "source": "Servi's venom vial choice (The Slithering Dead)",
+      "kind": "servi-choice",
+      "amount": 25,
+      "texts": [
+        {
+          "text": "25% increased Mana Regeneration Rate",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "servi-venom",
+      "quest": "the-slithering-dead",
+      "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
+    },
+    {
+      "id": "servi-ailment-threshold",
+      "act": "act3",
+      "areas": [
+        "G3_town"
+      ],
+      "source": "Servi's venom vial choice (The Slithering Dead)",
+      "kind": "servi-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Elemental Ailment Threshold",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "servi-venom",
+      "quest": "the-slithering-dead",
+      "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
+    },
+    {
+      "id": "points-tujen",
+      "act": "act4",
+      "areas": [
+        "G4_2_2",
+        "G4_town"
+      ],
+      "source": "Omniphobia (Dark Mists, Tujen)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "dark-mists",
+      "note": "Points lines carry no text; measured only by area: 3 lines in G4_town right after leaving G4_2_2, 1 after G4_2_1."
+    },
+    {
+      "id": "weapon-set-tujen",
+      "act": "act4",
+      "areas": [
+        "G4_2_2",
+        "G4_town"
+      ],
+      "source": "Omniphobia (Dark Mists, Tujen)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "dark-mists",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-hinekora",
+      "act": "act4",
+      "areas": [
+        "G4_4_3",
+        "G4_town"
+      ],
+      "source": "Tattoo of Hinekora",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "trial-of-the-ancestors",
+      "note": "Points lines carry no text; measured only by area: 6 lines in G4_4_3, 1 in G4_town."
+    },
+    {
+      "id": "weapon-set-hinekora",
+      "act": "act4",
+      "areas": [
+        "G4_4_3",
+        "G4_town"
+      ],
+      "source": "Tattoo of Hinekora",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "trial-of-the-ancestors",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "mana-navali",
+      "act": "act4",
+      "areas": [
+        "G4_4_1"
+      ],
+      "source": "Silent Hall (Navali's Rest)",
+      "kind": "mana",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "5% increased maximum Mana",
+          "verified": "measured"
+        }
+      ],
+      "quest": "navalis-rest",
+      "note": "Measured 3x in G4_4_1."
+    },
+    {
+      "id": "defences-tribal",
+      "act": "act4",
+      "areas": [
+        "G4_11_1a",
+        "G4_town"
+      ],
+      "source": "Tribal Medicine",
+      "kind": "defences",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Global Armour, Evasion and Energy Shield",
+          "verified": "measured"
+        }
+      ],
+      "quest": "tribal-medicine",
+      "note": "Measured 2x in G4_11_1a."
+    },
+    {
+      "id": "tawhoa-res",
+      "act": "act4",
+      "areas": [
+        "G4_4_2"
+      ],
+      "source": "Tawhoa's Test",
+      "kind": "tattoo-choice",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "+5% to Lightning Resistance",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "tawhoa-test",
+      "quest": "tawhoas-test",
+      "note": "Pick one of two tattoos. Resistance measured (4-6x in G4_4_2)."
+    },
+    {
+      "id": "tawhoa-attribute",
+      "act": "act4",
+      "areas": [
+        "G4_4_2"
+      ],
+      "source": "Tawhoa's Test",
+      "kind": "tattoo-choice",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "+5 to Dexterity",
+          "verified": "source"
+        }
+      ],
+      "choiceGroup": "tawhoa-test",
+      "quest": "tawhoas-test",
+      "note": "Pick one of two tattoos. Attribute text from ExilePact2, never seen in the owner's log."
+    },
+    {
+      "id": "tasalio-res",
+      "act": "act4",
+      "areas": [
+        "G4_4_2"
+      ],
+      "source": "Tasalio's Test",
+      "kind": "tattoo-choice",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "+5% to Cold Resistance",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "tasalio-test",
+      "quest": "tasalios-test",
+      "note": "Pick one of two tattoos. Resistance measured (4-6x in G4_4_2)."
+    },
+    {
+      "id": "tasalio-attribute",
+      "act": "act4",
+      "areas": [
+        "G4_4_2"
+      ],
+      "source": "Tasalio's Test",
+      "kind": "tattoo-choice",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "+5 to Intelligence",
+          "verified": "source"
+        }
+      ],
+      "choiceGroup": "tasalio-test",
+      "quest": "tasalios-test",
+      "note": "Pick one of two tattoos. Attribute text from ExilePact2, never seen in the owner's log."
+    },
+    {
+      "id": "ngamahu-res",
+      "act": "act4",
+      "areas": [
+        "G4_4_2"
+      ],
+      "source": "Ngamahu's Test",
+      "kind": "tattoo-choice",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "+5% to Fire Resistance",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "ngamahu-test",
+      "quest": "ngamahus-test",
+      "note": "Pick one of two tattoos. Resistance measured (4-6x in G4_4_2)."
+    },
+    {
+      "id": "ngamahu-attribute",
+      "act": "act4",
+      "areas": [
+        "G4_4_2"
+      ],
+      "source": "Ngamahu's Test",
+      "kind": "tattoo-choice",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "+5 to Strength",
+          "verified": "source"
+        }
+      ],
+      "choiceGroup": "ngamahu-test",
+      "quest": "ngamahus-test",
+      "note": "Pick one of two tattoos. Attribute text from ExilePact2, never seen in the owner's log."
+    },
+    {
+      "id": "flask-life-prison",
+      "act": "act4",
+      "areas": [
+        "G4_5_1"
+      ],
+      "source": "Abandoned Prison (Life Recovery option)",
+      "kind": "flask-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Life Recovery from Flasks",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "prison-flask",
+      "quest": "abandoned-prison",
+      "note": "Swappable choice (a loss line then the other option); measured in G4_5_1."
+    },
+    {
+      "id": "flask-mana-prison",
+      "act": "act4",
+      "areas": [
+        "G4_5_1"
+      ],
+      "source": "Abandoned Prison (Mana Recovery option)",
+      "kind": "flask-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Mana Recovery from Flasks",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "prison-flask",
+      "quest": "abandoned-prison",
+      "note": "Swappable choice (a loss line then the other option); measured in G4_5_1."
+    }
+  ]
+}

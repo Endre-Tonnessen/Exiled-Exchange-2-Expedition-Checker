@@ -1,3 +1,5 @@
+import type { QuestLogMessage } from "./quest-log";
+
 export interface HostConfig {
   shortcuts: ShortcutAction[];
   restoreClipboard: boolean;
@@ -13,6 +15,8 @@ export interface HostConfig {
   libraryOutputPath: string | null;
   initialDelay: number;
   hideOverlayOnBlur: boolean;
+  // optional: older renderers do not send it
+  questTracker?: { enabled: boolean };
 }
 
 export interface ShortcutAction {
@@ -103,7 +107,9 @@ export type IpcEvent =
   | IpcConfigChanged
   | IpcUserAction
   | IpcWriteToFile
-  | IpcReparseLog;
+  | IpcReparseLog
+  | IpcQuestLog
+  | IpcQuestLogResync;
 
 export type IpcEventPayload<
   Name extends IpcEvent["name"],
@@ -292,6 +298,13 @@ type IpcGameLog = Event<
   {
     lines: string[];
   }
+>;
+
+type IpcQuestLog = Event<"MAIN->CLIENT::quest-log", QuestLogMessage>;
+
+type IpcQuestLogResync = Event<
+  "CLIENT->MAIN::quest-log-resync",
+  { clientId: string }
 >;
 
 type IpcReparseLog = Event<"CLIENT->MAIN::re-parse-log">;

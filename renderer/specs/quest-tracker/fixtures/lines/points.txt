@@ -1,0 +1,10 @@
+## Skill Point lines: a, an, a count, each pool, and chat lookalikes (null).
+## Invented names and ids only; line shapes measured on a real log (counts and masked shapes only).
+## Read notes/quest-tracker/SOURCES.md before updating.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : You have received a Passive Skill Point.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : You have received 2 Passive Skill Points.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : You have received a Weapon Set Passive Skill Point.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : You have received an Atlas Skill Point.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] : You have received a Genesis Tree Currency Skill Point.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] Testa: You have received 2 Passive Skill Points.
+2026/01/02 03:04:05 111111111 a1b2c3d4 [INFO Client 4242] @From Brannoch: You have received a Passive Skill Point.

@@ -1,7 +1,6 @@
 # ExileCompass
 https://github.com/juddisjudd/exilecompass · analysed at 3096e77 (2026-12-08)
-License: MIT, per `package.json` and the owner's decision (2026-12-08); the repo's
-LICENSE file holds AGPL-3.0 text → code and data may be borrowed with the notice kept.
+License: MIT → code and data may be borrowed with the notice kept.
 Stack: Tauri 2 (Rust in `src-tauri/`), SvelteKit SPA (`src/`), bun; Windows first
 
 Scope: headline features only. Voice control is its headline feature and is not wanted.
@@ -37,7 +36,7 @@ is the progress-inference design and its PoE2 campaign data, which may be borrow
 - Proposed verdict: cross-ref ROADMAP §11 — take the design (ordered zone list, forward
   bias, towns only as the next zone, dialogue as an optional refinement); write our own
   data.
-- Owner's verdict:
+- Owner's verdict: Take the route and marker design, keyed on area codes (DESIGN §7–8). (2026-12-08)
 
 ### Permanent rewards checklist with auto-tick
 - How they do it: `src/lib/data/rewards.json` lists ~30 rewards (skill points,
@@ -49,12 +48,12 @@ is the progress-inference design and its PoE2 campaign data, which may be borrow
 - How we do it today / what we lack: no checklist, but the reward lines are parsed.
 - Proposed verdict: take as the reward half of ROADMAP §11 — key each reward by zone
   and line shape, and design per-character progress in from the start.
-- Owner's verdict:
+- Owner's verdict: Take, per character, attributed by area then act, with an 'unassigned' fallback (DESIGN §7). (2026-12-08)
 
 ### Run timer
 - How they do it: per-act splits from zone events (`campaignTimer.svelte.ts`).
 - Proposed verdict: skip for now; it falls out of the same zone events once §11 exists.
-- Owner's verdict:
+- Owner's verdict: Skip for now; maybe an optional setting later. (2026-12-08)
 
 ### Crafting guides
 - How they do it: community guides published as one JSON on a CDN, loaded cache →

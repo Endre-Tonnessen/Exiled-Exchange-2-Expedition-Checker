@@ -57,6 +57,11 @@ jobs:
       # Renderer vitest is left out while specs/Parser/augment.test.ts
       # "BFS > should not infinite loop2" fails on the baseline (CLAUDE.md);
       # it would fail every PR. Add it back once that is fixed.
+      # Scoped instead: the quest tracker's own suite. Its *.local.test.ts files
+      # skip without own/Logs, which CI never has.
+      - name: Quest-tracker tests
+        working-directory: renderer
+        run: npx --no -- vitest run specs/quest-tracker
 
       - name: Main typecheck
         working-directory: main

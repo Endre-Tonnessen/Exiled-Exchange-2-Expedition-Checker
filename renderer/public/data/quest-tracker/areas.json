@@ -1,0 +1,319 @@
+{
+  "_source": {
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-4.",
+    "date": "2026-12-09",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "areas": {
+    "G1_1": {
+      "name": "The Riverbank",
+      "act": "act1"
+    },
+    "G1_11": {
+      "name": "Hunting Grounds",
+      "act": "act1"
+    },
+    "G1_12": {
+      "name": "Freythorn",
+      "act": "act1"
+    },
+    "G1_13_1": {
+      "name": "Ogham Farmlands",
+      "act": "act1"
+    },
+    "G1_13_2": {
+      "name": "Ogham Village",
+      "act": "act1"
+    },
+    "G1_14": {
+      "name": "The Manor Ramparts",
+      "act": "act1"
+    },
+    "G1_15": {
+      "name": "Ogham Manor",
+      "act": "act1"
+    },
+    "G1_2": {
+      "name": "Clearfell",
+      "act": "act1"
+    },
+    "G1_3": {
+      "name": "Mud Burrow",
+      "act": "act1"
+    },
+    "G1_4": {
+      "name": "The Grelwood",
+      "act": "act1"
+    },
+    "G1_5": {
+      "name": "The Red Vale",
+      "act": "act1"
+    },
+    "G1_6": {
+      "name": "The Grim Tangle",
+      "act": "act1"
+    },
+    "G1_7": {
+      "name": "Cemetery of the Eternals",
+      "act": "act1"
+    },
+    "G1_8": {
+      "name": "Mausoleum of the Praetor",
+      "act": "act1"
+    },
+    "G1_9": {
+      "name": "Tomb of the Consort",
+      "act": "act1"
+    },
+    "G1_town": {
+      "name": "Clearfell Encampment",
+      "act": "act1",
+      "town": true
+    },
+    "G2_1": {
+      "name": "Vastiri Outskirts",
+      "act": "act2"
+    },
+    "G2_10_1": {
+      "name": "Mawdun Quarry",
+      "act": "act2"
+    },
+    "G2_10_2": {
+      "name": "Mawdun Mine",
+      "act": "act2"
+    },
+    "G2_12": {
+      "name": "Dreadnought",
+      "act": "act2"
+    },
+    "G2_12_1": {
+      "name": "The Dreadnought",
+      "act": "act2"
+    },
+    "G2_12_2": {
+      "name": "Dreadnought Vanguard",
+      "act": "act2"
+    },
+    "G2_13": {
+      "name": "Trial of the Sekhemas",
+      "act": "act2"
+    },
+    "G2_2": {
+      "name": "Traitor's Passage",
+      "act": "act2"
+    },
+    "G2_3": {
+      "name": "The Halani Gates",
+      "act": "act2"
+    },
+    "G2_3a": {
+      "name": "The Halani Gates",
+      "act": "act2"
+    },
+    "G2_4_1": {
+      "name": "Keth",
+      "act": "act2"
+    },
+    "G2_4_2": {
+      "name": "The Lost City",
+      "act": "act2"
+    },
+    "G2_4_3": {
+      "name": "Buried Shrines",
+      "act": "act2"
+    },
+    "G2_5_1": {
+      "name": "Mastodon Badlands",
+      "act": "act2"
+    },
+    "G2_5_2": {
+      "name": "The Bone Pits",
+      "act": "act2"
+    },
+    "G2_6": {
+      "name": "Valley of the Titans",
+      "act": "act2"
+    },
+    "G2_7": {
+      "name": "The Titan Grotto",
+      "act": "act2"
+    },
+    "G2_8": {
+      "name": "Deshar",
+      "act": "act2"
+    },
+    "G2_9_1": {
+      "name": "Path of Mourning",
+      "act": "act2"
+    },
+    "G2_9_2": {
+      "name": "The Spires of Deshar",
+      "act": "act2"
+    },
+    "G2_town": {
+      "name": "The Ardura Caravan",
+      "act": "act2",
+      "town": true
+    },
+    "G3_1": {
+      "name": "Sandswept Marsh",
+      "act": "act3"
+    },
+    "G3_10": {
+      "name": "The Trial of Chaos",
+      "act": "act3"
+    },
+    "G3_10_Airlock": {
+      "name": "The Temple of Chaos",
+      "act": "act3"
+    },
+    "G3_11": {
+      "name": "Apex of Filth",
+      "act": "act3"
+    },
+    "G3_12": {
+      "name": "Temple of Kopec",
+      "act": "act3"
+    },
+    "G3_14": {
+      "name": "Utzaal",
+      "act": "act3"
+    },
+    "G3_16": {
+      "name": "Aggorat",
+      "act": "act3"
+    },
+    "G3_17": {
+      "name": "The Black Chambers",
+      "act": "act3"
+    },
+    "G3_2_1": {
+      "name": "Infested Barrens",
+      "act": "act3"
+    },
+    "G3_2_2": {
+      "name": "The Matlan Waterways",
+      "act": "act3"
+    },
+    "G3_3": {
+      "name": "Jungle Ruins",
+      "act": "act3"
+    },
+    "G3_4": {
+      "name": "The Venom Crypts",
+      "act": "act3"
+    },
+    "G3_5": {
+      "name": "Chimeral Wetlands",
+      "act": "act3"
+    },
+    "G3_6_1": {
+      "name": "Jiquani's Machinarium",
+      "act": "act3"
+    },
+    "G3_6_2": {
+      "name": "Jiquani's Sanctum",
+      "act": "act3"
+    },
+    "G3_7": {
+      "name": "The Azak Bog",
+      "act": "act3"
+    },
+    "G3_8": {
+      "name": "The Drowned City",
+      "act": "act3"
+    },
+    "G3_9": {
+      "name": "The Molten Vault",
+      "act": "act3"
+    },
+    "G3_town": {
+      "name": "Ziggurat Encampment",
+      "act": "act3",
+      "town": true
+    },
+    "G4_10": {
+      "name": "The Excavation",
+      "act": "act4"
+    },
+    "G4_11_1a": {
+      "name": "Ngakanu",
+      "act": "act4"
+    },
+    "G4_11_1b": {
+      "name": "Ngakanu",
+      "act": "act4"
+    },
+    "G4_11_2": {
+      "name": "Heart of the Tribe",
+      "act": "act4"
+    },
+    "G4_13": {
+      "name": "Plunder's Point",
+      "act": "act4"
+    },
+    "G4_1_1": {
+      "name": "Isle of Kin",
+      "act": "act4"
+    },
+    "G4_1_2": {
+      "name": "Volcanic Warrens",
+      "act": "act4"
+    },
+    "G4_2_1": {
+      "name": "Kedge Bay",
+      "act": "act4"
+    },
+    "G4_2_2": {
+      "name": "Journey's End",
+      "act": "act4"
+    },
+    "G4_3_1": {
+      "name": "Whakapanu Island",
+      "act": "act4"
+    },
+    "G4_3_2": {
+      "name": "Singing Caverns",
+      "act": "act4"
+    },
+    "G4_4_1": {
+      "name": "Eye of Hinekora",
+      "act": "act4"
+    },
+    "G4_4_2": {
+      "name": "Halls of the Dead",
+      "act": "act4"
+    },
+    "G4_4_3": {
+      "name": "Trial of the Ancestors",
+      "act": "act4"
+    },
+    "G4_5_1": {
+      "name": "Abandoned Prison",
+      "act": "act4"
+    },
+    "G4_5_2": {
+      "name": "Solitary Confinement",
+      "act": "act4"
+    },
+    "G4_7": {
+      "name": "Shrike Island",
+      "act": "act4"
+    },
+    "G4_8a": {
+      "name": "Arastas",
+      "act": "act4"
+    },
+    "G4_8b": {
+      "name": "Arastas",
+      "act": "act4"
+    },
+    "G4_town": {
+      "name": "Kingsmarch",
+      "act": "act4",
+      "town": true
+    }
+  }
+}

@@ -11,7 +11,8 @@
     "format": "prettier . --write ",
     "build": "vue-tsc --noEmit && vite build",
     "make-index-files": "node src/assets/make-index-files.mjs",
-    "test": "vitest"
+    "test": "vitest",
+    "readme-images": "node scripts/readme-images.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.x.x",
@@ -41,6 +42,7 @@
     "@vitest/coverage-v8": "^4.0.18",
     "autoprefixer": "^10.0.2",
     "eslint-config-prettier": "^10.1.8",
+    "happy-dom": "21.0.4",
     "node-fetch": "^3.3.2",
     "postcss": "^8.2.14",
     "prettier": "3.4.2",

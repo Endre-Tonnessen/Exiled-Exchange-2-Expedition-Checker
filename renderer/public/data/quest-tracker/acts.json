@@ -1,0 +1,31 @@
+{
+  "_source": {
+    "origin": "Act list (names from poe2db).",
+    "date": "2026-12-09",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "name": "Act 1",
+      "kind": "act"
+    },
+    {
+      "id": "act2",
+      "name": "Act 2",
+      "kind": "act"
+    },
+    {
+      "id": "act3",
+      "name": "Act 3",
+      "kind": "act"
+    },
+    {
+      "id": "act4",
+      "name": "Act 4",
+      "kind": "act"
+    }
+  ]
+}

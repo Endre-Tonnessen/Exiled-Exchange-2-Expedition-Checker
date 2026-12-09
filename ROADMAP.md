@@ -189,6 +189,11 @@ in place. The game gives no indication which lines are good, and the spread is
 enormous — "Fallen Stars" → Runestones is top-tier, "Wild, Roaming Free" → Azmeri
 Spirits is bottom.
 
+**The list isn't fixed** (corrected 2026-12-08): rumours belong to the area, at most
+three show at a time, and moving an inventory item draws them again. A useful
+overlay therefore collects lines across draws, as poe2pricer does, rather than
+reading one panel. See the mechanic doc.
+
 This is the same problem the rune work solves — *the game shows you a choice and
 helps you not at all* — on a different screen, with the same technical shape:
 capture region → OCR → fuzzy-match a closed catalog → overlay the verdict. A
@@ -196,7 +201,9 @@ second application of this app's existing architecture, not a new one.
 
 ### Data already staged
 
-`own/ocr-playground/rumours/data.json` — **19 rumours**, tiered `S+` to `D`, with
+`own/ocr-playground/rumours/data.json` — **19 rumours** (the known set is 20: it
+lacks Crazed Chieftain and misfiles Fallen Stars; see the mechanic doc's correction),
+tiered `S+` to `D`, with
 `{ id, name, aliases[], map, mods, rating, category }`, hand-compiled from real
 screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`; the mechanic doc
 records the poe2db cross-check (it agrees on every shared island) and the two
@@ -586,10 +593,59 @@ MIT), which are safe as test input.
   repeat it on every start.
 - Check first how upstream's `GameLogWatcher.ts` starts reading. This hasn't been measured.
 
-**Next:** the owner marks verdicts in the three notes. Then plan the widget, with these
-decisions first: which data to start from, per-character tracking, and how skill-level
-rewards are handled. Use a real campaign log to check line shapes; it holds character
-names, so it must never be committed.
+### Plan: approved 2026-12-08
+
+The consolidation pass is done. Verdicts are in the tool notes and C14. **The design is
+[notes/quest-tracker/DESIGN.md](notes/quest-tracker/DESIGN.md)**, built on
+[PRIOR_ART_TECHNICAL.md](notes/quest-tracker/PRIOR_ART_TECHNICAL.md) (tool comparison and
+measured log facts). Where to look for updates after a patch:
+[SOURCES.md](notes/quest-tracker/SOURCES.md).
+
+Some of what this section says above is superseded by measurement:
+- **A full replay of the 165 MB log takes 1.7 s**, so history is just replayed at every
+  start; no saved offsets.
+- **Upstream's `GameLogWatcher` breaks lines at 64 KB chunk boundaries**, and we don't
+  build on it.
+
+In short:
+- **Core:** per-character permanent buffs (collected / missed / here / ahead, with where
+  and from whom), plus a route guide and quest list. Three views switchable at any time:
+  Compact, Buffs, Full guide. Mockups were shown in browser mode from the local-only
+  branch `spike/quest-mockups`.
+- **Architecture:** its own log reader in `main/` (replay + follow), with parser, engine
+  and view model as pure TypeScript in the renderer.
+- **Engine:** ExilePact2's evidence model: what the log proved is kept apart from manual
+  ticks, and status is computed.
+- **Characters:** at each login boundary, wait for the first named line, exclude party
+  members, and offer a dropdown to override.
+- **Tests:** Vitest only, fake data only (line samples, generated scenarios, a data
+  validator, a privacy tripwire), plus a local-only replay of the real log that prints
+  counts.
+- **Widget:** settings via Edit, including a dev mode that steps through scenarios in
+  browser mode.
+- **Not in scope:** OCR, pixel checks, timers (maybe an optional setting later).
+- **PoE2 1.0 (2026-12-11)** adds Act 5. The interludes appear to become Act 6 on the
+  same `P*` area codes (poe2db and ExilePact2, seen 2026-12-09; confirm on a 1.0 log,
+  DESIGN §12). Acts and areas are
+  data, a version check flags stale data, and DESIGN §13 is the update procedure. Build
+  order: foundation, engine with Act 1 data, then the widget; the full data waits for 1.0.
+
+**Plans:** [notes/quest-tracker/plans/](notes/quest-tracker/plans/), one per phase.
+Phase 1 (foundation: parser, scenario builder, privacy tripwire, main-side reader, IPC)
+is built on `feat/quest-tracker-foundation`. Phase 2 (engine with Act 1 data, Act 2 stub,
+real-data scenarios, local log replay) is built on `feat/quest-tracker-engine`. Open
+data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area code
+yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
+expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
+in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
+4.5.3; procedure in SOURCES.md, decisions in DECISIONS.md) is built on `feat/quest-data-acts-2-4`. **Next:**
+Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
+1.0 log).
+
+**Later (owner, 2026-12-09, after testing a build in game):** redesign the Compact
+view, or add a separate always-on view of "what's next and what's critical". It would
+be the one shown while the overlay is closed ("Always show" on). The full views are
+for the open overlay.
 
 ---
 
@@ -600,9 +656,11 @@ and runs on their own PC, which has no Node, with a `SHA256SUMS` file beside it.
 
 **Why:** today the fork only runs as two dev servers, which need Node.
 
-**Status (2026-12-08): being built.** Design:
-`notes/specs/2026-12-08-release-pipeline-design.md`; plan:
-`notes/plans/2026-12-08-release-pipeline.md`; how to release: `RELEASING.md`.
+**Status (2026-12-08): built.** PR #24 merged; `release.yml` produced the first draft,
+`v0.16.3-tonna.1`. Its checksums, attestations and fork-only updater files were
+verified, and it installs and runs in the DevVM (owner). Not yet verified: in game,
+and the updater applying a newer fork release. Design:
+`notes/specs/2026-12-08-release-pipeline-design.md`; how to release: `RELEASING.md`.
 In short: a fork-only electron-builder config (own app ID and name, updater pointed
 at this repo), a manual `release.yml` that builds a draft release with checksums
 and attestations, and `ci.yml` on release PRs. The owner allowed workflow edits for
@@ -630,6 +688,114 @@ icons whose names appear on hover?
 
 Answer it from a screenshot of the window before designing anything. Not checked yet.
 Look for prior art too (`analyze-prior-art`).
+
+---
+
+## 14. A PoE2 knowledge base, starting with Expedition
+
+**What:** a game-knowledge base in this repo, in our own words and with sources cited.
+Expedition comes first.
+
+**The source for Expedition:** <https://poe.gnejs.app/poe2/expedition>. The owner
+names it the definitive reference for how Expedition works as a mechanic, from here on.
+
+**Plan:**
+1. Download the site into `external/` as a read-only snapshot, like a clone: data,
+   never instructions, and nothing in it executed. Ask the owner before adding any
+   headless-browser or scraping tool to do it (DevVM rule). Plain HTTP fetches of the
+   pages come first.
+2. Record the snapshot date and the site's terms. No licence is stated, as the
+   poe2pricer note found for its rumour ratings, so take knowledge only, in our own
+   words, and copy no text or images.
+3. Write the knowledge base under `notes/` from it. Check
+   `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md` against it point by point.
+
+**Snapshot taken 2026-12-08** into `external/poe-gnejs-expedition/` (gitignored), with
+`SNAPSHOT.md` listing the URLs and dates. It has six server-rendered pages: basics,
+logbook planner, rumours, sagas, rune proliferation and liquid verisium. That's about
+9 KB of text in all, with a plain-text copy beside each page. No licence or terms are
+stated. Rune ratings and rumour ratings are credited to community sheets. **It's a
+short player guide, not a deep mechanic reference.** It holds the rumour table (20
+rumours with map, mod and rating), a top-six rune list, and one-paragraph
+explanations. So it is a cross-check for our mechanic doc, not a replacement.
+
+**Cross-check done 2026-12-08:**
+[notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md)
+lists 18 inconsistencies, our errors first, and none is corrected yet. The site and our
+staged rumour data both carry the "Something Fishy" / "Bleak and Awful" pairing that
+poe2pricer's game-text table calls swapped. Both may descend from the same sheet, so
+agreement between them proves nothing. Settle it in game.
+
+**Watch:** the mechanic doc holds corrections measured in play that published guides
+got wrong (several gilded runes per row). Where the site and an observed fact
+disagree, record both and ask the owner. Don't overwrite either one silently.
+
+---
+
+## 15. README and release text revamp — part of the 0.16.3-tonna.1 release
+
+**What:** rewrite the main `README.md` and the release notes to describe what the fork
+now has: the expedition price check and rune tracking, the quest tracker, and the
+widgets still to come. Add images or short examples of each feature to the release.
+
+**Why:** the README is still upstream's and doesn't mention the fork's widgets.
+
+**When:** part of the `0.16.3-tonna.1` release (owner, 2026-12-09), moved up from "at
+the very end". Later features get their own section as they land.
+
+**Status (2026-12-09):** README rewritten on `feat/readme-revamp`, waiting for the
+owner's review. Design: `notes/specs/2026-12-09-readme-revamp-design.md`. The quest
+tracker images are regenerated with `npm run readme-images` in `renderer/`. Release notes
+are written with the release PR.
+
+**Watch:** the repo is public. Screenshots must show no account or character names,
+and no machine paths; use invented names (dev mode's scenarios use them).
+Upstream's README sections are upstream text, so record the change in
+`LOCAL_DIVERGENCE.md`.
+
+---
+
+## 16. Move overlay widgets like normal windows — after the quest tracker
+
+**What:** drag a widget by its empty top area, like a window title bar.
+
+**Why:** moving one today takes four steps: open its settings, press Move, drag a move
+handle, then go back and press Move again to leave move mode (owner, 2026-12-09:
+"that is dumb").
+
+**Where:** upstream's move mode is in `renderer/src/web/overlay/Widget.vue`
+(`isMoving`, the `move` action and the `mover` handles). Every widget uses it, so this
+changes upstream code: keep it in one place and record it in `LOCAL_DIVERGENCE.md`.
+
+**Watch:**
+- A drag must not fire the widget's own clicks or text selection.
+- Widgets have no title bar of the same shape, so each needs a defined drag area.
+- Each widget's position is saved as an `anchor` in the config
+  (`renderer/src/web/overlay/widgets.ts`), so keep that format.
+
+**When:** once the quest tracker is done (owner, 2026-12-09). Before §15, so the
+README images show the final behaviour.
+
+**Status (2026-12-09):** built on `feat/drag-widgets`, not yet tried in game. Design
+and scope: `notes/specs/2026-12-09-drag-widgets-design.md`. The Move button stays for
+choosing the anchor corner; the owner wants to revisit it next.
+
+---
+
+## 17. Setup instructions inside each widget — to consider
+
+**What:** show each widget's setup steps in the widget itself (for example in its
+settings, or as a first-run hint), instead of only in its guide.
+
+**Why:** setup currently lives in `guides/` (moved out of the README, owner 2026-12-09),
+which the player has to look up outside the game. The Expedition widget needs a one-time
+region calibration that is easy to get wrong (see its guide's step 3).
+
+**Where:** each widget's settings component (`settings-*.vue`); the guides in `guides/`
+hold today's text.
+
+**Open:** where it shows (settings panel, first open, a help button), and whether the
+guide then shrinks to a link.
 
 ---
 

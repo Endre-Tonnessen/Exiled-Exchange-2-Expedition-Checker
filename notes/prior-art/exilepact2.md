@@ -56,7 +56,7 @@ shipped apps read no game memory; only the waystone roller sends input to the ga
   take the design. Their research table (`docs/quest-tracker/quest-tracker-research.md:88-190`)
   answers §11's question: stat rewards and passive points are logged, and **no skill-level
   reward line was ever seen.**
-- Owner's verdict:
+- Owner's verdict: Take. Port the evidence model to TypeScript; see notes/quest-tracker/DESIGN.md §7. (2026-12-08)
 
 ### Quest tracker: optional screen reading
 - How they do it: Windows OCR on three window regions — the boss bar (boss gone for 3 s
@@ -66,7 +66,7 @@ shipped apps read no game memory; only the waystone roller sends input to the ga
 - How we do it today / what we lack: our OCR serves only the Expedition price check.
 - Proposed verdict: skip for now — tuned to one setup, and the log covers most signals.
   Keep the "read only when a step needs it" idea.
-- Owner's verdict:
+- Owner's verdict: Skip. No OCR for the quest tracker. (2026-12-08)
 
 ### Quest tracker: hide under game panels
 - How they do it: a few small pixel patches per game panel (inventory, passive tree,
@@ -76,7 +76,7 @@ shipped apps read no game memory; only the waystone roller sends input to the ga
 - Proposed verdict: cross-ref [CANDIDATES.md C7](CANDIDATES.md#c7-cheap-pixel-gate-before-ocr)
   — a second worked colour-patch gate, voting across patches instead of one average.
   Cost: re-measure after every UI patch.
-- Owner's verdict:
+- Owner's verdict: Skip. No pixel checks; not worth the compute. (2026-12-08)
 
 ### Waystone roller
 - How they do it: pick wanted and unwanted waystone mods from a list scraped from

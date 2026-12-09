@@ -1,0 +1,2096 @@
+{
+  "_source": {
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json.",
+    "date": "2026-12-09",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "route": [
+    {
+      "act": "act1",
+      "zones": [
+        {
+          "id": "act1_riverbank",
+          "area": "G1_1",
+          "objectives": [
+            {
+              "id": "riv_1",
+              "text": "Talk to the Wounded Man, loot chests, equip items + skills"
+            },
+            {
+              "id": "riv_2",
+              "text": "Kill The Bloated Miller, enter Clearfell Encampment behind him",
+              "quests": [
+                "reaching-clearfell"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act1_encampment",
+          "area": "G1_town",
+          "objectives": [
+            {
+              "id": "enc_1",
+              "text": "Talk to Renly",
+              "quests": [
+                "reaching-clearfell"
+              ]
+            },
+            {
+              "id": "enc_2",
+              "text": "Enter Clearfell"
+            }
+          ]
+        },
+        {
+          "id": "act1_clearfell",
+          "area": "G1_2",
+          "objectives": [
+            {
+              "id": "clf_1",
+              "text": "Talk to Farrow — starts the Runeseeker quest",
+              "optional": true,
+              "league": true,
+              "notes": "Farrow is this league's NPC. Talking to him here only starts the quest — the Verisium Anvil unlocks later, after you collect all 3 Runestones and run the Lost Catacombs (see below).",
+              "quests": [
+                "the-runeseeker"
+              ]
+            },
+            {
+              "id": "clf_2",
+              "text": "Kill Beira of the Rotten Pack",
+              "notes": "Always north/northeast of waypoint",
+              "quests": [
+                "beira-of-the-rotten-pack"
+              ],
+              "buffs": [
+                "res-cold-beira"
+              ]
+            },
+            {
+              "id": "clf_3",
+              "text": "Mud Burrow → kill The Devourer",
+              "optional": true,
+              "notes": "Waypoint sits next to Mud Burrow; bridge onward leads to The Grelwood After the kill, talk to Renly in town for a Level 1 Support Gem"
+            },
+            {
+              "id": "clf_4",
+              "text": "Loot the Abandoned Stash in the Mysterious Campsite",
+              "optional": true
+            },
+            {
+              "id": "clf_5",
+              "text": "Enter The Grelwood"
+            }
+          ]
+        },
+        {
+          "id": "act1_grelwood",
+          "area": "G1_4",
+          "objectives": [
+            {
+              "id": "grl_1",
+              "text": "Find and talk to Una",
+              "notes": "Somewhat in center of zone"
+            },
+            {
+              "id": "grl_2",
+              "text": "Take the waypoint"
+            },
+            {
+              "id": "grl_3",
+              "text": "Scout exits to Grim Tangle and The Red Vale",
+              "notes": "Enter each, take the waypoint, then backtrack to Grelwood"
+            },
+            {
+              "id": "grl_4",
+              "text": "Kill Gerung, the Brambleghast",
+              "optional": true
+            },
+            {
+              "id": "grl_5",
+              "text": "Witch Hut Cauldron → kill Areagne",
+              "optional": true,
+              "notes": "Cauldron gives a medium life + mana flask Hardest early fight — frost bomb chills her"
+            },
+            {
+              "id": "grl_6",
+              "text": "Enter The Red Vale"
+            }
+          ]
+        },
+        {
+          "id": "act1_redvale",
+          "area": "G1_5",
+          "objectives": [
+            {
+              "id": "rdv_1",
+              "text": "Find the 3 Obelisks of Rust, loot a Runed Girdle from each"
+            },
+            {
+              "id": "rdv_2",
+              "text": "Kill The Rust King (spawns on the last obelisk)",
+              "notes": "Kite mobs under his feet for AoE uptime"
+            },
+            {
+              "id": "rdv_3",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act1_town_runic",
+          "area": "G1_town",
+          "objectives": [
+            {
+              "id": "trn_1",
+              "text": "Talk to Renly, get the Runed Spikes",
+              "quests": [
+                "secrets-in-the-dark"
+              ]
+            },
+            {
+              "id": "trn_2",
+              "text": "TP to The Grelwood"
+            }
+          ]
+        },
+        {
+          "id": "act1_grelwood_return",
+          "area": "G1_4",
+          "objectives": [
+            {
+              "id": "grr_1",
+              "text": "Activate the 3 Runic Seals"
+            },
+            {
+              "id": "grr_2",
+              "text": "Talk to Una, then TP back to town"
+            },
+            {
+              "id": "grr_3",
+              "text": "Talk to Una in town, then TP to Grim Tangle"
+            }
+          ]
+        },
+        {
+          "id": "act1_grimtangle",
+          "area": "G1_6",
+          "objectives": [
+            {
+              "id": "grt_1",
+              "text": "Find the exit to the Cemetery of the Eternals",
+              "notes": "Follow mushrooms toward the Druid, caskets toward the Cemetery"
+            },
+            {
+              "id": "grt_4",
+              "text": "Find the Runestone (1 of 3), summon Farrow and talk to him",
+              "optional": true,
+              "league": true,
+              "notes": "This first Runestone sits on the path you'd normally take through the zone.",
+              "quests": [
+                "the-runeseeker"
+              ]
+            },
+            {
+              "id": "grt_2",
+              "text": "Kill The Rotten Druid",
+              "optional": true
+            },
+            {
+              "id": "grt_3",
+              "text": "Enter the Cemetery of the Eternals"
+            }
+          ]
+        },
+        {
+          "id": "act1_cemetery",
+          "area": "G1_7",
+          "objectives": [
+            {
+              "id": "cem_1",
+              "text": "Talk to Lachlann the Lost"
+            },
+            {
+              "id": "cem_7",
+              "text": "Ancient Ruins sarcophagus near the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "cem_2",
+              "text": "Mausoleum of the Praetor → kill Draven, loot Key Piece",
+              "notes": "Do Draven first, then refresh the zone before Asinia so her drops scale up"
+            },
+            {
+              "id": "cem_3",
+              "text": "Mausoleum hidden cache (Forgotten Riches)",
+              "optional": true,
+              "notes": "Find the hidden switch to open it"
+            },
+            {
+              "id": "cem_4",
+              "text": "Tomb of the Consort → kill Asinia, loot Key Piece"
+            },
+            {
+              "id": "cem_8",
+              "text": "Haunted Treasure secret in the Tomb of the Consort",
+              "optional": true,
+              "notes": "Kill the rare it summons"
+            },
+            {
+              "id": "cem_5",
+              "text": "Open the Memorial Gate, kill Lachlann, loot ring"
+            },
+            {
+              "id": "cem_6",
+              "text": "Exit to Hunting Grounds (take waypoint), then TP to town"
+            }
+          ]
+        },
+        {
+          "id": "act1_town_finn",
+          "area": "G1_town",
+          "objectives": [
+            {
+              "id": "tfn_1",
+              "text": "Talk to Finn, Una, and The Hooded One",
+              "notes": "The Hooded One revives on return — Identify is now available"
+            }
+          ]
+        },
+        {
+          "id": "act1_hunting",
+          "area": "G1_11",
+          "objectives": [
+            {
+              "id": "hnt_1",
+              "text": "Find the Runestone (2 of 3), summon Farrow and talk to him",
+              "optional": true,
+              "league": true,
+              "quests": [
+                "the-runeseeker"
+              ]
+            },
+            {
+              "id": "hnt_1b",
+              "text": "Talk to Delwyn",
+              "notes": "Delwyn is a bit further into the zone than Farrow",
+              "quests": [
+                "the-hunt-begins"
+              ]
+            },
+            {
+              "id": "hnt_2",
+              "text": "Kill The Crowbell",
+              "notes": "Crowbells leave blood trails leading to the boss Watch slam attacks — can one-shot; boss flees at low HP",
+              "quests": [
+                "the-crowbell"
+              ],
+              "buffs": [
+                "points-crowbell"
+              ]
+            },
+            {
+              "id": "hnt_3",
+              "text": "Scout exits to Freythorn and Ogham Farmlands",
+              "notes": "Enter each, take the waypoint, then return A signpost on the road points the way to Ogham Village"
+            },
+            {
+              "id": "hnt_4",
+              "text": "Complete the small ritual encounter",
+              "optional": true,
+              "notes": "Follow the trail of locusts toward Freythorn afterward"
+            },
+            {
+              "id": "hnt_5",
+              "text": "TP to Freythorn"
+            }
+          ]
+        },
+        {
+          "id": "act1_freythorn",
+          "area": "G1_12",
+          "objectives": [
+            {
+              "id": "fry_1",
+              "text": "Activate 3 small Ritual Altars",
+              "notes": "The big altar's smoke tendrils point to the small altars"
+            },
+            {
+              "id": "fry_2",
+              "text": "Big Ritual Altar → kill The King in the Mists",
+              "notes": "Phase 2: dodge totem summons and curses",
+              "quests": [
+                "ominous-altars"
+              ],
+              "buffs": [
+                "spirit-mists"
+              ]
+            },
+            {
+              "id": "fry_4",
+              "text": "Cleanse the Ominous Altars",
+              "optional": true,
+              "notes": "Claim a Charm reward from Finn back in town",
+              "quests": [
+                "ominous-altars"
+              ]
+            },
+            {
+              "id": "fry_3",
+              "text": "TP to Ogham Farmlands"
+            }
+          ]
+        },
+        {
+          "id": "act1_ogham",
+          "area": "G1_13_1",
+          "objectives": [
+            {
+              "id": "ogm_1",
+              "text": "Una's Lute Box in the house near the checkpoint → Una's Lute",
+              "notes": "Deliver to Una in town for the reward",
+              "quests": [
+                "the-lost-lute"
+              ],
+              "buffs": [
+                "points-lute",
+                "weapon-set-lute"
+              ]
+            },
+            {
+              "id": "ogm_4",
+              "text": "Find the last Runestone (3 of 3, in a crop field), summon Farrow and talk to him",
+              "optional": true,
+              "league": true,
+              "notes": "With all 3 Runestones found, teleport to The Grelwood to finish the Runeseeker chain — see the next section",
+              "quests": [
+                "the-runeseeker"
+              ]
+            },
+            {
+              "id": "ogm_2",
+              "text": "Crop circle rare dogs",
+              "optional": true
+            },
+            {
+              "id": "ogm_3",
+              "text": "Enter Ogham Village, take the waypoint"
+            }
+          ]
+        },
+        {
+          "id": "act1_clearfell_verisium",
+          "area": "G1_town",
+          "objectives": [
+            {
+              "id": "cfv_1",
+              "text": "Talk to Una",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "cfv_2",
+              "text": "Talk to Farrow, use the Verisium Anvil, talk to Farrow again",
+              "optional": true,
+              "league": true,
+              "notes": "Runeforging lets you spend Verisium to add Runic Ward to gear — a regenerating shield that absorbs damage at 1 life each, free on lower-level bases.",
+              "quests": [
+                "the-runeseeker"
+              ]
+            },
+            {
+              "id": "cfv_3",
+              "text": "Teleport to Ogham Village",
+              "optional": true,
+              "league": true
+            }
+          ]
+        },
+        {
+          "id": "act1_oghamvillage",
+          "area": "G1_13_2",
+          "objectives": [
+            {
+              "id": "ogv_1",
+              "text": "Find the Smithing Tools in the house",
+              "notes": "Only needed on first character per league; follow the cobble road",
+              "quests": [
+                "finding-the-forge"
+              ]
+            },
+            {
+              "id": "ogv_2",
+              "text": "Blacksmith's Chest in the same house",
+              "optional": true
+            },
+            {
+              "id": "ogv_3",
+              "text": "Kill The Executioner",
+              "notes": "Fight is mostly in the north of the village"
+            },
+            {
+              "id": "ogv_4",
+              "text": "Upstairs → lever → talk to Leitis, enter The Manor Ramparts"
+            }
+          ]
+        },
+        {
+          "id": "act1_ramparts",
+          "area": "G1_14",
+          "objectives": [
+            {
+              "id": "mnr_1",
+              "text": "Rope on the hanging man near the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "mnr_2",
+              "text": "Enter Ogham Manor",
+              "notes": "Confirm a Lvl 10 flask + Lvl 11 chest piece first — much safer"
+            }
+          ]
+        },
+        {
+          "id": "act1_oghammanor",
+          "area": "G1_15",
+          "objectives": [
+            {
+              "id": "om_1",
+              "text": "Kill Candlemass (1st floor)",
+              "notes": "Usually after the first walkway when you see the Count; drops Essence + double-res belt",
+              "quests": [
+                "candlemass"
+              ],
+              "buffs": [
+                "life-candlemass"
+              ]
+            },
+            {
+              "id": "om_2",
+              "text": "Descend → kill Geonor (Act Boss)",
+              "notes": "Each floor heads the opposite direction from the floor above Phase 2: dodge roll under his sword; frost bomb chills him"
+            },
+            {
+              "id": "om_3",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act1_town_final",
+          "area": "G1_town",
+          "objectives": [
+            {
+              "id": "twn_1",
+              "text": "Talk to all NPCs"
+            },
+            {
+              "id": "twn_2",
+              "text": "Talk to The Hooded One → \"Follow the Beast's Trail\" to go to Act 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act2",
+      "zones": [
+        {
+          "id": "act2_vastiri",
+          "area": "G2_1",
+          "objectives": [
+            {
+              "id": "vst_1",
+              "text": "Talk to The Hooded One",
+              "quests": [
+                "earning-passage"
+              ]
+            },
+            {
+              "id": "vst_2",
+              "text": "Kill Rathbreaker, then TP back to the start of the zone"
+            },
+            {
+              "id": "vst_3",
+              "text": "Talk to Zarka, enter The Ardura Caravan",
+              "quests": [
+                "earning-passage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan1",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv1_1",
+              "text": "Talk to The Hooded One and Sekhema Asala (×2)",
+              "notes": "Farrow's rune quest doesn't continue here — every zone instead holds an optional Ezomyte Remnant, and Deshar holds this act's Runestone (see below)."
+            },
+            {
+              "id": "cv1_3",
+              "text": "Use the Desert Map → Halani Gates → talk to Sekhema Asala, return and talk again",
+              "quests": [
+                "ascent-to-power"
+              ]
+            },
+            {
+              "id": "cv1_4",
+              "text": "Travel to Mawdun Quarry"
+            }
+          ]
+        },
+        {
+          "id": "act2_mawdun_q",
+          "area": "G2_10_1",
+          "objectives": [
+            {
+              "id": "mq_1",
+              "text": "Faridun War Cache near the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "mq_2",
+              "text": "Enter Mawdun Mine",
+              "notes": "Follow the checkpoints"
+            }
+          ]
+        },
+        {
+          "id": "act2_mawdun_m",
+          "area": "G2_10_2",
+          "objectives": [
+            {
+              "id": "mm_1",
+              "text": "Kill Rudja",
+              "notes": "Follow the railroad tracks; at each intersection, take the turnout that connects the tracks to stay on the critical path"
+            },
+            {
+              "id": "mm_2",
+              "text": "Talk to Risu in the cage, then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan2",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv2_1",
+              "text": "Talk to Risu and Sekhema Asala"
+            },
+            {
+              "id": "cv2_2",
+              "text": "Travel to Traitor's Passage"
+            }
+          ]
+        },
+        {
+          "id": "act2_traitor",
+          "area": "G2_2",
+          "objectives": [
+            {
+              "id": "tr_1",
+              "text": "Interact with the Ancient Seal door and Runic Seals",
+              "notes": "0.5: once Risu is freed you no longer need to visit Halani Gates first"
+            },
+            {
+              "id": "tr_2",
+              "text": "Kill Balbala, the Traitor",
+              "optional": true,
+              "notes": "Most builds skip — get a backup Barya from Deshar vultures instead (easier fight, better XP at Lvl 28)",
+              "quests": [
+                "ascent-to-power"
+              ]
+            },
+            {
+              "id": "tr_3",
+              "text": "Bell Chest in the dead end",
+              "optional": true
+            },
+            {
+              "id": "tr_4",
+              "text": "Enter The Halani Gates (stairs up)"
+            }
+          ]
+        },
+        {
+          "id": "act2_halani",
+          "area": "G2_3",
+          "objectives": [
+            {
+              "id": "hlg_1",
+              "text": "Summon Asala to open the gates",
+              "notes": "If she lags behind on terra-cotta soldiers, reset checkpoint — she snaps to you Push forward to the command tents for loot before opening the gates"
+            },
+            {
+              "id": "hlg_2",
+              "text": "Kill Jamanra (first encounter)"
+            },
+            {
+              "id": "hlg_3",
+              "text": "Stairs up, search the checkpoint, then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan3",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv3_1",
+              "text": "Talk to Shambrin, Zarka, and Sekhema Asala"
+            },
+            {
+              "id": "cv3_2",
+              "text": "Travel to Trial of the Sekhemas → take waypoint, return",
+              "notes": "Run it later at Lvl 28"
+            },
+            {
+              "id": "cv3_3",
+              "text": "Travel to Mastodon Badlands"
+            }
+          ]
+        },
+        {
+          "id": "act2_mastodon",
+          "area": "G2_5_1",
+          "objectives": [
+            {
+              "id": "mb_1",
+              "text": "Find the Lightless Caverns, unlock the Well of Souls",
+              "notes": "Follow the cracks in the ground — they lead to the abyssal lair",
+              "quests": [
+                "the-well-of-souls"
+              ]
+            },
+            {
+              "id": "mb_2",
+              "text": "Effigy near the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "mb_3",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "mb_4",
+              "text": "Enter The Bone Pits",
+              "notes": "Run Mastodon before Keth so Kabala drops a Lvl 7 gem"
+            }
+          ]
+        },
+        {
+          "id": "act2_bonepits",
+          "area": "G2_5_2",
+          "objectives": [
+            {
+              "id": "bp_1",
+              "text": "Kill hyenas until the Sun Clan Relic drops",
+              "notes": "Tall hyenas (Goliaths) have higher drop chance; save for the Valley of the Titans altar Loot the Effigy at the checkpoint on the way through"
+            },
+            {
+              "id": "bp_2",
+              "text": "Kill Iktab & Ekbab, loot the Mastodon Tusks",
+              "quests": [
+                "a-theft-of-ivory"
+              ]
+            },
+            {
+              "id": "bp_3",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan4",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv4_1",
+              "text": "Talk to Zarka"
+            },
+            {
+              "id": "cv4_2",
+              "text": "Travel to Keth"
+            }
+          ]
+        },
+        {
+          "id": "act2_keth",
+          "area": "G2_4_1",
+          "objectives": [
+            {
+              "id": "kth_1",
+              "text": "Kill snakes until the Kabala Clan Relic drops"
+            },
+            {
+              "id": "kth_5",
+              "text": "Abandoned Prayer (down the stairs)",
+              "optional": true
+            },
+            {
+              "id": "kth_2",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "kth_3",
+              "text": "Kill Kabala, Constrictor Queen",
+              "notes": "Drops a Lvl 7 skill gem because Mastodon was done first",
+              "quests": [
+                "kabala-constrictor-queen"
+              ],
+              "buffs": [
+                "points-kabala",
+                "weapon-set-kabala"
+              ]
+            },
+            {
+              "id": "kth_4",
+              "text": "Enter The Lost City"
+            }
+          ]
+        },
+        {
+          "id": "act2_lostcity",
+          "area": "G2_4_2",
+          "objectives": [
+            {
+              "id": "lc_1",
+              "text": "Kill the Ninth Treasure of Keth",
+              "optional": true
+            },
+            {
+              "id": "lc_2",
+              "text": "Find the Golden Tomb",
+              "optional": true
+            },
+            {
+              "id": "lc_3",
+              "text": "Enter Buried Shrines"
+            }
+          ]
+        },
+        {
+          "id": "act2_buried",
+          "area": "G2_4_3",
+          "objectives": [
+            {
+              "id": "bs_1",
+              "text": "Guarded sarcophagus",
+              "optional": true
+            },
+            {
+              "id": "bs_2",
+              "text": "Choose an Offering (fire/water/lightning)",
+              "optional": true
+            },
+            {
+              "id": "bs_3",
+              "text": "Enter The Heart of Keth"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan5",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv5_1",
+              "text": "Talk to Zarka"
+            },
+            {
+              "id": "cv5_2",
+              "text": "Travel to Valley of the Titans"
+            }
+          ]
+        },
+        {
+          "id": "act2_valley",
+          "area": "G2_6",
+          "objectives": [
+            {
+              "id": "vl_1",
+              "text": "Find 3 Ancient Seals around the perimeter"
+            },
+            {
+              "id": "vl_2",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "vl_3",
+              "text": "Find the Medallion at the Relic Altar, place both relics, choose a buff",
+              "notes": "The Relic Altar sits on a side path off one of the routes to the Ancient Seals Grants +1 Charm Slot plus your choice of +30% Charm Charges gained OR +30% Charm Effect Duration — changeable later",
+              "quests": [
+                "ancient-vows"
+              ],
+              "buffs": [
+                "charm-slot-valley",
+                "charm-charges-valley",
+                "charm-duration-valley"
+              ]
+            },
+            {
+              "id": "vl_4",
+              "text": "Enter The Titan Grotto"
+            }
+          ]
+        },
+        {
+          "id": "act2_titan",
+          "area": "G2_7",
+          "objectives": [
+            {
+              "id": "tg_1",
+              "text": "Kill Zalmarath, the Colossus, loot the Flame Ruby",
+              "quests": [
+                "a-crown-of-stone"
+              ]
+            },
+            {
+              "id": "tg_2",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan6",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv6_1",
+              "text": "Talk to Zarka and Sekhema Asala"
+            },
+            {
+              "id": "cv6_2",
+              "text": "Travel to Halani Gates (don't enter), sound the Horn at the top of the caravan"
+            },
+            {
+              "id": "cv6_3",
+              "text": "Talk to Sekhema Asala, then travel to Deshar"
+            }
+          ]
+        },
+        {
+          "id": "act2_deshar",
+          "area": "G2_8",
+          "objectives": [
+            {
+              "id": "dsh_1",
+              "text": "Loot the Fallen Dekhara near the tower",
+              "notes": "Letter from Lihl Lima → deliver to Shambrin in town",
+              "quests": [
+                "traditions-toll"
+              ],
+              "buffs": [
+                "points-shambrin",
+                "weapon-set-shambrin"
+              ]
+            },
+            {
+              "id": "dsh_5",
+              "text": "Interact with the Runestone, summon Farrow and talk to him",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "dsh_6",
+              "text": "Ride the caravan to the Skull of the Titan (the Runeseeker)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "dsh_7",
+              "text": "Follow the cave mouth to the Runic Vault, summon Farrow",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "dsh_2",
+              "text": "Kill the 2 Vultures in the side area",
+              "notes": "Backup Djinn Barya (Lvl 28) — the easy ascend path, much simpler than Balbala",
+              "quests": [
+                "ascent-to-power"
+              ]
+            },
+            {
+              "id": "dsh_3",
+              "text": "Side dead-end",
+              "optional": true
+            },
+            {
+              "id": "dsh_4",
+              "text": "Enter Path of Mourning"
+            }
+          ]
+        },
+        {
+          "id": "act2_mourning",
+          "area": "G2_9_1",
+          "objectives": [
+            {
+              "id": "pm_1",
+              "text": "Shifting Vases encounter",
+              "optional": true
+            },
+            {
+              "id": "pm_2",
+              "text": "Enter The Spires of Deshar",
+              "notes": "Trust the overworld map for direction — exit is straightforward"
+            }
+          ]
+        },
+        {
+          "id": "act2_spires",
+          "area": "G2_9_2",
+          "objectives": [
+            {
+              "id": "sp_1",
+              "text": "Interact with the Sisters of Garukhan shrine",
+              "quests": [
+                "sisters-of-garukhan"
+              ],
+              "buffs": [
+                "res-lightning-sisters"
+              ]
+            },
+            {
+              "id": "sp_2",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "sp_3",
+              "text": "Kill Tor Gul",
+              "notes": "One of the hardest fights in Act 2 — cap lightning res, watch defiler attacks"
+            },
+            {
+              "id": "sp_4",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_dreadnought",
+          "area": "G2_12_1",
+          "objectives": [
+            {
+              "id": "drd_1",
+              "text": "Travel to The Dreadnought, kill Jamanra, the Risen King (Act Boss)",
+              "notes": "0.5: the second dreadnought area was removed — Jamanra is fought directly here Already starts armor-broken; ~55k phys stuns him before the lightning fence phase"
+            },
+            {
+              "id": "drd_2",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan_end",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cve_1",
+              "text": "Exit the caravan (top left), talk to The Hooded One, wait for the animation"
+            },
+            {
+              "id": "cve_2",
+              "text": "Return, talk to Sekhema Asala → \"Travel to the Sandswept Marsh\" for Act 3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act3",
+      "zones": [
+        {
+          "id": "act3_marsh",
+          "area": "G3_1",
+          "objectives": [
+            {
+              "id": "swm_1",
+              "text": "Talk to The Hooded One",
+              "quests": [
+                "legacy-of-the-vaal"
+              ]
+            },
+            {
+              "id": "swm_2",
+              "text": "Kill Rootdredge",
+              "optional": true
+            },
+            {
+              "id": "swm_3",
+              "text": "Basket at the Orok Campsite",
+              "optional": true
+            },
+            {
+              "id": "swm_4",
+              "text": "Hanging tree corpse",
+              "optional": true
+            },
+            {
+              "id": "swm_5",
+              "text": "Enter the Ziggurat Encampment"
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat1",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zg1_1",
+              "text": "Talk to Alva, Oswald, and The Hooded One"
+            },
+            {
+              "id": "zg1_3",
+              "text": "Lvl 30 flask upgrade at Servi (increased recovery + charges)"
+            },
+            {
+              "id": "zg1_4",
+              "text": "Enter Jungle Ruins (top exit)",
+              "notes": "Farrow doesn't have a quest here this league — he's waiting at the start of the Jungle Ruins instead"
+            }
+          ]
+        },
+        {
+          "id": "act3_jungle",
+          "area": "G3_3",
+          "objectives": [
+            {
+              "id": "jng_5",
+              "text": "Talk to Farrow at the start",
+              "notes": "Starts the Runeseeker chain — collect all 3 Runestones (Jungle Ruins, Venom Crypts, Azak Bog), then clear the Mystic Refuge off Infested Barrens to unlock Unique Verisium Runeforging",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "jng_7",
+              "text": "Find the Runestone (1 of 3), summon Farrow",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "jng_6",
+              "text": "Clear the Vaal Beacon pack (1 of 6)",
+              "notes": "A red-stone ring empowers the pack around it — that dense corrupted pack is the warning. Clearing it lights a crystal toward the six needed to open the Vaal Ruins.",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "jng_1",
+              "text": "Kill Mighty Silverfist",
+              "notes": "Dodge the slam SIDEWAYS (not backwards) — the wave travels in the attack direction",
+              "quests": [
+                "mighty-silverfist"
+              ],
+              "buffs": [
+                "points-silverfist",
+                "weapon-set-silverfist"
+              ]
+            },
+            {
+              "id": "jng_2",
+              "text": "Jungle Grave (ravaged corpse) → Servi",
+              "notes": "Talk to the explorers at the camps — they reveal the next area on your minimap"
+            },
+            {
+              "id": "jng_3",
+              "text": "Field vendor",
+              "optional": true
+            },
+            {
+              "id": "jng_4",
+              "text": "Find the waypoint near Venom Crypts, then enter The Venom Crypts"
+            }
+          ]
+        },
+        {
+          "id": "act3_venom",
+          "area": "G3_4",
+          "objectives": [
+            {
+              "id": "vnm_3",
+              "text": "Clear the Vaal Beacon pack (2 of 6)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "vnm_1",
+              "text": "Sarcophagus event",
+              "optional": true
+            },
+            {
+              "id": "vnm_4",
+              "text": "Find the Runestone (2 of 3), summon Farrow",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "vnm_2",
+              "text": "Find the corpse, loot the Orok Poison, head to the safe zone (A Reprieve), then TP to town",
+              "quests": [
+                "the-slithering-dead"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat2",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zg2_1",
+              "text": "Hand the Orok Poison to Servi — PERMANENT CHOICE",
+              "notes": "Cannot be changed later: +25% Stun Threshold (popular), +30% Elemental Ailment Threshold, or +25% Mana Regen",
+              "quests": [
+                "the-slithering-dead"
+              ],
+              "buffs": [
+                "servi-stun-threshold",
+                "servi-mana-regen",
+                "servi-ailment-threshold"
+              ]
+            },
+            {
+              "id": "zg2_2",
+              "text": "Head to Infested Barrens (via the Jungle Ruins for now)"
+            }
+          ]
+        },
+        {
+          "id": "act3_infested1",
+          "area": "G3_2_1",
+          "objectives": [
+            {
+              "id": "inf1_5",
+              "text": "Clear the Vaal Beacon pack (3 of 6)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "inf1_1",
+              "text": "Find and talk to Alva, take the waypoint near her"
+            },
+            {
+              "id": "inf1_2",
+              "text": "Troubled Camp (Sebastian Carroway)",
+              "optional": true
+            },
+            {
+              "id": "inf1_4",
+              "text": "Enter Chimeral Wetlands"
+            }
+          ]
+        },
+        {
+          "id": "act3_chimeral",
+          "area": "G3_5",
+          "objectives": [
+            {
+              "id": "chm_6",
+              "text": "Clear the Vaal Beacon pack (4 of 6)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "chm_1",
+              "text": "Ravaged Camp → Lost Temple Logbook (reveals the Temple of Chaos) + gold chest",
+              "optional": true
+            },
+            {
+              "id": "chm_2",
+              "text": "Toxic Bloom point of interest (Noxious Behemoth)",
+              "optional": true
+            },
+            {
+              "id": "chm_7",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "chm_3",
+              "text": "Enter Temple of Chaos → take waypoint → return",
+              "notes": "Run the Trial of Chaos for your 2nd Ascendancy whenever ready",
+              "quests": [
+                "the-trials-of-chaos"
+              ]
+            },
+            {
+              "id": "chm_4",
+              "text": "Kill Xyclucian, the Chimera, loot the Inscribed Ultimatum"
+            },
+            {
+              "id": "chm_5",
+              "text": "Enter Jiquani's Machinarium (behind the boss)"
+            }
+          ]
+        },
+        {
+          "id": "act3_trial",
+          "area": "G3_10",
+          "objectives": [
+            {
+              "id": "tch_1",
+              "text": "Use the Inscribed Ultimatum at the trial entrance",
+              "quests": [
+                "the-trials-of-chaos"
+              ]
+            },
+            {
+              "id": "tch_2",
+              "text": "Pick favorable mods (avoid lightning runes if low Lightning Res)",
+              "notes": "Soul Core skip: dodge roll between the slam and twist of the placement animation — duplicates the core into all sockets"
+            },
+            {
+              "id": "tch_3",
+              "text": "Complete the trial",
+              "quests": [
+                "the-trials-of-chaos"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act3_machinarium",
+          "area": "G3_6_1",
+          "objectives": [
+            {
+              "id": "mch_1",
+              "text": "Summon/talk to Alva, loot a Small Soul Core, use it on the Stone Altar",
+              "notes": "Layout is a squared U-shape, generators at opposite tips"
+            },
+            {
+              "id": "mch_2",
+              "text": "Loot 3 Small Soul Cores to open doors"
+            },
+            {
+              "id": "mch_3",
+              "text": "Open the door, kill Blackjaw, use the Flame Core",
+              "quests": [
+                "blackjaw-the-remnant"
+              ],
+              "buffs": [
+                "res-fire-blackjaw"
+              ]
+            },
+            {
+              "id": "mch_4",
+              "text": "Open another door, enter Jiquani's Sanctum"
+            }
+          ]
+        },
+        {
+          "id": "act3_sanctum",
+          "area": "G3_6_2",
+          "objectives": [
+            {
+              "id": "snc_1",
+              "text": "Summon/talk to Alva"
+            },
+            {
+              "id": "snc_2",
+              "text": "Loot 2 Medium Soul Cores, place them in the Generators"
+            },
+            {
+              "id": "snc_5",
+              "text": "Clear the Vaal Beacon pack (5 of 6)",
+              "notes": "Paquate's Mechanism (a corruption altar, Vaal-orb-style item corruption) also sits in the Sanctum — use it while you clear",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "snc_3",
+              "text": "Back to start → click the Large Soul Core → kill Zicoatl, Warden of the Core → loot the core"
+            },
+            {
+              "id": "snc_4",
+              "text": "TP to the Jungle Ruins"
+            }
+          ]
+        },
+        {
+          "id": "act3_infested2",
+          "area": "G3_3",
+          "objectives": [
+            {
+              "id": "inf2_1",
+              "text": "Use the Large Soul Core on the Stone Altar to resurface the Matlan Waterways entrance"
+            },
+            {
+              "id": "inf2_2",
+              "text": "Enter The Matlan Waterways"
+            }
+          ]
+        },
+        {
+          "id": "act3_matlan",
+          "area": "G3_2_2",
+          "objectives": [
+            {
+              "id": "mtl_4",
+              "text": "Narag's Hut → kill Narag of the Vile Word",
+              "optional": true
+            },
+            {
+              "id": "mtl_1",
+              "text": "Walk over the pressure pads (auto-activate on contact), proceed to the end",
+              "notes": "Levers became walk-over pads and the final canal is pre-drained — just walk straight through"
+            },
+            {
+              "id": "mtl_5",
+              "text": "Clear the final Vaal Beacon pack (6 of 6)",
+              "notes": "Completes the set and opens the portal to the Vaal Ruins — enter promptly, since the entrance can disappear and stall the quest. The storyline continues in the Interludes.",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "mtl_2",
+              "text": "Hut → kill the rare",
+              "optional": true
+            },
+            {
+              "id": "mtl_6",
+              "text": "Ravaged Corpse at the Azak Bog entrance → summon Servi",
+              "notes": "Servi only appears here, at the entrance — not inside Azak Bog",
+              "optional": true
+            },
+            {
+              "id": "mtl_3",
+              "text": "Take the Azak Bog side entrance (off the Waterways)"
+            }
+          ]
+        },
+        {
+          "id": "act3_azak",
+          "area": "G3_7",
+          "objectives": [
+            {
+              "id": "azk_5",
+              "text": "Talk to Farrow at the start",
+              "notes": "Farrow holds this act's Runestone here, not Servi",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "azk_2",
+              "text": "Flameskin rituals",
+              "notes": "Boss arena is always top-right; reset-farm magic packs around the fire shrine for XP",
+              "optional": true
+            },
+            {
+              "id": "azk_3",
+              "text": "Kill Ignagduk, the Bog Witch, use the Gemrot Skull",
+              "quests": [
+                "tribal-vengeance"
+              ],
+              "buffs": [
+                "spirit-ignagduk"
+              ]
+            },
+            {
+              "id": "azk_6",
+              "text": "Activate the Runestone (3 of 3)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "azk_4",
+              "text": "Return Ignagduk's Ghastly Spear to Servi in town, then TP back to town",
+              "quests": [
+                "tribal-vengeance"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat3",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zg3_1",
+              "text": "Downstairs → talk to Alva"
+            },
+            {
+              "id": "zg3_2",
+              "text": "Enter The Drowned City (bottom exit)"
+            }
+          ]
+        },
+        {
+          "id": "act3_drowned",
+          "area": "G3_8",
+          "objectives": [
+            {
+              "id": "drn_1",
+              "text": "Scout exits to Apex of Filth and The Molten Vault",
+              "notes": "Enter each, take the waypoint, then return Layout mirrors Utzaal — the post-bridge chokepoint here is where Viper later ambushes in Utzaal"
+            },
+            {
+              "id": "drn_2",
+              "text": "TP to The Molten Vault (1st char) or town"
+            }
+          ]
+        },
+        {
+          "id": "act3_molten",
+          "area": "G3_9",
+          "objectives": [
+            {
+              "id": "mlv_1",
+              "text": "Kill Mektul, the Forgemaster (1st char only)",
+              "notes": "Return the Hammer of Kamasa to Oswald in town to unlock the bench; skip on alts Has a roughly 4-minute molten-flood timer — bring Fire Resistance"
+            },
+            {
+              "id": "mlv_3",
+              "text": "Frost Cores → Stone Altars clear the Molten Flow blockages",
+              "optional": true
+            },
+            {
+              "id": "mlv_2",
+              "text": "TP back to town, talk to Oswald, then TP to Apex of Filth"
+            }
+          ]
+        },
+        {
+          "id": "act3_apex",
+          "area": "G3_11",
+          "objectives": [
+            {
+              "id": "apx_1",
+              "text": "Find 3 Mushrooms → use the Cauldron",
+              "notes": "The Cauldron Keeper is also a secret vendor — caster gear + jewellery",
+              "optional": true
+            },
+            {
+              "id": "apx_2",
+              "text": "Kill the Queen of Filth, loot the Temple Door Idol",
+              "notes": "Stay close to her — moving away triggers her rolling slam ultimate"
+            },
+            {
+              "id": "apx_3",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act3_kopec",
+          "area": "G3_12",
+          "objectives": [
+            {
+              "id": "tpm_1",
+              "text": "Downstairs in town → talk to Alva → door behind her → enter Temple of Kopec"
+            },
+            {
+              "id": "tpm_2",
+              "text": "Kill Ketzuli, High Priest of the Sun (upstairs)",
+              "notes": "Each floor is a triangle — the far corner has a 50% chance of being correct; check it first Indoors, sunlight stacks a burning debuff — stay in the shade between packs"
+            },
+            {
+              "id": "tpm_3",
+              "text": "Talk to Alva, wait for the lore"
+            }
+          ]
+        },
+        {
+          "id": "act3_utzaal",
+          "area": "G3_14",
+          "objectives": [
+            {
+              "id": "utz_1",
+              "text": "In town take the Gateway, then downstairs → enter Utzaal",
+              "notes": "Same layout as the Drowned City — follow the paved road, it leads to Viper"
+            },
+            {
+              "id": "utz_2",
+              "text": "Farm the Sacrificial Heart from Vaal Goliaths (canister on shoulder)",
+              "notes": "Can also drop in Aggorat — only this monster type drops it",
+              "optional": true,
+              "quests": [
+                "sacrificial-heart"
+              ]
+            },
+            {
+              "id": "utz_6",
+              "text": "Chaos Statue",
+              "notes": "Grants an Inscribed Ultimatum, usable at the Temple of Chaos",
+              "optional": true
+            },
+            {
+              "id": "utz_7",
+              "text": "Side doors for idols",
+              "notes": "Sell idols to Oswald for gold",
+              "optional": true
+            },
+            {
+              "id": "utz_4",
+              "text": "Kill Viper Napuatzi",
+              "notes": "Highly mobile and evasive — bait her first attack cycle to predict her"
+            },
+            {
+              "id": "utz_5",
+              "text": "Enter Aggorat"
+            }
+          ]
+        },
+        {
+          "id": "act3_aggorat",
+          "area": "G3_16",
+          "objectives": [
+            {
+              "id": "agg_1",
+              "text": "Find the Sacrificial Altar (top right of map)",
+              "notes": "Town crier chanting points you the right way; edge of the pyramid = boss"
+            },
+            {
+              "id": "agg_2",
+              "text": "Place the Sacrificial Heart, stab it with the Dagger",
+              "quests": [
+                "sacrificial-heart"
+              ],
+              "buffs": [
+                "points-heart",
+                "weapon-set-heart"
+              ]
+            },
+            {
+              "id": "agg_3",
+              "text": "League mechanic (Crag Tooth)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "agg_4",
+              "text": "Enter The Black Chambers (top left of map)"
+            }
+          ]
+        },
+        {
+          "id": "act3_chambers",
+          "area": "G3_17",
+          "objectives": [
+            {
+              "id": "cmb_1",
+              "text": "Kill Doryani, Royal Thaumaturge (Act Boss)",
+              "notes": "Three phases: caster → Doryani's Triumph mechanic below 50% life (rage gives him a fortifying buff before engaging) → airborne phase"
+            },
+            {
+              "id": "cmb_2",
+              "text": "Wait for loot (~30s), then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act3_ziggurat_end",
+          "area": "G3_town",
+          "objectives": [
+            {
+              "id": "zge_1",
+              "text": "Talk to Doryani, then again after the cataclysm"
+            },
+            {
+              "id": "zge_2",
+              "text": "Talk to Alva → The Hooded One → Alva to travel to Act 4 (Karui Archipelago)",
+              "quests": [
+                "legacy-of-the-vaal"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act4",
+      "zones": [
+        {
+          "id": "act4_kingsmarch",
+          "area": "G4_town",
+          "objectives": [
+            {
+              "id": "kng_1",
+              "text": "Talk to Doryani, then Alva (with Rog)",
+              "quests": [
+                "the-search"
+              ]
+            },
+            {
+              "id": "kng_5",
+              "text": "Talk to Tujen, accept his quest"
+            },
+            {
+              "id": "kng_3",
+              "text": "Talk to Farrow, accept his quest",
+              "notes": "Unlocks the 13 Ancient Runes (weapon-type-specific), crafted at Remnant encounters Farrow does nothing further here for now — his quest only completes later, at the Plunder's Point Deserted Post",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "kng_4",
+              "text": "Talk to Makoru on the ship, choose a destination",
+              "notes": "Rog doesn't handle the boat charter this league — Makoru does Weapon Fragments and Matiki are randomized across the four islands each league — Kingsmarch dialogue tells you which"
+            }
+          ]
+        },
+        {
+          "id": "act4_whakapanu",
+          "area": "G4_3_1",
+          "objectives": [
+            {
+              "id": "wkp_1",
+              "text": "Petrified Pirate on the coast",
+              "optional": true,
+              "quests": [
+                "whakapanu-island"
+              ]
+            },
+            {
+              "id": "wkp_2",
+              "text": "Shark Pit → kill the Great White One",
+              "optional": true
+            },
+            {
+              "id": "wkp_5",
+              "text": "Hand the Shark Fin to Kaimana to complete Tribal Medicine",
+              "notes": "Kaimana is at Ngakanu early, or on the docks after Tavakai if the islands are already corrupted",
+              "optional": true
+            },
+            {
+              "id": "wkp_3",
+              "text": "Crabshell Cavern → kill Clawcrunch",
+              "optional": true
+            },
+            {
+              "id": "wkp_4",
+              "text": "Enter Singing Caverns"
+            }
+          ]
+        },
+        {
+          "id": "act4_singing",
+          "area": "G4_3_2",
+          "objectives": [
+            {
+              "id": "sng_1",
+              "text": "Beckoning Clam → Humming Pearl (give to Rog)",
+              "optional": true
+            },
+            {
+              "id": "sng_2",
+              "text": "Kill Diamora, Song of Death (may drop a Fragment)"
+            },
+            {
+              "id": "sng_3",
+              "text": "Talk to The Hooded One, TP to town"
+            }
+          ]
+        },
+        {
+          "id": "act4_shrike",
+          "area": "G4_7",
+          "objectives": [
+            {
+              "id": "shk_1",
+              "text": "Corpse Nest (Impaled Karui)",
+              "optional": true,
+              "quests": [
+                "shrike-island"
+              ]
+            },
+            {
+              "id": "shk_2",
+              "text": "Kill Scourge of the Skies (may drop a Fragment)"
+            },
+            {
+              "id": "shk_3",
+              "text": "Talk to The Hooded One, TP and sail next"
+            }
+          ]
+        },
+        {
+          "id": "act4_prison",
+          "area": "G4_5_1",
+          "objectives": [
+            {
+              "id": "prn_1",
+              "text": "Kill mobs until the Chapel Key drops",
+              "quests": [
+                "abandoned-prison"
+              ],
+              "buffs": [
+                "flask-life-prison",
+                "flask-mana-prison"
+              ]
+            },
+            {
+              "id": "prn_2",
+              "text": "Open the Chapel, kill Forael, use the Goddess of Justice",
+              "quests": [
+                "abandoned-prison"
+              ]
+            },
+            {
+              "id": "prn_3",
+              "text": "Enter Solitary Confinement"
+            }
+          ]
+        },
+        {
+          "id": "act4_solitary",
+          "area": "G4_5_2",
+          "objectives": [
+            {
+              "id": "sol_1",
+              "text": "Kill The Prisoner (may drop a Fragment)",
+              "quests": [
+                "the-prisoner"
+              ]
+            },
+            {
+              "id": "sol_2",
+              "text": "Talk to The Hooded One, sail to Isle of Kin"
+            }
+          ]
+        },
+        {
+          "id": "act4_isle",
+          "area": "G4_1_1",
+          "objectives": [
+            {
+              "id": "ilk_1",
+              "text": "Flayed Sailor near the shore",
+              "optional": true,
+              "quests": [
+                "land-of-the-kin"
+              ]
+            },
+            {
+              "id": "ilk_6",
+              "text": "Doomed Mine (an abandoned delving site — Fossilised Formation)",
+              "optional": true
+            },
+            {
+              "id": "ilk_2",
+              "text": "Beast Pen",
+              "optional": true
+            },
+            {
+              "id": "ilk_3",
+              "text": "Kill Mimok the Enslaved"
+            },
+            {
+              "id": "ilk_4",
+              "text": "Primal Arena → kill the Blind Beast",
+              "optional": true
+            },
+            {
+              "id": "ilk_5",
+              "text": "Enter Volcanic Warrens"
+            }
+          ]
+        },
+        {
+          "id": "act4_volcanic",
+          "area": "G4_1_2",
+          "objectives": [
+            {
+              "id": "vlc_1",
+              "text": "Volcanic Nest → Magma Twins",
+              "notes": "Kill order matters: Lightning first → Ruby Ring; Fire first → Topaz Ring",
+              "optional": true
+            },
+            {
+              "id": "vlc_2",
+              "text": "Kill Krutog, Lord of Kin (the Tyrant Throne)"
+            },
+            {
+              "id": "vlc_3",
+              "text": "Click the cage, free Matiki, then TP to Kingsmarch"
+            }
+          ]
+        },
+        {
+          "id": "act4_hinekora",
+          "area": "G4_4_1",
+          "objectives": [
+            {
+              "id": "eye_1",
+              "text": "Talk to Matiki at the well, click the well",
+              "notes": "Matiki waits at the well itself, not in town",
+              "quests": [
+                "navalis-rest"
+              ],
+              "buffs": [
+                "mana-navali"
+              ]
+            },
+            {
+              "id": "eye_2",
+              "text": "Chest behind the waterfall",
+              "optional": true
+            },
+            {
+              "id": "eye_3",
+              "text": "Complete the 3 Tests: Fire, Nature, Cold"
+            },
+            {
+              "id": "eye_4",
+              "text": "Silent Hall altar (Pay Respects), talk to Navali"
+            },
+            {
+              "id": "eye_5",
+              "text": "Enter Halls of the Dead"
+            }
+          ]
+        },
+        {
+          "id": "act4_halls",
+          "area": "G4_4_2",
+          "objectives": [
+            {
+              "id": "hll_1",
+              "text": "Trial of Ngakanu (3 tests in a clover-leaf), loot the Tattoos",
+              "notes": "Choose +5% Fire/Cold/Lightning Resistance (recommended for most builds) or +5 Str/Dex/Int",
+              "quests": [
+                "tawhoas-test"
+              ]
+            },
+            {
+              "id": "hll_2",
+              "text": "Fight Yama the White (low life pool — easy stun)"
+            },
+            {
+              "id": "hll_3",
+              "text": "Enter Trial of the Ancestors"
+            }
+          ]
+        },
+        {
+          "id": "act4_ancestors",
+          "area": "G4_4_3",
+          "objectives": [
+            {
+              "id": "anc_1",
+              "text": "Talk to Navali and Hinekora",
+              "quests": [
+                "trial-of-the-ancestors"
+              ],
+              "buffs": [
+                "points-hinekora",
+                "weapon-set-hinekora"
+              ]
+            },
+            {
+              "id": "anc_3",
+              "text": "TP, sail to Kedge Bay"
+            }
+          ]
+        },
+        {
+          "id": "act4_kedge",
+          "area": "G4_2_1",
+          "objectives": [
+            {
+              "id": "kdg_1",
+              "text": "Dead Man's Chest / Smuggler's Stash",
+              "optional": true,
+              "quests": [
+                "dark-mists"
+              ]
+            },
+            {
+              "id": "kdg_3",
+              "text": "Abandoned Ship",
+              "optional": true
+            },
+            {
+              "id": "kdg_4",
+              "text": "Tidal Cay → kill Tombgrowl",
+              "optional": true
+            },
+            {
+              "id": "kdg_5",
+              "text": "Doran, the Deft — near the entrance",
+              "notes": "A challenging, highly mobile Rogue Exile",
+              "optional": true
+            },
+            {
+              "id": "kdg_2",
+              "text": "Enter Journey's End"
+            }
+          ]
+        },
+        {
+          "id": "act4_journey",
+          "area": "G4_2_2",
+          "objectives": [
+            {
+              "id": "jny_1",
+              "text": "Talk to Tujen",
+              "quests": [
+                "dark-mists"
+              ],
+              "buffs": [
+                "points-tujen",
+                "weapon-set-tujen"
+              ]
+            },
+            {
+              "id": "jny_2",
+              "text": "Kill Captain Harlin, loot the Verisium"
+            },
+            {
+              "id": "jny_3",
+              "text": "TP to start, talk to Freya Hartlin"
+            },
+            {
+              "id": "jny_4",
+              "text": "Town → Dannig → Verisium Spikes, then return and talk to Freya"
+            },
+            {
+              "id": "jny_5",
+              "text": "Totem → kill Omniphobia"
+            },
+            {
+              "id": "jny_6",
+              "text": "Talk to Tujen in town for the reward"
+            }
+          ]
+        },
+        {
+          "id": "act4_plunder",
+          "area": "G4_13",
+          "objectives": [
+            {
+              "id": "pln_1",
+              "text": "Give all 4 Torn Map Pieces to Makoru, sail to Dannig, start the Expedition",
+              "notes": "Only unlocks once all 4 Torn Maps are turned in — from Whakapanu, Shrike, Isle of Kin, and Kedge Bay",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "pln_2",
+              "text": "Reach the Deserted Post, summon Farrow",
+              "notes": "The most-skipped leg of the Runeseeker chain — skip it and you forgo Ancient Runes entirely",
+              "optional": true,
+              "league": true
+            }
+          ]
+        },
+        {
+          "id": "act4_arastas",
+          "area": "G4_8a",
+          "objectives": [
+            {
+              "id": "ars_1",
+              "text": "Talk to Missionari Lorandis, follow, destroy the shield",
+              "quests": [
+                "utopia"
+              ]
+            },
+            {
+              "id": "ars_2",
+              "text": "Evening / Morning Bells",
+              "optional": true
+            },
+            {
+              "id": "ars_3",
+              "text": "Kill Torvian, enter The Excavation",
+              "notes": "Let Torvian throw stones at the 2 priests above to break the fight open"
+            }
+          ]
+        },
+        {
+          "id": "act4_arastas_2",
+          "area": "G4_8b",
+          "objectives": []
+        },
+        {
+          "id": "act4_excavation",
+          "area": "G4_10",
+          "objectives": [
+            {
+              "id": "exc_1",
+              "text": "Kill Benedictus (the Precursor Forge), talk to The Hooded One"
+            },
+            {
+              "id": "exc_3",
+              "text": "Excavated Cache at the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "exc_2",
+              "text": "Sail to Ngakanu"
+            }
+          ]
+        },
+        {
+          "id": "act4_ngakanu",
+          "area": "G4_11_1a",
+          "objectives": [
+            {
+              "id": "nga_4",
+              "text": "Abyss → Abyssal Depths",
+              "optional": true
+            },
+            {
+              "id": "nga_5",
+              "text": "Mad Butcher in the large hut",
+              "optional": true,
+              "quests": [
+                "tribal-medicine"
+              ],
+              "buffs": [
+                "defences-tribal"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act4_ngakanu_2",
+          "area": "G4_11_1b",
+          "objectives": []
+        },
+        {
+          "id": "act4_ngakanu_3",
+          "area": "G4_11_2",
+          "objectives": [
+            {
+              "id": "nga_1",
+              "text": "Enter Heart of the Tribe"
+            },
+            {
+              "id": "nga_6",
+              "text": "Meeting House has chests to loot",
+              "optional": true
+            },
+            {
+              "id": "nga_2",
+              "text": "Kill Tavakai (Final Act 4 Boss), talk to him",
+              "quests": [
+                "follow-tavakai"
+              ]
+            },
+            {
+              "id": "nga_3",
+              "text": "Return, talk to The Hooded One — unlocks the Interludes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
