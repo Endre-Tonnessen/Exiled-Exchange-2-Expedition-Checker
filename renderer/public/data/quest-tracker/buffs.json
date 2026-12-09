@@ -497,6 +497,38 @@
       "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
     },
     {
+      "id": "points-oriath-book",
+      "act": "act4",
+      "areas": [
+        "G4_town"
+      ],
+      "source": "Book of Specialisation (Siege of Oriath)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "siege-of-oriath",
+      "note": "Measured on the owner's log: a pair of 2-point lines in G4_town (once in G4_1_1, so the book was used away from Kingsmarch) in characters that already held all eight other Acts 1-4 pairs. Not distinguishable from Tujen's or Hinekora's by area: a character still missing one of them gets this pair attributed to it first."
+    },
+    {
+      "id": "weapon-set-oriath-book",
+      "act": "act4",
+      "areas": [
+        "G4_town"
+      ],
+      "source": "Book of Specialisation (Siege of Oriath)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "siege-of-oriath",
+      "note": "Twin of points-oriath-book: the log pairs a weapon-set line with every passive line."
+    },
+    {
       "id": "mana-navali",
       "act": "act4",
       "areas": [

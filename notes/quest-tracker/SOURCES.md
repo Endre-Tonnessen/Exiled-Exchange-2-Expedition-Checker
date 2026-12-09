@@ -86,16 +86,22 @@ Open items in the data:
   real-run order (8b, then Excavation; 11_1b, then Heart of the Tribe) was read off log
   transitions: medium confidence.
 - **Act 4:** the three "+5 to attribute" tattoo texts are `source`-only (never in the log).
-- **Siege of Oriath's Book of Specialisation** is left out: unmeasured. Campaign
-  weapon-set points: 16 in Acts 1-4, 8 expected in the interludes, 24 in all.
+- **Siege of Oriath's Book of Specialisation** is a buff now (points-oriath-book and its
+  weapon-set twin, G4_town): measured as a ninth pair of 2-point lines in G4_town (once
+  in G4_1_1, so the book is used away from Kingsmarch) in characters holding the other
+  eight pairs. Campaign weapon-set points: 18 in Acts 1-4, 6 expected in the interludes,
+  24 in all. By area it can't be told from Tujen's and Hinekora's (both list G4_town),
+  so a character still missing one of them gets the pair attributed to that one first.
 - poe2db's second Dark Mists entry (Mist-shrouded Tome, 7500 Gold, gem level 13) is not
   added.
 - ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).
 
 Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
-unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 14
-rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4, 2
-"+1 Charm Slot" in Act 2: repeats beyond the buffs' one grant). Engine time 58 ms for
+unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 4
+rewards left unassigned (one 2-point passive + weapon-set pair in Act 4, ambiguous: that
+character had Tujen, Hinekora and the Book all open when it arrived in G4_1_1; 2 "+1 Charm
+Slot" in Act 2: each swap of the Charges/Duration choice re-grants the slot after two
+"lost" lines, so they are genuine repeats; 14 before the Book was added). Engine time 58 ms for
 12,618 lines. Scenarios on this data: `renderer/specs/quest-tracker/scenarios-act{1,2,3,4}.test.ts`.
 
 ## In code
