@@ -227,6 +227,21 @@ describe("buildView", () => {
       expect(m.missed.map((r) => r.id)).toContain("cold");
       expect(m.coming).toBeNull();
     });
+    it("skips the untaken options of a choice group once one was taken", () => {
+      const e = engineFor((s) =>
+        at("G1_4")(s).receive("Testa", "+5 to Strength").enter("G2_1"),
+      );
+      expect(e.buffStatus("Testa", "ch-int")).toBe("missed");
+      const ids = view(e).compact.missed.map((r) => r.id);
+      expect(ids).not.toContain("ch-int");
+      expect(ids).not.toContain("ch-str");
+    });
+    it("lists every option of a choice group when none was taken", () => {
+      const ids = view(engineFor((s) => at("G2_1")(s))).compact.missed.map(
+        (r) => r.id,
+      );
+      expect(ids).toEqual(expect.arrayContaining(["ch-str", "ch-int"]));
+    });
     it("has the next objective", () => {
       const e = engineFor(at("G1_2"));
       expect(view(e).compact.next).toMatchObject({

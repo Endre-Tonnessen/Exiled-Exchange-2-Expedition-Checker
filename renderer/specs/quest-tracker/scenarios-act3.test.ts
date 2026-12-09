@@ -83,10 +83,7 @@ describe("Act 3 scenarios (real data)", () => {
       expect(row.collected).toBe(row.total);
       expect(row.missed).toBe(0);
     }
-    // Known view quirk (reported in the Task 2 commit): once an act is passed, the
-    // compact "missed" list also holds a choice group's options that were not taken
-    // (Act 2's other charm option). The act rows count the group correctly.
-    expect(v.compact.missed.filter((r) => !r.choice)).toEqual([]);
+    expect(v.compact.missed).toEqual([]);
     expect(e.characters().get(NAME)?.routeIndex).toBe(
       edgesBefore(ACT3) + act3Zones().length - 1,
     );
