@@ -16,6 +16,9 @@ export function isDuplicate(widgets: readonly Widget[], self: Widget): boolean {
  * Deferred because the widget list is being rendered while the component sets up. */
 export function keepOneCopy(self: Widget, wm: WidgetManager): boolean {
   if (!isDuplicate(wm.widgets.value, self)) return true;
+  // Ordering matters: this microtask is queued during the child's setup, before
+  // OverlayWindow's `onMounted` -> `nextTick` -> `pushHostConfig`. Microtasks run FIFO,
+  // so the startup push already sees the widget list without the duplicate.
   Promise.resolve().then(() => wm.remove(self.wmId));
   return false;
 }

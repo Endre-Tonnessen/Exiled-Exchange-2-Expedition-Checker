@@ -89,4 +89,23 @@ describe("ScenarioPlayer", () => {
       expect(a.snapshot(), sc.id).toEqual(b.snapshot());
     }
   });
+
+  it("mid-scenario, the visible lines are a prefix ending on the k-th event line and replay like it", () => {
+    for (const sc of DEV_SCENARIOS) {
+      const l = sc.build(data);
+      const eventLines = l.filter((x) => parseLine(x, speakers));
+      const p = new ScenarioPlayer(l, speakers);
+      for (let k = 1; k < p.total; k++) {
+        p.step();
+        const vis = p.visibleLines();
+        expect(vis, sc.id).toEqual(l.slice(0, vis.length));
+        expect(vis[vis.length - 1], `${sc.id} k=${k}`).toBe(eventLines[k - 1]);
+        const a = new QuestEngine(data);
+        a.applyLines(vis);
+        const b = new QuestEngine(data);
+        b.applyLines(l.slice(0, vis.length));
+        expect(a.snapshot(), `${sc.id} k=${k}`).toEqual(b.snapshot());
+      }
+    }
+  });
 });

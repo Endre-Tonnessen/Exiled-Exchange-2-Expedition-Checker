@@ -304,7 +304,8 @@ function ensureRuneData() {
 watch(
   () => props.config.trackRunes,
   (on) => {
-    if (on) ensureRuneData();
+    // A duplicate removes itself and must fetch nothing.
+    if (on && isOnlyCopy) ensureRuneData();
     // Clear stale rune results the moment the layer is switched off, so the
     // display cannot keep showing hints derived from a scan that is no longer
     // running.
