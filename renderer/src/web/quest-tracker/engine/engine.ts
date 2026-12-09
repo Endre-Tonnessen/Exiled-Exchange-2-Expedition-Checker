@@ -22,6 +22,7 @@ import {
   choicePick,
   type BuffStatus,
 } from "./buffs";
+import { matchArea } from "./route";
 
 export interface CharacterSnapshot {
   name: string;
@@ -68,6 +69,15 @@ export class QuestEngine {
   private version: string | null = null;
   private excludedReceived = 0;
   private overridesByName: Record<string, CharacterOverrides> = {};
+
+  // Live-only (Decision 10): never in snapshot(), cleared on the next area event.
+  private offers = new Map<
+    string,
+    { from: number; to: number; objectives: string[] }
+  >();
+
+  private undoJumps = new Map<string, [ItemKey, ItemOverrides | undefined][]>();
+
   private readonly compiled: Map<string, CompiledSignal[]>;
 
   constructor(data: QuestData) {
@@ -122,6 +132,8 @@ export class QuestEngine {
     this.excluded = new Set();
     this.version = null;
     this.excludedReceived = 0;
+    this.offers = new Map();
+    this.undoJumps = new Map();
   }
 
   characters(): ReadonlyMap<string, CharacterState> {
@@ -384,12 +396,80 @@ export class QuestEngine {
     return ch;
   }
 
+  /** Moves the marker; a live forward jump of more than one edge makes an
+   * offer for the skipped, unticked, non-optional objectives (Decision 10). */
+  private updateRoute(ch: CharacterState, code: string, live: boolean): void {
+    this.offers.delete(ch.name);
+    this.undoJumps.delete(ch.name);
+    const to = matchArea(this.index, ch.routeIndex, code);
+    if (to === null) return;
+    const from = ch.routeIndex;
+    ch.routeIndex = to;
+    if (!live || from === null || to - from <= 1) return;
+    const objectives: string[] = [];
+    for (const e of this.index.edges.slice(from + 1, to)) {
+      const zone = this.zoneOf(e.zoneId);
+      for (const o of zone?.objectives ?? [])
+        if (!o.optional && !this.routeObjectiveDone(ch.name, o.id))
+          objectives.push(o.id);
+    }
+    if (objectives.length > 0) this.offers.set(ch.name, { from, to, objectives });
+  }
+
+  private zoneOf(zoneId: string) {
+    for (const r of this.index.data.route)
+      for (const z of r.zones) if (z.id === zoneId) return z;
+    return undefined;
+  }
+
+  /** The live-only jump-ahead offer; null when none. */
+  jumpOffer(
+    name: string,
+  ): { from: number; to: number; objectives: string[] } | null {
+    return this.offers.get(name) ?? null;
+  }
+
+  /** Ticks the offered objectives; `undoJump` restores the earlier overrides. */
+  acceptJump(name: string): void {
+    const offer = this.offers.get(name);
+    if (!offer) return;
+    const items = (this.overridesByName[name] ??= { items: {}, assign: {} })
+      .items;
+    const prev = offer.objectives.map((id): [ItemKey, ItemOverrides | undefined] => {
+      const key: ItemKey = `route:${id}`;
+      const old = items[key];
+      return [key, old && { ...old, ticks: [...old.ticks] }];
+    });
+    for (const id of offer.objectives)
+      this.setItemOverride(name, `route:${id}`, { done: true });
+    this.undoJumps.set(name, prev);
+    this.offers.delete(name);
+  }
+
+  undoJump(name: string): void {
+    const prev = this.undoJumps.get(name);
+    const co = this.overridesByName[name];
+    if (!prev || !co) return;
+    const undone = new Set(prev.map(([k]) => k));
+    co.items = Object.fromEntries(
+      Object.entries(co.items).filter(([k]) => !undone.has(k as ItemKey)),
+    );
+    for (const [key, old] of prev) if (old) co.items[key] = old;
+    this.undoJumps.delete(name);
+  }
+
+  /** Override only: the log doesn't tick objectives in Phase 2. */
+  routeObjectiveDone(name: string, objectiveId: string): boolean {
+    return (
+      this.overridesByName[name]?.items[`route:${objectiveId}`]?.done === true
+    );
+  }
+
   /** The per-character update hook. Tasks 4-7 add evidence, buffs, route and
    * totals here; routing above never touches a record's fields. */
   private applyToCharacter(
     ch: CharacterState,
     ev: QuestLogEvent,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- `live` is used from Task 5 on
     live: boolean,
   ): void {
     switch (ev.kind) {
@@ -398,6 +478,7 @@ export class QuestEngine {
         ch.level = ev.level;
         break;
       case "area":
+        this.updateRoute(ch, ev.code, live);
         ch.area = ev.code;
         if (this.index.areaAct(ev.code) !== null) {
           ch.campaignArea = ev.code;
