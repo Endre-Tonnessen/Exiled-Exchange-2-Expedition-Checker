@@ -88,8 +88,7 @@ Upstream's FAQ: <https://kvan7.github.io/Exiled-Exchange-2/faq>
 
 ## Scope and known limitations
 
-- **Not the official project, and not distributed.** Build from source; see
-  [Development](#development). Official releases are at
+- **Not the official project.** Official releases are at
   <https://kvan7.github.io/Exiled-Exchange-2/download> and
   <https://github.com/Kvan7/Exiled-Exchange-2/releases>; other sources may be
   malicious.
@@ -100,31 +99,8 @@ Upstream's FAQ: <https://kvan7.github.io/Exiled-Exchange-2/faq>
 
 ## Development
 
-Two parts, run in two shells, both of which stay running:
-
-```shell
-# Shell 1, from the repo root
-cd renderer
-npm ci
-npm run make-index-files
-npm run dev
-```
-
-```shell
-# Shell 2, from the repo root
-cd main
-npm ci
-npm run dev
-```
-
-`main` launches the Electron window once built, and loads the UI from the
-`renderer` dev server (`http://localhost:5173`) rather than from built files, so
-that server must already be running. Editing `renderer/` hot-reloads; editing
-`main/` rebuilds and restarts Electron, which resets in-memory state such as
-unsaved widget configuration.
-
-[DEVELOPING.md](./DEVELOPING.md) covers the test suites, formatting, production
-builds, releasing, and dependency installation.
+[DEVELOPING.md](./DEVELOPING.md) covers installing, running the app from source, the
+tests, formatting and builds. [RELEASING.md](./RELEASING.md) covers releases.
 
 Each widget's guide in [`guides/`](./guides/) links to its design notes.
 [LOCAL_DIVERGENCE.md](./LOCAL_DIVERGENCE.md) lists every change this fork makes to

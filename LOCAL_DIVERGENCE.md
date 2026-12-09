@@ -167,7 +167,7 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 5. Documentation
 
-- **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (+68/-0), and local-only
+- **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (fork sections added; "How to develop" replaced), and local-only
   docs — `CLAUDE.md`, `ROADMAP.md`, `notes/expedition/*.md`, this file.
 - **The Expedition docs live in `notes/expedition/`**, moved there 2026-09-19 when
   the fork root grew to twelve markdown files. `notes/` is a local-only directory;
@@ -192,7 +192,10 @@ code rather than in generated data, costs nothing at merge time.
 - **`DEVELOPING.md`** has two sections moved out of the README on 2026-09-17:
   "How to run the tests" (inserted after Formatting) and "Installing
   dependencies safely" (appended). Both are additive, so they should conflict
-  only where upstream edits the same two points.
+  only where upstream edits the same two points. On 2026-12-09 the README's
+  Development section moved here too, **replacing** upstream's "How to develop"
+  commands (theirs use `npm install` and lack `main`'s `--legacy-peer-deps` and
+  Electron rebuild). On conflict there, keep ours.
 
 ### 6. Full-campaign client-log test reads its fixture the way the app does
 

@@ -9,23 +9,35 @@ Note that these 2 both depend on each other, and one cannot run without the othe
 
 # How to develop
 
-The most up-to-date instructions can always be derived from CI:
-
-[.github/workflows/main.yml](https://github.com/Kvan7/exiled-exchange-2/blob/master/.github/workflows/main.yml)
-
-Here's what that looks like as of 2023-12-03.
+Two parts, run in two shells, both of which stay running:
 
 ```shell
+# Shell 1, from the repo root
 cd renderer
-npm install
+npm ci
 npm run make-index-files
 npm run dev
+```
 
-# In a second shell
+```shell
+# Shell 2, from the repo root
 cd main
-npm install
+npm ci --legacy-peer-deps
+npm rebuild electron --ignore-scripts=false
 npm run dev
 ```
+
+- **`--legacy-peer-deps`:** `main`'s lockfile was written by an older npm and lacks
+  electron-builder's optional Windows-installer peers; npm 11 refuses `ci` without it.
+- **`npm rebuild electron`:** each package's `.npmrc` turns install scripts off.
+  Electron is the one package that needs its script, which downloads the Electron
+  binary. Run it once after each `npm ci`.
+
+`main` launches the Electron window once built, and loads the UI from the
+`renderer` dev server (`http://localhost:5173`) rather than from built files, so
+that server must already be running. Editing `renderer/` hot-reloads; editing
+`main/` rebuilds and restarts Electron, which resets in-memory state such as
+unsaved widget configuration.
 
 ## Formatting
 
