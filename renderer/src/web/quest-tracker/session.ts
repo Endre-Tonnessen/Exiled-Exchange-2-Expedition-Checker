@@ -86,6 +86,8 @@ export class QuestTrackerSession {
     this.lastSaved = JSON.stringify(o);
     this.undoStack = [];
     this.deps.requestResync();
+    // Also bump the view: if main never answers the resync (status off) it would stay stale.
+    this.deps.onChange();
   }
 
   tickObjective(name: string, id: string): void {
@@ -117,6 +119,7 @@ export class QuestTrackerSession {
     this.engine.setOverrides(prev);
     this.persist();
     this.deps.requestResync();
+    this.deps.onChange(); // same reason as in externalOverrides
     return true;
   }
 

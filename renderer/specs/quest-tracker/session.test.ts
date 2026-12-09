@@ -96,9 +96,12 @@ describe("QuestTrackerSession", () => {
     t.session.assign("Testa", key, "pts-b");
     expect(t.session.engine.overrides().Testa.assign[key]).toBe("pts-b");
     t.requestResync.mockClear();
+    t.onChange.mockClear();
     expect(t.session.undo()).toBe(true);
     expect(t.session.engine.overrides().Testa?.assign ?? {}).toEqual({});
     expect(t.requestResync).toHaveBeenCalledTimes(1);
+    // The view must not stay stale if main never answers the resync (status off).
+    expect(t.onChange).toHaveBeenCalledTimes(1);
     expect(t.session.undo()).toBe(false);
   });
 
@@ -119,12 +122,15 @@ describe("QuestTrackerSession", () => {
     t.session.assign("Testa", key, "pts-a");
     const own = t.save.mock.calls.at(-1)![0].overrides;
     t.requestResync.mockClear();
+    t.onChange.mockClear();
     t.session.externalOverrides(own);
     expect(t.requestResync).not.toHaveBeenCalled();
+    expect(t.onChange).not.toHaveBeenCalled();
 
     const other: Ov = { Testa: { items: {}, assign: { [key]: "pts-b" } } };
     t.session.externalOverrides(other);
     expect(t.requestResync).toHaveBeenCalledTimes(1);
+    expect(t.onChange).toHaveBeenCalledTimes(1);
     expect(t.session.undo()).toBe(false); // stack cleared
     t.session.handle(t.snapshot(lines, 2));
     expect(t.session.engine.buffStatus("Testa", "pts-b")).toBe("collected");
@@ -146,7 +152,6 @@ describe("QuestTrackerSession", () => {
 });
 
 describe("createSession", () => {
-  const FILES: QuestDataFile[] = ["acts", "areas", "buffs", "quests", "route", "speakers"];
   const deps = () => ({
     overrides: {},
     requestResync: vi.fn(),
@@ -167,7 +172,6 @@ describe("createSession", () => {
   it("rejects when a data file fetch rejects", async () => {
     const fetchJson = (f: QuestDataFile) =>
       f === "route" ? Promise.reject(new Error("HTTP 404")) : Promise.resolve({});
-    expect(FILES).toContain("route");
     await expect(createSession(fetchJson, deps(), "me")).rejects.toThrow("HTTP 404");
   });
 });
