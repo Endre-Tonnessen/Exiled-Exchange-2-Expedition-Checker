@@ -269,6 +269,9 @@ code rather than in generated data, costs nothing at merge time.
   `renderer/src/web/Config.ts` (`getConfigForHost` sends the field, and its widget loop
   has a `quest-tracker` case for the three `trigger-event` hotkeys),
   `renderer/src/web/overlay/widget-registry.ts` (registers `WidgetQuestTracker`),
+  `renderer/src/web/overlay/keep-one-copy.ts` (a fork file in upstream's folder, shared
+  with expedition-check),
+  `renderer/src/web/settings/SettingsWindow.vue` (import and a `quest-tracker` case),
   `renderer/public/data/en/app_i18n.json` (the `quest_tracker` block). Later phases add
   more files to this row.
 - **Why it exists:** a quest tracker built from the game's Client.txt. See
