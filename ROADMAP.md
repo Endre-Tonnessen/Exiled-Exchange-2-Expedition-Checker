@@ -624,7 +624,9 @@ In short:
 - **Widget:** settings via Edit, including a dev mode that steps through scenarios in
   browser mode.
 - **Not in scope:** OCR, pixel checks, timers (maybe an optional setting later).
-- **PoE2 1.0 (2026-12-11)** removes the interludes and adds Act 5. Acts and areas are
+- **PoE2 1.0 (2026-12-11)** adds Act 5. The interludes appear to become Act 6 on the
+  same `P*` area codes (poe2db and ExilePact2, seen 2026-12-09; confirm on a 1.0 log,
+  DESIGN §12). Acts and areas are
   data, a version check flags stale data, and DESIGN §13 is the update procedure. Build
   order: foundation, engine with Act 1 data, then the widget; the full data waits for 1.0.
 

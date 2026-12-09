@@ -39,9 +39,10 @@ polish.
 - OCR or any pixel checking (owner: no). This includes hiding the widget under game
   panels.
 - Timers and act splits. Possibly an optional setting later.
-- Content the game hasn't shipped yet, and endgame. PoE2 1.0 (2026-12-11) removes the
-  interludes and adds Act 5. That's handled as a data update (§13), and the full data
-  is written against 1.0, not before it **(designer's call)**.
+- Content the game hasn't shipped yet, and endgame. PoE2 1.0 (2026-12-11) adds Act 5
+  and appears to move the interludes into Act 6 (see §12). That's handled as a data
+  update (§13), and the full data is written against 1.0, not before it
+  **(designer's call)**.
 - Cruel difficulty (`C_G1_*` codes seen, Act 1 only). Ignored.
 - Gem planning, build import, stash regex.
 - Render-level (component or screenshot) tests. Playwright is a possible later phase.
@@ -417,9 +418,18 @@ rebuilt by the replay at each start.
 
 ## 12. Build order (phases)
 
-PoE2 1.0 is due on 2026-12-11. It removes the interludes and adds Act 5, possibly more
-(§13). So everything that doesn't depend on campaign content comes first, and the full
-data waits for 1.0 **(designer's call)**.
+PoE2 1.0 is due on 2026-12-11. It adds Act 5, and the interludes appear to become
+Act 6 rather than being removed. Seen 2026-12-09:
+- poe2db's Quest page files the interlude quests under Act 6;
+- ExilePact2's Act 6 quests are the interlude ones (Recruit the Ezomytes / Maraketh /
+  Vaal, Oswin, Qimah Boons, Lythara) on the same `P1_*`–`P3_*` area codes;
+- Act 5 (The Siege of Oriath, …) has no measured area codes yet; no `G5_*` code has
+  appeared in a log.
+
+Confirm both on a 1.0 log. Since an area's act comes from `areas.json`, not from its
+code prefix, "Act 6 = the `P*` zones" is a data entry (§13). So everything that doesn't
+depend on campaign content comes first, and the full data waits for 1.0
+**(designer's call)**.
 
 1. **Foundation:** parser + line fixtures, scenario builder, privacy tripwire, main
    reader (+ `main` tests), IPC events. Scoped CI step (after the owner's OK).
@@ -452,7 +462,8 @@ Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.
   They're shown in dev mode and printed by the local replay. Lines logged under older
   client versions are counted separately, so old history never raises a false alarm.
 - **Old characters survive:** evidence from pre-1.0 lines for areas that no longer exist
-  (interludes) is simply unmatched. Those characters still show the buffs that remain.
+  is simply unmatched. If the interludes live on as Act 6 with the same `P*` codes
+  (§12), their old evidence still matches. Those characters still show the buffs that remain.
   Removed acts disappear from the views because `acts.json` no longer lists them for the
   current version.
 
@@ -469,8 +480,8 @@ agents):
      their agent-instruction files, per `CLAUDE.md`. Diff their data files (ExilePact2
      `data/quests.json`, ExileCompass `src/lib/data/campaign/*.json` and `rewards.json`,
      XileHUD `data/poe2/Leveling/*.json`) against what we have.
-4. **Update the data:** `acts.json` first (add Act 5, retire the interludes for the new
-   version), then `areas`, `buffs`, `route`, `quests`, `speakers`. Bump `game_version`
+4. **Update the data:** `acts.json` first (add Act 5; for 1.0, re-label the interludes
+   as Act 6 if the log confirms it, else retire them for the new version), then `areas`, `buffs`, `route`, `quests`, `speakers`. Bump `game_version`
    and `_source` dates. New reward texts start as `verified: "source"`.
 5. **Add a scenario** for the new content (e.g. "Act 5: enter, collect a buff") and run
    validator + tests. Commit with the source dates in the message.
