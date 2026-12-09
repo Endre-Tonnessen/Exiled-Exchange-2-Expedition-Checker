@@ -12,7 +12,7 @@
           :view="view"
           :view-id="viewId"
           @select="select"
-          @pin="(n) => session?.pin(n)"
+          @pin="(n) => current?.pin(n)"
           @set-view="setView"
         />
         <QtCompact v-if="viewId === 'compact'" :view="view" />
@@ -31,8 +31,19 @@
           @toggle-quest="toggleQuest"
           @assign="assign"
           @accept-jump="acceptJump"
-          @undo="session?.undo()"
+          @undo="current?.undo()"
           @set-tab="setTab"
+        />
+        <QtDevStrip
+          v-if="devSession && player"
+          :scenarios="DEV_SCENARIOS"
+          :scenario-id="devScenarioId"
+          :pos="devPos"
+          :total="player.total"
+          :recent="devRecent"
+          :drift="devDrift"
+          @pick="(id) => devApi?.pick(id)"
+          @move="(m) => devApi?.move(m)"
         />
       </template>
     </div>
@@ -64,6 +75,7 @@ import {
   shallowRef,
   watch,
   ref,
+  computed,
 } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import { pushHostConfig } from "@/web/Config";
@@ -72,7 +84,14 @@ import type { WidgetManager } from "../overlay/interfaces";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
 import { fillDefaults, type QuestTrackerWidget } from "./widget";
-import { createSession, type QuestTrackerSession } from "./session";
+import {
+  createSession,
+  QuestTrackerSession,
+  type SessionDeps,
+} from "./session";
+import { DEV_SCENARIOS } from "./dev/scenarios";
+import { ScenarioPlayer } from "./dev/player";
+import { describeEvent, summariseDrift } from "./dev/summary";
 import { browserFetchJson } from "./data/load";
 import { buildView } from "./view/build";
 import type { QuestView, ViewId } from "./view/types";
@@ -80,6 +99,7 @@ import QtHeader from "./components/QtHeader.vue";
 import QtCompact from "./components/QtCompact.vue";
 import QtBuffs from "./components/QtBuffs.vue";
 import QtGuide from "./components/QtGuide.vue";
+import QtDevStrip from "./components/QtDevStrip.vue";
 
 const props = defineProps<{
   config: QuestTrackerWidget;
@@ -94,6 +114,35 @@ const view = shallowRef<QuestView | null>(null);
 const viewId = ref<ViewId>("compact");
 const session = shallowRef<QuestTrackerSession | null>(null);
 const error = ref<string | null>(null);
+// Dev mode (decision 8): a second session over a scenario player. It exists only while
+// `config.dev` is on ("off means no cost"); the real session keeps running underneath, so
+// leaving dev mode is instant.
+const devSession = shallowRef<QuestTrackerSession | null>(null);
+const player = shallowRef<ScenarioPlayer | null>(null);
+const devScenarioId = ref(DEV_SCENARIOS[0].id);
+// The player is a plain class, so the strip re-reads it when this changes.
+const devTick = ref(0);
+// Filled in below, only for the one copy: the strip's handlers are template-level.
+let devApi: {
+  pick: (id: string) => void;
+  move: (m: DevMove) => void;
+} | null = null;
+type DevMove = "back" | "step" | "toEnd" | "reset";
+// What the views show and what actions go to.
+const current = computed(() => devSession.value ?? session.value);
+const devPos = computed(() => {
+  return devTick.value >= 0 ? (player.value?.pos ?? 0) : 0;
+});
+const devRecent = computed(() => {
+  if (devTick.value < 0) return [];
+  return player.value?.recentEvents(20).map(describeEvent) ?? [];
+});
+const devDrift = computed(() => {
+  if (devTick.value < 0) return [];
+  return devSession.value
+    ? summariseDrift(devSession.value.engine.drift())
+    : [];
+});
 
 // Template handlers, so outside the `if` below. Actions name the character the view
 // shows, so a click lands on the one on screen. They only fire from the views, which
@@ -109,19 +158,19 @@ function setTab(tab: QuestTrackerWidget["guideTab"]) {
 }
 function tick(id: string) {
   const n = view.value?.character;
-  if (n) session.value?.tickObjective(n, id);
+  if (n) current.value?.tickObjective(n, id);
 }
 function toggleQuest(id: string) {
   const n = view.value?.character;
-  if (n) session.value?.toggleQuestDone(n, id);
+  if (n) current.value?.toggleQuestDone(n, id);
 }
 function assign(key: string, buffId: string) {
   const n = view.value?.character;
-  if (n) session.value?.assign(n, key, buffId);
+  if (n) current.value?.assign(n, key, buffId);
 }
 function acceptJump() {
   const n = view.value?.character;
-  if (n) session.value?.acceptJump(n);
+  if (n) current.value?.acceptJump(n);
 }
 
 // A second copy removes itself and must do nothing else: no data load, no listener,
@@ -149,7 +198,7 @@ if (isOnlyCopy) {
   const listeners: AbortController[] = [];
 
   function rebuild() {
-    const s = session.value;
+    const s = current.value;
     if (!s) return;
     view.value = buildView(s.engine, s.index, {
       // Written by `select` below; saved, so the choice survives a restart (decision 4).
@@ -163,8 +212,50 @@ if (isOnlyCopy) {
     });
   }
 
+  function devReplay() {
+    if (devSession.value && player.value) {
+      devSession.value.replay(player.value.visibleLines());
+      devTick.value++;
+    }
+  }
+
+  function startDev(scenarioId: string) {
+    const real = session.value;
+    const scenario = DEV_SCENARIOS.find((x) => x.id === scenarioId);
+    if (!real || !scenario) return;
+    const data = real.index.data; // already loaded: dev mode never fetches
+    const lines = scenario.build(data);
+    devScenarioId.value = scenarioId;
+    player.value = new ScenarioPlayer(lines, real.index.speakers);
+    if (!devSession.value) {
+      const deps: SessionDeps = {
+        data,
+        overrides: {},
+        requestResync: () => devReplay(),
+        save: () => {}, // scenario ticks must never reach the real config
+        onChange: rebuild,
+      };
+      devSession.value = new QuestTrackerSession(deps, "quest-tracker-dev");
+    }
+    devReplay();
+  }
+
+  function stopDev() {
+    devSession.value = null;
+    player.value = null;
+    rebuild();
+  }
+
+  devApi = {
+    pick: startDev, // a new player at pos 0
+    move: (m) => {
+      player.value?.[m]();
+      devReplay();
+    },
+  };
+
   function onAction(target: string) {
-    const s = session.value;
+    const s = current.value;
     if (!s) return;
     if (target === "quest-tracker:cycle-view") {
       viewId.value =
@@ -217,6 +308,7 @@ if (isOnlyCopy) {
         );
         s.start();
         rebuild();
+        if (props.config.dev) startDev(devScenarioId.value);
       },
       // then(a, b), not .catch(): only a failed load is a load error; an exception
       // thrown in the success body must not be relabelled as one.
@@ -229,6 +321,10 @@ if (isOnlyCopy) {
     );
   });
 
+  watch(
+    () => props.config.dev,
+    (on) => (on ? startDev(devScenarioId.value) : stopDev()),
+  );
   watch(
     () => props.config.overrides,
     (o) => session.value?.externalOverrides(o),
@@ -250,10 +346,12 @@ if (isOnlyCopy) {
     disposed = true;
     for (const c of listeners) c.abort();
     session.value = null;
+    devSession.value = null;
+    player.value = null;
     // Main stops reading the log once no quest-tracker widget is left in the config.
     pushHostConfig();
   });
 }
 
-defineExpose({ view, viewId, session, error });
+defineExpose({ view, viewId, session, error, devSession });
 </script>
