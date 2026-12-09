@@ -97,7 +97,7 @@ import { Host } from "@/web/background/IPC";
 import type { WidgetManager } from "../overlay/interfaces";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
-import { fillDefaults, type QuestTrackerWidget } from "./widget";
+import { fillDefaults, visibilityFlags, type QuestTrackerWidget } from "./widget";
 import {
   createSession,
   QuestTrackerSession,
@@ -250,7 +250,15 @@ if (isOnlyCopy) {
   // Always, not only when new: fields added in later versions must exist on old configs.
   fillDefaults(props.config);
   viewId.value = props.config.defaultView;
-  props.config.wmFlags = [];
+  // Off by default: hidden while the overlay is inactive. The hotkeys are global and
+  // reach the mounted widget either way, so they still work while it is hidden.
+  props.config.wmFlags = visibilityFlags(props.config.alwaysShow);
+  watch(
+    () => props.config.alwaysShow,
+    (v) => {
+      props.config.wmFlags = visibilityFlags(v);
+    },
+  );
   if (freshlyCreated) {
     wm.show(props.config.wmId);
     // Main reads the client log only while a quest-tracker widget exists, and is told

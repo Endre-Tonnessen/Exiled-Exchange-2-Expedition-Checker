@@ -34,6 +34,7 @@
       <UiCheckbox v-model="showOptional">{{ t(":show_optional") }}</UiCheckbox>
       <UiCheckbox v-model="showLeague">{{ t(":show_league") }}</UiCheckbox>
       <UiCheckbox v-model="collapseFinished">{{ t(":collapse_finished") }}</UiCheckbox>
+      <UiCheckbox v-model="alwaysShow">{{ t(":always_show") }}</UiCheckbox>
       <UiCheckbox v-model="dev">{{ t(":dev_mode") }}</UiCheckbox>
     </div>
 
@@ -126,6 +127,7 @@ const defaultView = configModelValue(() => props.configWidget, "defaultView");
 const showOptional = configModelValue(() => props.configWidget, "showOptional");
 const showLeague = configModelValue(() => props.configWidget, "showLeague");
 const collapseFinished = configModelValue(() => props.configWidget, "collapseFinished");
+const alwaysShow = configModelValue(() => props.configWidget, "alwaysShow");
 const dev = configModelValue(() => props.configWidget, "dev");
 
 const active = computed(() => activeCharacters(props.configWidget));

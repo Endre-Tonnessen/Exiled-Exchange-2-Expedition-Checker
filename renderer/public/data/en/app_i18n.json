@@ -383,6 +383,7 @@
     "view_guide": "Full guide",
     "show_optional": "Show optional quests",
     "show_league": "Show league mechanic steps",
+    "always_show": "Always show (otherwise only while the overlay is open)",
     "collapse_finished": "Collapse finished acts",
     "dev_mode": "Dev mode (replay a test scenario instead of the game log)",
     "dev_event": "event {0}/{1}",

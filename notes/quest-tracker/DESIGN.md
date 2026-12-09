@@ -364,7 +364,9 @@ more than it catches, drop it.
 One widget type, `quest-tracker`, at most one copy. It's added from the widget menu's
 "+" like expedition-check; a newer copy removes itself on mount
 (`overlay/keep-one-copy.ts`). On = the widget exists, off = it's deleted, and deleting
-it forgets hand ticks. A pure **view model** turns engine
+it forgets hand ticks. **Visibility:** shown only while the overlay is open
+(`invisible-on-blur`) unless the `alwaysShow` setting is on (default off). Hotkeys are global and
+still act while it is hidden. A pure **view model** turns engine
 state into rows; the Vue files only display.
 
 **Header (all views):** character ▾ (dropdown; "unsure" marker while held) · class ·

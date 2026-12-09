@@ -5,7 +5,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { QuestLogMessage } from "@ipc/quest-log";
 import { createSession, QuestTrackerSession } from "@/web/quest-tracker/session";
-import { fillDefaults, type QuestTrackerWidget } from "@/web/quest-tracker/widget";
+import { fillDefaults, visibilityFlags, type QuestTrackerWidget } from "@/web/quest-tracker/widget";
 import type { CharacterOverrides } from "@/web/quest-tracker/engine/state";
 import type { QuestDataFile } from "@/web/quest-tracker/data/types";
 import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
@@ -250,5 +250,11 @@ describe("fillDefaults", () => {
     expect(w.anchor).toEqual({ pos: "tl", x: 5, y: 10 });
     expect(w.known).toEqual([]);
     expect(w.collapseFinished).toBe(true);
+    expect(w.alwaysShow).toBe(false);
+  });
+
+  it("maps alwaysShow to wm flags", () => {
+    expect(visibilityFlags(false)).toEqual(["invisible-on-blur"]);
+    expect(visibilityFlags(true)).toEqual([]);
   });
 });
