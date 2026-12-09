@@ -140,7 +140,8 @@ export const DEV_SCENARIOS: DevScenario[] = [
     title: "README showcase (mid Act 2)",
     build(d) {
       const missed = d.buffs.find((b) => b.kind === "spirit" && b.act === d.acts[0].id)!;
-      const s = start();
+      // The data's own game version, so no "log is newer than the data" banner.
+      const s = new ScenarioLog().launch(d.gameVersion).levelUp(HERO, "Witch", 1);
       walkRouteAct(s, d, HERO, 0, { skip: missed.id });
       s.levelUp(HERO, "Witch", 14);
       walkRouteAct(s, d, HERO, 1, { zones: Math.ceil(d.route[1].zones.length / 2) });

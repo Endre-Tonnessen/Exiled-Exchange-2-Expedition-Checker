@@ -34,6 +34,10 @@ describe("README showcase scenario (real data)", () => {
     expect(view.route.act).toBe(data.acts[1].name);
   });
 
+  it("shows no version banner: the log claims the data's game version", () => {
+    expect(view.banner).toBeNull();
+  });
+
   it("has a zone here and zones ahead on the route", () => {
     const states = view.route.zones.map((z) => z.state);
     expect(states).toContain("here");
