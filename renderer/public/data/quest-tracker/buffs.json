@@ -1,0 +1,117 @@
+{
+  "_source": {
+    "origin": "ExileCompass src/lib/data/rewards.json (Act 1 rows) and ExilePact2 Act 1 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
+    "date": "2026-12-08",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "buffs": [
+    {
+      "id": "res-cold-beira",
+      "act": "act1",
+      "areas": [
+        "G1_2",
+        "G1_7",
+        "G1_4",
+        "G1_3"
+      ],
+      "source": "Beira of the Rotten Pack",
+      "kind": "cold-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Cold Resistance",
+          "verified": "measured"
+        }
+      ],
+      "quest": "beira-of-the-rotten-pack",
+      "note": "Comes when the dropped item is used, so often after leaving Clearfell. G1_3 is from ExilePact2, not our log."
+    },
+    {
+      "id": "spirit-mists",
+      "act": "act1",
+      "areas": [
+        "G1_12",
+        "G1_town"
+      ],
+      "source": "The King in the Mists",
+      "kind": "spirit",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "+30 to Spirit",
+          "verified": "measured"
+        }
+      ],
+      "quest": "ominous-altars"
+    },
+    {
+      "id": "life-candlemass",
+      "act": "act1",
+      "areas": [
+        "G1_15",
+        "G1_town"
+      ],
+      "source": "Candlemass, the Living Rite",
+      "kind": "life",
+      "amount": 20,
+      "texts": [
+        {
+          "text": "+20 to maximum Life",
+          "verified": "measured"
+        }
+      ],
+      "quest": "candlemass"
+    },
+    {
+      "id": "points-crowbell",
+      "act": "act1",
+      "areas": [
+        "G1_11"
+      ],
+      "source": "The Crowbell",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "the-crowbell"
+    },
+    {
+      "id": "points-lute",
+      "act": "act1",
+      "areas": [
+        "G1_13_1",
+        "G1_town"
+      ],
+      "source": "Una's Lute",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "the-lost-lute",
+      "note": "The points line comes in Clearfell Encampment."
+    },
+    {
+      "id": "weapon-set-lute",
+      "act": "act1",
+      "areas": [
+        "G1_13_1",
+        "G1_town"
+      ],
+      "source": "Book of Specialisation (The Lost Lute)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "the-lost-lute",
+      "note": "Used from the inventory; amount from the item text on poe2db."
+    }
+  ]
+}

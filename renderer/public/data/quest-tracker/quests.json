@@ -1,0 +1,1742 @@
+{
+  "_source": {
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Act 1 quests, screen signals and evidence dropped); reward wording and The Runeseeker from https://poe2db.tw/us/Quest, fetched 2026-12-08.",
+    "date": "2026-12-08",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "quests": [
+    {
+      "id": "reaching-clearfell",
+      "name": "Reaching Clearfell",
+      "act": "act1",
+      "giver": null,
+      "zones": [
+        "G1_1",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 1)"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find Clearfell",
+          "text": "The wounded man mentioned his chief Miller went to warn Clearfell about a sickness plaguing their men. Track down the Miller and find safety in Clearfell.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Slay the Bloated Miller",
+          "text": "A logging encampment is under attack by a diseased monstrosity that was once human. Kill it.",
+          "tip": "Follow up river.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Mortimer",
+              "area": "G1_1",
+              "line": "Well done! Please come inside."
+            },
+            {
+              "kind": "level_up",
+              "level": 2,
+              "area": "G1_1"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Enter town",
+          "text": "You have slain the Bloated Miller. Enter the logging encampment.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_town"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to the Blacksmith",
+          "text": "The Blacksmith appears to be in charge in this logging encampment. Talk to him.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Take Renly's reward",
+          "text": "Renly has offered you a reward for slaying the Bloated Miller. Take it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G1_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G1_2"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done (inferred) on entering Clearfell (G1_2). The talk with Renly and his reward happen in a dialogue window the log does not record. Every own character in the owner's log that started at The Riverbank went to Clearfell Encampment first and stayed 83 to 363 s on that first visit, and in Live 1 the player talked to Renly there before leaving (measured 2026-10-25). A player who leaves the encampment without talking to him is shown done too early. \"Slay the Bloated Miller\" ticks at his death, on the first of three routes, never on the Miller's own lines: those come from the fight's start (\"Saw you in half!\") on, and in two live sessions on 2026-10-27 they moved the row to \"Enter town\" before he died. First, with or without screen reading, the character's first level-up, to 2 in The Riverbank (G1_1), which the game logs at the kill (0 to 9 s after his last line, 17 of 17 in the owner's log, measured 2026-10-28); a character already level 2 or more never fires it, and one whose first level-up came in The Riverbank before he died would tick the step early (not observed in the owner's log). Second, with the opt-in screen reading on, his boss bar going or the character's kill remark (every playable class's, from the remarks table) in The Riverbank, about 2 and 3 s after the level-up (Live 8 replay); walking away from him while he lives can tick it early, as for Beira, Blackjaw and Lythara. Third, when neither came, Mortimer's \"Well done! Please come inside.\" there, still the step's first signal: it came after the Miller's last line in all 13 of its occurrences in the owner's log, each in The Riverbank, 14 to 20 s after it in the three 2026-10-27 sessions and before the encampment entry (measured 2026-10-27). Two Riverbank visits with the Miller's lines had no such line before the encampment; with no level-up there either, the encampment entry reaches \"Enter town\" as before. With the opt-in screen reading on, the QUEST COMPLETE banner in Renly's dialogue window ticks \"Take Renly's reward\" (the banner seen in Live 8).",
+      "source_url": "https://poe2db.tw/us/Reaching_Clearfell"
+    },
+    {
+      "id": "treacherous-ground",
+      "name": "Treacherous Ground",
+      "act": "act1",
+      "giver": "Renly",
+      "zones": [
+        "G1_2",
+        "G1_3",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem(iLv4)"
+        },
+        {
+          "category": "item",
+          "text": "100 Gold"
+        }
+      ],
+      "poe2db_type": "Optional",
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Slay the Devourer",
+          "text": "Find the Devourer in its Mud Burrow and slay it so that the Ezomytes can safely leave the walls of Clearfell once more.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find the Mud Burrow",
+          "text": "The Devourer lives underground in a Mud Burrow. Find it.",
+          "tip": "Follow the burrow.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Search the Mud Burrow",
+          "text": "You have found the Mud Burrow. Search the tunnels for the Devourer.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_3"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Kill the Devourer",
+          "text": "You have cornered the Devourer. Kill it.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to Renly for your reward",
+          "text": "You have slain the Devourer. Talk to Renly in Clearfell for your reward.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G1_2"
+        },
+        {
+          "kind": "area",
+          "code": "G1_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "partial",
+      "notes": "Available (inferred) from the Clearfell Encampment entry (G1_town): Renly gives the quest there in a talk the log does not record (Live 3's town visit held no NPC line, measured 2026-10-25), so the town entry, the signal Finding the Forge unlocks on too, is the earliest evidence of it. The Clearfell entry (G1_2) still unlocks it and puts it in progress. The reward talk with Renly is not recorded in the log, and nothing later implies it: tick it.",
+      "source_url": "https://poe2db.tw/us/Treacherous_Ground"
+    },
+    {
+      "id": "secrets-in-the-dark",
+      "name": "Secrets in the Dark",
+      "act": "act1",
+      "giver": "Renly",
+      "zones": [
+        "G1_4",
+        "G1_5",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Runed Spikes"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel to the Grelwood",
+          "text": "Travel through Clearfell to the Grelwood and search for any clues about the night the Count took his men out there.",
+          "tip": "Follow up river again.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_4"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search the Grelwood",
+          "text": "Search the Grelwood for any hint of what might have happened to the Count and his men that fateful night.",
+          "tip": "Follow the faintly glowing roots; they all lead to the Tree of Souls.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Una",
+              "area": "G1_4",
+              "line": "What happened here...?"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Ask Una for help",
+          "text": "You have found the Tree of Souls. An ancient entity hangs upon it. Summon Una and ask her for advice.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Una",
+              "area": "G1_4",
+              "line": "I'll wait here. The old magicks will protect me."
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Find the Red Vale",
+          "text": "To release the Hooded One, you must find the 3 runes in the Red Vale. Look for the Red Vale in the Grelwood.",
+          "tip": "Follow the river upstream to reach the Red Vale entrance.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_5"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Search for Runes of Power",
+          "text": "The runes you need to release the Hooded One are somewhere in the Red Vale. Look for them.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Search the Red Vale",
+          "text": "This vale is littered with the debris of countless battles. Search it for anything that may still be useful.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Investigate the Obelisks of Rust",
+          "text": "Residual magic clearly still resides in the Red Vale. Investigate the Obelisks of Rust for the Runes of Power.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Loot the Runes of Power",
+          "text": "The Runes of Power are clearly powerful. Collect all that the Red Vale has to offer.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Activate the Obelisk of Rust",
+          "text": "Activate the Obelisks of Rust in the Red Vale to collect the Runes of Power for the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Collect Runes of Power",
+          "text": "Collect all the Runes of Power in the Red Vale.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Defeat the Monsters",
+          "text": "Destroy the monsters guarding the Rune of Power.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Defeat the Rust King",
+          "text": "Destroy the Rust King guarding the final Rune of Power.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "The Rust King",
+              "area": "G1_5"
+            }
+          ]
+        },
+        {
+          "id": "step-20",
+          "title": "Bring the Runes to Renly",
+          "text": "You have found the Runes of Power in the Red Vale. Take them to Renly for forging.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Take the Rune Spikes from Renly",
+          "text": "Renly has forged the Runes of Power from the Red Vale into spikes. Take them from him.",
+          "signals": []
+        },
+        {
+          "id": "step-22",
+          "title": "Return to the Grelwood",
+          "text": "You have taken the forged Rune Spikes from Renly. Return to the Grelwood with them.",
+          "tip": "Follow the mushrooms; more means closer.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "Use the Rune Spikes",
+          "text": "Stab each Rune Spike into the Ancient Runes on the Tree of Souls to ask it to release the Hooded One.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Una",
+              "area": "G1_4",
+              "line": "Good. Now the others!"
+            }
+          ]
+        },
+        {
+          "id": "step-27",
+          "title": "Use the Last Rune Spike",
+          "text": "Stab each Rune Spike into the Ancient Runes on the Tree of Souls to ask it to release the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-30",
+          "title": "Speak to Una",
+          "text": "You have released a dark entity called the Hooded One from the Tree of Souls. Speak to Una for more information.",
+          "signals": []
+        },
+        {
+          "id": "step-31",
+          "title": "Meet Una in Clearfell",
+          "text": "You have released a dark entity called the Hooded One from the Tree of Souls. Return to Clearfell Encampment and speak to Una.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "reaching-clearfell",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G1_4"
+        }
+      ],
+      "start": [
+        {
+          "kind": "quest",
+          "id": "reaching-clearfell",
+          "status": "done"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G1_7"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done (inferred) on entering the Cemetery of the Eternals (G1_7). Started (inferred) when Reaching Clearfell is done: Renly gives the quest in a talk the log does not record, and the Clearfell entry (G1_2) is the earliest evidence of it; in Live 2 the quest stayed available from Clearfell and showed in progress only from the Grelwood (measured 2026-10-25). Una's first line in the Grelwood (G1_4), \"What happened here...?\", comes when she is summoned at the tree, so it ends \"Search the Grelwood\" and leaves \"Ask Una for help\" next (measured 2026-10-25: 7 sessions of the owner's log). \"I'll wait here. The old magicks will protect me.\" followed it 2 to 8 s later in 4 sessions, from December 2025 on, among them Live 2, where the person had talked to her; in Live 3 the person summoned her and the game closed 2.5 min later without it (measured 2026-10-25). That it follows the talk, and so is \"Ask Una for help\", is inferred (2026-10-25); where it never comes, the Red Vale entry reaches the steps before it. Her \"Good. Now the others!\" there came after the session's Red Vale visits in 6 sessions (measured); that it is \"Use the Rune Spikes\" is inferred from its place in the order. Bringing the runes to Renly, taking the spikes and the two talks with Una after the last spike happen in dialogue windows the log does not record. The Mysterious Shade's steps put what Una says in the last of those talks before she clears the roots of the Grim Tangle, the way to the Cemetery; in the owner's log all 6 own characters that reached it did so only after The Rust King's lines and a later visit to Clearfell Encampment (measured 2026-10-25). Entering the Grim Tangle (G1_6) implies nothing: 3 of the 6 did so before the Rust King. With Read the screen on, the character's remark on first seeing the Tree of Souls (poe2db key SinTreeSeenComment, one text per class) also ends \"Search the Grelwood\", before Una is summoned; the remark is not in the log, and that it plays at first sight is read from poe2db, not measured (2026-10-28).",
+      "source_url": "https://poe2db.tw/us/Secrets_in_the_Dark"
+    },
+    {
+      "id": "the-mysterious-shade",
+      "name": "The Mysterious Shade",
+      "act": "act1",
+      "giver": null,
+      "zones": [
+        "G1_6",
+        "G1_4",
+        "G1_7",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "The roots are impassable for now",
+          "text": "You have found roots blocking the path forward through the Grim Tangle. They are impassable for now.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_6"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find the Grim Tangle",
+          "text": "Una has told you about the Count's Signet. She has instructed you to travel through the Grim Tangle in the Grelwood.",
+          "tip": "Mushroom clusters on the ground mark the way to the Grim Tangle.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Travel to the Grim Tangle",
+          "text": "Una has told you about the Count's Signet. She has instructed you to travel through the Grim Tangle in the Grelwood.",
+          "tip": "Mushroom clusters on the ground mark the way to the Grim Tangle.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Travel through the Grim Tangle",
+          "text": "Una has told you about the Count's Signet. She has instructed you to travel through the Grim Tangle in the Grelwood.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Summon Una to ask for help clearing the roots",
+          "text": "Summon Una to ask for help clearing the roots.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Speak to Una about the roots",
+          "text": "Speak to Una about the roots.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Una",
+              "area": "G1_6",
+              "line": "The old magicks still thrive! The way is open. Please, hurry."
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "title": "Continue through the Grim Tangle",
+          "text": "Una has helped clear the roots. Continue through the Grim Tangle.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Search for the Count's grave past the Memorial Gate",
+          "text": "To heal the Hooded One's runic wound, Una needs a ring from an ancient Count. Find his grave past the Memorial Gate.",
+          "tip": "Follow the trail of caskets to the Cemetery of the Eternals.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_7"
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "title": "Bring Count Lachlann's Ring to Una",
+          "text": "To heal the Hooded One's runic wound, Una needs a ring from an ancient Count. Bring Count Lachlann's ring to her in Clearfell Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Witness the revival of the Hooded One",
+          "text": "You have given Count Lachlann's ring to Una and she is reviving the Hooded One. Witness this.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "secrets-in-the-dark",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G1_6"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "partial",
+      "notes": "\"Find the Grim Tangle\" has no signal: the Grelwood entry (G1_4) it carried fires on the way to Secrets in the Dark, before this quest unlocks, and in Live 2 it showed the quest in progress that early (measured 2026-10-25). Una's line in the Grim Tangle (G1_6), \"The old magicks still thrive! The way is open. Please, hurry.\", came after her \"Good. Now the others!\" in the Grelwood in 6 sessions of the owner's log (measured 2026-10-25); that it is \"Speak to Una about the roots\" is inferred from the step text. Bringing the ring to Una is not recorded in the log, and the Hunting Grounds do not imply it: one of the owner's 6 characters went there from the Cemetery without visiting Clearfell Encampment (measured 2026-10-25). Tick it.",
+      "source_url": "https://poe2db.tw/us/The_Mysterious_Shade"
+    },
+    {
+      "id": "finding-the-forge",
+      "name": "Finding the Forge",
+      "act": "act1",
+      "giver": "Renly",
+      "zones": [
+        "G1_town",
+        "G1_13_2"
+      ],
+      "rewards": [
+        {
+          "category": "unlock",
+          "text": "Salvaging Bench"
+        }
+      ],
+      "poe2db_type": "Optional",
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Renly",
+          "text": "Speak to Renly in Clearfell Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Travel to Ogham Village",
+          "text": "Travel to Ogham Village and find Renly's tools.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_13_2"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Find Renly's tools",
+          "text": "Find Renly's tools.",
+          "tip": "Stay on the cobble road; it leads directly to the smithing house.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Bring the tools back to Renly",
+          "text": "Bring the tools back to Renly.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G1_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "partial",
+      "notes": "Talking to Renly is not recorded in the log. Entering Ogham Village moves past the first talk; bringing the tools back is a tick.",
+      "source_url": "https://poe2db.tw/us/Finding_the_Forge"
+    },
+    {
+      "id": "the-lost-lute",
+      "name": "The Lost Lute",
+      "act": "act1",
+      "giver": "Una",
+      "zones": [
+        "G1_13_1",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "weapon_set_points",
+          "text": "Book of Specialisation"
+        },
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        },
+        {
+          "category": "item",
+          "text": "2 Passive Respec Points"
+        }
+      ],
+      "buffs": [
+        "points-lute",
+        "weapon-set-lute"
+      ],
+      "poe2db_type": "Optional",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Book of Specialisation; 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel to Ogham Farmlands",
+          "text": "Una has asked you to find her lute, left behind at her home in Ogham Farmlands. Go there to look for it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_13_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search for Una's Lute",
+          "text": "Una's lute was left behind at her home in Ogham Farmlands. Look for it.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Retrieve Una's Lute",
+          "text": "You have spotted Una's lute in her home in Ogham Farmlands. Retrieve it for her.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Return the Lute to Una",
+          "text": "You have found Una's lute. Return it to her at Clearfell Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Speak to Una",
+          "text": "You have returned Una's lute to her. Speak to her for your reward.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Use the Book of Specialisation",
+          "text": "You have returned Una's lute to her, and she has given you a reward.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G1_13_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G1_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done on the passive points line in Clearfell Encampment.",
+      "source_url": "https://poe2db.tw/us/The_Lost_Lute"
+    },
+    {
+      "id": "sorrow-among-stones",
+      "name": "Sorrow Among Stones",
+      "act": "act1",
+      "giver": null,
+      "zones": [
+        "G1_7",
+        "G1_9",
+        "G1_8"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem(iLv8)"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find Draven and his Consort",
+          "text": "Lachlann has asked you to help him find the keys to the Memorial gate to save his family. Find Draven and his Consort in the Tomb of the Consort and the Mausoleum.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_7"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Enter the Tomb of the Consort",
+          "text": "Search the Tomb of the Consort for Draven and his Consort.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Tomb of the Consort",
+          "text": "Search the Tomb of the Consort for Draven and his Consort.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_9"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Destroy Asinia",
+          "text": "You have found Asinia, Praetor Draven's Consort. Destroy her and retrieve her piece of the Memorial Gate key.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Asinia, the Praetor's Consort",
+              "area": "G1_9"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Pick up Asinia's Memorial Key Piece",
+          "text": "Pick up Asinia's Memorial Key Piece.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Return to the Cemetery of the Eternals",
+          "text": "You have destroyed Asinia, but Draven remains yet to be found. Return to the Cemetery of the Eternals and search for the Mausoleum.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Enter the Mausoleum",
+          "text": "Search the Mausoleum for Praetor Draven.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Search the Mausoleum",
+          "text": "Search the Mausoleum for Praetor Draven.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_8"
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "title": "Destroy Praetor Draven",
+          "text": "You have found Praetor Draven. Destroy him and retrieve his piece of the Memorial Gate key.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Asinia, the Praetor's Consort",
+              "area": "G1_8"
+            },
+            {
+              "kind": "npc",
+              "speaker": "Draven, the Eternal Praetor",
+              "area": "G1_8"
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "title": "Pick up Draven's Memorial Key Piece",
+          "text": "Pick up Draven's Memorial Key Piece.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Return to the Cemetery of the Eternals",
+          "text": "You have destroyed Praetor Draven and taken his Memorial Key piece, but his consort, Asinia, has yet to be found. Return to the Cemetery of the Eternals and search for the Tomb of the Consort.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Enter the Mausoleum",
+          "text": "Search the Mausoleum for Draven and his Consort.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Search the Mausoleum",
+          "text": "Search the Mausoleum for Draven and his Consort.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Destroy Praetor Draven",
+          "text": "You have found Praetor Draven. Destroy him and retrieve his piece of the Memorial Gate key.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Asinia, the Praetor's Consort",
+              "area": "G1_8"
+            },
+            {
+              "kind": "npc",
+              "speaker": "Draven, the Eternal Praetor",
+              "area": "G1_8"
+            }
+          ]
+        },
+        {
+          "id": "step-15",
+          "title": "Pick up Draven's Memorial Key Piece",
+          "text": "Pick up Draven's Memorial Key Piece.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Return to the Cemetery of the Eternals",
+          "text": "You have destroyed Praetor Draven, but Asinia remains yet to be found. Search for the Tomb of the Consort.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Enter the Tomb of the Consort",
+          "text": "Search the Tomb of the Consort for Asinia.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Explore the Tomb of the Consort",
+          "text": "Search the Tomb of the Consort for Asinia.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Destroy Asinia",
+          "text": "You have found Asinia, Praetor Draven's Consort. Destroy her and retrieve her piece of the Memorial Gate key.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Asinia, the Praetor's Consort",
+              "area": "G1_9"
+            }
+          ]
+        },
+        {
+          "id": "step-20",
+          "title": "Pick up Asinia's Memorial Key Piece",
+          "text": "Pick up Asinia's Memorial Key Piece.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Return to the Cemetery of the Eternals",
+          "text": "You have retrieved both pieces of the Memorial Gate key. Return to the Cemetery of the Eternals and open the gate.",
+          "signals": []
+        },
+        {
+          "id": "step-22",
+          "title": "Follow Lachlann",
+          "text": "You have opened the Memorial Gate. Follow Lachlann.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "End Lachlann's Suffering",
+          "text": "You have reunited Lachlann with his family... but it isn't going well. Give him the rest he deserves.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "the-mysterious-shade",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G1_7"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Sorrow_Among_Stones"
+    },
+    {
+      "id": "ominous-altars",
+      "name": "Ominous Altars",
+      "act": "act1",
+      "giver": "Finn",
+      "zones": [
+        "G1_11",
+        "G1_12",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Ruby Charm(iLv11)"
+        },
+        {
+          "category": "item",
+          "text": "Sapphire Charm(iLv11)"
+        },
+        {
+          "category": "item",
+          "text": "Topaz Charm(iLv11)"
+        },
+        {
+          "category": "spirit",
+          "text": "+30 to Spirit"
+        }
+      ],
+      "buffs": [
+        "spirit-mists"
+      ],
+      "poe2db_type": "Optional",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +30 to Spirit.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find Freythorn",
+          "text": "Search for Freythorn above the Hunting Grounds, beyond the Graveyard.",
+          "tip": "Finish the small ritual here; its locust trail runs to the Freythorn entrance.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_11"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Cleanse the Ritual Altars",
+          "text": "Search for Ritual Altars in Freythorn, and cleanse them.",
+          "tip": "Smoke from the big central altar reaches toward each small altar; follow it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_12"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Defeat the King in the Mists",
+          "text": "You have found the King in the Mists guarding the final Ritual Altar in Freythorn. Defeat him to cleanse the altar.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "The King in the Mists",
+              "area": "G1_12"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Talk to Finn for your reward",
+          "text": "You have defeated the King in the Mists and cleansed the Ritual Altars in Freythorn. Speak to Finn for a reward.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G1_11"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+30 to Spirit",
+          "area": "G1_12"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Ominous_Altars"
+    },
+    {
+      "id": "the-trail-of-corruption",
+      "name": "The Trail of Corruption",
+      "act": "act1",
+      "giver": "Una",
+      "zones": [
+        "G1_11",
+        "G1_13_1",
+        "G1_13_2",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem Level 5(iLv15)"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Enter the Hunting Grounds",
+          "text": "Una has told you to get to the village by cutting through the Hunting Grounds. Return to the Graveyard and enter the Hunting Grounds.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_11"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find the entrance to the Village",
+          "text": "Cut through the Hunting Grounds and find the entrance to Ogham Village.",
+          "tip": "A road signpost points to Ogham Farmlands; Ogham Village comes after it.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Find the entrance to the Village",
+          "text": "Continue through Ogham Farmlands to look for the entrance to Ogham Village.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_13_1"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Search for the Seed of Corruption",
+          "text": "You have found Ogham Village. Look for the Seed of Corruption.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_13_2"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Kill the Executioner",
+          "text": "You have spotted the Executioner that tried to hang you before your escape. Kill him.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "The Executioner",
+              "area": "G1_13_2"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Free the Prisoner",
+          "text": "The Executioner had an imprisoned woman nearby. Free her.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Talk to Leitis",
+          "text": "You have freed the Executioner's prisoner. Talk to her.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Talk to Leitis in Clearfell",
+          "text": "You have freed Leitis and she has returned to Clearfell. Return to Clearfell and speak to her.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "sorrow-among-stones",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G1_11"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "partial",
+      "notes": "The talks with Leitis are not recorded in the log, and the Manor does not imply them: 5 of the owner's 6 characters went on to the Manor Ramparts without visiting Clearfell Encampment (measured 2026-10-25). Tick it.",
+      "source_url": "https://poe2db.tw/us/The_Trail_of_Corruption"
+    },
+    {
+      "id": "the-mad-wolf-of-ogham",
+      "name": "The Mad Wolf of Ogham",
+      "act": "act1",
+      "giver": "Leitis",
+      "zones": [
+        "G1_15",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem(iLv15)"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Infiltrate the Manor",
+          "text": "Leitis has asked you to find a way into the Manor and to depose Count Geonor.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_15"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search the Manor",
+          "text": "Something horrible has happened in the Manor. Fight through the madness and find Count Geonor.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Find your way down",
+          "text": "You have spotted the Mad Wolf. Find your way into the pit below the Manor.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Face the Mad Wolf",
+          "text": "You have found the diseased heart of the Manor. Face Count Geonor.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Geonor, the Putrid Wolf",
+              "area": "G1_15"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Kill the Mad Wolf",
+          "text": "You have finally come face to face with Count Geonor. Slay him and free Ogham.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Geonor, the Putrid Wolf",
+              "area": "G1_15"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Return to Town",
+          "text": "You have slain the Mad Wolf and freed Ogham, but Oriana has escaped with the Beast. Return to town and speak to the Hooded one.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Travel East",
+          "text": "Speak to the Hooded One to travel to the Vastiri Outskirts in pursuit of Oriana and the Beast.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "the-trail-of-corruption",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G1_15"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done (inferred) when the character first enters Vastiri Outskirts (G2_1), which the story opens only after the Count falls.",
+      "source_url": "https://poe2db.tw/us/The_Mad_Wolf_of_Ogham"
+    },
+    {
+      "id": "the-hunt-begins",
+      "name": "The Hunt Begins",
+      "act": "act1",
+      "giver": "Delwyn",
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "poe2db_type": "Optional",
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Delwyn",
+          "text": "Speak to Delwyn, the Azmeri hunter in the Hunting Grounds.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Track the Spirit",
+          "text": "Track the Spirit as it leads you to a monster.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Defeat the Hunted Monster",
+          "text": "Defeat the Hunted Monster.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Speak to Delwyn",
+          "text": "Speak to Delwyn, the Azmeri hunter in the Hunting Grounds.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "npc",
+          "speaker": "Delwyn",
+          "area": "G1_11"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Hunt_Begins"
+    },
+    {
+      "id": "blank-runes",
+      "name": "Blank Runes",
+      "act": "act1",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Lesser Desert Rune"
+        },
+        {
+          "category": "item",
+          "text": "Lesser Glacial Rune"
+        },
+        {
+          "category": "item",
+          "text": "Lesser Storm Rune"
+        },
+        {
+          "category": "item",
+          "text": "Lesser Iron Rune"
+        }
+      ],
+      "poe2db_type": "Optional",
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [],
+      "unlock": [],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "manual",
+      "notes": "poe2db's page has no steps table; tick it by hand.",
+      "source_url": "https://poe2db.tw/us/Blank_Runes"
+    },
+    {
+      "id": "cracks-in-the-earth",
+      "name": "Cracks in the Earth",
+      "act": "act1",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem(iLv4)"
+        },
+        {
+          "category": "item",
+          "text": "100 Gold"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [],
+      "unlock": [],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "manual",
+      "notes": "poe2db's page has no steps table; tick it by hand.",
+      "source_url": "https://poe2db.tw/us/Cracks_in_the_Earth"
+    },
+    {
+      "id": "ancient-beacons",
+      "name": "Ancient Beacons",
+      "act": "act1",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Sacrifice the Monsters",
+          "text": "You have encountered an ancient beacon surrounded by monsters. Defeat them to sacrifice them to it.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Investigate the Beacon",
+          "text": "You have sacrificed the monsters around the ancient beacon. Activate the beacon.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Activate five additional Beacons",
+          "text": "You have activated an Ancient Beacon but it doesn't seem to have done anything notable. Find five additional Ancient Beacons and activate them.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Activate four additional Beacons",
+          "text": "You have activated an Ancient Beacon but it doesn't seem to have done anything notable. Find four additional Ancient Beacons and activate them.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Activate three additional Beacons",
+          "text": "You have activated an Ancient Beacon but it doesn't seem to have done anything notable. Find three additional Ancient Beacons and activate them.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Activate two additional Beacons",
+          "text": "You have activated an Ancient Beacon but it doesn't seem to have done anything notable. Find two additional Ancient Beacons and activate them.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Activate one additional Beacon",
+          "text": "You have activated an Ancient Beacon but it doesn't seem to have done anything notable. Find one additional Ancient Beacon and activate it.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Find and activate an Ancient Beacon",
+          "text": "Find and activate an Ancient Beacon.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Enter the Vaal Ruins",
+          "text": "Enter the Vaal Ruins.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Return to the Vaal Ruins",
+          "text": "Return to the Vaal Ruins.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Explore the Vaal Ruins",
+          "text": "Explore the Vaal Ruins.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Use the Temple Console",
+          "text": "Place Rooms using the Temple Console to build a Temple.",
+          "signals": []
+        }
+      ],
+      "unlock": [],
+      "done": [],
+      "window_closes": [],
+      "detection": "manual",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand.",
+      "source_url": "https://poe2db.tw/us/Ancient_Beacons"
+    },
+    {
+      "id": "grim-portents",
+      "name": "Grim Portents",
+      "act": "act1",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "poe2db_type": "Optional",
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "signals": []
+        }
+      ],
+      "unlock": [],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Grim_Portents"
+    },
+    {
+      "id": "grave-tidings",
+      "name": "Grave Tidings",
+      "act": "act1",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "poe2db_type": "Optional",
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "signals": []
+        }
+      ],
+      "unlock": [],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Grave_Tidings"
+    },
+    {
+      "id": "beira-of-the-rotten-pack",
+      "name": "Beira of the Rotten Pack",
+      "act": "act1",
+      "giver": null,
+      "zones": [
+        "G1_2"
+      ],
+      "rewards": [
+        {
+          "category": "resistance",
+          "text": "+10% to Cold Resistance",
+          "element": "cold"
+        }
+      ],
+      "buffs": [
+        "res-cold-beira"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +10% to Cold Resistance.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Clearfell",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_2"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "title": "Find Beira of the Rotten Pack",
+          "tip": "More wolves means you are closer to Beira.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Beira of the Rotten Pack",
+              "area": "G1_2"
+            }
+          ]
+        },
+        {
+          "id": "fight",
+          "title": "Defeat Beira of the Rotten Pack",
+          "signals": []
+        },
+        {
+          "id": "use",
+          "title": "Use the item it dropped",
+          "text": "Beira leaves an item behind when she dies. Use it: the Cold Resistance is granted then, not at the kill.",
+          "signals": []
+        }
+      ],
+      "unlock": [],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+10% to Cold Resistance",
+          "area": "G1_2"
+        },
+        {
+          "kind": "reward",
+          "text": "+10% to Cold Resistance",
+          "area": "G1_3"
+        },
+        {
+          "kind": "reward",
+          "text": "+10% to Cold Resistance"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done on the reward line in any area. It was counted in Clearfell five times and once in the Mud Burrow, and in 2 of 8 sessions it came only after the player left Clearfell, in the Mud Burrow 2 and 7 minutes later (measured 2026-10-25); the first two done signals record where it was counted, the third finishes the quest wherever the item is used. No other quest's reward is +10% to Cold Resistance. Listed in poe2db's community table of permanent rewards, not as a quest page. Her lines (the first of each fight, then her combat barks) are \"Find Beira of the Rotten Pack\". No line marks her defeat as far as measured (9 sessions with her lines, 2026-10-25; not yet set against a known kill time), so \"Defeat Beira of the Rotten Pack\" has no log signal: with the opt-in screen reading on, her boss bar going in Clearfell ticks it (the bar text measured in Live 6); otherwise tick it when she falls. The last step exists because the reward line comes only once the item Beira dropped is used (the owner's observation at Live 1, about 8 minutes after the kill); the log records nothing of that use, so the step has no signal and the reward line finishes the quest from either step, with no tick needed. Progress an older build stored, when her lines were the fight step, matches no signal now and is ignored: such a character shows the step its other evidence reaches. poe2db does not name the item.",
+      "source_url": "https://poe2db.tw/us/Quest"
+    },
+    {
+      "id": "the-crowbell",
+      "name": "The Crowbell",
+      "act": "act1",
+      "giver": null,
+      "zones": [
+        "G1_11"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "buffs": [
+        "points-crowbell"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Hunting Grounds",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_11"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "title": "Find The Crowbell",
+          "tip": "Follow the blood trails from pecked livestock to The Crowbell.",
+          "signals": []
+        }
+      ],
+      "unlock": [],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G1_11"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done on the passive points line in Hunting Grounds. Listed in poe2db's community table of permanent rewards, not as a quest page. \"Find The Crowbell\" has no signal: no NPC or quest line naming The Crowbell was found in the one Client.txt checked (2026-10-30), so it is ticked by hand.",
+      "source_url": "https://poe2db.tw/us/Quest"
+    },
+    {
+      "id": "candlemass",
+      "name": "Candlemass, the Living Rite",
+      "act": "act1",
+      "giver": null,
+      "zones": [
+        "G1_15"
+      ],
+      "rewards": [
+        {
+          "category": "life",
+          "text": "+20 to maximum Life"
+        }
+      ],
+      "buffs": [
+        "life-candlemass"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +20 to maximum Life.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Ogham Manor",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G1_15"
+            }
+          ]
+        }
+      ],
+      "unlock": [],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+20 to maximum Life",
+          "area": "G1_15"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "notes": "Done on the reward line in Ogham Manor. Listed in poe2db's community table of permanent rewards, not as a quest page.",
+      "source_url": "https://poe2db.tw/us/Quest"
+    },
+    {
+      "id": "the-runeseeker",
+      "name": "The Runeseeker",
+      "act": "act1",
+      "giver": "Farrow",
+      "zones": [
+        "G1_2",
+        "G1_6",
+        "G1_11",
+        "G1_13_1",
+        "G1_4",
+        "G1_town"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Verisium x30"
+        }
+      ],
+      "poe2db_type": "Normal",
+      "worth": "optional",
+      "worth_reason": "League content: Verisium and Verisium Runeforging, no permanent character gain.",
+      "steps": [],
+      "unlock": [],
+      "done": [],
+      "window_closes": [],
+      "detection": "manual",
+      "notes": "Not in ExilePact2; added from poe2db (2026-12-08). No log signals; tick it by hand. Route steps: ExileCompass act1.json (league objectives).",
+      "source_url": "https://poe2db.tw/us/The_Runeseeker"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "_source": {
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan).",
+    "date": "2026-12-08",
+    "game_version": "4.5.3",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "read_before_editing": "notes/quest-tracker/SOURCES.md"
+  },
+  "areas": {
+    "G1_1": {
+      "name": "The Riverbank",
+      "act": "act1"
+    },
+    "G1_11": {
+      "name": "Hunting Grounds",
+      "act": "act1"
+    },
+    "G1_12": {
+      "name": "Freythorn",
+      "act": "act1"
+    },
+    "G1_13_1": {
+      "name": "Ogham Farmlands",
+      "act": "act1"
+    },
+    "G1_13_2": {
+      "name": "Ogham Village",
+      "act": "act1"
+    },
+    "G1_14": {
+      "name": "The Manor Ramparts",
+      "act": "act1"
+    },
+    "G1_15": {
+      "name": "Ogham Manor",
+      "act": "act1"
+    },
+    "G1_2": {
+      "name": "Clearfell",
+      "act": "act1"
+    },
+    "G1_3": {
+      "name": "Mud Burrow",
+      "act": "act1"
+    },
+    "G1_4": {
+      "name": "The Grelwood",
+      "act": "act1"
+    },
+    "G1_5": {
+      "name": "The Red Vale",
+      "act": "act1"
+    },
+    "G1_6": {
+      "name": "The Grim Tangle",
+      "act": "act1"
+    },
+    "G1_7": {
+      "name": "Cemetery of the Eternals",
+      "act": "act1"
+    },
+    "G1_8": {
+      "name": "Mausoleum of the Praetor",
+      "act": "act1"
+    },
+    "G1_9": {
+      "name": "Tomb of the Consort",
+      "act": "act1"
+    },
+    "G1_town": {
+      "name": "Clearfell Encampment",
+      "act": "act1",
+      "town": true
+    },
+    "G2_1": {
+      "name": "Vastiri Outskirts",
+      "act": "act2"
+    },
+    "G2_town": {
+      "name": "The Ardura Caravan",
+      "act": "act2",
+      "town": true
+    }
+  }
+}
