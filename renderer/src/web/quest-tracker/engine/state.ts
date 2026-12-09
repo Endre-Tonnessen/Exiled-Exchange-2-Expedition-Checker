@@ -33,6 +33,7 @@ export interface CharacterState {
   collected: Map<string, string>; // buff id -> event key (Task 5)
   choice: Map<string, string | null>; // choice group -> buff id (Task 5)
   unassigned: Unassigned[]; // (Task 5)
+  keyCounts: Map<string, number>; // identical reward keys so far (Decision 9)
   routeIndex: number | null; // (Task 6)
 }
 
@@ -48,6 +49,7 @@ export function newCharacter(name: string): CharacterState {
     collected: new Map(),
     choice: new Map(),
     unassigned: [],
+    keyCounts: new Map(),
     routeIndex: null,
   };
 }

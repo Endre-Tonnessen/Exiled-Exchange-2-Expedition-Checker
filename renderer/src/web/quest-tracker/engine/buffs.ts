@@ -1,0 +1,139 @@
+// Buff resolution: which buff a reward line collects, unassigned rewards, choice
+// groups and a buff's status. Rules are DESIGN §7 and plan Decisions 8 and 9.
+// Origin: own code. Nothing here names an act, a zone or a reward (§13).
+// Read notes/quest-tracker/SOURCES.md before updating.
+
+import type { BuffDef } from "../data/types";
+import type { QuestIndex } from "../data/index";
+import type { QuestLogEvent } from "../log/events";
+import type { CharacterOverrides, CharacterState, Unassigned } from "./state";
+
+export type BuffStatus = "collected" | "here" | "missed" | "ahead";
+
+type RewardEvent = Extract<QuestLogEvent, { kind: "received" | "points" }>;
+
+export type RewardResult =
+  | { buff: string }
+  | { unassigned: Unassigned }
+  | { ignored: "no-campaign-area" | "no-text-match" };
+
+/** `<at>|<text or pool:amount>|<n>`, n counting identical keys before it
+ * (Decision 9). `base` is the key without n, for the per-character counter. */
+function eventKeyOf(
+  ch: CharacterState,
+  ev: RewardEvent,
+): { key: string; base: string } {
+  const what = ev.kind === "received" ? ev.stat : `${ev.pool}:${ev.amount}`;
+  const base = `${ev.at ?? ""}|${what}`;
+  return { key: `${base}|${ch.keyCounts.get(base) ?? 0}`, base };
+}
+
+function candidates(index: QuestIndex, ev: RewardEvent): BuffDef[] {
+  if (ev.kind === "received") return index.buffsByText.get(ev.stat) ?? [];
+  return index.pointBuffs.filter(
+    (b) => b.points?.pool === ev.pool && b.points.amount === ev.amount,
+  );
+}
+
+export function resolveReward(
+  ch: CharacterState,
+  ev: RewardEvent,
+  index: QuestIndex,
+  eventKey: string,
+): RewardResult {
+  const all = candidates(index, ev);
+  if (ev.kind === "received" && all.length === 0)
+    return { ignored: "no-text-match" };
+
+  // Points outside a campaign area (maps, hideout) are ignored.
+  const here = ch.area === null ? null : index.areaAct(ch.area);
+  if (ev.kind === "points" && here === null)
+    return { ignored: "no-campaign-area" };
+  const act =
+    here ?? (ch.campaignArea === null ? null : index.areaAct(ch.campaignArea));
+  if (act === null) return { ignored: "no-campaign-area" };
+
+  const open = all.filter((b) => !ch.collected.has(b.id));
+  const byArea = open.find(
+    (b) => ch.area !== null && b.areas.includes(ch.area),
+  );
+  if (byArea) return { buff: byArea.id };
+  const inAct = open.filter((b) => b.act === act);
+  if (inAct.length === 1) return { buff: inAct[0].id };
+
+  return {
+    unassigned:
+      ev.kind === "received"
+        ? { key: eventKey, act, text: ev.stat }
+        : {
+            key: eventKey,
+            act,
+            points: {
+              pool: ev.pool as "passive" | "weapon-set",
+              amount: ev.amount,
+            },
+          },
+  };
+}
+
+/** Applies a received, lost or points event to a character's buff state. */
+export function applyBuffEvent(
+  ch: CharacterState,
+  ev: QuestLogEvent,
+  index: QuestIndex,
+): void {
+  if (ev.kind === "lost") {
+    // Losing another option changes nothing.
+    for (const b of index.buffsByText.get(ev.stat) ?? []) {
+      if (b.choiceGroup && ch.choice.get(b.choiceGroup) === b.id)
+        ch.choice.set(b.choiceGroup, null);
+    }
+    return;
+  }
+  if (ev.kind !== "received" && ev.kind !== "points") return;
+
+  if (ev.kind === "received") {
+    const opt = (index.buffsByText.get(ev.stat) ?? []).find(
+      (b) => b.choiceGroup,
+    );
+    if (opt?.choiceGroup) {
+      ch.choice.set(opt.choiceGroup, opt.id);
+      if (!ch.collected.has(opt.id)) ch.collected.set(opt.id, ev.at ?? "");
+      return;
+    }
+  }
+  const { key, base } = eventKeyOf(ch, ev);
+  const res = resolveReward(ch, ev, index, key);
+  if ("buff" in res) ch.collected.set(res.buff, key);
+  else if ("unassigned" in res) ch.unassigned.push(res.unassigned);
+  else return; // Task 7 counts `ignored` results as drift.
+  ch.keyCounts.set(base, (ch.keyCounts.get(base) ?? 0) + 1);
+}
+
+export function choicePick(ch: CharacterState, group: string): string | null {
+  return ch.choice.get(group) ?? null;
+}
+
+export function buffStatus(
+  ch: CharacterState,
+  ov: CharacterOverrides | undefined,
+  index: QuestIndex,
+  buff: BuffDef,
+): BuffStatus {
+  const done = ov?.items[`buff:${buff.id}`]?.done ?? null;
+  const has =
+    ch.collected.has(buff.id) ||
+    Object.values(ov?.assign ?? {}).includes(buff.id);
+  // A choice option counts only while it is the current pick.
+  const picked = buff.choiceGroup
+    ? ch.choice.get(buff.choiceGroup) === buff.id
+    : true;
+  if (done === true || (done !== false && has && picked)) return "collected";
+  if (ch.area !== null && buff.areas.includes(ch.area)) return "here";
+  const cur = ch.campaignArea === null ? null : index.areaAct(ch.campaignArea);
+  const curOrder = cur === null ? undefined : index.actOrder.get(cur);
+  const buffOrder = index.actOrder.get(buff.act);
+  if (curOrder !== undefined && buffOrder !== undefined && curOrder > buffOrder)
+    return "missed";
+  return "ahead";
+}

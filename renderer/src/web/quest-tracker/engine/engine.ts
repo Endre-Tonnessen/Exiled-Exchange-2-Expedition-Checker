@@ -16,6 +16,12 @@ import {
 } from "./state";
 import { applyEvidence, compileSignals, type CompiledSignal } from "./evidence";
 import { firedSteps, questStatus } from "./status";
+import {
+  applyBuffEvent,
+  buffStatus,
+  choicePick,
+  type BuffStatus,
+} from "./buffs";
 
 export interface CharacterSnapshot {
   name: string;
@@ -40,6 +46,9 @@ export interface EngineSnapshot {
   version: string | null;
   excludedReceived: number;
   quests: Record<string, Record<string, QuestStatus>>;
+  buffs: Record<string, Record<string, BuffStatus>>;
+  choices: Record<string, Record<string, string | null>>;
+  unassigned: Record<string, CharacterState["unassigned"]>;
 }
 
 type NamedEvent = Extract<
@@ -165,13 +174,47 @@ export class QuestEngine {
     patch: Partial<ItemOverrides>,
   ): void {
     const co = (this.overridesByName[name] ??= { items: {}, assign: {} });
+    // An explicit `undefined` must not overwrite a stored field.
+    const defined = Object.fromEntries(
+      Object.entries(patch).filter(([, v]) => v !== undefined),
+    );
     co.items[key] = {
       done: null,
       skipped: false,
       ticks: [],
       ...co.items[key],
-      ...patch,
+      ...defined,
     };
+  }
+
+  buffStatus(name: string, buffId: string): BuffStatus {
+    const ch = this.chars.get(name);
+    const buff = this.index.data.buffs.find((b) => b.id === buffId);
+    if (!ch || !buff) return "ahead";
+    return buffStatus(ch, this.overridesByName[name], this.index, buff);
+  }
+
+  /** Unassigned rewards that have no saved assignment. */
+  unassigned(name: string): CharacterState["unassigned"] {
+    const assigned = this.overridesByName[name]?.assign ?? {};
+    return (this.chars.get(name)?.unassigned ?? []).filter(
+      (u) => !(u.key in assigned),
+    );
+  }
+
+  /** Saves the one-click choice as an override; null clears it. */
+  assignUnassigned(name: string, key: string, buffId: string | null): void {
+    const co = (this.overridesByName[name] ??= { items: {}, assign: {} });
+    if (buffId === null)
+      co.assign = Object.fromEntries(
+        Object.entries(co.assign).filter(([k]) => k !== key),
+      );
+    else co.assign[key] = buffId;
+  }
+
+  choicePick(name: string, group: string): string | null {
+    const ch = this.chars.get(name);
+    return ch ? choicePick(ch, group) : null;
   }
 
   /** Clears that item's overrides only. */
@@ -214,6 +257,23 @@ export class QuestEngine {
       queued: this.queue.length,
       version: this.version,
       excludedReceived: this.excludedReceived,
+      buffs: Object.fromEntries(
+        characters.map((c) => [
+          c.name,
+          Object.fromEntries(
+            this.index.data.buffs.map((b) => [
+              b.id,
+              this.buffStatus(c.name, b.id),
+            ]),
+          ),
+        ]),
+      ),
+      choices: Object.fromEntries(
+        characters.map((c) => [c.name, Object.fromEntries(c.choice)]),
+      ),
+      unassigned: Object.fromEntries(
+        characters.map((c) => [c.name, this.unassigned(c.name)]),
+      ),
       quests: Object.fromEntries(
         characters.map((c) => [
           c.name,
@@ -337,6 +397,7 @@ export class QuestEngine {
       default:
         break;
     }
+    applyBuffEvent(ch, ev, this.index);
     applyEvidence(ch, ev, this.compiled);
   }
 }
