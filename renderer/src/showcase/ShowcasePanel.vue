@@ -18,8 +18,9 @@
           @set-view="noop"
           @undo="noop"
         />
-        <!-- The widget's own cap: what a 1080p screen shows, scrolled like the player would. -->
-        <div ref="body" class="overflow-y-auto" style="max-height: 70vh">
+        <!-- The widget's own cap (70vh) on a 1080p screen, fixed in px so the screenshot
+             window can be cropped to the panel; scrolled like the player would. -->
+        <div ref="body" class="overflow-y-auto" style="max-height: 756px">
           <QtBuffs
             v-if="viewId === 'buffs'"
             :view="view"
