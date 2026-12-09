@@ -96,6 +96,7 @@ import { displayRounding, usePoeninja } from "@/web/background/Prices";
 import type { WidgetManager } from "../overlay/interfaces";
 import type { ExpeditionWidget } from "../overlay/widgets";
 import Widget from "../overlay/Widget.vue";
+import { keepOneCopy } from "../overlay/keep-one-copy";
 import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsing";
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
@@ -155,7 +156,14 @@ function positionRightOfRegion(region: {
   };
 }
 
-const freshlyCreated = props.config.wmFlags[0] === "uninitialized";
+// Only one copy: a newer one removes itself (the oldest keeps its calibration). The
+// copy must then stay inert - no fresh-widget init, no host push, no polling and no
+// listener work, since each copy would otherwise OCR on its own. Guarded at those
+// points rather than by wrapping setup, so the hooks and template bindings below stay
+// at the top level of the script exactly as before.
+const isOnlyCopy = keepOneCopy(props.config, wm);
+
+const freshlyCreated = isOnlyCopy && props.config.wmFlags[0] === "uninitialized";
 if (freshlyCreated) {
   props.config.mode = "hotkey";
   props.config.hotkey = "Shift + M";
@@ -521,7 +529,7 @@ function stopWatching() {
 
 /** Whether the timer should be running right now, given mode and state. */
 function shouldWatch(): boolean {
-  if (!props.config.region) return false;
+  if (!isOnlyCopy || !props.config.region) return false;
   // Continuous mode watches always; hotkey mode only watches while there is
   // something on screen to notice the disappearance of.
   return props.config.continuousScan === true || panelOpen.value;
@@ -755,7 +763,7 @@ function priceColorClass(row: DisplayRow): string {
 
 
 Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
-  if (e.target !== "expedition-price") return;
+  if (!isOnlyCopy || e.target !== "expedition-price") return;
   // Expresses interest right when we're about to need fresh prices, matching how
   // other widgets (e.g. item-search) drive usePoeninja()'s lazy/throttled fetch.
   queuePricesFetch();
@@ -828,7 +836,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
 });
 
 Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
-  if (e.target !== "expedition-price") return;
+  if (!isOnlyCopy || e.target !== "expedition-price") return;
   // A late reply arriving after the layer was switched off must not repopulate
   // the display - the request that produced it was already in flight.
   if (!props.config.trackRunes) return;

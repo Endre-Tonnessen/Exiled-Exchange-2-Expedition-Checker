@@ -19,6 +19,14 @@ describe("isDuplicate", () => {
     expect(isDuplicate([a, b], b)).toBe(true);
   });
 
+  it("an existing config with two expedition widgets keeps the lower wmId", () => {
+    const older = w(3, "expedition-check");
+    const newer = w(9, "expedition-check");
+    const list = [w(1, "quest-tracker"), older, w(5, "timer"), newer];
+    expect(isDuplicate(list, older)).toBe(false);
+    expect(isDuplicate(list, newer)).toBe(true);
+  });
+
   it("ignores widgets of other types", () => {
     const a = w(5, "quest-tracker");
     expect(isDuplicate([w(1, "timer"), a], a)).toBe(false);
