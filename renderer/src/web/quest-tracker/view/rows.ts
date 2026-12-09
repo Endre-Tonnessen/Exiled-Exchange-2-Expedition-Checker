@@ -99,7 +99,7 @@ export function markerIndex(engine: QuestEngine, name: string): number {
 }
 
 /** The first objective from the marker's zone on that isn't done and passes the
- * filters (plan Decision 7). */
+ * filters (DECISIONS.md Phase 3, decision 7). */
 export function nextObjective(
   engine: QuestEngine,
   index: QuestIndex,
@@ -149,7 +149,7 @@ export function questRows(
 }
 
 /** Unassigned rewards that some uncollected buff of the same act could take;
- * one with no candidate isn't shown (plan Decision 10). */
+ * one with no candidate isn't shown (DECISIONS.md Phase 3, decision 10). */
 export function unassignedRows(
   engine: QuestEngine,
   index: QuestIndex,

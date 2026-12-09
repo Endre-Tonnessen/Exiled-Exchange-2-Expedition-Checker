@@ -56,3 +56,15 @@ an empty part of it (usually its top) and drag.
 Unit tests for the pure parts (position maths, threshold). The renderer's vitest
 runs without a DOM, so the event handling is checked by hand in browser mode, every
 widget, then in game from a portable .exe.
+
+**Manual checks** (cases the tests can't reach, most likely to bite first):
+1. Mouse released over a different element than pressed: no click fires, so the
+   click-swallowing listener must not linger and eat the next real click.
+2. Pressing a scrollbar (Notepad, Quest tracker, Stash search, Library) must scroll,
+   not drag.
+3. In Move mode the mover handles' mousedown bubbles to the widget box: background
+   drag must be off there.
+4. Button released outside the window (browser mode): the next `mousemove` with
+   `buttons === 0` ends the drag, so it doesn't stick to the cursor.
+5. Notepad textarea and Stash search inputs: typing, caret placement and text
+   selection still work.

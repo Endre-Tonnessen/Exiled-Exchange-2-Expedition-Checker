@@ -1,5 +1,5 @@
 // Per-character state and saved overrides for the quest engine.
-// Origin: own code (DESIGN.md §6, §7).
+// Origin: own code (DESIGN.md §6, §7; "Decision N" is DECISIONS.md Phase 2).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 export interface ItemOverrides {

@@ -106,6 +106,51 @@ interlude completion Book, see the open item above; the 2 "+1 Charm Slot" repeat
 are gone since a `lost` line un-collects a buff). Engine time 58 ms for
 12,618 lines. Scenarios on this data: `renderer/specs/quest-tracker/scenarios-act{1,2,3,4}.test.ts`.
 
+## Adding or refreshing an act
+
+The procedure Phases 2 and 4a followed (their plans' Tasks; condensed here when the
+plans were deleted). Format and rules: `DESIGN.md` §8, §9, §12, §13.
+
+**Convert** with a throwaway script in the session scratchpad that reads the clones.
+Never run anything inside `external/`, and don't commit the script.
+- **Quests** from ExilePact2 `apps/quest-tracker/data/quests.json` (that act's quests,
+  and `areas` for its codes), keeping the fields in `QuestDef`. Drop `screen` signals (a
+  step left with none keeps `signals: []`) and the `evidence`, `fetched` and `remarks`
+  fields. `act` becomes `"act<n>"`.
+- **Buffs** from ExileCompass `src/lib/data/rewards.json` and ExilePact2's reward
+  categories. Points buffs use `points`; text buffs use `texts`, written as `parseLine`
+  yields them (markup stripped), e.g. `+10% to Cold Resistance`.
+- **Route** from ExileCompass `src/lib/data/campaign/act<n>.json`. Re-key each zone from
+  its name to an area code via the `areas` names, and keep ExileCompass's zone and
+  objective ids. Link objectives to quest or buff ids where the text names them. A
+  `(Town)` / `(End of Act)` suffix maps to `G<n>_town`; a `(Return)` zone is a second
+  edge with the same code; `A → B` becomes one edge per code. A name that maps to no
+  code is left out and listed under "Open items" above. Don't guess codes.
+- **Speakers:** every `npc` signal's `speaker`, plus ExilePact2's `npcs` list.
+- **poe2db cross-check** (<https://poe2db.tw/us/Quest>): the quest list must match.
+  Add a quest only poe2db has with `detection: "manual"`, no signals and its poe2db
+  `source_url`; keep ExilePact2 boss-reward "quests" with a `notes` saying so. Store
+  `poe2db_type`. Prefer poe2db's reward wording with item level. Report every mismatch
+  rather than resolving it silently.
+- Every file keeps `_source` (origin URLs, date, `game_version`, licence notice,
+  `read_before_editing` pointing here).
+
+**Measure** with a throwaway scan of `own/Logs/Client.txt`: for each `has received` line,
+print only the stat text and the last area code entered before it, as counts, and
+**no names**. A buff whose text appears gets `verified: "measured"` and its dominant
+measured areas; the rest stay `"source"`.
+
+**Check:**
+- `specs/quest-tracker/validate-data.test.ts` (the validator) and `privacy.test.ts`.
+- A `scenarios-act<n>.test.ts` on the real data: a clean walk of the route collects
+  every buff with zero drift; a skipped buff shows `missed` after the next act; plus
+  skipped zones, backtracking and relogs. Look ids up in the JSON, don't hard-code a
+  guess. A failing scenario is a data or engine bug: don't loosen the assertion.
+- `real-log.local.test.ts` locally. It prints counts only; record unmatched texts,
+  unknown codes, engine time and `excludedReceived` in the commit message and in the
+  "Checked on the owner's log" paragraph above. An unmatched text means a `buffs.json`
+  fix.
+
 ## In code
 
 Files in `renderer/src/web/quest-tracker/` and `main/src/quest-tracker/` carry a

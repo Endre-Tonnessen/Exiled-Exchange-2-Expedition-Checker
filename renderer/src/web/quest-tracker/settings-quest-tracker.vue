@@ -1,7 +1,7 @@
 <!--
   Settings page of the quest tracker widget: default view, filters, hotkeys, and the
   per-character Reset / Forget / Restore list.
-  Origin: written for this fork (PHASE_3_WIDGET plan, Task 7), laid out like
+  Origin: written for this fork (quest tracker Phase 3), laid out like
   expedition-check/settings-expedition.vue.
   Read notes/quest-tracker/SOURCES.md before updating.
 -->

@@ -1,6 +1,7 @@
 // The quest engine: routes log events to per-character records (DESIGN.md §6).
-// Origin: own code; attribution rules from DESIGN §6 and plan Decisions 3, 4, 5, 7.
-// Tasks 4-7 add status, buffs, route and drift through `applyToCharacter`.
+// Origin: own code; attribution rules from DESIGN §6 and DECISIONS.md
+// Phase 2, decisions 3, 4, 5, 7 (bare "Decision N" below means that list).
+// Status, buffs, route and drift are added through `applyToCharacter`.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestData, QuestStatus } from "../data/types";

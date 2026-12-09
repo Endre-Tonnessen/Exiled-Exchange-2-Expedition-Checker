@@ -1,4 +1,4 @@
-// Tests for the widget's rows and buildView (Phase 3 Task 2), on the mini data.
+// Tests for the widget's rows and buildView (quest tracker Phase 3), on the mini data.
 // Origin: written for this fork; names and lines are invented.
 // Read notes/quest-tracker/SOURCES.md before updating.
 

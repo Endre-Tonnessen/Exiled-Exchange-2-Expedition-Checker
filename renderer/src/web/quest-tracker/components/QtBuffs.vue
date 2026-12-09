@@ -87,7 +87,7 @@
 // Buffs view: totals, then the permanent rewards by act, plus the unassigned block.
 // Open state is local and keyed by act id; a finished act starts closed when the
 // setting says so.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 6); layout ported from the
+// Origin: written for this fork (quest tracker Phase 3); layout ported from the
 // spike mockup.
 // Read notes/quest-tracker/SOURCES.md before updating.
 import { reactive } from "vue";

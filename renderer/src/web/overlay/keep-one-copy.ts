@@ -1,5 +1,5 @@
 // "Add once" rule for widgets that must exist at most once (quest tracker).
-// Origin: written for this fork (PHASE_3_WIDGET plan, decisions 1-2). Upstream's
+// Origin: written for this fork (notes/quest-tracker/DECISIONS.md, Phase 3, 1-2). Upstream's
 // `instances: "multi"` lets the widget menu add any number; a copy that finds an older
 // one of its own type removes itself, so "on" = the widget exists, "off" = deleted.
 // Read notes/quest-tracker/SOURCES.md before updating.

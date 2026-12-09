@@ -638,7 +638,7 @@ data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area 
 yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
 expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
 in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
-4.5.3; plan `PHASE_4A_ACTS_2_4.md`) is built on `feat/quest-data-acts-2-4`. **Next:**
+4.5.3; procedure in SOURCES.md, decisions in DECISIONS.md) is built on `feat/quest-data-acts-2-4`. **Next:**
 Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
 1.0 log).
 
@@ -660,8 +660,7 @@ and runs on their own PC, which has no Node, with a `SHA256SUMS` file beside it.
 `v0.16.3-tonna.1`. Its checksums, attestations and fork-only updater files were
 verified, and it installs and runs in the DevVM (owner). Not yet verified: in game,
 and the updater applying a newer fork release. Design:
-`notes/specs/2026-12-08-release-pipeline-design.md`; plan:
-`notes/plans/2026-12-08-release-pipeline.md`; how to release: `RELEASING.md`.
+`notes/specs/2026-12-08-release-pipeline-design.md`; how to release: `RELEASING.md`.
 In short: a fork-only electron-builder config (own app ID and name, updater pointed
 at this repo), a manual `release.yml` that builds a draft release with checksums
 and attestations, and `ci.yml` on release PRs. The owner allowed workflow edits for

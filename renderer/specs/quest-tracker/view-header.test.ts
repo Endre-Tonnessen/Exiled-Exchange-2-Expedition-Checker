@@ -1,4 +1,4 @@
-// Tests for the widget's header, dropdown, banner and total chips (Phase 3 Task 1).
+// Tests for the widget's header, dropdown, banner and total chips (quest tracker Phase 3).
 // Origin: written for this fork; names and lines are invented.
 // Read notes/quest-tracker/SOURCES.md before updating.
 

@@ -14,7 +14,7 @@ function visibleNames(engine: QuestEngine, input: ViewInput): string[] {
 }
 
 /** The selection when it is still visible, else the engine's active character
- * when that is visible too; hidden names are never shown (plan Decision 9), so
+ * when that is visible too; hidden names are never shown (DECISIONS.md Phase 3, decision 9), so
  * a forgotten or excluded active name gives null (an empty view). */
 export function shownCharacter(
   engine: QuestEngine,

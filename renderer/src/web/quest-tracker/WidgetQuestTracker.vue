@@ -66,7 +66,7 @@
 
 <script lang="ts">
 // Quest tracker widget shell: owns the session, wires the log feed and hotkeys to it.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 5); structure follows
+// Origin: written for this fork (quest tracker Phase 3); structure follows
 // expedition-check/WidgetExpedition.vue.
 // Read notes/quest-tracker/SOURCES.md before updating.
 import type { WidgetSpec } from "../overlay/interfaces";
@@ -142,7 +142,7 @@ const session = shallowRef<QuestTrackerSession | null>(null);
 // The undo button's tooltip; set on every rebuild, since every action and undo ends in one.
 const undoTitle = ref<string | null>(null);
 const error = ref<string | null>(null);
-// Dev mode (decision 8): a second session over a scenario player. It exists only while
+// Dev mode (DECISIONS.md Phase 3, decision 8): a second session over a scenario player. It exists only while
 // `config.dev` is on ("off means no cost"); the real session keeps running underneath, so
 // leaving dev mode is instant.
 const devSession = shallowRef<QuestTrackerSession | null>(null);

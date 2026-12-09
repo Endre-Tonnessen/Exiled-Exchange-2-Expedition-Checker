@@ -1,5 +1,5 @@
 // Tests for QuestTrackerSession (feed + engine + saved overrides + undo).
-// Origin: written for this fork (PHASE_3_WIDGET Task 4); names and lines are invented.
+// Origin: written for this fork (quest tracker Phase 3); names and lines are invented.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import { describe, expect, it, vi } from "vitest";

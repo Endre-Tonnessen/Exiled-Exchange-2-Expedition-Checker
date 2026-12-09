@@ -1,5 +1,5 @@
 // Tests for QuestLogFeed (ordering races between snapshot, live batches and resets).
-// Origin: written for this fork; lines are invented. PHASE_1_FOUNDATION Review focus 5.
+// Origin: written for this fork; lines are invented. Covers DECISIONS.md Phase 1, decision 2.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import { describe, it, expect, vi } from "vitest";

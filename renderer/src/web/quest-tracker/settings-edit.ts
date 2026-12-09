@@ -1,6 +1,6 @@
 // Pure edits behind the quest tracker settings page: reset a character's ticks, forget a
 // character, restore a forgotten one. Kept out of the Vue file so they can be unit tested.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 7).
+// Origin: written for this fork (quest tracker Phase 3).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestTrackerWidget } from "./widget";
@@ -8,7 +8,7 @@ import type { QuestTrackerWidget } from "./widget";
 type Edited = Pick<QuestTrackerWidget, "known" | "forgotten" | "overrides">;
 
 /** Drops the saved ticks and assignments of one character. The widget watches `overrides`
- * and reloads when they differ from its own last save (plan decision 5), so deleting the
+ * and reloads when they differ from its own last save (DECISIONS.md Phase 3, decision 5), so deleting the
  * key is all it takes to reach a running session. */
 export function resetTicks(w: Edited, name: string): void {
   // Rebuilt rather than `delete`d (lint forbids dynamic delete); assigning the property

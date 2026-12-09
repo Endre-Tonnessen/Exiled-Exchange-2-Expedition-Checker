@@ -1,5 +1,5 @@
 // Tests for buff label text (data text first, else a generated one with the kind's translation).
-// Origin: written for this fork (PHASE_3 Task 1); names are invented.
+// Origin: written for this fork (quest tracker Phase 3); names are invented.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import { describe, expect, it } from "vitest";

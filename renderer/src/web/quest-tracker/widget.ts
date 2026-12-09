@@ -1,5 +1,5 @@
 // Config type of the quest tracker widget and its defaults.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 4); shape follows the other
+// Origin: written for this fork (quest tracker Phase 3); shape follows the other
 // widgets' interfaces in overlay/widgets.ts, but lives here to keep upstream files untouched.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
