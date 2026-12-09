@@ -52,6 +52,14 @@ Setup · Settings · Limitations · Development · Acknowledgments
 The existing sections (Expedition setup and settings, limitations, development,
 acknowledgments) are kept and tidied, not rewritten from scratch.
 
+**Revision (owner, 2026-12-09, after the first draft):**
+- Each widget gets a guide in `guides/`, which the README links to. The Expedition setup,
+  its settings table, the rune markers, its limitations and the Expedition notes all
+  move there. `guides/` sits outside upstream's `docs/` site **(designer's call)**.
+- No "generated from" note under the quest tracker images.
+- The quest tracker images are cropped to 60% of their height: the body cap is 454px.
+- Setup instructions inside each widget: to consider later (ROADMAP §17).
+
 ## Approaches
 
 - **A. Showcase page plus Firefox's headless `--screenshot` (chosen by the owner).** A

@@ -21,10 +21,10 @@ const OUT = resolve(RENDERER, "..", "docs", "reference-images");
 const PORT = 5199;
 const BASE = `http://127.0.0.1:${PORT}/showcase.html`;
 // The window is the image: 400 wide = the 23rem panel plus the page's 1rem padding on each
-// side; 860 high fits the panel with its body capped at 756px (70vh of a 1080 screen).
+// side; 560 high fits the panel with its body capped at 454px (60% of the widget's 70vh on a 1080 screen).
 const VIEWS = [
-  { view: "buffs", file: "QuestTrackerBuffs.png", width: 400, height: 860 },
-  { view: "guide", file: "QuestTrackerGuide.png", width: 400, height: 860 },
+  { view: "buffs", file: "QuestTrackerBuffs.png", width: 400, height: 560 },
+  { view: "guide", file: "QuestTrackerGuide.png", width: 400, height: 560 },
 ];
 const EDGE = [
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",

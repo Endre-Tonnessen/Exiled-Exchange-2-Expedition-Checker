@@ -783,6 +783,23 @@ choosing the anchor corner; the owner wants to revisit it next.
 
 ---
 
+## 17. Setup instructions inside each widget — to consider
+
+**What:** show each widget's setup steps in the widget itself (for example in its
+settings, or as a first-run hint), instead of only in its guide.
+
+**Why:** setup currently lives in `guides/` (moved out of the README, owner 2026-12-09),
+which the player has to look up outside the game. The Expedition widget needs a one-time
+region calibration that is easy to get wrong (see its guide's step 3).
+
+**Where:** each widget's settings component (`settings-*.vue`); the guides in `guides/`
+hold today's text.
+
+**Open:** where it shows (settings panel, first open, a help button), and whether the
+guide then shrinks to a link.
+
+---
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
