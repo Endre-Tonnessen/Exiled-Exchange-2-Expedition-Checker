@@ -733,7 +733,7 @@ disagree, record both and ask the owner. Don't overwrite either one silently.
 
 ---
 
-## 15. README and release text revamp — last, after everything else
+## 15. README and release text revamp — part of the 0.16.3-tonna.1 release
 
 **What:** rewrite the main `README.md` and the release notes to describe what the fork
 now has: the expedition price check and rune tracking, the quest tracker, and the
@@ -741,8 +741,13 @@ widgets still to come. Add images or short examples of each feature to the relea
 
 **Why:** the README is still upstream's and doesn't mention the fork's widgets.
 
-**When:** at the very end, once the planned features are built (owner, 2026-12-09).
-Doing it earlier means rewriting it again.
+**When:** part of the `0.16.3-tonna.1` release (owner, 2026-12-09), moved up from "at
+the very end". Later features get their own section as they land.
+
+**Status (2026-12-09):** README rewritten on `feat/readme-revamp`, waiting for the
+owner's review. Design: `notes/specs/2026-12-09-readme-revamp-design.md`. The quest
+tracker images are regenerated with `npm run readme-images` in `renderer/`. Release notes
+are written with the release PR.
 
 **Watch:** the repo is public. Screenshots must show no account or character names,
 and no machine paths; use invented names (dev mode's scenarios use them).
