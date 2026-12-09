@@ -195,7 +195,11 @@ code rather than in generated data, costs nothing at merge time.
   only where upstream edits the same two points. On 2026-12-09 the README's
   Development section moved here too, **replacing** upstream's "How to develop"
   commands (theirs use `npm install` and lack `main`'s `--legacy-peer-deps` and
-  Electron rebuild). On conflict there, keep ours.
+  Electron rebuild). On conflict there, keep ours. The same day, upstream's "How to
+  build", "How to release a build" and "How to build yourself" (macOS signing, `npm
+  install`, `testUpdate.sh`) were replaced by a pointer to `RELEASING.md`, and a
+  "Checks before a commit" section was added. On conflict in those, keep ours and
+  read upstream's change for anything new.
 
 ### 6. Full-campaign client-log test reads its fixture the way the app does
 
