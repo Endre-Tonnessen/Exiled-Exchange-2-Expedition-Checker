@@ -12,6 +12,15 @@
       >
         {{ t(":view." + v) }}
       </button>
+      <!-- Only while there is a hand action to take back (log-derived state is never undone). -->
+      <button
+        v-if="undoTitle"
+        class="ml-auto px-2 py-0.5 rounded text-gray-300 hover:bg-gray-700"
+        :title="undoTitle"
+        @click="emit('undo')"
+      >
+        ↶
+      </button>
     </div>
     <div class="flex items-center gap-2 px-2 py-1 bg-gray-800">
       <span
@@ -81,12 +90,14 @@
 import { useI18nNs } from "@/web/i18n";
 import type { QuestView, ViewId } from "../view/types";
 
-defineProps<{ view: QuestView; viewId: ViewId }>();
+// `undoTitle` is the finished tooltip, null when the undo stack is empty.
+defineProps<{ view: QuestView; viewId: ViewId; undoTitle: string | null }>();
 const emit = defineEmits<{
   // Call signatures: Vue 3.2 does not read the named-tuple form.
   (e: "select", name: string): void;
   (e: "pin", name: string | null): void;
   (e: "setView", id: ViewId): void;
+  (e: "undo"): void;
 }>();
 const { t } = useI18nNs("quest_tracker");
 const VIEWS: ViewId[] = ["compact", "buffs", "guide"];

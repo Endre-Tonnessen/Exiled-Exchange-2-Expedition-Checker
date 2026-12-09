@@ -12,6 +12,7 @@ import type { QuestData, QuestDataFile } from "./data/types";
 import { QuestEngine } from "./engine/engine";
 import type { CharacterOverrides, ItemKey } from "./engine/state";
 import { QuestLogFeed } from "./log/feed";
+import type { UndoDescriptor } from "./view/undo-label";
 
 export interface SessionDeps {
   data: QuestData;
@@ -36,7 +37,13 @@ export class QuestTrackerSession {
   readonly index: QuestIndex;
   status: QuestLogStatus = "off";
   private feed: QuestLogFeed;
-  private undoStack: Record<string, CharacterOverrides>[] = [];
+  // Each entry pairs the overrides from before a hand action with what the action was,
+  // so the header button can say what a click reverts. Log-derived state is not here.
+  private undoStack: {
+    before: Record<string, CharacterOverrides>;
+    what: UndoDescriptor;
+  }[] = [];
+
   // What the config holds as far as this session knows. Starting from the passed-in
   // overrides lets the config's first echo of them be ignored (decision 5).
   private lastSaved: string;
@@ -91,20 +98,24 @@ export class QuestTrackerSession {
   }
 
   tickObjective(name: string, id: string): void {
-    const key: ItemKey = `route:${id}`;
-    this.toggleDone(name, key);
+    this.toggleDone(name, `route:${id}`, (done) => ({ kind: "tick", id, done }));
   }
 
   toggleQuestDone(name: string, id: string): void {
-    this.toggleDone(name, `quest:${id}`);
+    this.toggleDone(name, `quest:${id}`, (done) => ({ kind: "quest", id, done }));
   }
 
   assign(name: string, key: string, buffId: string | null): void {
-    this.act(() => this.engine.assignUnassigned(name, key, buffId));
+    // Read before the engine drops the entry; the label names the reward.
+    const u = this.engine.unassigned(name).find((x) => x.key === key);
+    this.act({ kind: "assign", buffId, reward: u?.text ?? null }, () =>
+      this.engine.assignUnassigned(name, key, buffId),
+    );
   }
 
   acceptJump(name: string): void {
-    this.act(() => this.engine.acceptJump(name));
+    const count = this.engine.jumpOffer(name)?.objectives.length ?? 0;
+    this.act({ kind: "jump", count }, () => this.engine.acceptJump(name));
   }
 
   pin(name: string | null): void {
@@ -113,26 +124,35 @@ export class QuestTrackerSession {
     this.deps.onChange();
   }
 
+  /** What `undo()` would take back, or null when there is nothing to undo. */
+  undoTop(): UndoDescriptor | null {
+    return this.undoStack[this.undoStack.length - 1]?.what ?? null;
+  }
+
   undo(): boolean {
     const prev = this.undoStack.pop();
     if (!prev) return false;
-    this.engine.setOverrides(prev);
+    this.engine.setOverrides(prev.before);
     this.persist();
     this.deps.requestResync();
     this.deps.onChange(); // same reason as in externalOverrides
     return true;
   }
 
-  private toggleDone(name: string, key: ItemKey): void {
+  private toggleDone(
+    name: string,
+    key: ItemKey,
+    what: (done: boolean) => UndoDescriptor,
+  ): void {
     // `null`, not `undefined`: the engine drops undefined patch fields.
     const done = this.engine.overrides()[name]?.items[key]?.done === true;
-    this.act(() =>
+    this.act(what(!done), () =>
       this.engine.setItemOverride(name, key, { done: done ? null : true }),
     );
   }
 
-  private act(apply: () => void): void {
-    this.undoStack.push(clone(this.engine.overrides()));
+  private act(what: UndoDescriptor, apply: () => void): void {
+    this.undoStack.push({ before: clone(this.engine.overrides()), what });
     if (this.undoStack.length > UNDO_DEPTH) this.undoStack.shift();
     apply();
     this.persist();

@@ -108,10 +108,6 @@ const hotkeys = computed<HotkeySchema[]>(() => [
     translationKey: "quest_tracker.tick_next_key",
     config: _configModelValue(props.configWidget, "tickNextKey"),
   },
-  {
-    translationKey: "quest_tracker.undo_key",
-    config: _configModelValue(props.configWidget, "undoKey"),
-  },
 ]);
 
 const defaultView = configModelValue(() => props.configWidget, "defaultView");

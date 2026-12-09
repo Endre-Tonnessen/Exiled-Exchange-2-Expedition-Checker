@@ -29,6 +29,7 @@ export function useBuffLabels() {
     return te(key) ? (t(key) as string) : null;
   };
   return {
+    lookup,
     kind: (kind: string) => kindLabel(kind, lookup),
     text: (row: Pick<BuffRow, "text" | "amount" | "kind">) =>
       buffText(row, lookup),

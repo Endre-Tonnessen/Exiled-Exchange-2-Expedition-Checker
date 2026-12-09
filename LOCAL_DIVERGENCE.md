@@ -267,7 +267,7 @@ code rather than in generated data, costs nothing at merge time.
   `ipc/types.ts` (the `questTracker` field of `HostConfig`, two IPC events),
   `main/src/main.ts` (the service, restarted in the `update-host-config` handler),
   `renderer/src/web/Config.ts` (`getConfigForHost` sends the field, and its widget loop
-  has a `quest-tracker` case for the three `trigger-event` hotkeys),
+  has a `quest-tracker` case for the two `trigger-event` hotkeys),
   `renderer/src/web/overlay/widget-registry.ts` (registers `WidgetQuestTracker`),
   `renderer/src/web/overlay/keep-one-copy.ts` (a fork file in upstream's folder, shared
   with expedition-check),

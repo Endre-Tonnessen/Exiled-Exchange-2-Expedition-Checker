@@ -848,7 +848,6 @@ function getConfigForHost(): HostConfig {
       const hotkeys: [string | null, string][] = [
         [quest.cycleViewKey, "quest-tracker:cycle-view"],
         [quest.tickNextKey, "quest-tracker:tick-next"],
-        [quest.undoKey, "quest-tracker:undo"],
       ];
       for (const [shortcut, target] of hotkeys) {
         if (shortcut) {

@@ -16,7 +16,6 @@ export interface QuestTrackerWidget extends Widget {
   collapseFinished: boolean;
   cycleViewKey: string | null;
   tickNextKey: string | null;
-  undoKey: string | null;
   selected: string | null;
   known: string[];
   forgotten: string[];
@@ -36,7 +35,6 @@ export function fillDefaults(w: QuestTrackerWidget): void {
   // `null` is a real value for the hotkeys (unbound), so only `undefined` is filled.
   if (w.cycleViewKey === undefined) w.cycleViewKey = null;
   if (w.tickNextKey === undefined) w.tickNextKey = null;
-  if (w.undoKey === undefined) w.undoKey = null;
   if (w.selected === undefined) w.selected = null;
   w.known ??= [];
   w.forgotten ??= [];

@@ -128,6 +128,48 @@ describe("QuestTrackerSession", () => {
     expect(t.session.undo()).toBe(false); // exactly one entry was pushed
   });
 
+  it("undoTop describes the newest hand action and pops with undo", () => {
+    const t = setup();
+    t.session.handle(t.snapshot(townPoints()));
+    expect(t.session.undoTop()).toBeNull();
+    t.session.tickObjective("Testa", "o-G1_1");
+    expect(t.session.undoTop()).toEqual({ kind: "tick", id: "o-G1_1", done: true });
+    t.session.toggleQuestDone("Testa", "q-auto");
+    expect(t.session.undoTop()).toEqual({ kind: "quest", id: "q-auto", done: true });
+    t.session.toggleQuestDone("Testa", "q-auto");
+    expect(t.session.undoTop()).toEqual({ kind: "quest", id: "q-auto", done: false });
+    const u = t.session.engine.unassigned("Testa")[0];
+    t.session.assign("Testa", u.key, "pts-b");
+    expect(t.session.undoTop()).toMatchObject({ kind: "assign", buffId: "pts-b" });
+    expect(t.session.undo()).toBe(true);
+    expect(t.session.undoTop()).toEqual({ kind: "quest", id: "q-auto", done: false });
+    while (t.session.undo());
+    expect(t.session.undoTop()).toBeNull();
+  });
+
+  it("undoTop names a jump with its step count", () => {
+    const t = setup();
+    const head = base(new ScenarioLog()).lines();
+    t.session.handle(t.snapshot(head));
+    t.session.handle({
+      kind: "live",
+      generation: 1,
+      from: head.length,
+      lines: new ScenarioLog().enter("G1_3").lines(),
+    });
+    const n = t.session.engine.jumpOffer("Testa")!.objectives.length;
+    t.session.acceptJump("Testa");
+    expect(t.session.undoTop()).toEqual({ kind: "jump", count: n });
+  });
+
+  it("an outside edit of the overrides empties the undo stack", () => {
+    const t = setup();
+    t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));
+    t.session.tickObjective("Testa", "o-G1_1");
+    t.session.externalOverrides({ Testa: { items: {}, assign: {} } });
+    expect(t.session.undoTop()).toBeNull();
+  });
+
   it("keeps at most 20 undo steps", () => {
     const t = setup();
     t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));
@@ -207,7 +249,6 @@ describe("fillDefaults", () => {
     expect(w.defaultView).toBe("compact");
     expect(w.anchor).toEqual({ pos: "tl", x: 5, y: 10 });
     expect(w.known).toEqual([]);
-    expect(w.undoKey).toBeNull();
     expect(w.collapseFinished).toBe(true);
   });
 });

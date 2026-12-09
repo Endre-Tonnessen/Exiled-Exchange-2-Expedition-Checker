@@ -11,9 +11,11 @@
         <QtHeader
           :view="view"
           :view-id="viewId"
+          :undo-title="undoTitle"
           @select="select"
           @pin="(n) => current?.pin(n)"
           @set-view="setView"
+          @undo="undo"
         />
         <!-- Only the body scrolls: the header, view switch and dev strip stay in reach
              when the Full guide is taller than the screen. -->
@@ -108,6 +110,8 @@ import { browserFetchJson } from "./data/load";
 import { buildView } from "./view/build";
 import type { QuestView, ViewId } from "./view/types";
 import { selectionFor } from "./view/header";
+import { undoLabel } from "./view/undo-label";
+import { useBuffLabels } from "./components/use-labels";
 import { jumpBanner, reconcileJumpUi, type JumpUi } from "./view/jump-banner";
 import { mergeKnown } from "./settings-edit";
 import type { QuestLogStatus } from "@ipc/quest-log";
@@ -123,12 +127,15 @@ const props = defineProps<{
 
 const wm = inject<WidgetManager>("wm")!;
 const { t } = useI18nNs("quest_tracker");
+const labels = useBuffLabels();
 
 const VIEW_ORDER: ViewId[] = ["compact", "buffs", "guide"];
 
 const view = shallowRef<QuestView | null>(null);
 const viewId = ref<ViewId>("compact");
 const session = shallowRef<QuestTrackerSession | null>(null);
+// The undo button's tooltip; set on every rebuild, since every action and undo ends in one.
+const undoTitle = ref<string | null>(null);
 const error = ref<string | null>(null);
 // Dev mode (decision 8): a second session over a scenario player. It exists only while
 // `config.dev` is on ("off means no cost"); the real session keeps running underneath, so
@@ -217,6 +224,7 @@ function assign(key: string, buffId: string) {
   endJumpNotice();
   if (n) current.value?.assign(n, key, buffId);
 }
+// The header button and the jump notice's Undo both come here.
 function undo() {
   endJumpNotice();
   current.value?.undo();
@@ -273,6 +281,11 @@ if (isOnlyCopy) {
       },
     });
     logStatus.value = s.status;
+    const top = s.undoTop();
+    if (top) {
+      const l = undoLabel(s.index, top, labels.lookup);
+      undoTitle.value = t(":undo_tooltip", [t(":" + l.key, l.args)]);
+    } else undoTitle.value = null;
     jumpUi.value = reconcileJumpUi(
       jumpUi.value,
       view.value.jump,
@@ -338,8 +351,6 @@ if (isOnlyCopy) {
       // this tick while the notice still says "jump".
       endJumpNotice();
       if (name && next) s.tickObjective(name, next.id);
-    } else if (target === "quest-tracker:undo") {
-      undo();
     }
   }
 
