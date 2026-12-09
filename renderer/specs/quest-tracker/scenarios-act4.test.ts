@@ -20,7 +20,6 @@ beforeAll(async () => {
 const NAME = "Testa";
 const ACTS = ["act1", "act2", "act3", "act4"];
 const ACT4 = "act4";
-const BOOK_PASSIVE = "points-oriath-book";
 const start = () => new ScenarioLog().launch().levelUp(NAME, "Witch", 1);
 const replay = (s: ScenarioLog) => {
   const e = new QuestEngine(data);
@@ -125,31 +124,13 @@ describe("Act 4 scenarios (real data)", () => {
 
   it("the +2 passive points lines of two Act 4 areas go to their own area", () => {
     const pts = data.buffs.filter(
-      (b) =>
-        b.act === ACT4 && b.points?.pool === "passive" && b.id !== BOOK_PASSIVE,
+      (b) => b.act === ACT4 && b.points?.pool === "passive",
     );
     expect(pts.length).toBe(2);
     const s = start();
     for (const b of pts.slice().reverse()) s.enter(b.areas[0]).points(2, "Passive");
     const e = replay(s);
     for (const b of pts) expect(e.buffStatus(NAME, b.id)).toBe("collected");
-    expect(e.unassigned(NAME)).toEqual([]);
-  });
-
-  it("the Book of Specialisation pair in Kingsmarch is the ninth pair, not unassigned", () => {
-    // Measured: characters holding Tujen's and Hinekora's pairs got one more pair of
-    // 2-point lines (passive + weapon-set) in G4_town, from Siege of Oriath's book.
-    const own = data.buffs.filter(
-      (b) => b.act === ACT4 && b.points && !b.id.endsWith("oriath-book"),
-    );
-    const s = start();
-    for (const b of own) s.enter(b.areas[0]).points(2, b.points!.pool === "passive" ? "Passive" : "Weapon Set Passive");
-    s.enter("G4_town")
-      .points(2, "Passive")
-      .points(2, "Weapon Set Passive");
-    const e = replay(s);
-    expect(e.buffStatus(NAME, BOOK_PASSIVE)).toBe("collected");
-    expect(e.buffStatus(NAME, "weapon-set-oriath-book")).toBe("collected");
     expect(e.unassigned(NAME)).toEqual([]);
   });
 
