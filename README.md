@@ -13,9 +13,7 @@
 the Path of Exile 2 price-check overlay.** It adds and combines a number of
 community PoE2 tools into one tool for my own use.
 
-## Features
-
-What this fork adds:
+## Added Features
 
 | Feature | What it does |
 | --- | --- |
@@ -23,8 +21,6 @@ What this fork adds:
 | [Rune detection](#rune-detection-experimental) (experimental) | Names each row's runes and flags the good and dangerous ones. |
 | [Campaign quest tracker](#campaign-quest-tracker) | Tracks each character's permanent campaign buffs from the game log: collected, missed, and where to get the rest. |
 | [Smaller changes](#smaller-changes) | Drag widgets by their background; better trade matching for some mods and magic tablets. |
-
-Everything else is upstream's: see [What upstream already does](#what-upstream-already-does).
 
 ## Expedition price check
 
