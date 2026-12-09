@@ -156,6 +156,11 @@ export class QuestEngine {
     return { name: this.activeName, held: this.held, pinned: this.pinned };
   }
 
+  /** Names seen as party members; their lines never reach a record of their own. */
+  excludedNames(): ReadonlySet<string> {
+    return this.excluded;
+  }
+
   pin(name: string | null): void {
     this.pinned = name;
   }
@@ -454,7 +459,8 @@ export class QuestEngine {
         if (!o.optional && !this.routeObjectiveDone(ch.name, o.id))
           objectives.push(o.id);
     }
-    if (objectives.length > 0) this.offers.set(ch.name, { from, to, objectives });
+    if (objectives.length > 0)
+      this.offers.set(ch.name, { from, to, objectives });
   }
 
   private zoneOf(zoneId: string) {
@@ -476,11 +482,13 @@ export class QuestEngine {
     if (!offer) return;
     const items = (this.overridesByName[name] ??= { items: {}, assign: {} })
       .items;
-    const prev = offer.objectives.map((id): [ItemKey, ItemOverrides | undefined] => {
-      const key: ItemKey = `route:${id}`;
-      const old = items[key];
-      return [key, old && { ...old, ticks: [...old.ticks] }];
-    });
+    const prev = offer.objectives.map(
+      (id): [ItemKey, ItemOverrides | undefined] => {
+        const key: ItemKey = `route:${id}`;
+        const old = items[key];
+        return [key, old && { ...old, ticks: [...old.ticks] }];
+      },
+    );
     for (const id of offer.objectives)
       this.setItemOverride(name, `route:${id}`, { done: true });
     this.undoJumps.set(name, prev);
