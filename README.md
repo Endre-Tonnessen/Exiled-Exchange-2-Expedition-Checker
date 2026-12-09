@@ -1,11 +1,10 @@
 # ![Perfect Jewelers Orb](./renderer/public/images/jeweler.png) Exiled Exchange 2 (personal fork)
 
 ![Unofficial private fork](https://img.shields.io/badge/unofficial-private%20fork-orange)
-![Windows](https://img.shields.io/badge/platform-Windows-blue)
 [![Latest release](https://img.shields.io/github/v/release/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker?display_name=tag)](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/releases/latest)
 [![Upstream](https://img.shields.io/github/v/release/Kvan7/Exiled-Exchange-2?label=upstream)](https://github.com/Kvan7/Exiled-Exchange-2/releases/latest)
 ![Unreleased on main](https://img.shields.io/github/commits-since/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/latest/main)
-![Downloads](https://img.shields.io/github/downloads/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/latest/total)
+![Downloads](https://img.shields.io/github/downloads/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/total)
 [![Release build](https://img.shields.io/github/actions/workflow/status/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/release.yml?label=release%20build)](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/actions/workflows/release.yml)
 [![CI](https://img.shields.io/github/actions/workflow/status/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/ci.yml?event=pull_request&label=CI)](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/actions/workflows/ci.yml)
 
