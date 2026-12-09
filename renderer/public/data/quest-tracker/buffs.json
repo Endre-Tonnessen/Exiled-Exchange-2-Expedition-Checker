@@ -1,7 +1,7 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/rewards.json (Act 1 rows) and ExilePact2 Act 1 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
-    "date": "2026-12-08",
+    "origin": "ExileCompass src/lib/data/rewards.json (Act 1 and Act 2 rows) and ExilePact2 Act 1 and Act 2 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
+    "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
@@ -112,6 +112,142 @@
       },
       "quest": "the-lost-lute",
       "note": "Used from the inventory; amount from the item text on poe2db."
+    },
+    {
+      "id": "points-kabala",
+      "act": "act2",
+      "areas": [
+        "G2_4_1"
+      ],
+      "source": "Kabala, Constrictor Queen",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "kabala-constrictor-queen",
+      "note": "Points lines carry no text; measured only as the area (9 lines in G2_4_1)."
+    },
+    {
+      "id": "weapon-set-kabala",
+      "act": "act2",
+      "areas": [
+        "G2_4_1"
+      ],
+      "source": "Kabala, Constrictor Queen",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "kabala-constrictor-queen",
+      "note": "Measured: a \"2 Weapon Set Passive Skill Points\" line follows every passive points line (9 in G2_4_1), though neither ExilePact2 nor ExileCompass lists it."
+    },
+    {
+      "id": "points-shambrin",
+      "act": "act2",
+      "areas": [
+        "G2_town"
+      ],
+      "source": "Shambrin (Tradition's Toll)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "traditions-toll",
+      "note": "Comes in town when the letter from Deshar is handed in (10 lines in G2_town)."
+    },
+    {
+      "id": "weapon-set-shambrin",
+      "act": "act2",
+      "areas": [
+        "G2_town"
+      ],
+      "source": "Book of Specialisation (Tradition's Toll)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "traditions-toll",
+      "note": "Measured as a weapon set points line next to each passive line in G2_town (10)."
+    },
+    {
+      "id": "res-lightning-sisters",
+      "act": "act2",
+      "areas": [
+        "G2_9_2"
+      ],
+      "source": "Sisters of Garukhan",
+      "kind": "lightning-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Lightning Resistance",
+          "verified": "measured"
+        }
+      ],
+      "quest": "sisters-of-garukhan"
+    },
+    {
+      "id": "charm-slot-valley",
+      "act": "act2",
+      "areas": [
+        "G2_6"
+      ],
+      "source": "Valley of the Titans altar",
+      "kind": "charm-slot",
+      "amount": 1,
+      "texts": [
+        {
+          "text": "+1 Charm Slot",
+          "verified": "measured"
+        }
+      ],
+      "quest": "ancient-vows"
+    },
+    {
+      "id": "charm-charges-valley",
+      "act": "act2",
+      "areas": [
+        "G2_6"
+      ],
+      "source": "Valley of the Titans altar (choice)",
+      "kind": "charm-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Charm Charges gained",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "charm-valley",
+      "quest": "ancient-vows",
+      "note": "Changeable at the altar; the latest option received is the pick."
+    },
+    {
+      "id": "charm-duration-valley",
+      "act": "act2",
+      "areas": [
+        "G2_6"
+      ],
+      "source": "Valley of the Titans altar (choice)",
+      "kind": "charm-choice",
+      "amount": 30,
+      "texts": [
+        {
+          "text": "30% increased Charm Effect Duration",
+          "verified": "measured"
+        }
+      ],
+      "choiceGroup": "charm-valley",
+      "quest": "ancient-vows",
+      "note": "Changeable at the altar; the latest option received is the pick."
     }
   ]
 }

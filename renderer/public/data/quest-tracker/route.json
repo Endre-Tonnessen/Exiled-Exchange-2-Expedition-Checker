@@ -1,7 +1,7 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand).",
-    "date": "2026-12-08",
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Act 2 from campaign/act2.json.",
+    "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
@@ -490,6 +490,523 @@
             {
               "id": "twn_2",
               "text": "Talk to The Hooded One → \"Follow the Beast's Trail\" to go to Act 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act2",
+      "zones": [
+        {
+          "id": "act2_vastiri",
+          "area": "G2_1",
+          "objectives": [
+            {
+              "id": "vst_1",
+              "text": "Talk to The Hooded One",
+              "quests": [
+                "earning-passage"
+              ]
+            },
+            {
+              "id": "vst_2",
+              "text": "Kill Rathbreaker, then TP back to the start of the zone"
+            },
+            {
+              "id": "vst_3",
+              "text": "Talk to Zarka, enter The Ardura Caravan",
+              "quests": [
+                "earning-passage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan1",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv1_1",
+              "text": "Talk to The Hooded One and Sekhema Asala (×2)",
+              "notes": "Farrow's rune quest doesn't continue here — every zone instead holds an optional Ezomyte Remnant, and Deshar holds this act's Runestone (see below)."
+            },
+            {
+              "id": "cv1_3",
+              "text": "Use the Desert Map → Halani Gates → talk to Sekhema Asala, return and talk again",
+              "quests": [
+                "ascent-to-power"
+              ]
+            },
+            {
+              "id": "cv1_4",
+              "text": "Travel to Mawdun Quarry"
+            }
+          ]
+        },
+        {
+          "id": "act2_mawdun_q",
+          "area": "G2_10_1",
+          "objectives": [
+            {
+              "id": "mq_1",
+              "text": "Faridun War Cache near the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "mq_2",
+              "text": "Enter Mawdun Mine",
+              "notes": "Follow the checkpoints"
+            }
+          ]
+        },
+        {
+          "id": "act2_mawdun_m",
+          "area": "G2_10_2",
+          "objectives": [
+            {
+              "id": "mm_1",
+              "text": "Kill Rudja",
+              "notes": "Follow the railroad tracks; at each intersection, take the turnout that connects the tracks to stay on the critical path"
+            },
+            {
+              "id": "mm_2",
+              "text": "Talk to Risu in the cage, then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan2",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv2_1",
+              "text": "Talk to Risu and Sekhema Asala"
+            },
+            {
+              "id": "cv2_2",
+              "text": "Travel to Traitor's Passage"
+            }
+          ]
+        },
+        {
+          "id": "act2_traitor",
+          "area": "G2_2",
+          "objectives": [
+            {
+              "id": "tr_1",
+              "text": "Interact with the Ancient Seal door and Runic Seals",
+              "notes": "0.5: once Risu is freed you no longer need to visit Halani Gates first"
+            },
+            {
+              "id": "tr_2",
+              "text": "Kill Balbala, the Traitor",
+              "optional": true,
+              "notes": "Most builds skip — get a backup Barya from Deshar vultures instead (easier fight, better XP at Lvl 28)",
+              "quests": [
+                "ascent-to-power"
+              ]
+            },
+            {
+              "id": "tr_3",
+              "text": "Bell Chest in the dead end",
+              "optional": true
+            },
+            {
+              "id": "tr_4",
+              "text": "Enter The Halani Gates (stairs up)"
+            }
+          ]
+        },
+        {
+          "id": "act2_halani",
+          "area": "G2_3",
+          "objectives": [
+            {
+              "id": "hlg_1",
+              "text": "Summon Asala to open the gates",
+              "notes": "If she lags behind on terra-cotta soldiers, reset checkpoint — she snaps to you Push forward to the command tents for loot before opening the gates"
+            },
+            {
+              "id": "hlg_2",
+              "text": "Kill Jamanra (first encounter)"
+            },
+            {
+              "id": "hlg_3",
+              "text": "Stairs up, search the checkpoint, then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan3",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv3_1",
+              "text": "Talk to Shambrin, Zarka, and Sekhema Asala"
+            },
+            {
+              "id": "cv3_2",
+              "text": "Travel to Trial of the Sekhemas → take waypoint, return",
+              "notes": "Run it later at Lvl 28"
+            },
+            {
+              "id": "cv3_3",
+              "text": "Travel to Mastodon Badlands"
+            }
+          ]
+        },
+        {
+          "id": "act2_mastodon",
+          "area": "G2_5_1",
+          "objectives": [
+            {
+              "id": "mb_1",
+              "text": "Find the Lightless Caverns, unlock the Well of Souls",
+              "notes": "Follow the cracks in the ground — they lead to the abyssal lair",
+              "quests": [
+                "the-well-of-souls"
+              ]
+            },
+            {
+              "id": "mb_2",
+              "text": "Effigy near the checkpoint",
+              "optional": true
+            },
+            {
+              "id": "mb_3",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "mb_4",
+              "text": "Enter The Bone Pits",
+              "notes": "Run Mastodon before Keth so Kabala drops a Lvl 7 gem"
+            }
+          ]
+        },
+        {
+          "id": "act2_bonepits",
+          "area": "G2_5_2",
+          "objectives": [
+            {
+              "id": "bp_1",
+              "text": "Kill hyenas until the Sun Clan Relic drops",
+              "notes": "Tall hyenas (Goliaths) have higher drop chance; save for the Valley of the Titans altar Loot the Effigy at the checkpoint on the way through"
+            },
+            {
+              "id": "bp_2",
+              "text": "Kill Iktab & Ekbab, loot the Mastodon Tusks",
+              "quests": [
+                "a-theft-of-ivory"
+              ]
+            },
+            {
+              "id": "bp_3",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan4",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv4_1",
+              "text": "Talk to Zarka"
+            },
+            {
+              "id": "cv4_2",
+              "text": "Travel to Keth"
+            }
+          ]
+        },
+        {
+          "id": "act2_keth",
+          "area": "G2_4_1",
+          "objectives": [
+            {
+              "id": "kth_1",
+              "text": "Kill snakes until the Kabala Clan Relic drops"
+            },
+            {
+              "id": "kth_5",
+              "text": "Abandoned Prayer (down the stairs)",
+              "optional": true
+            },
+            {
+              "id": "kth_2",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "kth_3",
+              "text": "Kill Kabala, Constrictor Queen",
+              "notes": "Drops a Lvl 7 skill gem because Mastodon was done first",
+              "quests": [
+                "kabala-constrictor-queen"
+              ],
+              "buffs": [
+                "points-kabala",
+                "weapon-set-kabala"
+              ]
+            },
+            {
+              "id": "kth_4",
+              "text": "Enter The Lost City"
+            }
+          ]
+        },
+        {
+          "id": "act2_lostcity",
+          "area": "G2_4_2",
+          "objectives": [
+            {
+              "id": "lc_1",
+              "text": "Kill the Ninth Treasure of Keth",
+              "optional": true
+            },
+            {
+              "id": "lc_2",
+              "text": "Find the Golden Tomb",
+              "optional": true
+            },
+            {
+              "id": "lc_3",
+              "text": "Enter Buried Shrines"
+            }
+          ]
+        },
+        {
+          "id": "act2_buried",
+          "area": "G2_4_3",
+          "objectives": [
+            {
+              "id": "bs_1",
+              "text": "Guarded sarcophagus",
+              "optional": true
+            },
+            {
+              "id": "bs_2",
+              "text": "Choose an Offering (fire/water/lightning)",
+              "optional": true
+            },
+            {
+              "id": "bs_3",
+              "text": "Enter The Heart of Keth"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan5",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv5_1",
+              "text": "Talk to Zarka"
+            },
+            {
+              "id": "cv5_2",
+              "text": "Travel to Valley of the Titans"
+            }
+          ]
+        },
+        {
+          "id": "act2_valley",
+          "area": "G2_6",
+          "objectives": [
+            {
+              "id": "vl_1",
+              "text": "Find 3 Ancient Seals around the perimeter"
+            },
+            {
+              "id": "vl_2",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "vl_3",
+              "text": "Find the Medallion at the Relic Altar, place both relics, choose a buff",
+              "notes": "The Relic Altar sits on a side path off one of the routes to the Ancient Seals Grants +1 Charm Slot plus your choice of +30% Charm Charges gained OR +30% Charm Effect Duration — changeable later",
+              "quests": [
+                "ancient-vows"
+              ],
+              "buffs": [
+                "charm-slot-valley",
+                "charm-charges-valley",
+                "charm-duration-valley"
+              ]
+            },
+            {
+              "id": "vl_4",
+              "text": "Enter The Titan Grotto"
+            }
+          ]
+        },
+        {
+          "id": "act2_titan",
+          "area": "G2_7",
+          "objectives": [
+            {
+              "id": "tg_1",
+              "text": "Kill Zalmarath, the Colossus, loot the Flame Ruby",
+              "quests": [
+                "a-crown-of-stone"
+              ]
+            },
+            {
+              "id": "tg_2",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan6",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cv6_1",
+              "text": "Talk to Zarka and Sekhema Asala"
+            },
+            {
+              "id": "cv6_2",
+              "text": "Travel to Halani Gates (don't enter), sound the Horn at the top of the caravan"
+            },
+            {
+              "id": "cv6_3",
+              "text": "Talk to Sekhema Asala, then travel to Deshar"
+            }
+          ]
+        },
+        {
+          "id": "act2_deshar",
+          "area": "G2_8",
+          "objectives": [
+            {
+              "id": "dsh_1",
+              "text": "Loot the Fallen Dekhara near the tower",
+              "notes": "Letter from Lihl Lima → deliver to Shambrin in town",
+              "quests": [
+                "traditions-toll"
+              ],
+              "buffs": [
+                "points-shambrin",
+                "weapon-set-shambrin"
+              ]
+            },
+            {
+              "id": "dsh_5",
+              "text": "Interact with the Runestone, summon Farrow and talk to him",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "dsh_6",
+              "text": "Ride the caravan to the Skull of the Titan (the Runeseeker)",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "dsh_7",
+              "text": "Follow the cave mouth to the Runic Vault, summon Farrow",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "dsh_2",
+              "text": "Kill the 2 Vultures in the side area",
+              "notes": "Backup Djinn Barya (Lvl 28) — the easy ascend path, much simpler than Balbala",
+              "quests": [
+                "ascent-to-power"
+              ]
+            },
+            {
+              "id": "dsh_3",
+              "text": "Side dead-end",
+              "optional": true
+            },
+            {
+              "id": "dsh_4",
+              "text": "Enter Path of Mourning"
+            }
+          ]
+        },
+        {
+          "id": "act2_mourning",
+          "area": "G2_9_1",
+          "objectives": [
+            {
+              "id": "pm_1",
+              "text": "Shifting Vases encounter",
+              "optional": true
+            },
+            {
+              "id": "pm_2",
+              "text": "Enter The Spires of Deshar",
+              "notes": "Trust the overworld map for direction — exit is straightforward"
+            }
+          ]
+        },
+        {
+          "id": "act2_spires",
+          "area": "G2_9_2",
+          "objectives": [
+            {
+              "id": "sp_1",
+              "text": "Interact with the Sisters of Garukhan shrine",
+              "quests": [
+                "sisters-of-garukhan"
+              ],
+              "buffs": [
+                "res-lightning-sisters"
+              ]
+            },
+            {
+              "id": "sp_2",
+              "text": "Ezomyte Remnant — inscribe runes, fight the waves",
+              "optional": true,
+              "league": true
+            },
+            {
+              "id": "sp_3",
+              "text": "Kill Tor Gul",
+              "notes": "One of the hardest fights in Act 2 — cap lightning res, watch defiler attacks"
+            },
+            {
+              "id": "sp_4",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_dreadnought",
+          "area": "G2_12_1",
+          "objectives": [
+            {
+              "id": "drd_1",
+              "text": "Travel to The Dreadnought, kill Jamanra, the Risen King (Act Boss)",
+              "notes": "0.5: the second dreadnought area was removed — Jamanra is fought directly here Already starts armor-broken; ~55k phys stuns him before the lightning fence phase"
+            },
+            {
+              "id": "drd_2",
+              "text": "TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_caravan_end",
+          "area": "G2_town",
+          "objectives": [
+            {
+              "id": "cve_1",
+              "text": "Exit the caravan (top left), talk to The Hooded One, wait for the animation"
+            },
+            {
+              "id": "cve_2",
+              "text": "Return, talk to Sekhema Asala → \"Travel to the Sandswept Marsh\" for Act 3"
             }
           ]
         }

@@ -1,7 +1,7 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Act 1 quests, screen signals and evidence dropped); reward wording and The Runeseeker from https://poe2db.tw/us/Quest, fetched 2026-12-08.",
-    "date": "2026-12-08",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Act 1 and Act 2 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09.",
+    "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
@@ -1737,6 +1737,1185 @@
       "detection": "manual",
       "notes": "Not in ExilePact2; added from poe2db (2026-12-08). No log signals; tick it by hand. Route steps: ExileCompass act1.json (league objectives).",
       "source_url": "https://poe2db.tw/us/The_Runeseeker"
+    },
+    {
+      "id": "earning-passage",
+      "name": "Earning Passage",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "The Hooded One",
+      "zones": [
+        "G2_1",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem Level 5 (iLv16)"
+        },
+        {
+          "category": "item",
+          "text": "200 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One concerning what to do next.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Earn passage on the caravan",
+          "text": "The Hooded One believes the Maraketh will lend aid in pursuit of the Seed of Corruption. Find a caravan on the nearby trade route.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Defeat the Hyenic Raiders",
+          "text": "The Maraketh Caravan cannot travel while hyenic raiders are harassing the trade route. Find them and destroy them.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Defeat Rathbreaker",
+          "text": "You have found the Sun Clan leader, Rathbreaker. Defeat him.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Speak to Zarka",
+          "text": "You have defeated the Sun Clan hyenas and their leader, Rathbreaker. Return to Zarka and give her the news.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Enter the Ardura Caravan",
+          "text": "You have rescued the Ardura Caravan and earned passage upon it. Enter the Ardura Caravan.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Earning_Passage",
+      "notes": "Done on entering the Ardura Caravan (G2_town), the quest's last step."
+    },
+    {
+      "id": "the-city-of-seven-waters",
+      "name": "The City of Seven Waters",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "Zarka",
+      "zones": [
+        "G2_4_1",
+        "G2_4_2",
+        "G2_4_3",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem (iLv20)"
+        },
+        {
+          "category": "item",
+          "text": "400 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use the Desert Map to travel to Keth",
+          "text": "Use the Desert Map to travel to Keth.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search for access to Keth",
+          "text": "Keth has been buried by centuries of shifting sands. Find a way to access the city proper.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Search for the Buried Shrines",
+          "text": "According to Zarka, the Essence of Water can be found in a Sanctum at the heart of Keth. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Search for the Essence of Water",
+          "text": "According to Zarka, the Essence of Water was kept in a shrine at the center of Keth Sanctum. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Defeat Azarian, the Forsaken Son",
+          "text": "Destroy Azarian, the Forsaken Son to access the shrine that supposedly holds the Essence of Water.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Azarian, the Forsaken Son",
+              "area": "G2_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Talk to the Water Goddess",
+          "text": "There is a Water Goddess lying in a shrine at the heart of Keth. Talk to her to see if you can render aid.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "End the Water Goddess' suffering",
+          "text": "The Water Goddess has requested you end her suffering. Use the nearby Everburning Cinders to grant her request.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Witness the Water Goddess being put to rest",
+          "text": "You have used the Everburning Cinders to put the Water Goddess to rest. She will soon be at peace.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Pick up the Essence of Water",
+          "text": "Pick up the Essence of Water.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Talk to Zarka",
+          "text": "You have burned the Water Goddess alive at her request. Return to the Ardura Caravan.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Take the reward",
+          "text": "Zarka has offered you a reward for bringing back the Essence of Water.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "earning-passage",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G2_4_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_City_of_Seven_Waters",
+      "notes": ""
+    },
+    {
+      "id": "a-theft-of-ivory",
+      "name": "A Theft of Ivory",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "Zarka",
+      "zones": [
+        "G2_5_1",
+        "G2_5_2",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem (iLv20)"
+        },
+        {
+          "category": "item",
+          "text": "400 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use the Desert Map to travel to the Mastodon Badlands",
+          "text": "Use the Desert Map to travel to the Mastodon Badlands.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_5_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search for the entrance to the Bone Pits",
+          "text": "Jamanra, the Risen King seeks to retrieve powerful Mastodon Tusks that may grant him and his minions lightning abilities. Search the Mastodon Badlands to find the entrance to the Bone Pits.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Search the Bone Pits for the Mastodon Tusks",
+          "text": "The Mastodon Tusks are somewhere in the Bone Pits. Find them.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Defeat Ekbab, Ancient Steed and Iktab, the Deathlord",
+          "text": "Ekbab, Ancient Steed is a guardian of the Mastodon Tusks. He is assisted by Iktab, the Deathlord. Destroy them both and retrieve the Tusks.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Iktab, the Deathlord",
+              "area": "G2_5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Pick up the Mastodon Tusks",
+          "text": "You have defeated Ekbab, Ancient Steed. Retrieve the Mastodon Tusks.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Talk to Zarka",
+          "text": "Return to the Ardura Caravan and give the Mastodon Tusks to Zarka for safekeeping.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Take the Reward",
+          "text": "Zarka is offering you a reward for the securing the Mastodon Tusks. Take it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "earning-passage",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G2_5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/A_Theft_of_Ivory",
+      "notes": ""
+    },
+    {
+      "id": "a-crown-of-stone",
+      "name": "A Crown of Stone",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "Zarka",
+      "zones": [
+        "G2_6",
+        "G2_7",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem (iLv21)"
+        },
+        {
+          "category": "item",
+          "text": "400 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use the Desert Map to travel to Valley of the Titans",
+          "text": "Use the Desert Map to travel to Valley of the Titans.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_6"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find a way into the Titan Grotto",
+          "text": "According to Maraketh knowledge of the Third Pact, there is some way under Valley of the Titans. Find it.",
+          "tip": "Each giant titan head has an entrance nearby; its short canyon ends at a seal.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Find and activate additional Ancient Seals",
+          "text": "Find and activate additional Ancient Seals.",
+          "tip": "Each giant titan head has an entrance nearby; its short canyon ends at a seal.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Enter the Titan Grotto at the Clasped Entry",
+          "text": "You have opened the way into the Titan Grotto. Enter it.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Search for the Rite of Flame altar",
+          "text": "You must invoke the Rite of Flame at a cerulean altar. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_7"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Zalmarath, the Colossus",
+          "text": "You have found the altar and invoked the Rite of Flame. Defeat Zalmarath, the Colossus to prove yourself.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Pick up the Flame Ruby",
+          "text": "You have defeated Zalmarath, the Colossus and it has dropped a Flame Ruby. Pick it up.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Take the Flame Ruby to town",
+          "text": "Take the Flame Ruby to the Ardura Caravan. Zarka will know what to do with it.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Take the reward from Zarka",
+          "text": "Zarka has offered you a reward for defeating Zalmarath, the Colossus. Take it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "earning-passage",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G2_6"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/A_Crown_of_Stone",
+      "notes": ""
+    },
+    {
+      "id": "the-forgotten-prisoner",
+      "name": "The Forgotten Prisoner",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Forgotten_Prisoner",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "back-in-the-bottle",
+      "name": "Back in the Bottle",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Back_in_the_Bottle",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "traditions-toll",
+      "name": "Tradition's Toll",
+      "act": "act2",
+      "giver": "Shambrin",
+      "zones": [
+        "G2_8",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "weapon_set_points",
+          "text": "Book of Specialisation"
+        },
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        },
+        {
+          "category": "item",
+          "text": "2 Passive Respec Points"
+        }
+      ],
+      "buffs": [
+        "points-shambrin",
+        "weapon-set-shambrin"
+      ],
+      "poe2db_type": "Optional",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Book of Specialisation; 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Search for a recent corpse",
+          "text": "An abandoned rhoa you passed on the way into Deshar indicates that someone Maraketh may have run into trouble here.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_8"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Return to the Caravan",
+          "text": "You found a final letter that has no named recipient. Return to the Ardura Caravan and ask about it.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Travel to Deshar",
+          "text": "Shambrin has asked you to travel to Deshar and search for the possible corpse of someone she cared about.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Search for evidence of Lailuma's fate",
+          "text": "Shambrin has asked you to search for the possible corpse of someone she cared about. Check the base of each tower.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Return the Final Letter",
+          "text": "You found a recent corpse and a final letter that has no named recipient. Return it to Shambrin.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Speak to Shambrin",
+          "text": "You have returned the final letter to Shambrin. Speak to her for your reward.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Book of Specialisation",
+          "text": "You have returned the final letter to Shambrin and she has given you a Book of Specialisation.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_8"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G2_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Traditions_Toll",
+      "notes": ""
+    },
+    {
+      "id": "ancient-vows",
+      "name": "Ancient Vows",
+      "act": "act2",
+      "giver": null,
+      "zones": [
+        "G2_6"
+      ],
+      "rewards": [
+        {
+          "category": "charm",
+          "text": "+1 Charm Slot"
+        },
+        {
+          "category": "charm",
+          "text": "30% increased Charm Effect Duration"
+        }
+      ],
+      "buffs": [
+        "charm-slot-valley",
+        "charm-charges-valley",
+        "charm-duration-valley"
+      ],
+      "poe2db_type": "Optional",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +1 Charm Slot; 30% increased Charm Effect Duration.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find something that can be placed in the altar",
+          "text": "Find something that can be placed in the altar.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_6"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Place the Relic in the altar that you found",
+          "text": "Place the Relic in the altar that you found.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Find another Relic",
+          "text": "You have placed one Relic into the altar but it looks like it can hold one more. Find it.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Find a use for the Relic",
+          "text": "You have found a mysterious Relic. Find a use for it.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Find a use for the Relics",
+          "text": "You have found two mysterious Relics. Find a use for them.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Insert the Relics",
+          "text": "You have found something that looks like it would hold the Relics. Insert them.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Insert the Kabala Clan Relic",
+          "text": "Insert the Kabala Clan Relic.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Insert the Sun Clan Relic",
+          "text": "Insert the Sun Clan Relic.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_6"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+1 Charm Slot",
+          "area": "G2_6"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Ancient_Vows",
+      "notes": "Done on the charm reward line at the Valley of the Titans altar; the choice can be swapped there later."
+    },
+    {
+      "id": "ascent-to-power",
+      "name": "Ascent to Power",
+      "act": "act2",
+      "poe2db_type": "Important",
+      "giver": "Sekhema Asala",
+      "zones": [
+        "G2_3",
+        "G2_3a",
+        "G2_town",
+        "G2_13"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Urn Relic (iLv22)"
+        },
+        {
+          "category": "item",
+          "text": "Balbala's Barya"
+        },
+        {
+          "category": "ascendancy",
+          "text": "Ascendancy class and its first Ascendancy Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Ascendancy: the character's ascendancy passive points come from it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Assist Asala in opening the Gates",
+          "text": "The Ardura Maraketh have run into some trouble. Assist Sekhema Asala in fighting the enemy and opening the Gates.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_3"
+            },
+            {
+              "kind": "area",
+              "code": "G2_3a"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Obtain another Balbala's Barya",
+          "text": "Obtain another Balbala's Barya.",
+          "tip": "At the one fork, the branch hung with parchment goes to Balbala; the other is the exit.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Return to the Ardura Caravan",
+          "text": "Return to the Ardura Caravan and speak to Zarka about what you have just found.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Desert Map to travel to the Trial of the Sekhemas",
+          "text": "Use the Desert Map to travel to the Trial of the Sekhemas.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_13"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "title": "Find a Relic Altar",
+          "text": "Find a Relic Altar in the Trial of the Sekhemas to place your Barya into.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Place your Barya into the Relic Altar",
+          "text": "You have found the Relic Altar. Place your Barya into it.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Speak to Balbala",
+          "text": "Speak to Balbala, the Released.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Use the Relic Altar",
+          "text": "Place your Key into the Relic Altar to begin the Trial of the Sekhemas.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Begin your Test of Strength",
+          "text": "Begin your Test of Strength.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Complete the Trial of the Sekhemas",
+          "text": "Complete the Trial of the Sekhemas.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Defeat Rattlecage, the Earthbreaker",
+          "text": "Defeat Rattlecage, the Earthbreaker.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Use the Altar of Ascendancy to choose your Ascendancy",
+          "text": "Use the Altar of Ascendancy to choose your Ascendancy.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Use the Altar of Ascendancy to obtain Ascendancy Passive Skill Points",
+          "text": "Use the Altar of Ascendancy to obtain Ascendancy Passive Skill Points.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_3"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Ascent_to_Power",
+      "notes": ""
+    },
+    {
+      "id": "the-trial-of-time",
+      "name": "The Trial of Time",
+      "act": "act2",
+      "poe2db_type": "MasterMission",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Enter the Confluence to begin the Trial of Time",
+          "text": "Enter the Confluence to begin the Trial of Time.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Collect the Sands of TIme",
+          "text": "Collect the Sands of TIme.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Trial_of_Time",
+      "notes": ""
+    },
+    {
+      "id": "the-well-of-souls",
+      "name": "The Well of Souls",
+      "act": "act2",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G2_5_1"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the source of the Abyssal fissures",
+          "text": "Find the source of the Abyssal fissures.",
+          "tip": "Follow the ground cracks to the Lightless Passage.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_5_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Enter Lightless Passage",
+          "text": "Enter Lightless Passage.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Lightless Passage",
+          "text": "Explore the Lightless Passage.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Enter the Well of Souls",
+          "text": "Enter the Well of Souls.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Use the Well of Souls",
+          "text": "Use the Well of Souls.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Well_of_Souls",
+      "notes": "Its later areas (Lightless Passage, The Well of Souls) are league areas outside the campaign's codes; only Mastodon Badlands is tracked."
+    },
+    {
+      "id": "desert-omens",
+      "name": "Desert Omens",
+      "act": "act2",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Desert_Omens",
+      "notes": ""
+    },
+    {
+      "id": "ash-and-bone",
+      "name": "Ash and Bone",
+      "act": "act2",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Ash_and_Bone",
+      "notes": ""
+    },
+    {
+      "id": "kabala-constrictor-queen",
+      "name": "Kabala, Constrictor Queen",
+      "act": "act2",
+      "giver": null,
+      "zones": [
+        "G2_4_1"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "buffs": [
+        "points-kabala",
+        "weapon-set-kabala"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Keth",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_1"
+            }
+          ]
+        },
+        {
+          "id": "fight",
+          "title": "Fight Kabala, Constrictor Queen",
+          "text": "",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Kabala, Constrictor Queen",
+              "area": "G2_4_1"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G2_4_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the passive points line in Keth. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "sisters-of-garukhan",
+      "name": "Sisters of Garukhan Shrine",
+      "act": "act2",
+      "giver": null,
+      "zones": [
+        "G2_9_2"
+      ],
+      "rewards": [
+        {
+          "category": "resistance",
+          "text": "+10% to Lightning Resistance",
+          "element": "lightning"
+        }
+      ],
+      "buffs": [
+        "res-lightning-sisters"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +10% to Lightning Resistance.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach The Spires of Deshar",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_9_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+10% to Lightning Resistance",
+          "area": "G2_9_2"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the reward line in The Spires of Deshar. Listed in poe2db's community table of permanent rewards, not as a quest page."
     }
   ]
 }

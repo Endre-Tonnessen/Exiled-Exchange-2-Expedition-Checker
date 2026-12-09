@@ -323,6 +323,9 @@
       "spirit": "Spirit",
       "life": "Life",
       "cold-res": "Cold res",
+      "lightning-res": "Lightning res",
+      "charm-slot": "Charm slot",
+      "charm-choice": "Charm choice",
       "weapon-set": "Weapon set"
     },
     "unsure": "Not sure which character this is",

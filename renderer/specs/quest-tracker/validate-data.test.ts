@@ -76,4 +76,13 @@ describe("quest-tracker data validator", () => {
       expect(data.areas[zone.area]?.act).toBe("act1");
     }
   });
+
+  it("act 2 counts", async () => {
+    const data = await loadQuestDataFromDisk();
+    // ExilePact2's 15; poe2db's Act 2 table adds no quest that Act 1 lacks.
+    expect(data.quests.filter((q) => q.act === "act2")).toHaveLength(15);
+    for (const zone of data.route.find((r) => r.act === "act2")!.zones) {
+      expect(data.areas[zone.area]?.act).toBe("act2");
+    }
+  });
 });

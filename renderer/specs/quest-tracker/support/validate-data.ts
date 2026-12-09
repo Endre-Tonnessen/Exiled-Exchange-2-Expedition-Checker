@@ -10,8 +10,9 @@ type Obj = Record<string, any>;
 
 const SOURCE_KEYS = ["origin", "date", "game_version", "read_before_editing"];
 const FILES: QuestDataFile[] = ["acts", "areas", "buffs", "quests", "route", "speakers"];
-// Reward stat texts as `parseLine` yields them: signed number, no markup, no final dot.
-const TEXT_RE = /^[+-]\d+%? \S.*[^.\]]$/;
+// Reward stat texts as `parseLine` yields them: a signed number (or a bare percentage,
+// as in "30% increased Charm Charges gained"), no markup, no final dot.
+const TEXT_RE = /^(?:[+-]\d+%?|\d+%) \S.*[^.\]]$/;
 
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null;
 
