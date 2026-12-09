@@ -31,11 +31,12 @@ const EDGE = [
   "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
 ].find((p) => existsSync(p));
 
-async function answers() {
+/** "taken": any server answers on the port (a 404 too); "ready": the showcase page loads. */
+async function probe() {
   try {
-    return (await fetch(BASE)).ok;
+    return (await fetch(BASE)).ok ? "ready" : "taken";
   } catch {
-    return false;
+    return "free";
   }
 }
 
@@ -52,19 +53,23 @@ function edge(args, timeoutMs = 60_000) {
 
 async function main() {
   if (!EDGE) throw new Error("Microsoft Edge not found in Program Files");
-  if (await answers())
+  if ((await probe()) !== "free")
     throw new Error(`something already answers on port ${PORT}; stop it first`);
 
+  // Vite's errors go to the terminal, so "exited before answering" comes with its cause.
   const vite = spawn(
     process.execPath,
     [join(RENDERER, "node_modules", "vite", "bin", "vite.js"),
       "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"],
-    { cwd: RENDERER, stdio: "ignore" },
+    { cwd: RENDERER, stdio: ["ignore", "ignore", "inherit"] },
   );
+  let spawnError = null;
+  vite.on("error", (e) => (spawnError = e));
   const profile = mkdtempSync(join(tmpdir(), "ee2-readme-images-"));
   try {
     const deadline = Date.now() + 30_000;
-    while (!(await answers())) {
+    while ((await probe()) !== "ready") {
+      if (spawnError) throw new Error(`vite did not start: ${spawnError.message}`);
       if (vite.exitCode !== null) throw new Error("vite exited before answering");
       if (Date.now() > deadline) throw new Error("vite did not answer within 30 s");
       await new Promise((r) => setTimeout(r, 500));
@@ -88,12 +93,20 @@ async function main() {
     }
   } finally {
     // vite runs node children; on Windows only taskkill /T takes the whole tree down.
-    if (process.platform === "win32")
+    if (vite.pid === undefined) {
+      // spawn failed: nothing to stop
+    } else if (process.platform === "win32")
       await new Promise((r) =>
         execFile("taskkill", ["/pid", String(vite.pid), "/T", "/F"], () => r()),
       );
     else vite.kill();
-    rmSync(profile, { recursive: true, force: true });
+    // A timed-out Edge can leave children holding the profile; never let cleanup replace
+    // the error that got us here.
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    } catch (e) {
+      console.warn(`readme-images: could not remove ${profile}: ${e.message}`);
+    }
   }
 }
 
