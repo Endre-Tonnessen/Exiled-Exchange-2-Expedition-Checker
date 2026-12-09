@@ -58,7 +58,7 @@ Run `git -C external/<clone> log <analysed commit>..HEAD -- <path>` after a
 
 ## What our data files map to
 
-Built in Phase 2 (Act 1 on real data, Act 2 a stub). Format in `DESIGN.md` §8. All live in
+Built in Phases 2 and 4a (Acts 1-4 on real data, game 4.5.3). Format in `DESIGN.md` §8. All live in
 `renderer/public/data/quest-tracker/`.
 
 | File | Fed by |
@@ -77,10 +77,34 @@ Open items in the data:
 - The points buffs (`points-crowbell`, `points-lute`, `weapon-set-lute`) are
   `source`-verified: points lines carry no text, so no measured text exists.
   `weapon-set-lute` shares quest and areas with `points-lute`.
+- **Act 2:** "The Heart of Keth" and "Trial of the Sekhemas" have no area code, so they
+  are not in `route.json`. `G2_3a` shares the name Halani Gates with `G2_3`; the route
+  uses `G2_3`.
+- **Act 3:** "Infested Barrens → Mystic Refuge (Runeseeker)" is unmapped.
+- **Act 4:** "Kingsmarch - Hideout" has no G4 code. `G4_8a`/`G4_8b` and
+  `G4_11_1a`/`G4_11_1b` can't be told apart by name, so both are route edges. The
+  real-run order (8b, then Excavation; 11_1b, then Heart of the Tribe) was read off log
+  transitions: medium confidence.
+- **Act 4:** the three "+5 to attribute" tattoo texts are `source`-only (never in the log).
+- **Open for Phase 4b: the interlude completion Book of Specialisation** (2 passive + 2
+  weapon-set points; a community guide lists "Complete the Interlude: +2 Weapon Set Skill
+  Points"). In the local log, 2-point pairs are granted in interlude towns 18 times (about
+  6 characters x the 3 in-interlude Books), and a ninth pair arrives in `G4_town` for 5
+  characters, all after finishing the interludes, about a minute after leaving `P3_Town`.
+  Granted on return to Kingsmarch. One older case (2025-10-25, `G4_1_1`, before any
+  interlude in the log) is probably an older patch. Weapon-set points: 16 in Acts 1-4, 8 in
+  the interludes, 24 in all. Until 4b, that pair shows as unassigned in live play after the
+  interludes.
+- poe2db's second Dark Mists entry (Mist-shrouded Tome, 7500 Gold, gem level 13) is not
+  added.
+- ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).
 
-Checked on the owner's log 2026-12-09 (local replay, counts only): 0 Act 1 reward texts
-unmatched, 0 unknown `G1_` codes. Scenarios on this data:
-`renderer/specs/quest-tracker/scenarios-act1.test.ts`.
+Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
+unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 12
+rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4: the
+interlude completion Book, see the open item above; the 2 "+1 Charm Slot" repeats in Act 2
+are gone since a `lost` line un-collects a buff). Engine time 58 ms for
+12,618 lines. Scenarios on this data: `renderer/specs/quest-tracker/scenarios-act{1,2,3,4}.test.ts`.
 
 ## In code
 

@@ -5,8 +5,11 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
 import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
-import type { BuffDef, QuestData } from "@/web/quest-tracker/data/types";
+import { indexQuestData } from "@/web/quest-tracker/data/index";
+import { buildView } from "@/web/quest-tracker/view/build";
+import type { QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
+import { receiveBuff, walkAct } from "./support/walk";
 
 let data: QuestData;
 beforeAll(async () => {
@@ -22,31 +25,25 @@ const replay = (s: ScenarioLog) => {
 };
 const idx = (e: QuestEngine) => e.characters().get(NAME)?.routeIndex;
 
-function receiveBuff(s: ScenarioLog, b: BuffDef) {
-  if (b.points)
-    s.points(b.points.amount, b.points.pool === "passive" ? "Passive" : "Weapon Set Passive");
-  else s.receive(NAME, b.texts![0].text);
-}
 const act1Buffs = () => data.buffs.filter((b) => b.act === data.route[0].act);
 const zones = () => data.route[0].zones;
 
 describe("Act 1 scenarios (real data)", () => {
   it("clean Act 1", () => {
-    const s = start();
-    const seen = new Set<string>();
-    for (const z of zones()) {
-      s.enter(z.area);
-      for (const b of act1Buffs()) {
-        if (b.areas[0] === z.area && !seen.has(b.id)) {
-          seen.add(b.id);
-          receiveBuff(s, b);
-        }
-      }
-    }
-    expect(seen.size).toBe(act1Buffs().length);
+    const s = walkAct(start(), data, data.route[0].act);
     const e = replay(s);
     for (const b of act1Buffs()) expect(e.buffStatus(NAME, b.id)).toBe("collected");
     expect(e.unassigned(NAME)).toEqual([]);
+    // The view agrees: the first act is complete and nothing is missed.
+    const v = buildView(e, indexQuestData(data), {
+      selected: null,
+      forgotten: [],
+      settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    });
+    expect(v.buffActs[0].collected).toBe(v.buffActs[0].total);
+    expect(v.buffActs[0].total).toBeGreaterThan(0);
+    expect(v.buffActs[0].missed).toBe(0);
+    expect(v.compact.missed).toEqual([]);
     expect(idx(e)).toBe(zones().length - 1);
     const firstQuest = data.route[0].zones[0].objectives.flatMap((o) => o.quests ?? [])[0];
     expect(firstQuest).toBeDefined();
@@ -78,13 +75,7 @@ describe("Act 1 scenarios (real data)", () => {
   it("missed buff after entering Act 2", () => {
     const missed = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
     const area2 = Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
-    const s = start();
-    for (const z of zones()) {
-      s.enter(z.area);
-      for (const b of act1Buffs()) {
-        if (b.id !== missed.id && b.areas[0] === z.area) receiveBuff(s, b);
-      }
-    }
+    const s = walkAct(start(), data, data.route[0].act, { skipBuffs: [missed.id] });
     s.enter(area2);
     const e = replay(s);
     expect(e.buffStatus(NAME, missed.id)).toBe("missed");
@@ -118,7 +109,7 @@ describe("Act 1 scenarios (real data)", () => {
     const e = replay(start().enter(z[0].area).enter(z[1].area).enter("G1_999"));
     expect(idx(e)).toBe(1);
     const unknown = Object.values(e.snapshot().drift).reduce(
-      (n, d) => n + (d.unknownCodes["G1_999"] ?? 0),
+      (n, d) => n + (d.unknownCodes.G1_999 ?? 0),
       0,
     );
     expect(unknown).toBe(1);

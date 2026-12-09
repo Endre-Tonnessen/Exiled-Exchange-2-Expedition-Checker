@@ -111,6 +111,14 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
       );
     });
     out(`unassigned=${chars.reduce((n, c) => n + c.unassigned.length, 0)}`);
+    // What the unassigned rewards are: game reward text (or points pool) and act, counts only.
+    const unassignedBy: Record<string, number> = {};
+    for (const c of chars)
+      for (const u of c.unassigned) {
+        const k = `${u.act}: ${u.text ?? `${u.points?.amount} ${u.points?.pool} points`}`;
+        unassignedBy[k] = (unassignedBy[k] ?? 0) + 1;
+      }
+    out(`unassigned by text=${JSON.stringify(unassignedBy)}`);
     out(`excludedReceived=${engine.stats().excludedReceived}`);
     const vc = engine.versionCheck();
     out(`versionCheck log=${vc.log} data=${vc.data} newer=${vc.newer}`);
@@ -124,27 +132,35 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
     const latest = vc.log !== null && drift[vc.log] ? vc.log : versions[versions.length - 1];
     out(`drift versions=${versions.join(",")}`);
     out(`drift latest=${latest} ${JSON.stringify(drift[latest])}`);
-    // Unmatched texts received while in an Act 1 area, by reward text: the ones a
+    // Unmatched texts received while in an Act 1-4 area, by reward text: the ones a
     // buffs.json fix would cover. Tracks the last area event.
-    const act1Unmatched: Record<string, number> = {};
+    const unmatchedByAct: Record<string, Record<string, number>> = {};
     const known = new Set(data.buffs.flatMap((b) => b.texts?.map((t) => t.text) ?? []));
     let area = "";
     for (const line of forwarded) {
       const ev = parseLine(line);
       if (ev?.kind === "area") area = ev.code;
-      if (ev?.kind === "received" && area.startsWith("G1_") && !known.has(ev.stat))
-        act1Unmatched[ev.stat] = (act1Unmatched[ev.stat] ?? 0) + 1;
+      const act = /^G([1-4])_/.exec(area)?.[1];
+      if (ev?.kind === "received" && act && !known.has(ev.stat)) {
+        const m = (unmatchedByAct[`act${act}`] ??= {});
+        m[ev.stat] = (m[ev.stat] ?? 0) + 1;
+      }
     }
-    out(`act1 area unmatched texts=${JSON.stringify(act1Unmatched)}`);
+    out(`G1-G4 area unmatched texts per act=${JSON.stringify(unmatchedByAct)}`);
     // Across every version: what the data still misses.
     const unmatched: Record<string, number> = {};
-    const unknownG1: Record<string, number> = {};
+    const unknownByAct: Record<string, Record<string, number>> = {};
     for (const dv of Object.values(drift)) {
       for (const [t, n] of Object.entries(dv.unmatchedTexts)) unmatched[t] = (unmatched[t] ?? 0) + n;
-      for (const [c, n] of Object.entries(dv.unknownCodes))
-        if (/^G1_/.test(c)) unknownG1[c] = (unknownG1[c] ?? 0) + n;
+      for (const [c, n] of Object.entries(dv.unknownCodes)) {
+        const act = /^G([1-4])_/.exec(c)?.[1];
+        if (!act) continue;
+        const m = (unknownByAct[`G${act}`] ??= {});
+        m[c] = (m[c] ?? 0) + n;
+      }
     }
-    out(`all versions: unmatchedTexts=${JSON.stringify(unmatched)} unknownG1=${JSON.stringify(unknownG1)}`);
+    out(`all versions: unmatchedTexts=${JSON.stringify(unmatched)}`);
+    out(`unknown G1-G4 codes per act=${JSON.stringify(unknownByAct)}`);
     expect(drift[latest]?.parserFailures ?? 0).toBe(0);
   }, 120_000);
 });

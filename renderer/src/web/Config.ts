@@ -8,6 +8,7 @@ import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { LibraryWidget } from "./library/widget";
+import type { QuestTrackerWidget } from "./quest-tracker/widget";
 
 const _config = shallowRef<Config | null>(null);
 let _lastSavedConfig: Config | null = null;
@@ -840,6 +841,22 @@ function getConfigForHost(): HostConfig {
             detectRunes: expedition.trackRunes === true,
           },
         });
+      }
+    } else if (widget.wmType === "quest-tracker") {
+      const quest = widget as QuestTrackerWidget;
+      // No wmId in the target: the widget is single-copy (see overlay/keep-one-copy.ts).
+      const hotkeys: [string | null, string][] = [
+        [quest.cycleViewKey, "quest-tracker:cycle-view"],
+        [quest.tickNextKey, "quest-tracker:tick-next"],
+      ];
+      for (const [shortcut, target] of hotkeys) {
+        if (shortcut) {
+          actions.push({
+            shortcut,
+            keepModKeys: true,
+            action: { type: "trigger-event", target },
+          });
+        }
       }
     }
   }

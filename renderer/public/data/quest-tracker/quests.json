@@ -1,7 +1,7 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Act 1 quests, screen signals and evidence dropped); reward wording and The Runeseeker from https://poe2db.tw/us/Quest, fetched 2026-12-08.",
-    "date": "2026-12-08",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09.",
+    "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
@@ -1737,6 +1737,4563 @@
       "detection": "manual",
       "notes": "Not in ExilePact2; added from poe2db (2026-12-08). No log signals; tick it by hand. Route steps: ExileCompass act1.json (league objectives).",
       "source_url": "https://poe2db.tw/us/The_Runeseeker"
+    },
+    {
+      "id": "earning-passage",
+      "name": "Earning Passage",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "The Hooded One",
+      "zones": [
+        "G2_1",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem Level 5 (iLv16)"
+        },
+        {
+          "category": "item",
+          "text": "200 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One concerning what to do next.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Earn passage on the caravan",
+          "text": "The Hooded One believes the Maraketh will lend aid in pursuit of the Seed of Corruption. Find a caravan on the nearby trade route.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Defeat the Hyenic Raiders",
+          "text": "The Maraketh Caravan cannot travel while hyenic raiders are harassing the trade route. Find them and destroy them.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Defeat Rathbreaker",
+          "text": "You have found the Sun Clan leader, Rathbreaker. Defeat him.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Speak to Zarka",
+          "text": "You have defeated the Sun Clan hyenas and their leader, Rathbreaker. Return to Zarka and give her the news.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Enter the Ardura Caravan",
+          "text": "You have rescued the Ardura Caravan and earned passage upon it. Enter the Ardura Caravan.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G2_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Earning_Passage",
+      "notes": "Done on entering the Ardura Caravan (G2_town), the quest's last step."
+    },
+    {
+      "id": "the-city-of-seven-waters",
+      "name": "The City of Seven Waters",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "Zarka",
+      "zones": [
+        "G2_4_1",
+        "G2_4_2",
+        "G2_4_3",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem (iLv20)"
+        },
+        {
+          "category": "item",
+          "text": "400 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use the Desert Map to travel to Keth",
+          "text": "Use the Desert Map to travel to Keth.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search for access to Keth",
+          "text": "Keth has been buried by centuries of shifting sands. Find a way to access the city proper.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Search for the Buried Shrines",
+          "text": "According to Zarka, the Essence of Water can be found in a Sanctum at the heart of Keth. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Search for the Essence of Water",
+          "text": "According to Zarka, the Essence of Water was kept in a shrine at the center of Keth Sanctum. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Defeat Azarian, the Forsaken Son",
+          "text": "Destroy Azarian, the Forsaken Son to access the shrine that supposedly holds the Essence of Water.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Azarian, the Forsaken Son",
+              "area": "G2_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Talk to the Water Goddess",
+          "text": "There is a Water Goddess lying in a shrine at the heart of Keth. Talk to her to see if you can render aid.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "End the Water Goddess' suffering",
+          "text": "The Water Goddess has requested you end her suffering. Use the nearby Everburning Cinders to grant her request.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Witness the Water Goddess being put to rest",
+          "text": "You have used the Everburning Cinders to put the Water Goddess to rest. She will soon be at peace.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Pick up the Essence of Water",
+          "text": "Pick up the Essence of Water.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Talk to Zarka",
+          "text": "You have burned the Water Goddess alive at her request. Return to the Ardura Caravan.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Take the reward",
+          "text": "Zarka has offered you a reward for bringing back the Essence of Water.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "earning-passage",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G2_4_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_City_of_Seven_Waters",
+      "notes": ""
+    },
+    {
+      "id": "a-theft-of-ivory",
+      "name": "A Theft of Ivory",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "Zarka",
+      "zones": [
+        "G2_5_1",
+        "G2_5_2",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem (iLv20)"
+        },
+        {
+          "category": "item",
+          "text": "400 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use the Desert Map to travel to the Mastodon Badlands",
+          "text": "Use the Desert Map to travel to the Mastodon Badlands.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_5_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Search for the entrance to the Bone Pits",
+          "text": "Jamanra, the Risen King seeks to retrieve powerful Mastodon Tusks that may grant him and his minions lightning abilities. Search the Mastodon Badlands to find the entrance to the Bone Pits.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Search the Bone Pits for the Mastodon Tusks",
+          "text": "The Mastodon Tusks are somewhere in the Bone Pits. Find them.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Defeat Ekbab, Ancient Steed and Iktab, the Deathlord",
+          "text": "Ekbab, Ancient Steed is a guardian of the Mastodon Tusks. He is assisted by Iktab, the Deathlord. Destroy them both and retrieve the Tusks.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Iktab, the Deathlord",
+              "area": "G2_5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Pick up the Mastodon Tusks",
+          "text": "You have defeated Ekbab, Ancient Steed. Retrieve the Mastodon Tusks.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Talk to Zarka",
+          "text": "Return to the Ardura Caravan and give the Mastodon Tusks to Zarka for safekeeping.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Take the Reward",
+          "text": "Zarka is offering you a reward for the securing the Mastodon Tusks. Take it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "earning-passage",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G2_5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/A_Theft_of_Ivory",
+      "notes": ""
+    },
+    {
+      "id": "a-crown-of-stone",
+      "name": "A Crown of Stone",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": "Zarka",
+      "zones": [
+        "G2_6",
+        "G2_7",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "support_gem",
+          "text": "Uncut Support Gem (iLv21)"
+        },
+        {
+          "category": "item",
+          "text": "400 Gold"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use the Desert Map to travel to Valley of the Titans",
+          "text": "Use the Desert Map to travel to Valley of the Titans.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_6"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find a way into the Titan Grotto",
+          "text": "According to Maraketh knowledge of the Third Pact, there is some way under Valley of the Titans. Find it.",
+          "tip": "Each giant titan head has an entrance nearby; its short canyon ends at a seal.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Find and activate additional Ancient Seals",
+          "text": "Find and activate additional Ancient Seals.",
+          "tip": "Each giant titan head has an entrance nearby; its short canyon ends at a seal.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Enter the Titan Grotto at the Clasped Entry",
+          "text": "You have opened the way into the Titan Grotto. Enter it.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Search for the Rite of Flame altar",
+          "text": "You must invoke the Rite of Flame at a cerulean altar. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_7"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Zalmarath, the Colossus",
+          "text": "You have found the altar and invoked the Rite of Flame. Defeat Zalmarath, the Colossus to prove yourself.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Pick up the Flame Ruby",
+          "text": "You have defeated Zalmarath, the Colossus and it has dropped a Flame Ruby. Pick it up.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Take the Flame Ruby to town",
+          "text": "Take the Flame Ruby to the Ardura Caravan. Zarka will know what to do with it.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Take the reward from Zarka",
+          "text": "Zarka has offered you a reward for defeating Zalmarath, the Colossus. Take it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "earning-passage",
+          "status": "done"
+        },
+        {
+          "kind": "area",
+          "code": "G2_6"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/A_Crown_of_Stone",
+      "notes": ""
+    },
+    {
+      "id": "the-forgotten-prisoner",
+      "name": "The Forgotten Prisoner",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Forgotten_Prisoner",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "back-in-the-bottle",
+      "name": "Back in the Bottle",
+      "act": "act2",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Back_in_the_Bottle",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "traditions-toll",
+      "name": "Tradition's Toll",
+      "act": "act2",
+      "giver": "Shambrin",
+      "zones": [
+        "G2_8",
+        "G2_town"
+      ],
+      "rewards": [
+        {
+          "category": "weapon_set_points",
+          "text": "Book of Specialisation"
+        },
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        },
+        {
+          "category": "item",
+          "text": "2 Passive Respec Points"
+        }
+      ],
+      "buffs": [
+        "points-shambrin",
+        "weapon-set-shambrin"
+      ],
+      "poe2db_type": "Optional",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Book of Specialisation; 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Search for a recent corpse",
+          "text": "An abandoned rhoa you passed on the way into Deshar indicates that someone Maraketh may have run into trouble here.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_8"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Return to the Caravan",
+          "text": "You found a final letter that has no named recipient. Return to the Ardura Caravan and ask about it.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Travel to Deshar",
+          "text": "Shambrin has asked you to travel to Deshar and search for the possible corpse of someone she cared about.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Search for evidence of Lailuma's fate",
+          "text": "Shambrin has asked you to search for the possible corpse of someone she cared about. Check the base of each tower.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Return the Final Letter",
+          "text": "You found a recent corpse and a final letter that has no named recipient. Return it to Shambrin.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Speak to Shambrin",
+          "text": "You have returned the final letter to Shambrin. Speak to her for your reward.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Book of Specialisation",
+          "text": "You have returned the final letter to Shambrin and she has given you a Book of Specialisation.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_8"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G2_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Traditions_Toll",
+      "notes": ""
+    },
+    {
+      "id": "ancient-vows",
+      "name": "Ancient Vows",
+      "act": "act2",
+      "giver": null,
+      "zones": [
+        "G2_6"
+      ],
+      "rewards": [
+        {
+          "category": "charm",
+          "text": "+1 Charm Slot"
+        },
+        {
+          "category": "charm",
+          "text": "30% increased Charm Effect Duration"
+        }
+      ],
+      "buffs": [
+        "charm-slot-valley",
+        "charm-charges-valley",
+        "charm-duration-valley"
+      ],
+      "poe2db_type": "Optional",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +1 Charm Slot; 30% increased Charm Effect Duration.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find something that can be placed in the altar",
+          "text": "Find something that can be placed in the altar.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_6"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Place the Relic in the altar that you found",
+          "text": "Place the Relic in the altar that you found.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Find another Relic",
+          "text": "You have placed one Relic into the altar but it looks like it can hold one more. Find it.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Find a use for the Relic",
+          "text": "You have found a mysterious Relic. Find a use for it.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Find a use for the Relics",
+          "text": "You have found two mysterious Relics. Find a use for them.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Insert the Relics",
+          "text": "You have found something that looks like it would hold the Relics. Insert them.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Insert the Kabala Clan Relic",
+          "text": "Insert the Kabala Clan Relic.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Insert the Sun Clan Relic",
+          "text": "Insert the Sun Clan Relic.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_6"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+1 Charm Slot",
+          "area": "G2_6"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Ancient_Vows",
+      "notes": "Done on the charm reward line at the Valley of the Titans altar; the choice can be swapped there later."
+    },
+    {
+      "id": "ascent-to-power",
+      "name": "Ascent to Power",
+      "act": "act2",
+      "poe2db_type": "Important",
+      "giver": "Sekhema Asala",
+      "zones": [
+        "G2_3",
+        "G2_3a",
+        "G2_town",
+        "G2_13"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Urn Relic (iLv22)"
+        },
+        {
+          "category": "item",
+          "text": "Balbala's Barya"
+        },
+        {
+          "category": "ascendancy",
+          "text": "Ascendancy class and its first Ascendancy Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Ascendancy: the character's ascendancy passive points come from it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Assist Asala in opening the Gates",
+          "text": "The Ardura Maraketh have run into some trouble. Assist Sekhema Asala in fighting the enemy and opening the Gates.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_3"
+            },
+            {
+              "kind": "area",
+              "code": "G2_3a"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Obtain another Balbala's Barya",
+          "text": "Obtain another Balbala's Barya.",
+          "tip": "At the one fork, the branch hung with parchment goes to Balbala; the other is the exit.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Return to the Ardura Caravan",
+          "text": "Return to the Ardura Caravan and speak to Zarka about what you have just found.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Desert Map to travel to the Trial of the Sekhemas",
+          "text": "Use the Desert Map to travel to the Trial of the Sekhemas.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_13"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "title": "Find a Relic Altar",
+          "text": "Find a Relic Altar in the Trial of the Sekhemas to place your Barya into.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Place your Barya into the Relic Altar",
+          "text": "You have found the Relic Altar. Place your Barya into it.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Speak to Balbala",
+          "text": "Speak to Balbala, the Released.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Use the Relic Altar",
+          "text": "Place your Key into the Relic Altar to begin the Trial of the Sekhemas.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Begin your Test of Strength",
+          "text": "Begin your Test of Strength.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Complete the Trial of the Sekhemas",
+          "text": "Complete the Trial of the Sekhemas.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Defeat Rattlecage, the Earthbreaker",
+          "text": "Defeat Rattlecage, the Earthbreaker.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Use the Altar of Ascendancy to choose your Ascendancy",
+          "text": "Use the Altar of Ascendancy to choose your Ascendancy.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Use the Altar of Ascendancy to obtain Ascendancy Passive Skill Points",
+          "text": "Use the Altar of Ascendancy to obtain Ascendancy Passive Skill Points.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_3"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Ascent_to_Power",
+      "notes": ""
+    },
+    {
+      "id": "the-trial-of-time",
+      "name": "The Trial of Time",
+      "act": "act2",
+      "poe2db_type": "MasterMission",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Enter the Confluence to begin the Trial of Time",
+          "text": "Enter the Confluence to begin the Trial of Time.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Collect the Sands of TIme",
+          "text": "Collect the Sands of TIme.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Trial_of_Time",
+      "notes": ""
+    },
+    {
+      "id": "the-well-of-souls",
+      "name": "The Well of Souls",
+      "act": "act2",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G2_5_1"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the source of the Abyssal fissures",
+          "text": "Find the source of the Abyssal fissures.",
+          "tip": "Follow the ground cracks to the Lightless Passage.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_5_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Enter Lightless Passage",
+          "text": "Enter Lightless Passage.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Lightless Passage",
+          "text": "Explore the Lightless Passage.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Enter the Well of Souls",
+          "text": "Enter the Well of Souls.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Use the Well of Souls",
+          "text": "Use the Well of Souls.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Well_of_Souls",
+      "notes": "Its later areas (Lightless Passage, The Well of Souls) are league areas outside the campaign's codes; only Mastodon Badlands is tracked."
+    },
+    {
+      "id": "desert-omens",
+      "name": "Desert Omens",
+      "act": "act2",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Desert_Omens",
+      "notes": ""
+    },
+    {
+      "id": "ash-and-bone",
+      "name": "Ash and Bone",
+      "act": "act2",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G3_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Ash_and_Bone",
+      "notes": ""
+    },
+    {
+      "id": "kabala-constrictor-queen",
+      "name": "Kabala, Constrictor Queen",
+      "act": "act2",
+      "giver": null,
+      "zones": [
+        "G2_4_1"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "buffs": [
+        "points-kabala",
+        "weapon-set-kabala"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Keth",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_4_1"
+            }
+          ]
+        },
+        {
+          "id": "fight",
+          "title": "Fight Kabala, Constrictor Queen",
+          "text": "",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Kabala, Constrictor Queen",
+              "area": "G2_4_1"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G2_4_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the passive points line in Keth. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "sisters-of-garukhan",
+      "name": "Sisters of Garukhan Shrine",
+      "act": "act2",
+      "giver": null,
+      "zones": [
+        "G2_9_2"
+      ],
+      "rewards": [
+        {
+          "category": "resistance",
+          "text": "+10% to Lightning Resistance",
+          "element": "lightning"
+        }
+      ],
+      "buffs": [
+        "res-lightning-sisters"
+      ],
+      "poe2db_type": "Community Wiki",
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +10% to Lightning Resistance.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach The Spires of Deshar",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G2_9_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G2_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+10% to Lightning Resistance",
+          "area": "G2_9_2"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the reward line in The Spires of Deshar. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "legacy-of-the-vaal",
+      "name": "Legacy of the Vaal",
+      "act": "act3",
+      "poe2db_type": "Normal",
+      "giver": "The Hooded One",
+      "zones": [
+        "G3_1",
+        "G3_town",
+        "G3_3",
+        "G3_2_1",
+        "G3_5",
+        "G3_6_1",
+        "G3_6_2",
+        "G3_2_2",
+        "G3_8",
+        "G3_11",
+        "G3_12",
+        "G3_14",
+        "G3_16",
+        "G3_17"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Waystone (Tier 1)"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One about what do to next.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find the Ziggurat",
+          "text": "Only one seat of Vaal civilisation remains unlooted: the Sunken City of Utzaal. Explore the Sandswept Marsh in search of its most prominent Ziggurat.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore Ziggurat Encampment",
+          "text": "You have found a group of treasure hunters already camped on a ziggurat in the middle of a lake. Explore their camp to find out more.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Talk to the Hooded One",
+          "text": "The Sunken City of Utzaal appears to live up to its name. Ask the Hooded One about potentially lowering the water to reveal the city.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Search for The Matlan Waterways",
+          "text": "Somewhere in the region are canals that could potentially be used to lower the water and reveal the city. Find The Matlan Waterways.",
+          "tip": "Talk to the explorers at camps; they mark the next area on your minimap.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_3"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "title": "Ask Alva for advice",
+          "text": "You have discovered a stone altar that seems to be a control mechanism for a canal. Summon Alva to ask her for advice on this ancient mechanism.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Talk to Servi",
+          "text": "The stone altar in Infested Barrens requires a large Soul Core for power. Ask Servi if she or her tribe know where one might be found.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Find the Chimeral Wetlands",
+          "text": "Servi has told you the tale of a ruin where a large Soul Core might be found. Find the Chimeral Wetlands, and cross it in search of the Machinarium.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_2_1"
+            }
+          ]
+        },
+        {
+          "id": "step-12",
+          "title": "Search for the Machinarium",
+          "text": "Servi has told you the tale of a ruin where a large Soul Core might be found. Search for the Machinarium within the Chimeral Wetlands.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_5"
+            }
+          ]
+        },
+        {
+          "id": "step-13",
+          "title": "Defeat Xyclucian, the Chimera",
+          "text": "A massive beast seems to be guarding the entrance to the Machinarium. Defeat it.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Enter Jiquani's Machinarium",
+          "text": "You have defeated the Machinarium's guardian chimera. Enter the facility.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_6_1"
+            }
+          ]
+        },
+        {
+          "id": "step-15",
+          "title": "Search for a large Soul Core",
+          "text": "You have found an ancient Vaal facility. Search within for a large Soul Core.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Ask Alva for advice",
+          "text": "You have discovered another stone altar. Summon Alva for advice about how to activate it.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Search for a small Soul Core",
+          "text": "Your way is blocked by a massive stone door. The operating mechanism requires a small Soul Core. Find one in the vicinity.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Activate the Stone Altar",
+          "text": "You have found a small Soul Core. Take it to the Stone Altar to proceed deeper into the ruin.",
+          "signals": []
+        },
+        {
+          "id": "step-20",
+          "title": "Find Jiquani's Sanctum",
+          "text": "You have found a small Soul Core and opened the door of the Machinarium. Proceed deeper into the ruin.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Explore Jiquani's Sanctum",
+          "text": "You have found Jiquani's Sanctum. Explore it in search of the large Soul Core.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_6_2"
+            }
+          ]
+        },
+        {
+          "id": "step-22",
+          "title": "Summon Alva",
+          "text": "You've found a mysterious symbol on the floor. Summon Alva to learn more about what is going on here.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "Speak to Alva",
+          "text": "You've found a mysterious symbol on the floor. Speak to Alva to learn more about what is going on here.",
+          "signals": []
+        },
+        {
+          "id": "step-24",
+          "title": "Activate two Generators",
+          "text": "To retrieve the large Soul Core you need, Alva has advised you that you must find two medium Soul Cores and use them to activate two Generators in Jiquani's Sanctum.",
+          "signals": []
+        },
+        {
+          "id": "step-25",
+          "title": "Retrieve the Large Soul Core",
+          "text": "The Large Soul Core near Alva is now retrievable. Collect it.",
+          "signals": []
+        },
+        {
+          "id": "step-26",
+          "title": "Defeat Zicoatl",
+          "text": "Defeat Zicoatl, Warden of the Core to obtain the Large Soul Core.",
+          "signals": []
+        },
+        {
+          "id": "step-27",
+          "title": "Pick up the Large Soul Core",
+          "text": "You have defeated Zicoatl, Warden of the Core. Pick up the Large Soul Core.",
+          "signals": []
+        },
+        {
+          "id": "step-28",
+          "title": "Return to Jungle Ruins",
+          "text": "You have retrieved the large Soul Core. Return to Jungle Ruins and activate the Stone Altar to gain passage to The Matlan Waterways.",
+          "signals": []
+        },
+        {
+          "id": "step-29",
+          "title": "Enter The Matlan Waterways",
+          "text": "You have gained access to The Matlan Waterways. Enter the area, find the control mechanisms and drain the area.",
+          "signals": []
+        },
+        {
+          "id": "step-30",
+          "title": "Activate The Matlan Waterways",
+          "text": "You have gained access to The Matlan Waterways. Find the control mechanisms and drain the area.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_2_2"
+            }
+          ]
+        },
+        {
+          "id": "step-31",
+          "title": "Talk to Alva",
+          "text": "You have lowered the water and revealed the Sunken City of Utzaal. Return to town and go down the southwestern stairs to enter it.",
+          "signals": []
+        },
+        {
+          "id": "step-32",
+          "title": "Enter The Drowned City",
+          "text": "The entrance to the Temple of the Sun God is locked. Search for a key in the Aggorat beyond The Drowned City.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_8"
+            }
+          ]
+        },
+        {
+          "id": "step-33",
+          "title": "Explore The Drowned City",
+          "text": "The entrance to the Temple of the Sun God is locked. Search for a key in the Aggorat beyond The Drowned City.",
+          "signals": []
+        },
+        {
+          "id": "step-34",
+          "title": "Enter the Apex of Filth",
+          "text": "You have found the entrance to Aggorat. Enter it and seek out a key to unlock the entrance to the Temple of the Sun God.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_11"
+            }
+          ]
+        },
+        {
+          "id": "step-35",
+          "title": "Explore the Apex of Filth",
+          "text": "Explore Aggorat in search of a key to unlock the entrance to the Temple of the Sun God.",
+          "signals": []
+        },
+        {
+          "id": "step-36",
+          "title": "Defeat the Queen of Filth",
+          "text": "You have found the Queen of Filth. Defeat her as she may contain the key you are looking for.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Queen of Filth",
+              "area": "G3_11"
+            }
+          ]
+        },
+        {
+          "id": "step-37",
+          "title": "Pick up the Temple Door Idol",
+          "text": "You have defeated the Queen of Filth and she has dropped a Temple Door Idol. It looks like it would fit into the door to the Temple of the Sun God. Pick it up.",
+          "signals": []
+        },
+        {
+          "id": "step-38",
+          "title": "Return to Alva with the Temple Door Idol",
+          "text": "You have found a key to the Temple of Kopec underneath the treasure hunter encampment. Open the door and enter it.",
+          "signals": []
+        },
+        {
+          "id": "step-39",
+          "title": "Open the door to the Temple of Kopec",
+          "text": "You have shown the Temple Door Idol to Alva. She wants you to open the door to the Temple of Kopec.",
+          "signals": []
+        },
+        {
+          "id": "step-40",
+          "title": "Enter the Temple of Kopec",
+          "text": "You have used the key to open the entrance to the Temple of Kopec. Enter it and seek out the Vaal repository of knowledge.",
+          "signals": []
+        },
+        {
+          "id": "step-41",
+          "title": "Explore the Temple of Kopec",
+          "text": "You have finally gained access to the Temple of Kopec. Explore it in search of the Vaal repository of knowledge.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_12"
+            }
+          ]
+        },
+        {
+          "id": "step-42",
+          "title": "Defeat Ketzuli, High Priest of the Sun",
+          "text": "Defeat Ketzuli, High Priest of the Sun.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Ketzuli, High Priest of the Sun",
+              "area": "G3_12"
+            }
+          ]
+        },
+        {
+          "id": "step-43",
+          "title": "Summon Alva",
+          "text": "Alva may have an interest in what happened in the Temple of Kopec. Summon her and let her know.",
+          "signals": []
+        },
+        {
+          "id": "step-44",
+          "title": "Complete the Ritual",
+          "text": "Complete the Ritual before summoning Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-45",
+          "title": "Speak to Alva",
+          "text": "Speak to Alva about the significance of this chamber.",
+          "signals": []
+        },
+        {
+          "id": "step-46",
+          "title": "Ride the Elevator",
+          "text": "Alva has activated an elevator that appears to go up into Ziggurat Encampment. Ride it up.",
+          "signals": []
+        },
+        {
+          "id": "step-47",
+          "title": "Enter the Time Portal",
+          "text": "Enter the Time Portal to go back in time to the past.",
+          "signals": []
+        },
+        {
+          "id": "step-48",
+          "title": "Enter Utzaal in the past",
+          "text": "You have entered the Time Portal and have been taken back in time. Enter Utzaal.",
+          "signals": []
+        },
+        {
+          "id": "step-49",
+          "title": "Explore Utzaal in the past",
+          "text": "You have somehow traveled to the past! You are no longer looking for an ancient repository. Search for knowledge about the Beast from the living Vaal themselves.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_14"
+            }
+          ]
+        },
+        {
+          "id": "step-50",
+          "title": "Defeat Viper Napuatzi",
+          "text": "Viper Napuatzi has had Alva taken to Doryani. Defeat Viper Napuatzi to open the path forward and free Alva.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Viper Napuatzi",
+              "area": "G3_14"
+            }
+          ]
+        },
+        {
+          "id": "step-51",
+          "title": "Rescue Alva",
+          "text": "Alva has been taken to Aggorat. Find her before it's too late.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_16"
+            }
+          ]
+        },
+        {
+          "id": "step-52",
+          "title": "Enter Aggorat",
+          "text": "You have found Aggorat. Enter it and seek out the Black Chambers to free Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-53",
+          "title": "Fight through Aggorat",
+          "text": "Fight your way through Aggorat and find the Black Chambers to free Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-54",
+          "title": "Find Doryani in the Black Chambers",
+          "text": "Doryani was the Vaal's foremost expert on the Beast and corruption. Find him and free Alva.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_17"
+            }
+          ]
+        },
+        {
+          "id": "step-55",
+          "title": "Capture Doryani",
+          "text": "Doryani was the Vaal's foremost expert on the Beast and corruption. Capture him, so that you may interrogate him.",
+          "signals": []
+        },
+        {
+          "id": "step-56",
+          "title": "Speak to Doryani in Ziggurat Encampment",
+          "text": "Speak to Doryani in Ziggurat Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-57",
+          "title": "Use the Gateway",
+          "text": "Use the Gateway in the Ziggurat Encampment to travel to the Past.",
+          "signals": []
+        },
+        {
+          "id": "step-58",
+          "title": "Survive the Cataclysm",
+          "text": "Survive the Cataclysm.",
+          "signals": []
+        },
+        {
+          "id": "step-59",
+          "title": "Use the Gateway",
+          "text": "Use the Gateway in the Ziggurat Encampment to travel to the Present.",
+          "signals": []
+        },
+        {
+          "id": "step-60",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-61",
+          "title": "Speak to Alva",
+          "text": "Speak to Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-62",
+          "title": "Travel to Kingsmarch",
+          "text": "You have captured the foremost Vaal expert on the Beast, and brought him to the present to aid you now. Speak to Alva to travel with her and Doryani to Kingsmarch.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Legacy_of_the_Vaal",
+      "notes": "Done on reaching Kingsmarch (G4_town), the quest's last step."
+    },
+    {
+      "id": "the-slithering-dead",
+      "name": "The Slithering Dead",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": "Servi",
+      "zones": [
+        "G3_4",
+        "G3_town"
+      ],
+      "rewards": [
+        {
+          "category": "other_stat",
+          "text": "Venom Draught of Stone"
+        },
+        {
+          "category": "other_stat",
+          "text": "Venom Draught of the Veil"
+        },
+        {
+          "category": "other_stat",
+          "text": "Venom Draught of Clarity"
+        },
+        {
+          "category": "item",
+          "text": "Artificer's Orb"
+        },
+        {
+          "category": "other_stat",
+          "text": "25% increased Stun Threshold"
+        },
+        {
+          "category": "other_stat",
+          "text": "25% increased Mana Regeneration Rate"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Venom Draught of Stone; Venom Draught of the Veil; Venom Draught of Clarity; 25% increased Stun Threshold; 25% increased Mana Regeneration Rate.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the source of the Orok poison",
+          "text": "Servi has told you about the Orok. Search for the source of their poison.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Explore The Venom Crypts",
+          "text": "Servi may find uses for materials found in The Venom Crypts. Explore it in search of something useful.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_4"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Search the Corpse",
+          "text": "You have discovered a corpse in The Venom Crypts. Search it.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Take the Corpse-snake Venom",
+          "text": "Pick up the Corpse-snake Venom you found in The Venom Crypts.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to Servi",
+          "text": "Return to Servi and ask her about the venom vial you found.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Take a Venom Draught",
+          "text": "Take a Venom Draught from Servi.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Consume the Venom Draught",
+          "text": "Consume the Venom Draught that Servi made for you.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_4"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "25% increased Stun Threshold",
+          "area": "G3_town"
+        },
+        {
+          "kind": "reward",
+          "text": "25% increased Mana Regeneration Rate",
+          "area": "G3_town"
+        },
+        {
+          "kind": "reward",
+          "text": "30% increased Elemental Ailment Threshold",
+          "area": "G3_town"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/The_Slithering_Dead",
+      "notes": "Done on the draught's stat line in Ziggurat Encampment; the choice cannot be changed later. Done on the Servi choice (one of three measured stat lines in G3_town)."
+    },
+    {
+      "id": "treasures-of-utzaal",
+      "name": "Treasures of Utzaal",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": "Oswald",
+      "zones": [
+        "G3_8",
+        "G3_9",
+        "G3_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 11)"
+        },
+        {
+          "category": "item",
+          "text": "Artificer's Orb"
+        },
+        {
+          "category": "item",
+          "text": "1000 Gold"
+        },
+        {
+          "category": "unlock",
+          "text": "Reforging Bench"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Search for The Molten Vault",
+          "text": "Oswald has told you to keep a look out for buildings with Monkey statues on them. Search for The Molten Vault.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_8"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Summon Oswald",
+          "text": "You have spotted some monkey statues just ahead. Summon Oswald and speak to him for more information.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Speak to Oswald",
+          "text": "Speak to Oswald about the monkey statues.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Enter The Molten Vault",
+          "text": "Oswald wants you to enter The Molten Vault and clear it out, looking for riches while you do so.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_9"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Clear out The Molten Vault",
+          "text": "You have entered The Molten Vault. Clear it out in search of riches.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Defeat Mektul, the Forgemaster",
+          "text": "You have encountered the forgemaster, Mektul. Defeat him.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Mektul, the Forgemaster",
+              "area": "G3_9"
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "title": "Pick up The Hammer of Kamasa",
+          "text": "The Forgemaster has dropped a Hammer. This could be of interest to Oswald. Pick it up and bring it back to Oswald in Ziggurat Encampment.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Speak to Oswald in Ziggurat Encampment",
+          "text": "You have defeated the Forgemaster. Return to Ziggurat Encampment and speak to Oswald.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Bring The Hammer of Kamasa to Oswald in Ziggurat Encampment",
+          "text": "The Hammer of Kamasa could be of interest to Oswald. Bring it back to him in Ziggurat Encampment.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_8"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Treasures_of_Utzaal"
+    },
+    {
+      "id": "tribal-vengeance",
+      "name": "Tribal Vengeance",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": "Servi",
+      "zones": [
+        "G3_2_2",
+        "G3_7",
+        "G3_town"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Thawing Charm"
+        },
+        {
+          "category": "item",
+          "text": "Staunching Charm"
+        },
+        {
+          "category": "item",
+          "text": "Antidote Charm"
+        },
+        {
+          "category": "item",
+          "text": "Dousing Charm"
+        },
+        {
+          "category": "item",
+          "text": "Grounding Charm"
+        },
+        {
+          "category": "spirit",
+          "text": "+30 to Spirit"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +30 to Spirit.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the Azak Village",
+          "text": "Servi has asked you to slay Ignagduk, the Bog Witch and free the spirits of her tribe's stolen children. Search for the Azak Village beyond the Waterways.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_2_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Hunt down Ignagduk",
+          "text": "Servi has asked you to enter the Azak Village and slay Ignagduk, the Bog Witch and free the spirits of her tribe's stolen children.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_7"
+            },
+            {
+              "kind": "npc",
+              "speaker": "Ignagduk, the Bog Witch",
+              "area": "G3_7"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Kill Ignagduk",
+          "text": "You have found Ignagduk, the Bog Witch. Slay her and free the spirits of the children she has stolen.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Ignagduk, the Bog Witch",
+              "area": "G3_7"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Pick up Ignagduk's Ghastly Spear",
+          "text": "Ignagduk's Ghastly Spear would serve well as proof that you've killed her. Pick it up.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to Servi",
+          "text": "You have slain Ignagduk, the Bog Witch and freed the spirits of the children she stole. Talk to Servi and tell her the good news.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Take the Reward",
+          "text": "Take the Reward from Servi.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_2_2"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+30 to Spirit",
+          "area": "G3_7"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Tribal_Vengeance"
+    },
+    {
+      "id": "the-trials-of-chaos",
+      "name": "The Trials of Chaos",
+      "act": "act3",
+      "poe2db_type": "Important",
+      "giver": null,
+      "zones": [
+        "G3_5"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Chimeral Inscribed Ultimatum"
+        },
+        {
+          "category": "ascendancy",
+          "text": "Ascendancy Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Ascendancy: the character's ascendancy passive points come from it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel to the Temple of Chaos",
+          "text": "Bring the Inscribed Ultimatum to the Temple of Chaos to participate in a Trial of Chaos.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_5"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Find a use for the Inscribed Ultimatum",
+          "text": "You've found the Temple of Chaos. Find a use for the Inscribed Ultimatum.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_10_Airlock"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Take a new Inscribed Ultimatum from The Trialmaster",
+          "text": "The Trialmaster awaits your next attempt in the entrance to The Temple of Chaos. Take the Inscribed Ultimatum from him.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Place the Inscribed Ultimatum in the Temple Offering",
+          "text": "Place the Inscribed Ultimatum in the Temple Offering to undertake the Trialmaster's Challenges.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Complete the Trialmaster's Challenges",
+          "text": "Enter The Trial of Chaos and complete the Trialmaster's Challenges.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_10"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_5"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Trials_of_Chaos"
+    },
+    {
+      "id": "savage-wilds",
+      "name": "Savage Wilds",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Savage_Wilds"
+    },
+    {
+      "id": "blood-offerings",
+      "name": "Blood Offerings",
+      "act": "act3",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Blood_Offerings"
+    },
+    {
+      "id": "mighty-silverfist",
+      "name": "Mighty Silverfist",
+      "act": "act3",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G3_3"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Jungle Ruins",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_3"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G3_3"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the passive points line in Jungle Ruins. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "blackjaw-the-remnant",
+      "name": "Blackjaw, the Remnant",
+      "act": "act3",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G3_6_1"
+      ],
+      "rewards": [
+        {
+          "category": "resistance",
+          "text": "+10% to Fire Resistance",
+          "element": "fire"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +10% to Fire Resistance.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Jiquani's Machinarium",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_6_1"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "title": "Find Blackjaw, the Remnant",
+          "text": "",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "BlackJaw",
+              "area": "G3_6_1"
+            }
+          ]
+        },
+        {
+          "id": "fight",
+          "title": "Defeat Blackjaw, the Remnant",
+          "text": "",
+          "signals": []
+        },
+        {
+          "id": "use",
+          "title": "Use any item left after the fight",
+          "text": "The Fire Resistance line came 5 to 21 s after BlackJaw's last line, not with it. Beira's reward comes on using an item she drops; whether Blackjaw drops one is not established. If no reward came at the kill, look for an item to use where he fell.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+10% to Fire Resistance",
+          "area": "G3_6_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the reward line in Jiquani's Machinarium. Listed in poe2db's community table of permanent rewards, not as a quest page. BlackJaw's lines are \"Find Blackjaw, the Remnant\"; no line marking his defeat is known, so \"Defeat Blackjaw, the Remnant\" has no log signal: tick it when he falls (the same split as Beira's, 2026-10-25), or, with the opt-in screen reading on, his boss bar going ticks it (by analogy with Beira's; his bar text is not measured, and the short name matches the full title by containment). The last step exists because the reward line follows BlackJaw's last line by 5 to 21 s, which fits a player action after the kill; like Beira's, inferred to be the use of an item the boss dropped. The log records nothing of that use, so the step has no signal and the reward line finishes the quest from either step. Progress an older build stored, when his lines were the fight step, matches no signal now and is ignored. poe2db does not name the item."
+    },
+    {
+      "id": "sacrificial-heart",
+      "name": "Sacrificial Heart",
+      "act": "act3",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G3_16"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Aggorat",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G3_16"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G3_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G3_16"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the passive points line in Aggorat. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "the-search",
+      "name": "The Search",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": "Doryani",
+      "zones": [
+        "G4_town",
+        "G4_3_2",
+        "G4_7",
+        "G4_5_2",
+        "G4_1_2",
+        "G4_8a",
+        "G4_8b",
+        "G4_10",
+        "G4_11_1a",
+        "G4_11_1b",
+        "G4_11_2"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Boat Charter"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Talk to Doryani",
+          "text": "You have arrived in Kingsmarch. Talk to Doryani to learn more about why you've come here.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_town"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Meet up with Alva",
+          "text": "Doryani has told you about the search that you must undertake. Meet up with Alva to find out about hiring a ship.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Talk to Alva",
+          "text": "Speak to Alva about selling your artefacts.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Take the Boat Charter from Rog",
+          "text": "Rog is offering you a Boat Charter. Take it and show it to Makoru to gain access to the ship.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Talk to Makoru",
+          "text": "Speak to Makoru to hire her ship.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Set Sail",
+          "text": "Makoru can take you wherever you'd like to go. Pick an island and set sail.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Explore the Islands",
+          "text": "Explore the Islands in search of Weapon Pieces.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_3_2"
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_7"
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-11",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_1_2"
+            }
+          ]
+        },
+        {
+          "id": "step-12",
+          "title": "Explore the Islands",
+          "text": "You have obtained a weapon piece. Speak to Makoru to travel to a new island.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Explore the Islands",
+          "text": "You have obtained a weapon piece. Speak to Makoru to travel to a new island.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Explore the Islands",
+          "text": "You have obtained two weapon pieces. Speak to Makoru to travel to a new island.",
+          "signals": []
+        },
+        {
+          "id": "step-20",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Explore the Islands",
+          "text": "You have obtained a weapon piece. Speak to Makoru to travel to a new island.",
+          "signals": []
+        },
+        {
+          "id": "step-22",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-24",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-25",
+          "title": "Witness The Hooded One",
+          "text": "You have summoned The Hooded One and notified them of the weapon piece. Watch as they gather it.",
+          "signals": []
+        },
+        {
+          "id": "step-26",
+          "title": "Speak to The Hooded One",
+          "text": "You have obtained all weapon pieces. Return to Kingsmarch and speak to The Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-27",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-28",
+          "title": "Speak to Makoru",
+          "text": "The Hooded One has suggested that you should speak to Makoru in Kingsmarch and pay close attention in order to determine where you should travel to next in search of the final weapon piece.",
+          "signals": []
+        },
+        {
+          "id": "step-30",
+          "title": "Travel to Arastas",
+          "text": "Travel to Arastas.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_8a"
+            },
+            {
+              "kind": "area",
+              "code": "G4_8b"
+            }
+          ]
+        },
+        {
+          "id": "step-31",
+          "title": "Ask someone about the Weapon",
+          "text": "Ask someone about the Weapon.",
+          "signals": []
+        },
+        {
+          "id": "step-32",
+          "title": "Follow the Preacher",
+          "text": "Follow the Preacher.",
+          "signals": []
+        },
+        {
+          "id": "step-33",
+          "title": "Investigate the commotion",
+          "text": "Investigate the commotion outside the church.",
+          "signals": []
+        },
+        {
+          "id": "step-34",
+          "title": "Destroy the forcefield",
+          "text": "Attack and destroy the forcefield.",
+          "signals": []
+        },
+        {
+          "id": "step-35",
+          "title": "Survive the ambush",
+          "text": "Survive the ambush.",
+          "signals": []
+        },
+        {
+          "id": "step-36",
+          "title": "Search for a way to reforge the Weapon",
+          "text": "Search for a way to reforge the Weapon.",
+          "signals": []
+        },
+        {
+          "id": "step-37",
+          "title": "Defeat Torvian, Hand of the Saviour",
+          "text": "Defeat Torvian, Hand of the Saviour.",
+          "signals": []
+        },
+        {
+          "id": "step-38",
+          "title": "Enter the Excavation",
+          "text": "Enter the Excavation.",
+          "signals": []
+        },
+        {
+          "id": "step-39",
+          "title": "Search for a way to reforge the Weapon",
+          "text": "Search for a way to reforge the Weapon.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_10"
+            }
+          ]
+        },
+        {
+          "id": "step-40",
+          "title": "Confront Kanu and the First Herald",
+          "text": "Confront Kanu and the First Herald.",
+          "signals": []
+        },
+        {
+          "id": "step-41",
+          "title": "Defeat Benedictus, First Herald of Utopia",
+          "text": "Defeat Benedictus, First Herald of Utopia.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Benedictus, First Herald of Utopia",
+              "area": "G4_10"
+            }
+          ]
+        },
+        {
+          "id": "step-42",
+          "title": "Enter the Excavated Site",
+          "text": "Enter the Excavated Site.",
+          "signals": []
+        },
+        {
+          "id": "step-43",
+          "title": "Return to Kingsmarch",
+          "text": "Return to Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-44",
+          "title": "Speak to Rhodri",
+          "text": "Speak to Rhodri.",
+          "signals": []
+        },
+        {
+          "id": "step-45",
+          "title": "Witness the Hooded One",
+          "text": "Witness the Hooded One reforge the Weapon.",
+          "signals": []
+        },
+        {
+          "id": "step-46",
+          "title": "Speak to The Hooded One",
+          "text": "Speak to The Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-47",
+          "title": "Return to Kingsmarch",
+          "text": "Return to Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-48",
+          "title": "Speak to Rhodri",
+          "text": "Speak to Rhodri.",
+          "signals": []
+        },
+        {
+          "id": "step-49",
+          "title": "Pursue Tavakai to Ngakanu",
+          "text": "Speak to Rhodri to sail to Ngakanu.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_11_1a"
+            },
+            {
+              "kind": "area",
+              "code": "G4_11_1b"
+            }
+          ]
+        },
+        {
+          "id": "step-50",
+          "title": "Find the Heart of the Tribe",
+          "text": "Find the Heart of the Tribe.",
+          "signals": []
+        },
+        {
+          "id": "step-51",
+          "title": "Enter the Heart of the Tribe",
+          "text": "Enter the Heart of the Tribe.",
+          "signals": []
+        },
+        {
+          "id": "step-52",
+          "title": "Find Tavakai",
+          "text": "Find Tavakai.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_11_2"
+            }
+          ]
+        },
+        {
+          "id": "step-53",
+          "title": "Defeat Tavakai",
+          "text": "Defeat Tavakai.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Tavakai",
+              "area": "G4_11_2"
+            }
+          ]
+        },
+        {
+          "id": "step-54",
+          "title": "Witness the Hooded One",
+          "text": "Witness Sin cure Tavakai and Makoru.",
+          "signals": []
+        },
+        {
+          "id": "step-55",
+          "title": "Return to Kingsmarch",
+          "text": "Return to Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-56",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Search",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "the-blind-beast",
+      "name": "The Blind Beast",
+      "act": "act4",
+      "poe2db_type": "Beast",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Sulphite Potion"
+        },
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 12)"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_1_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Blind_Beast",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "shrike-island",
+      "name": "Shrike Island",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G4_7"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Ruby Ring"
+        },
+        {
+          "category": "item",
+          "text": "Sapphire Ring"
+        },
+        {
+          "category": "item",
+          "text": "Topaz Ring"
+        },
+        {
+          "category": "item",
+          "text": "Amethyst Ring"
+        },
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 12)"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Explore Shrike Island",
+          "text": "Explore Shrike Island.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_7"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Kill the Scourge of the Skies",
+          "text": "You have found the Scourge of the Skies. Slay it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_7"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Shrike_Island",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "land-of-the-kin",
+      "name": "Land of the Kin",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G4_1_1",
+        "G4_1_2"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Explore the Isle of Kin",
+          "text": "There is something dark at the heart of the Isle of Kin. Search it for an answer.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_1_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Enter the Volcanic Warrens",
+          "text": "Enter the Volcanic Warrens.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Volcanic Warrens",
+          "text": "You have found Volcanic Warrens on the Isle of Kin. Explore them.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_1_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Slay Krutog",
+          "text": "Slay Krutog, the Kin Tyrant.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Krutog, Lord of Kin",
+              "area": "G4_1_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_1_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Land_of_the_Kin",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "utopia",
+      "name": "Utopia",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G4_8a",
+        "G4_8b"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel to Arastas",
+          "text": "Travel to Arastas.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_8a"
+            },
+            {
+              "kind": "area",
+              "code": "G4_8b"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Explore Arastas",
+          "text": "Explore Arastas.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_8a"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Utopia",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "whakapanu-island",
+      "name": "Whakapanu Island",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G4_3_1",
+        "G4_3_2"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 12)"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Explore Whakapanu Island",
+          "text": "This island seems to be quite lush. Explore Whakapanu Island.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_3_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Enter the Singing Caverns",
+          "text": "Enter the Singing Caverns.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Singing Caverns",
+          "text": "Something is very wrong within this island's secret cave. Explore it in search of an answer.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_3_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Kill Diamora",
+          "text": "You have encountered a Siren within the Singing Caverns! Kill her immediately.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Diamora, the Song of Death",
+              "area": "G4_3_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_3_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Whakapanu_Island",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "abandoned-prison",
+      "name": "Abandoned Prison",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G4_5_1",
+        "G4_5_2"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Amber Amulet"
+        },
+        {
+          "category": "item",
+          "text": "Jade Amulet"
+        },
+        {
+          "category": "item",
+          "text": "Lapis Amulet"
+        },
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 12)"
+        },
+        {
+          "category": "flask",
+          "text": "30% increased Life Recovery from Flasks"
+        },
+        {
+          "category": "flask",
+          "text": "30% increased Mana Recovery from Flasks"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 30% increased Life Recovery from Flasks; 30% increased Mana Recovery from Flasks.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Explore the Prison",
+          "text": "You have found a prison built by the Eternal Empire. Something is very wrong here. Explore it in search of an answer.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_5_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Enter Solitary Confinement",
+          "text": "Enter Solitary Confinement.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Explore Solitary Confinement",
+          "text": "Something dark is hidden at the heart of this place. Find it.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Open the Fortified Door",
+          "text": "Open the Fortified Door.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Slay the Prisoner",
+          "text": "The Prisoner has been held here for centuries. Kill him... if you can.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "The Prisoner",
+              "area": "G4_5_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_5_1"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "30% increased Life Recovery from Flasks",
+          "area": "G4_5_1"
+        },
+        {
+          "kind": "reward",
+          "text": "30% increased Mana Recovery from Flasks",
+          "area": "G4_5_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Abandoned_Prison",
+      "notes": "Done signal rewritten to the measured stat text(s); ExilePact2 had only a category."
+    },
+    {
+      "id": "the-prisoner",
+      "name": "The Prisoner",
+      "act": "act4",
+      "poe2db_type": "Undead",
+      "giver": null,
+      "zones": [
+        "G4_5_2"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Use a Ballista",
+          "text": "Use a Ballista.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_5_2"
+            },
+            {
+              "kind": "npc",
+              "speaker": "The Prisoner",
+              "area": "G4_5_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_5_2"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Prisoner",
+      "notes": "poe2db lists this boss as a quest entry."
+    },
+    {
+      "id": "tribal-medicine",
+      "name": "Tribal Medicine",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": "Kaimana",
+      "zones": [
+        "G4_11_1a",
+        "G4_11_1b",
+        "G4_3_1",
+        "G4_town"
+      ],
+      "rewards": [
+        {
+          "category": "defences",
+          "text": "Kaom's Lesson"
+        },
+        {
+          "category": "defences",
+          "text": "Rakiata's Lesson"
+        },
+        {
+          "category": "defences",
+          "text": "30% increased Global Armour, Evasion and Energy Shield"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Kaom's Lesson; Rakiata's Lesson; 30% increased Global Armour, Evasion and Energy Shield.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Explore Ngakanu",
+          "text": "Explore Ngakanu.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_11_1a"
+            },
+            {
+              "kind": "area",
+              "code": "G4_11_1b"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to Kaimana",
+          "text": "Speak to Kaimana.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Travel to Whakapanu Island",
+          "text": "Kaimana has requested that you obtain a Shark Fin. Travel to Whakapanu Island and search for one.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_3_1"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Explore Whakapanu Island",
+          "text": "Explore Whakapanu Island in search of a Shark Fin.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Defeat the Great White One",
+          "text": "Defeat the Great White One for its Shark Fin.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Pick up the Shark Fin",
+          "text": "You have defeated the Great White One. Pick up its Shark Fin.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Find a use for the Shark Fin",
+          "text": "Find a use for the Shark Fin.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Return to Kaimana in Ngakanu",
+          "text": "You have obtained the Shark Fin that Kaimana requested. Return it to her in Ngakanu.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Return to Kaimana in Kingsmarch",
+          "text": "You have obtained the Shark Fin that Kaimana requested. Return it to her in Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Await Kaimana's return to Kingsmarch",
+          "text": "Await Kaimana's return to Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Take a Reward from Kaimana",
+          "text": "As a token of her gratitude, Kaimana has offered you a reward for bringing her a Shark Fin. Take a reward from her.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Take a Reward from Kaimana",
+          "text": "As a token of her gratitude, Kaimana has offered you a reward for bringing her a Shark Fin. Take a reward from her in Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Use Rakiata's Lesson",
+          "text": "Use Rakiata's Lesson to receive her Blessing.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Use Kaom's Lesson",
+          "text": "Use Kaom's Lesson to receive his Blessing.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_11_1a"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "30% increased Global Armour, Evasion and Energy Shield"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Tribal_Medicine",
+      "notes": "Done on a defence reward line in Kingsmarch (one measured). Done signal rewritten to the measured stat text(s); ExilePact2 had only a category and an area (G4_town) that differs from the measured G4_11_1a."
+    },
+    {
+      "id": "dark-mists",
+      "name": "Dark Mists",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": "Makoru",
+      "zones": [
+        "G4_2_1",
+        "G4_2_2",
+        "G4_town"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Verisium Spikes"
+        },
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Makoru to travel to Kedge Bay",
+          "text": "Speak to Makoru to travel to Kedge Bay.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_2_1"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Explore Kedge Bay",
+          "text": "Something is very wrong on the mist-covered island. Explore in search of an answer.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Enter Journey's End",
+          "text": "Enter Journey's End.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Explore Journey's End",
+          "text": "Explore Journey's End.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_2_2"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Summon Tujen",
+          "text": "Summon Tujen.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Speak to Tujen",
+          "text": "Speak to Tujen.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Find Captain Hartlin",
+          "text": "Find Captain Hartlin.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Kill Captain Hartlin",
+          "text": "Captain Hartlin has, unfortunately, died and become an undead horror. Slay him and put him out of his misery.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Captain Hartlin",
+              "area": "G4_2_2"
+            },
+            {
+              "kind": "npc",
+              "speaker": "Freya Hartlin",
+              "area": "G4_2_2"
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "title": "Pick up the Verisium Ingots",
+          "text": "Captain Hartlin is dead, but you have found the Verisium Ingots needed to release Freya from her trap. Pick them up.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Bring the Verisium Ingots to Dannig",
+          "text": "You have found the Verisium Ingots needed to release Freya from her trap. Take them to Dannig in Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Take the Verisium Spikes from Dannig",
+          "text": "Dannig has forged the Verisium Ingots you found into Verisium Spikes that can hopefully release Freya Hartlin from her trap at Journey's End. Take them from him.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Return to Freya Hartlin",
+          "text": "Dannig has forged the Verisium Ingots you found into runed spikes that can hopefully release Freya Hartlin from her trap at Journey's End. Bring them to her.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Free Freya Hartlin",
+          "text": "Use the runed Verisium spikes to free Freya Hartlin.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Survive the Madness",
+          "text": "Freya Hartlin was not all that she appeared to be. Survive the madness.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Speak to Tujen",
+          "text": "Speak to Tujen in Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Take the Reward",
+          "text": "Tujen is offering you a reward for helping clear the mists.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Take the Rewards",
+          "text": "Tujen is offering you rewards for helping clear the mists.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Use the Tome",
+          "text": "Use the Mist-shrouded Tome.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_2_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Dark_Mists",
+      "notes": "Tick the end by hand. Its 2 passive points are taken from Tujen in Kingsmarch, but a passive points line there is not unique to this quest: the source of the Kingsmarch points in the owner's log is not established, and Siege of Oriath also hands out a reward there on the newer patch. So that line is not a signal, neither for done nor for a step; the steps follow Kedge Bay, Journey's End and Captain Hartlin's voiced lines."
+    },
+    {
+      "id": "trial-of-the-ancestors",
+      "name": "Trial of the Ancestors",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": "Matiki",
+      "zones": [
+        "G4_3_2",
+        "G4_4_1",
+        "G4_4_2",
+        "G4_4_3"
+      ],
+      "rewards": [
+        {
+          "category": "passive_points",
+          "text": "Tattoo of Hinekora"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Tattoo of Hinekora.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Matiki",
+          "text": "There was a trapped man named Matiki nearby. Defeating the Siren has freed him. Speak to Matiki.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_3_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Travel to the Eye of Hinekora",
+          "text": "The Karui Elder will guide your ship to the Eye of Hinekora. Travel there.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_1"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Meet up with Matiki",
+          "text": "Meet up with Matiki.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Speak to Matiki",
+          "text": "Speak to Matiki.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Peer into the Well of Passing",
+          "text": "Peer into the Well of Passing.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Complete the Tests of Mettle",
+          "text": "Complete Kaom's Test of Mettle. Complete Maata's Test of Mettle. Complete Rakiata's Test of Mettle.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Locate the Halls of the Dead",
+          "text": "Locate the Halls of the Dead.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Enter the Halls of the Dead",
+          "text": "Enter the Halls of the Dead.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Explore the Halls of the Dead",
+          "text": "Explore the Halls of the Dead.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-12",
+          "title": "Defeat Yama the White",
+          "text": "Defeat Yama the White.",
+          "signals": [
+            {
+              "kind": "npc",
+              "speaker": "Yama The White",
+              "area": "G4_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-13",
+          "title": "Pick up the Silver Coin",
+          "text": "Pick up the Silver Coin.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Explore further into the Halls of the Dead",
+          "text": "Explore further into the Halls of the Dead.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Enter the portal to meet the Mother",
+          "text": "Enter the portal to meet the Mother.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Speak to Navali",
+          "text": "Speak to Navali.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-17",
+          "title": "Obtain a Silver Coin from Yama the White",
+          "text": "Obtain a Silver Coin from Yama the White.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Speak to Navali for a Reward",
+          "text": "Speak to Navali for a Reward.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Take the Reward from Navali",
+          "text": "Take the Reward from Navali.",
+          "signals": []
+        },
+        {
+          "id": "step-20",
+          "title": "Use the Tattoo of Hinekora",
+          "text": "You have freed Matiki and completed the Trial of the Ancestors. Navali has rewarded you with a Tattoo of Hinekora. Use it.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_3_2"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G4_4_3"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Trial_of_the_Ancestors"
+    },
+    {
+      "id": "greater-blank-runes",
+      "name": "Greater Blank Runes",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Greater Desert Rune"
+        },
+        {
+          "category": "item",
+          "text": "Greater Glacial Rune"
+        },
+        {
+          "category": "item",
+          "text": "Greater Storm Rune"
+        },
+        {
+          "category": "item",
+          "text": "Greater Iron Rune"
+        },
+        {
+          "category": "item",
+          "text": "Greater Body Rune"
+        },
+        {
+          "category": "item",
+          "text": "Greater Mind Rune"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Greater_Blank_Runes",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "tawhoas-test",
+      "name": "Tawhoa's Test",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G4_4_2",
+        "G4_4_3"
+      ],
+      "rewards": [
+        {
+          "category": "attribute",
+          "text": "Dexterity Tattoo of Tawhoa"
+        },
+        {
+          "category": "resistance",
+          "text": "Lightning Tattoo of Tawhoa",
+          "element": "lightning"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Dexterity Tattoo of Tawhoa; Lightning Tattoo of Tawhoa.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Tawhoa's Test",
+          "text": "Complete Tawhoa's Test.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Pick up the Blank Tattoo",
+          "text": "Pick up the Blank Tattoo of Tawhoa.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Turn in the Blank Tattoo of Tawhoa",
+          "text": "Turn in the Blank Tattoo of Tawhoa to the Hinekora Totem.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Take a Reward",
+          "text": "Take a Reward from the Hinekora Totem.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Turn in the Blank Tattoo of Tawhoa",
+          "text": "Turn in the Blank Tattoo of Tawhoa to Navali.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Take a Reward",
+          "text": "Take a Reward from Navali.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Tattoo of Tawhoa",
+          "text": "Use the Tattoo of Tawhoa.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_4_2"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+5% to Lightning Resistance",
+          "area": "G4_4_2"
+        },
+        {
+          "kind": "reward",
+          "text": "+5 to Dexterity",
+          "area": "G4_4_2"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Tawhoas_Test",
+      "notes": "The resistance line was measured in Halls of the Dead; the Dexterity line is the same template, not observed."
+    },
+    {
+      "id": "tasalios-test",
+      "name": "Tasalio's Test",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G4_4_2",
+        "G4_4_3"
+      ],
+      "rewards": [
+        {
+          "category": "attribute",
+          "text": "Intelligence Tattoo of Tasalio"
+        },
+        {
+          "category": "resistance",
+          "text": "Cold Tattoo of Tasalio",
+          "element": "cold"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Intelligence Tattoo of Tasalio; Cold Tattoo of Tasalio.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Tasalio's Test",
+          "text": "Complete Tasalio's Test.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Pick up the Blank Tattoo",
+          "text": "Pick up the Blank Tattoo of Tasalio.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Turn in the Blank Tattoo of Tasalio",
+          "text": "Turn in the Blank Tattoo of Tasalio.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Take a Reward",
+          "text": "Take a Reward from the Hinekora Totem.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Turn in the Blank Tattoo of Tasalio",
+          "text": "Turn in the Blank Tattoo of Tasalio to Navali.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Take a Reward",
+          "text": "Take a Reward from Navali.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Tattoo of Tasalio",
+          "text": "Use the Tattoo of Tasalio.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_4_2"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+5% to Cold Resistance",
+          "area": "G4_4_2"
+        },
+        {
+          "kind": "reward",
+          "text": "+5 to Intelligence",
+          "area": "G4_4_2"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Tasalios_Test",
+      "notes": "The resistance line was measured in Halls of the Dead; the Intelligence line is the same template, not observed."
+    },
+    {
+      "id": "ngamahus-test",
+      "name": "Ngamahu's Test",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G4_4_2",
+        "G4_4_3"
+      ],
+      "rewards": [
+        {
+          "category": "attribute",
+          "text": "Strength Tattoo of Ngamahu"
+        },
+        {
+          "category": "resistance",
+          "text": "Fire Tattoo of Ngamahu",
+          "element": "fire"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Strength Tattoo of Ngamahu; Fire Tattoo of Ngamahu.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Ngamahu's Test",
+          "text": "Complete Ngamahu's Test.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Pick up the Blank Tattoo",
+          "text": "Pick up the Blank Tattoo of Ngamahu.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Turn in the Blank Tattoo of Ngamahu",
+          "text": "Turn in the Blank Tattoo of Ngamahu.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Take a Reward",
+          "text": "Take a Reward from the Hinekora Totem.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Turn in the Blank Tattoo of Ngamahu",
+          "text": "Turn in the Blank Tattoo of Ngamahu to Navali.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_3"
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "title": "Take a Reward",
+          "text": "Take a Reward from Navali.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Use the Tattoo of Ngamahu",
+          "text": "Use the Tattoo of Ngamahu.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_4_2"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "+5% to Fire Resistance",
+          "area": "G4_4_2"
+        },
+        {
+          "kind": "reward",
+          "text": "+5 to Strength",
+          "area": "G4_4_2"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Ngamahus_Test",
+      "notes": "Both lines were measured in Halls of the Dead."
+    },
+    {
+      "id": "siren-pearl",
+      "name": "Siren Pearl",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Pearlescent Amulet"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Siren_Pearl",
+      "notes": "poe2db's page has no steps table; tick it by hand."
+    },
+    {
+      "id": "siege-of-oriath",
+      "name": "Siege of Oriath",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": "The Hooded One",
+      "zones": [
+        "G4_town"
+      ],
+      "rewards": [
+        {
+          "category": "weapon_set_points",
+          "text": "Book of Specialisation"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Book of Specialisation.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Hooded One",
+          "text": "Speak to Hooded One in Kingsmarch.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Take the Reward from Hooded One",
+          "text": "Take the Reward from Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Use the Book of Specialisation",
+          "text": "Use the Book of Specialisation.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Travel to Oriath",
+          "text": "Speak to Hooded One in Kingsmarch to travel to Oriath.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "quest",
+          "id": "the-search",
+          "status": "done"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Siege_of_Oriath",
+      "notes": "Newer than the owner's log: its reward was not measured; tick it by hand."
+    },
+    {
+      "id": "hostile-takeover",
+      "name": "Hostile Takeover",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": "Ange",
+      "zones": [],
+      "rewards": [
+        {
+          "category": "unlock",
+          "text": "Hideout"
+        }
+      ],
+      "worth": "optional",
+      "worth_reason": "Gems, items or an unlock; nothing permanent on the character.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find a suitable location to establish a Hideout",
+          "text": "Find a suitable location to establish a Hideout.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to someone in Kingsmarch",
+          "text": "Speak to someone in Kingsmarch about the Singing Caverns.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Return to Ange",
+          "text": "Return to Ange.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Travel to Shoreline Hideout",
+          "text": "Speak to Ange to travel to Shoreline Hideout.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Clear the Shoreline",
+          "text": "Clear the Shoreline.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Speak to Ange",
+          "text": "Speak to Ange.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Travel to your Hideout",
+          "text": "Travel to your Hideout and speak to Ange.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Ange",
+          "text": "Speak to Ange in your Hideout.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Hostile_Takeover",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "follow-tavakai",
+      "name": "Follow Tavakai",
+      "act": "act4",
+      "poe2db_type": "MasterMission",
+      "giver": null,
+      "zones": [
+        "G4_11_2"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Follow Tavakai",
+          "text": "Follow Tavakai.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_11_2"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_11_2"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Follow_Tavakai",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "fate-of-the-vaal",
+      "name": "Fate of the Vaal",
+      "act": "act4",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Summon Doryani and Alva",
+          "text": "Summon Doryani and Alva.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Use the Temple Console",
+          "text": "Configure the Temple Layout by using the Temple Console.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Enter Atziri's Temple",
+          "text": "Enter Atziri's Temple and locate the Royal Architect.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Locate the Royal Architect",
+          "text": "Locate the Royal Architect.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Xipocado, Royal Architect",
+          "text": "Defeat Xipocado, Royal Architect.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Find and defeat the Royal Architect",
+          "text": "You have defeated Xipocado but he was not strong enough to grant access to the Royal Access Chamber. Defeat the Royal Architect in Atziri's Temple at level 75 or higher.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Use Xipocado's Console",
+          "text": "Use Xipocado's Console to place Restricted Rooms into the Temple.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Find and defeat the Royal Architect",
+          "text": "You have defeated Xipocado but he was not strong enough to grant access to the Royal Access Chamber. Defeat the Royal Architect in Atziri's Temple at level 75 or higher.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Use Xipocado's Console",
+          "text": "Use Xipocado's Console to place the Royal Access Chamber into the Temple.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Reach Atziri's Chamber",
+          "text": "Use the Royal Access Chamber to reach Atziri's Chamber.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Locate Atziri, the Red Queen",
+          "text": "Locate Atziri, the Red Queen.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Defeat Atziri, the Red Queen",
+          "text": "Defeat Atziri, the Red Queen.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Enter The Cradle",
+          "text": "Enter The Cradle.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Follow Atziri",
+          "text": "Follow Atziri to her throne.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Defeat Atziri, the Fell Serpent",
+          "text": "Defeat Atziri, the Fell Serpent.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Pick up Atziri's Medallion",
+          "text": "Pick up Atziri's Medallion.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Return to Atziri's Vault",
+          "text": "Return to Atziri's Vault and open her Vault.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Fate_of_the_Vaal",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "blood-in-the-water",
+      "name": "Blood in the Water",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Blood_in_the_Water",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "tidal-omens",
+      "name": "Tidal Omens",
+      "act": "act4",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Complete Rituals in {0}",
+          "text": "Complete Rituals in these areas:{0}.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Rituals Completed",
+          "text": "",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Tidal_Omens",
+      "notes": "No later area of the owner's log marks when this can no longer be done; tick it by hand."
+    },
+    {
+      "id": "navalis-rest",
+      "name": "Navali's Rest",
+      "act": "act4",
+      "poe2db_type": "Community Wiki",
+      "giver": null,
+      "zones": [
+        "G4_4_1"
+      ],
+      "rewards": [
+        {
+          "category": "mana",
+          "text": "5% increased maximum Mana"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 5% increased maximum Mana.",
+      "steps": [
+        {
+          "id": "enter",
+          "title": "Reach Eye of Hinekora",
+          "text": "",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G4_4_1"
+            }
+          ]
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G4_town"
+        }
+      ],
+      "done": [
+        {
+          "kind": "reward",
+          "text": "5% increased maximum Mana",
+          "area": "G4_4_1"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Quest",
+      "notes": "Done on the reward line, counted in Eye of Hinekora; poe2db's community table places it in Halls of the Dead. Listed in poe2db's community table of permanent rewards, not as a quest page."
     }
   ]
 }

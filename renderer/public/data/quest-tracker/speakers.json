@@ -1,7 +1,7 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"npcs\" plus every npc signal speaker in the Act 1 quests.",
-    "date": "2026-12-08",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"npcs\" plus every npc signal speaker in the Act 1-4 quests.",
+    "date": "2026-12-09",
     "game_version": "4.5.3",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"

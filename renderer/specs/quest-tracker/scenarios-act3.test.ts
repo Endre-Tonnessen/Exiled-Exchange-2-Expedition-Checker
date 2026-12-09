@@ -1,0 +1,180 @@
+// Act 3 scenarios on the real data files (phase 4a plan, Task 2). Ids come from the
+// committed JSON; zones are found by area code and edge position, not by name. Origin:
+// written for this fork; names and lines are invented.
+// Read notes/quest-tracker/SOURCES.md before updating.
+
+import { beforeAll, describe, expect, it } from "vitest";
+import { QuestEngine } from "@/web/quest-tracker/engine/engine";
+import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import { indexQuestData } from "@/web/quest-tracker/data/index";
+import { buildView } from "@/web/quest-tracker/view/build";
+import type { QuestData } from "@/web/quest-tracker/data/types";
+import { loadQuestDataFromDisk } from "./support/disk-data";
+import { walkAct, walkedBuffs } from "./support/walk";
+
+let data: QuestData;
+beforeAll(async () => {
+  data = await loadQuestDataFromDisk();
+});
+
+const NAME = "Testa";
+const ACT1 = "act1";
+const ACT2 = "act2";
+const ACT3 = "act3";
+const start = () => new ScenarioLog().launch().levelUp(NAME, "Witch", 1);
+const replay = (s: ScenarioLog) => {
+  const e = new QuestEngine(data);
+  e.applyLines(s.lines());
+  return e;
+};
+const walk123 = (opts: { skipBuffs?: string[] } = {}) =>
+  walkAct(
+    walkAct(walkAct(start(), data, ACT1), data, ACT2),
+    data,
+    ACT3,
+    opts,
+  );
+const actBuffs = (act: string) => data.buffs.filter((b) => b.act === act);
+/** The first area code of the first act after Act 3 (a stub until its own task). */
+const nextActCode = () => {
+  const next = data.acts[data.acts.findIndex((a) => a.id === ACT3) + 1];
+  return Object.entries(data.areas).find(([, a]) => a.act === next.id)![0];
+};
+/** Number of route edges before `act`'s first edge. */
+const edgesBefore = (act: string) => {
+  let n = 0;
+  for (const r of data.route) {
+    if (r.act === act) return n;
+    n += r.zones.length;
+  }
+  throw new Error(`no route for ${act}`);
+};
+const act3Zones = () => data.route.find((r) => r.act === ACT3)!.zones;
+const view = (e: QuestEngine) =>
+  buildView(e, indexQuestData(data), {
+    selected: null,
+    forgotten: [],
+    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+  });
+
+describe("Act 3 scenarios (real data)", () => {
+  it("clean Act 3", () => {
+    const e = replay(walk123());
+    for (const act of [ACT1, ACT2, ACT3]) {
+      for (const b of walkedBuffs(data, act))
+        expect(e.buffStatus(NAME, b.id)).toBe("collected");
+    }
+    // A choice group has one pick: the options not taken are not collected.
+    const groups = new Set(
+      data.buffs
+        .filter((b) => [ACT1, ACT2, ACT3].includes(b.act))
+        .map((b) => b.choiceGroup)
+        .filter(Boolean),
+    );
+    for (const g of groups) {
+      const options = data.buffs.filter((b) => b.choiceGroup === g);
+      expect(
+        options.filter((b) => e.buffStatus(NAME, b.id) === "collected"),
+      ).toHaveLength(1);
+    }
+    expect(e.unassigned(NAME)).toEqual([]);
+    const v = view(e);
+    for (const row of v.buffActs.filter((a) => [ACT1, ACT2, ACT3].includes(a.id))) {
+      expect(row.collected).toBe(row.total);
+      expect(row.missed).toBe(0);
+    }
+    expect(v.compact.missed).toEqual([]);
+    expect(e.characters().get(NAME)?.routeIndex).toBe(
+      edgesBefore(ACT3) + act3Zones().length - 1,
+    );
+    for (const d of Object.values(e.snapshot().drift)) {
+      expect(d.unknownCodes).toEqual({});
+      expect(d.unmatchedTexts).toEqual({});
+      expect(d.unattributedPoints).toBe(0);
+      expect(d.parserFailures).toBe(0);
+    }
+  });
+
+  it("missed buff after entering Act 4", () => {
+    const missed = data.buffs.find((b) => b.kind === "fire-res" && b.act === ACT3)!;
+    const s = walk123({ skipBuffs: [missed.id] });
+    s.enter(nextActCode());
+    const e = replay(s);
+    expect(e.buffStatus(NAME, missed.id)).toBe("missed");
+    for (const b of walkedBuffs(data, ACT3).filter((x) => x.id !== missed.id))
+      expect(e.buffStatus(NAME, b.id)).toBe("collected");
+    // Acts 1 and 2 are untouched by the Act 3 boundary.
+    for (const act of [ACT1, ACT2])
+      for (const b of walkedBuffs(data, act))
+        expect(e.buffStatus(NAME, b.id)).toBe("collected");
+    const act3 = view(e).buffActs.find((a) => a.id === ACT3)!;
+    expect(act3.missed).toBe(1);
+  });
+
+  it("a return zone moves the marker forward", () => {
+    const zones = act3Zones();
+    const first = zones.findIndex((z) => z.area === "G3_3");
+    const second = zones.findIndex((z, i) => i > first && z.area === "G3_3");
+    expect(first).toBeGreaterThanOrEqual(0);
+    expect(second).toBeGreaterThan(first + 1);
+    const s = walkAct(walkAct(start(), data, ACT1), data, ACT2);
+    // Walk to the edge after the first visit, then on to just before the return edge.
+    for (let i = 0; i < second; i++) s.enter(zones[i].area);
+    let e = replay(s);
+    const base = edgesBefore(ACT3);
+    expect(e.characters().get(NAME)?.routeIndex).toBe(base + second - 1);
+    s.enter(zones[second].area);
+    e = replay(s);
+    expect(e.characters().get(NAME)?.routeIndex).toBe(base + second);
+  });
+
+  it("an earlier act's town does not drag the marker back", () => {
+    const zones = act3Zones();
+    const i = zones.findIndex((z) => z.area === "G3_3");
+    const s = walkAct(walkAct(start(), data, ACT1), data, ACT2);
+    for (let k = 0; k <= i; k++) s.enter(zones[k].area);
+    const before = replay(s).characters().get(NAME)!.routeIndex;
+    expect(before).toBe(edgesBefore(ACT3) + i);
+    s.enter("G2_town").enter(zones[i].area);
+    const e = replay(s);
+    expect(e.characters().get(NAME)?.routeIndex).toBe(before);
+  });
+
+  it("the Servi choice taken, swapped or not, is not missed after Act 3", () => {
+    const options = actBuffs(ACT3).filter((b) => b.choiceGroup);
+    expect(options.length).toBeGreaterThanOrEqual(2);
+    const [a, b] = options;
+    const group = a.choiceGroup!;
+    const text = (x: typeof a) => x.texts![0].text;
+
+    let s = walk123();
+    s.enter(nextActCode());
+    let e = replay(s);
+    expect(e.choicePick(NAME, group)).toBe(a.id);
+    expect(e.buffStatus(NAME, b.id)).not.toBe("collected");
+    let row = view(e).buffActs.find((x) => x.id === ACT3)!;
+    expect(row.missed).toBe(0);
+    expect(row.collected).toBe(row.total);
+
+    // Swap at the vendor (a loss, then the other option): the pick moves.
+    s = walk123();
+    s.enter(a.areas[0]).lose(NAME, text(a)).receive(NAME, text(b)).enter(nextActCode());
+    e = replay(s);
+    expect(e.choicePick(NAME, group)).toBe(b.id);
+    expect(e.buffStatus(NAME, a.id)).not.toBe("collected");
+    row = view(e).buffActs.find((x) => x.id === ACT3)!;
+    expect(row.missed).toBe(0);
+  });
+
+  it("the same +2 passive points line in two Act 3 areas goes to its own area", () => {
+    const pts = actBuffs(ACT3).filter(
+      (b) => b.points?.pool === "passive" && b.points.amount === 2,
+    );
+    expect(pts.length).toBe(2);
+    const s = start();
+    for (const b of pts.slice().reverse()) s.enter(b.areas[0]).points(2, "Passive");
+    const e = replay(s);
+    for (const b of pts) expect(e.buffStatus(NAME, b.id)).toBe("collected");
+    expect(e.unassigned(NAME)).toEqual([]);
+  });
+});

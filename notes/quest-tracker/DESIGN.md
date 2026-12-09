@@ -255,7 +255,10 @@ crates/qt-engine/src/engine.rs`, `data.rs`).
      shown in the Buffs view for a one-click choice. The choice is saved as an override.
   Points earned outside campaign areas (maps) are ignored.
 - **Choice rewards:** a buff group with options. The latest `received` option is the
-  current pick; a `lost` line clears that option. The Buffs view shows the current pick.
+  current pick; a `lost` line clears that option. A `lost` line also un-collects any
+  plain buff with that text (the area's, else the latest collected), so the re-grant after
+  a swap, e.g. the fixed +1 Charm Slot beside the Valley altar's options, finds its buff;
+  with no collected buff it does nothing. The Buffs view shows the current pick.
 - **Route marker:** the "you are here" position in the route, from `area` events only.
   Use ExileCompass's rule set (`external/exilecompass/src/lib/campaignEdges.ts`
   `matchScene`) on **area codes**:
@@ -358,7 +361,13 @@ more than it catches, drop it.
 
 ## 10. The widget (`renderer/src/web/quest-tracker/`)
 
-One widget type, `quest-tracker`, single instance. A pure **view model** turns engine
+One widget type, `quest-tracker`, at most one copy. It's added from the widget menu's
+"+" like expedition-check; a newer copy removes itself on mount
+(`overlay/keep-one-copy.ts`). On = the widget exists, off = it's deleted, and deleting
+it forgets hand ticks. **Visibility:** shown only while the overlay is open
+(`invisible-on-blur`) unless the `alwaysShow` setting is on (default off). Hotkeys are global and
+still act while it is hidden. The panel is opaque while the overlay is open and see-through
+(background only) just when `alwaysShow` shows it over the game (`panelBackground`). A pure **view model** turns engine
 state into rows; the Vue files only display.
 
 **Header (all views):** character ▾ (dropdown; "unsure" marker while held) · class ·
@@ -382,19 +391,36 @@ shown for quests the log can no longer judge.
 **Settings, via Edit on the widget** (own `settings-quest-tracker.vue`, routed like
 `expedition-check`):
 - default view;
-- hotkeys: cycle view, tick next, undo;
+- hotkeys: cycle view, tick next;
 - show optional and league content;
 - collapse finished acts;
 - per-character: reset ticks, forget the character;
 - **Dev mode**: on/off, scenario picker, step back / step / run to end, show raw events
-  and unknown-code counters. In dev mode the real log feed is detached and the scenario
-  drives a **separate, in-memory engine**. Dev mode never reads or writes the saved
-  per-character overrides, so scenarios can't pollute real characters
-  **(designer's call)**.
+  and unknown-code counters. Dev mode runs a **second session** whose engine replays
+  the scenario; the real session keeps running underneath, so leaving dev mode is
+  instant. Dev mode never reads or writes the saved overrides or selection, so
+  scenarios can't pollute real characters **(designer's call)**.
 
-**Persistence:** per-character overrides and the known-character list live in the
-widget's config object, which saves on overlay blur. Evidence is never saved; it's
-rebuilt by the replay at each start.
+**Persistence:** the widget's config object (saved on overlay blur) holds the
+per-character overrides, `selected` (null = follow the playing character), `forgotten`,
+the settings and hotkeys, and `known`. `known` lists characters for Settings without
+an engine; it only grows (a partial replay must not shrink it). Not saved: evidence
+(rebuilt by the replay at each start), the pin, the current view, undo history and the
+dev player.
+
+**Settings reach a running widget through the config.** Save replaces the config; the
+widget reloads overrides that differ from its own last save and asks for a resync.
+Known limits:
+- Ticks made while Settings is open are overwritten by Save (upstream edits a clone).
+- Hotkeys reach every window, and each window runs its own session, so tick-next with
+  the overlay and a browser tab both open ticks in both.
+
+**Undo** takes back your own last hand action (tick, quest done, reward assignment,
+accepted jump); log-derived state is never undone. It's a header button (↶, tooltip
+names the action), not a hotkey (owner, 2026-12-09), over one stack of override
+snapshots (depth 20, per session). The widget body scrolls past about 70% of the
+screen height. The jump offer
+shows [Yes] [Dismiss]; after Yes, "Ticked N skipped steps [Undo]" undoes the jump.
 
 ## 11. Integration and docs
 
@@ -437,9 +463,13 @@ depend on campaign content comes first, and the full data waits for 1.0
    marker, totals, version check (§13). Act 1 data only, as the working sample, since
    it's the act least likely to change. Validator, local replay.
 3. **Widget:** view model, views A/B/C, header and dropdown, settings via Edit, dev mode.
-4. **Data, after 1.0:** first run §13's procedure against a 1.0 log, then fill all acts
-   (`acts`, `areas`, `buffs`, `route`, `quests`, `speakers`). `SOURCES.md`, header
-   comments, run skill, ledger rows.
+4. **Data.** Split on 2026-12-09:
+   - **4a, done** (`plans/PHASE_4A_ACTS_2_4.md`): Acts 2-4 on the pre-1.0 game (4.5.3),
+     data only, no code change. Writing them now makes 4b a diff, not a rewrite.
+   - **4b, after 1.0:** run §13's procedure against a 1.0 log; interludes (Act 6, if the
+     `P*` zones are relabelled), Act 5, speaker forwarding if still wanted, and a
+     validator check that the weapon-set points sum to 24. Then `SOURCES.md`, header
+     comments, run skill, ledger rows.
 
 Each phase ends with typecheck, lint and tests green and is reviewable on its own.
 Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.

@@ -51,6 +51,15 @@ describe("quest-tracker data validator", () => {
     expect(errors.some((e) => e.startsWith("buffs.json: buffs[0]"))).toBe(true);
   });
 
+  it("reports a passive points buff without its weapon-set twin", async () => {
+    const f = await files();
+    f.buffs.buffs = f.buffs.buffs.filter((b: { id: string }) => b.id !== "weapon-set-lute");
+    const errors = validateQuestData(f);
+    expect(
+      errors.some((e) => e.startsWith("buffs.json:") && e.includes("no weapon-set twin")),
+    ).toBe(true);
+  });
+
   it("reports a missing _source", async () => {
     const f = await files();
     delete f.acts._source;
@@ -74,6 +83,35 @@ describe("quest-tracker data validator", () => {
     expect(data.quests.filter((q) => q.act === "act1")).toHaveLength(20);
     for (const zone of data.route.find((r) => r.act === "act1")!.zones) {
       expect(data.areas[zone.area]?.act).toBe("act1");
+    }
+  });
+
+  it("act 2 counts", async () => {
+    const data = await loadQuestDataFromDisk();
+    // ExilePact2's 15; poe2db's Act 2 table adds no quest that Act 1 lacks.
+    expect(data.quests.filter((q) => q.act === "act2")).toHaveLength(15);
+    for (const zone of data.route.find((r) => r.act === "act2")!.zones) {
+      expect(data.areas[zone.area]?.act).toBe("act2");
+    }
+  });
+
+  it("act 3 counts", async () => {
+    const data = await loadQuestDataFromDisk();
+    // ExilePact2's 10; poe2db's Act 3 table adds none that Act 1 lacks (Ancient
+    // Beacons and The Runeseeker are in the Act 1 data).
+    expect(data.quests.filter((q) => q.act === "act3")).toHaveLength(10);
+    for (const zone of data.route.find((r) => r.act === "act3")!.zones) {
+      expect(data.areas[zone.area]?.act).toBe("act3");
+    }
+  });
+
+  it("act 4 counts", async () => {
+    const data = await loadQuestDataFromDisk();
+    // ExilePact2 lists 24; its The Runeseeker is already in the Act 1 data (poe2db),
+    // so Act 4 holds 23. poe2db adds no other Act 4 quest.
+    expect(data.quests.filter((q) => q.act === "act4")).toHaveLength(23);
+    for (const zone of data.route.find((r) => r.act === "act4")!.zones) {
+      expect(data.areas[zone.area]?.act).toBe("act4");
     }
   });
 });
