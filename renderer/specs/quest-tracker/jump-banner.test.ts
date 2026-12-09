@@ -1,5 +1,5 @@
 // Tests for the Guide's jump banner state (offer / dismissed / done-with-undo).
-// Origin: written for this fork (PHASE_3 final fixes, F1); invented names only.
+// Origin: written for this fork (quest tracker Phase 3); invented names only.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import { describe, expect, it } from "vitest";

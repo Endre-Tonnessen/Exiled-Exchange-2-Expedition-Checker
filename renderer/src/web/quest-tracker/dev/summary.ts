@@ -1,5 +1,5 @@
 // Text summaries for the dev strip: one line per log event, one line per version's drift.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 8). Kept out of the Vue file so
+// Origin: written for this fork (quest tracker Phase 3). Kept out of the Vue file so
 // it can be tested without a render.
 // Read notes/quest-tracker/SOURCES.md before updating.
 

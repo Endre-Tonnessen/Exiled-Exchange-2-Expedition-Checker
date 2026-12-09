@@ -1,5 +1,6 @@
 // Buff resolution: which buff a reward line collects, unassigned rewards, choice
-// groups and a buff's status. Rules are DESIGN §7 and plan Decisions 8 and 9.
+// groups and a buff's status. Rules are DESIGN §7 and DECISIONS.md Phase 2,
+// decisions 8 and 9.
 // Origin: own code. Nothing here names an act, a zone or a reward (§13).
 // Read notes/quest-tracker/SOURCES.md before updating.
 

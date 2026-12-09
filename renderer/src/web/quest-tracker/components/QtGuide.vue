@@ -121,7 +121,7 @@
 <script setup lang="ts">
 // Full guide view: tabs for the route (tickable objectives), the quests (worth badge,
 // done checkbox) and the buffs (the same list as the Buffs view).
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 6); layout ported from the
+// Origin: written for this fork (quest tracker Phase 3); layout ported from the
 // spike mockup.
 // Read notes/quest-tracker/SOURCES.md before updating.
 import { useI18nNs } from "@/web/i18n";

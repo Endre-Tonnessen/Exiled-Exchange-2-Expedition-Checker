@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Tests for dragging a widget by its background (ROADMAP §16).
 // happy-dom has no layout, so the scrollbar check (which reads element sizes)
-// stays a manual check; see notes/plans/2026-12-09-drag-widgets.md "Review Focus".
+// stays a manual check; see notes/specs/2026-12-09-drag-widgets-design.md "Manual checks".
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   isPastThreshold,

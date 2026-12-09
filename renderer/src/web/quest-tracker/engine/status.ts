@@ -1,7 +1,7 @@
 // A quest's status from a character's evidence and overrides, first rule wins.
 // Origin: ported from ExilePact2 (MIT, see the licence notice in
 // public/data/quest-tracker/quests.json `_source`): `status_of`, `unskipped_status` and
-// `role_fired` in qt-engine/src/engine.rs (plan Decision 2), including the cycle guard.
+// `role_fired` in qt-engine/src/engine.rs (DECISIONS.md Phase 2, decision 2), including the cycle guard.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestStatus } from "../data/types";

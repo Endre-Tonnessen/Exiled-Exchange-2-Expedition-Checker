@@ -2,7 +2,7 @@
 // Origin: ported from ExilePact2 (MIT, see the licence notice in
 // public/data/quest-tracker/quests.json `_source`): `fires_on` in qt-engine/src/engine.rs,
 // minus `screen`, `system` and `level{min}` signals. Evidence is a set of signal ids per
-// quest, so applying the same event twice adds nothing (plan Decision 11).
+// quest, so applying the same event twice adds nothing (DECISIONS.md Phase 2, decision 11).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestDef, Signal } from "../data/types";

@@ -1,4 +1,4 @@
-// Act 4 scenarios on the real data files (phase 4a plan, Task 3). Ids come from the
+// Act 4 scenarios on the real data files (quest tracker Phase 4a). Ids come from the
 // committed JSON; zones are found by area code, not by name. Origin: written for this
 // fork; names and lines are invented.
 // Read notes/quest-tracker/SOURCES.md before updating.

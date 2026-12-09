@@ -85,7 +85,7 @@
 <script setup lang="ts">
 // Header of the quest tracker: view switch, character picker with pin, class, place,
 // level against the zone's level, and the log/data version banner.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 6); layout ported from the spike mockup.
+// Origin: written for this fork (quest tracker Phase 3); layout ported from the spike mockup.
 // Read notes/quest-tracker/SOURCES.md before updating.
 import { useI18nNs } from "@/web/i18n";
 import type { QuestView, ViewId } from "../view/types";

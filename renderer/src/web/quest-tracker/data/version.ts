@@ -1,5 +1,5 @@
 // Game-version comparison for data files ("4.5.5d" > "4.5.5c" > "4.5.5" > "4.5.3").
-// Origin: plan Decision 12 (own code, no external source).
+// Origin: DECISIONS.md Phase 2, decision 12 (own code, no external source).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 /** Split on dots and between digits and letters: "4.5.5d" -> [4, 5, 5, "d"]. */

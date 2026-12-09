@@ -1,6 +1,6 @@
 // What the Guide's jump banner shows: the open offer, the offer dismissed, or the
 // "ticked, undo" notice after Yes. Pure, so the rules are testable without Vue.
-// Origin: written for this fork (PHASE_3 final fixes, F1). The engine knows only the
+// Origin: written for this fork (quest tracker Phase 3). The engine knows only the
 // open offer; "dismissed" and "done" are widget state and are never saved.
 // Read notes/quest-tracker/SOURCES.md before updating.
 

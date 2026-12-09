@@ -1,6 +1,6 @@
 # Workspace restructure and prior-art analysis — design
 
-Status: draft for the owner's approval, 2026-12-08.
+Status: approved and built, 2026-12-08 (PRs #13-#15 and later batches).
 
 ## Intent
 

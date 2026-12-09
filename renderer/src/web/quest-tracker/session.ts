@@ -1,5 +1,5 @@
 // One live quest-tracker session: log feed + engine + saved overrides + undo.
-// Origin: written for this fork (PHASE_3_WIDGET plan, Task 4, decisions 3-6 and 11).
+// Origin: written for this fork (DECISIONS.md Phase 3, decisions 3-6 and 11).
 // Read notes/quest-tracker/SOURCES.md before updating.
 //
 // Pure TS with no timers and no Vue: the widget creates one on mount, drops it on

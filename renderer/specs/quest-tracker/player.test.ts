@@ -20,7 +20,7 @@ describe("DEV_SCENARIOS", () => {
   it("has unique ids", () => {
     const ids = DEV_SCENARIOS.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(7);
+    expect(ids).toHaveLength(8);
   });
 
   it("every scenario builds on the real data and yields events", () => {

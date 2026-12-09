@@ -638,7 +638,7 @@ data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area 
 yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
 expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
 in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
-4.5.3; plan `PHASE_4A_ACTS_2_4.md`) is built on `feat/quest-data-acts-2-4`. **Next:**
+4.5.3; procedure in SOURCES.md, decisions in DECISIONS.md) is built on `feat/quest-data-acts-2-4`. **Next:**
 Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
 1.0 log).
 
@@ -660,8 +660,7 @@ and runs on their own PC, which has no Node, with a `SHA256SUMS` file beside it.
 `v0.16.3-tonna.1`. Its checksums, attestations and fork-only updater files were
 verified, and it installs and runs in the DevVM (owner). Not yet verified: in game,
 and the updater applying a newer fork release. Design:
-`notes/specs/2026-12-08-release-pipeline-design.md`; plan:
-`notes/plans/2026-12-08-release-pipeline.md`; how to release: `RELEASING.md`.
+`notes/specs/2026-12-08-release-pipeline-design.md`; how to release: `RELEASING.md`.
 In short: a fork-only electron-builder config (own app ID and name, updater pointed
 at this repo), a manual `release.yml` that builds a draft release with checksums
 and attestations, and `ci.yml` on release PRs. The owner allowed workflow edits for
@@ -733,7 +732,7 @@ disagree, record both and ask the owner. Don't overwrite either one silently.
 
 ---
 
-## 15. README and release text revamp — last, after everything else
+## 15. README and release text revamp — part of the 0.16.3-tonna.1 release
 
 **What:** rewrite the main `README.md` and the release notes to describe what the fork
 now has: the expedition price check and rune tracking, the quest tracker, and the
@@ -741,8 +740,13 @@ widgets still to come. Add images or short examples of each feature to the relea
 
 **Why:** the README is still upstream's and doesn't mention the fork's widgets.
 
-**When:** at the very end, once the planned features are built (owner, 2026-12-09).
-Doing it earlier means rewriting it again.
+**When:** part of the `0.16.3-tonna.1` release (owner, 2026-12-09), moved up from "at
+the very end". Later features get their own section as they land.
+
+**Status (2026-12-09):** README rewritten on `feat/readme-revamp`, waiting for the
+owner's review. Design: `notes/specs/2026-12-09-readme-revamp-design.md`. The quest
+tracker images are regenerated with `npm run readme-images` in `renderer/`. Release notes
+are written with the release PR.
 
 **Watch:** the repo is public. Screenshots must show no account or character names,
 and no machine paths; use invented names (dev mode's scenarios use them).
@@ -775,6 +779,23 @@ README images show the final behaviour.
 **Status (2026-12-09):** built on `feat/drag-widgets`, not yet tried in game. Design
 and scope: `notes/specs/2026-12-09-drag-widgets-design.md`. The Move button stays for
 choosing the anchor corner; the owner wants to revisit it next.
+
+---
+
+## 17. Setup instructions inside each widget — to consider
+
+**What:** show each widget's setup steps in the widget itself (for example in its
+settings, or as a first-run hint), instead of only in its guide.
+
+**Why:** setup currently lives in `guides/` (moved out of the README, owner 2026-12-09),
+which the player has to look up outside the game. The Expedition widget needs a one-time
+region calibration that is easy to get wrong (see its guide's step 3).
+
+**Where:** each widget's settings component (`settings-*.vue`); the guides in `guides/`
+hold today's text.
+
+**Open:** where it shows (settings panel, first open, a help button), and whether the
+guide then shrinks to a link.
 
 ---
 
