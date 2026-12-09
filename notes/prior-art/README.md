@@ -21,6 +21,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 | XileHUD (github.com/XileHUD/poe_overlay) | PoE1/PoE2 reference overlay: mod tiers and weights from a copied item, merchant-history archive, levelling route guide | Electron + TypeScript | MIT | 179c514 (2026-12-08) | [xilehud.md](xilehud.md) |
 | MrW Overlay for POE 2 (github.com/kadircelebi/mrw-overlay-poe2) | All-in-one PoE2 companion: price check, live-price loot filter, crafting sim, Expedition prices with choice history | Go + Wails, Svelte, Windows.Media.Ocr | MIT (code; poe2db data CC BY-NC-SA per its NOTICE) | 8c42c09 (2026-12-08) | [mrw-overlay-poe2.md](mrw-overlay-poe2.md) |
 | RuneHelper (github.com/Denzeriko/RuneHelper), with fork expeditionWiz | Runeshape price overlay: own CNN OCR in 9 languages, recipe database with scraper, value per wave | C++20, ImGui; Windows + Linux | MIT | 9752f77 (2026-12-08) | [runehelper.md](runehelper.md) |
+| ExileAppraiser (github.com/cxloi/exile-appraiser) | PoE1/PoE2 price check, floating menu, regex bookmarks, stash prices, screen recognition; Traditional Chinese + English | not checked | MIT (LICENSE; also a `LICENSES/` folder and NOTICE.md, not yet read) | 44fc631 (2026-12-06) | not analysed yet |
 | Gnejs PoE Tools, Expedition pages (poe.gnejs.app/poe2/expedition) | Expedition guide site: rumour table, sagas, rune tiers, Liquid Verisium; cross-checked against our docs | website (snapshot) | none stated | snapshot 2026-12-08 | [poe-gnejs-expedition.md](poe-gnejs-expedition.md) |
 
 ## Note template

@@ -32,6 +32,7 @@ the tool notes it links to.
 | XH | XileHUD | [xilehud.md](xilehud.md) |
 | MW | MrW Overlay for POE 2 | [mrw-overlay-poe2.md](mrw-overlay-poe2.md) |
 | RH | RuneHelper (+ fork expeditionWiz) | [runehelper.md](runehelper.md) |
+| EA | ExileAppraiser (cloned, not analysed yet) | — |
 | own | our own idea, no prior art yet | — |
 
 ## Next: a consolidation pass, one feature at a time
