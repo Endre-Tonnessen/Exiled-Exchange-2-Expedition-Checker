@@ -10,6 +10,7 @@ export type PrivacyFinding = { line: number; rule: PrivacyRule };
 export const QUEST_TRACKER_PATHS: string[] = [
   "specs/quest-tracker",
   "src/web/quest-tracker",
+  "src/showcase",
   "public/data/quest-tracker",
   "../main/specs/quest-tracker",
   "../main/src/quest-tracker",

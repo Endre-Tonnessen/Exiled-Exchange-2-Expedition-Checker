@@ -26,18 +26,34 @@ function receiveBuff(s: ScenarioLog, name: string, b: BuffDef) {
   else s.receive(name, b.texts![0].text);
 }
 
-/** Walks the first act's zones in order, receiving each buff in the area it belongs to. */
-function walkFirstAct(s: ScenarioLog, d: QuestData, name: string, skip?: string) {
+/** Walks the first `zones` zones (default all) of one route act in order, receiving each
+ * buff in the area it belongs to. A choice group receives its first option only, as the
+ * specs' walkAct does: taking one option is the point of a group. */
+function walkRouteAct(
+  s: ScenarioLog,
+  d: QuestData,
+  name: string,
+  routeIndex: number,
+  opts: { skip?: string; zones?: number } = {},
+) {
+  const act = d.route[routeIndex];
+  const buffs = d.buffs.filter((b) => b.act === act.act);
   const seen = new Set<string>();
-  for (const z of zones(d)) {
+  for (const z of act.zones.slice(0, opts.zones ?? act.zones.length)) {
     s.enter(z.area);
-    for (const b of firstActBuffs(d)) {
-      if (b.id !== skip && b.areas[0] === z.area && !seen.has(b.id)) {
-        seen.add(b.id);
+    for (const b of buffs) {
+      const key = b.choiceGroup ?? b.id;
+      if (b.id !== opts.skip && b.areas[0] === z.area && !seen.has(key)) {
+        seen.add(key);
         receiveBuff(s, name, b);
       }
     }
   }
+}
+
+/** Walks the first act's zones in order, receiving each buff in the area it belongs to. */
+function walkFirstAct(s: ScenarioLog, d: QuestData, name: string, skip?: string) {
+  walkRouteAct(s, d, name, 0, { skip });
 }
 
 export const DEV_SCENARIOS: DevScenario[] = [
@@ -115,6 +131,20 @@ export const DEV_SCENARIOS: DevScenario[] = [
         receiveBuff(s, HERO, b);
       }
       return s.lines();
+    },
+  },
+  {
+    // The README's quest tracker images (renderer/scripts/readme-images.mjs): one view
+    // that shows collected, missed, here and ahead at once.
+    id: "showcase",
+    title: "README showcase (mid Act 2)",
+    build(d) {
+      const missed = d.buffs.find((b) => b.kind === "spirit" && b.act === d.acts[0].id)!;
+      const s = start();
+      walkRouteAct(s, d, HERO, 0, { skip: missed.id });
+      s.levelUp(HERO, "Witch", 14);
+      walkRouteAct(s, d, HERO, 1, { zones: Math.ceil(d.route[1].zones.length / 2) });
+      return s.levelUp(HERO, "Witch", 22).lines();
     },
   },
 ];
