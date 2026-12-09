@@ -113,9 +113,8 @@ upstream's files; read it before merging upstream in.
 - [RePoE](https://github.com/brather1ng/RePoE)
 - [poeprices.info](https://www.poeprices.info/)
 - [poe.ninja](https://poe.ninja/)
-- [poe2db](https://poe2db.tw/us/): quest, reward and area data.
+- [poe2db](https://poe2db.tw/us/)
 - [ExilePact2](https://github.com/S-Borkowski/ExilePact2),
   [ExileCompass](https://github.com/juddisjudd/exilecompass) and
-  [XileHUD](https://github.com/XileHUD/poe_overlay) 
+  [XileHUD](https://github.com/XileHUD/poe_overlay)
 
-<!-- ![graph](https://i.imgur.com/MATqhv7.png) -->
