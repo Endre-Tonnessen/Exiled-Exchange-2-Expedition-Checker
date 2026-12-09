@@ -79,6 +79,8 @@
           <input
             type="checkbox"
             :checked="q.status === 'done'"
+            :disabled="q.confirm === 'log'"
+            :title="q.confirm === 'log' ? t(':quest_done_log') : ''"
             @change="emit('toggleQuest', q.id)"
           />
           <span

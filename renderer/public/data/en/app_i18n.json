@@ -341,6 +341,7 @@
     "act_missed": "{0} missed",
     "choice": "choice",
     "confirm_log": "Seen in the game log",
+    "quest_done_log": "Done, seen in the log",
     "confirm_hand": "Ticked by hand",
     "unassigned": "Choose:",
     "jump": "Tick {0} skipped steps?",
