@@ -139,3 +139,19 @@ describe("buff status", () => {
     expect(e.overrides().Testa.items["buff:cold"]!.done).toBe(true);
   });
 });
+
+describe("hand assignment", () => {
+  it("a replayed assignment is not double-collected by a later identical event", () => {
+    const { e, lines } = engineFor((s) => base(s).enter("G1_town").points(2));
+    e.assignUnassigned("Testa", e.unassigned("Testa")[0].key, "pts-b");
+    const more = new ScenarioLog({ start: "2026/01/03 03:04:05" })
+      .enter("G1_5")
+      .points(2)
+      .lines();
+    e.resetEvidence();
+    e.applyLines([...lines, ...more]);
+    expect(e.buffStatus("Testa", "pts-a")).toBe("collected");
+    expect(e.buffStatus("Testa", "pts-b")).toBe("collected");
+    expect(e.unassigned("Testa")).toEqual([]);
+  });
+});

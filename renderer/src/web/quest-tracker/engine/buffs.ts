@@ -81,6 +81,7 @@ export function applyBuffEvent(
   ch: CharacterState,
   ev: QuestLogEvent,
   index: QuestIndex,
+  assign: Record<string, string> = {},
 ): void {
   if (ev.kind === "lost") {
     // Losing another option changes nothing.
@@ -97,15 +98,26 @@ export function applyBuffEvent(
       (b) => b.choiceGroup,
     );
     if (opt?.choiceGroup) {
+      // Bypasses resolveReward on purpose: no campaign-area gate, and Task 7's
+      // drift counter doesn't see it.
+      const k = eventKeyOf(ch, ev);
       ch.choice.set(opt.choiceGroup, opt.id);
-      if (!ch.collected.has(opt.id)) ch.collected.set(opt.id, ev.at ?? "");
+      if (!ch.collected.has(opt.id)) ch.collected.set(opt.id, k.key);
+      ch.keyCounts.set(k.base, (ch.keyCounts.get(k.base) ?? 0) + 1);
       return;
     }
   }
   const { key, base } = eventKeyOf(ch, ev);
   const res = resolveReward(ch, ev, index, key);
   if ("buff" in res) ch.collected.set(res.buff, key);
-  else if ("unassigned" in res) ch.unassigned.push(res.unassigned);
+  else if ("unassigned" in res) {
+    // Kept in the list so a saved assignment can be cleared again; the engine's
+    // unassigned() hides assigned keys. A saved assignment collects in log order,
+    // so later identical events see that buff as taken (replay-stable).
+    ch.unassigned.push(res.unassigned);
+    const chosen = assign[key];
+    if (chosen !== undefined) ch.collected.set(chosen, key);
+  }
   else return; // Task 7 counts `ignored` results as drift.
   ch.keyCounts.set(base, (ch.keyCounts.get(base) ?? 0) + 1);
 }

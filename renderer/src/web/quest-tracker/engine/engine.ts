@@ -205,11 +205,21 @@ export class QuestEngine {
   /** Saves the one-click choice as an override; null clears it. */
   assignUnassigned(name: string, key: string, buffId: string | null): void {
     const co = (this.overridesByName[name] ??= { items: {}, assign: {} });
-    if (buffId === null)
+    const ch = this.chars.get(name);
+    if (buffId === null) {
       co.assign = Object.fromEntries(
         Object.entries(co.assign).filter(([k]) => k !== key),
       );
-    else co.assign[key] = buffId;
+      if (ch)
+        for (const [b, k] of [...ch.collected])
+          if (k === key) ch.collected.delete(b);
+    } else {
+      co.assign[key] = buffId;
+      // Applied in place; events already resolved after it are only re-judged
+      // on the next replay.
+      if (ch?.unassigned.some((u) => u.key === key))
+        ch.collected.set(buffId, key);
+    }
   }
 
   choicePick(name: string, group: string): string | null {
@@ -397,7 +407,7 @@ export class QuestEngine {
       default:
         break;
     }
-    applyBuffEvent(ch, ev, this.index);
+    applyBuffEvent(ch, ev, this.index, this.overridesByName[ch.name]?.assign);
     applyEvidence(ch, ev, this.compiled);
   }
 }
