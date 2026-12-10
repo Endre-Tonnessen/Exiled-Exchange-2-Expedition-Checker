@@ -1,0 +1,184 @@
+{
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Currency tab, 10 complete rows. Perfect Orb of Augmentation (8 icons) and Orb of Chance 2x (6 icons) are drawn as two bands each. Recipe lookup failed (1x Orb of Chance: unknown: Orb of Chance (qty 1); 1x Divine Orb: unknown: Divine Orb (qty 1)): those rows have one empty cell per icon counted by eye from the image, and no runeId.",
+  "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-currency-en-05.png (row text read from the image)",
+  "image": "external/exile-appraiser/runeshape-currency-en-05.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "3x Perfect Orb of Augmentation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Orb of Chance",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Divine Orb",
+      "cells": [
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "vision"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Orb of Chance",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "5x Random Currency",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Divine Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "2x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Orb of Alchemy",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "electrocuting"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "cyclonic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Thaumaturgic Flux (Level 18)",
+      "cells": [
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "stone"
+        }
+      ]
+    }
+  ]
+}

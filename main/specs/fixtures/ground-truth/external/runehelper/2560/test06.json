@@ -1,0 +1,183 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/2560/test06.png.txt",
+  "image": "external/runehelper/2560/test06.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Uhtred's Saga",
+      "cells": [
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "time"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Medved's Saga",
+      "cells": [
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "wisdom"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Regal Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Chaos Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "time"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Exalted Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Thaumaturgic Flux (Level 19)",
+      "cells": [
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "arcane"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Divine Orb",
+      "cells": [
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "vision"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    }
+  ]
+}

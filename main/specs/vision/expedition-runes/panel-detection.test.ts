@@ -115,8 +115,10 @@ function grade(truth: GroundTruth, detected: ReturnType<typeof detectExpeditionR
         score.tierGraded++;
         if (got.cells[c].tier === want.cells[c].tier) score.tierCorrect++;
       }
-      score.cageGraded++;
-      if (got.cells[c].carriesForward === want.cells[c].carriesForward) score.cageCorrect++;
+      if (want.cells[c].carriesForward !== undefined) {
+        score.cageGraded++;
+        if (got.cells[c].carriesForward === want.cells[c].carriesForward) score.cageCorrect++;
+      }
     }
   }
   return score;

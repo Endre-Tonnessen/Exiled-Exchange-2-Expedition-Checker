@@ -1,0 +1,124 @@
+{
+  "notes": "RS 1080p capture (their 1920x1080/1 Raw.png). Row text, icon counts and gilded cell indices come from RS's Truth array (rows 9,6,5,4 icons; gilded cell 2 in every row, plus cell 6 in the 9-icon row); carriesForward is false at the other cells of a row. RS says row 0 is clipped by the capture top. runeIds come from our rune-combinations.json (RS also names them Power at cell 2 and Toxic at cell 6). tier omitted: RS does not dictate frame colour.",
+  "source": "RuneshapePriceChecker tests/src/OCR/Rune1080pFixtureTests.cs (Truth array)",
+  "image": "external/runeshape-price-checker/1080p-1.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "10x Divine Orb",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "death"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "soul"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "power"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "life"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "celestial"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "toxic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "prismatic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Divine Orb",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "death"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "soul"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "power"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "life"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Divine Orb",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "death"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "soul"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "power"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "life"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "vision"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Divine Orb",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "death"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "soul"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "power"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "life"
+        }
+      ]
+    }
+  ]
+}

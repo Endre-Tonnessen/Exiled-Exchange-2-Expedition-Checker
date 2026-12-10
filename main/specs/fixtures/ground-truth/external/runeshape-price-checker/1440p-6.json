@@ -1,0 +1,203 @@
+{
+  "notes": "RS 1440p capture (their 6 Raw.png): seven rows of 6,6,6,6,6,6,4 icons; gilded cell 1 in every row and cell 5 as well in rows 0-5 (two cages per row). Counts and indices from RuneTwoGildedRowFixtureTests; row text and the gilded rune names (checked against our table, see runeId) from RuneCombinationFixtureTests. runeIds come from our rune-combinations.json. carriesForward false at the other cells. tier omitted: RS does not dictate frame colour. A partial eighth row is cut off at the bottom edge and not recorded (RS counts seven).",
+  "source": "RuneshapePriceChecker tests/src/OCR/RuneTwoGildedRowFixtureTests.cs and tests/src/Runes/RuneCombinationFixtureTests.cs",
+  "image": "external/runeshape-price-checker/1440p-6.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "Skill Level 20: Skyfall",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "tempest"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "celestial"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "protective"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "oath"
+        }
+      ]
+    },
+    {
+      "rewardText": "Skill Level 20: Triskelion Cascade",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "arcane"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "celestial"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "stone"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "bond"
+        }
+      ]
+    },
+    {
+      "rewardText": "Skill Level 20: Refutation",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "rage"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "prismatic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "stone"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "death"
+        }
+      ]
+    },
+    {
+      "rewardText": "Skill Level 20: Runic Reprieve",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "bloodletting"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "prismatic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "rebirth"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "soul"
+        }
+      ]
+    },
+    {
+      "rewardText": "Skill Level 20: Leylines",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "arcane"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "celestial"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "rebirth"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "life"
+        }
+      ]
+    },
+    {
+      "rewardText": "Skill Level 20: Animus Exchange",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "arcane"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "prismatic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "electrocuting"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "oath"
+        }
+      ]
+    },
+    {
+      "rewardText": "Support: Healing Runes",
+      "cells": [
+        {
+          "carriesForward": false,
+          "runeId": "electrocuting"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "prismatic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "protective"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "ward"
+        }
+      ]
+    }
+  ]
+}

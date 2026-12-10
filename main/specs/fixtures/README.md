@@ -44,10 +44,12 @@ and partly four ground-truth cells that turned out to be recording the cage (see
    rows, or the whole window. Tight single-row crops are the most useful for
    isolating a specific rune or border colour.
 
-2. **Convert it to BMP.** Fixtures are 24-bit BMP, not PNG, because
-   `@wokwi/bmp-ts` is already a dependency of this package (`HeistGemFinder`
-   decodes `heist-lock.bmp` with it), so the suite needs no image-decoding
-   dependency of its own.
+2. **Use PNG as is, or convert to BMP.** The loader reads both. PNG (8-bit RGB
+   or RGBA, non-interlaced; `specs/support/png.ts`, on `node:zlib`) is for
+   captures that must stay byte-identical, such as third-party ones. BMP works
+   because `@wokwi/bmp-ts` is already a dependency of this package
+   (`HeistGemFinder` decodes `heist-lock.bmp` with it). Neither needs an
+   image-decoding dependency of its own. To make a BMP:
 
    ```powershell
    Add-Type -AssemblyName System.Drawing
@@ -73,7 +75,7 @@ and partly four ground-truth cells that turned out to be recording the cage (see
 {
   "notes": "free text - where the capture came from, what makes it interesting",
   "source": "optional: the file this was derived from, if any",
-  "image": "group/capture.bmp",        // relative to specs/fixtures/images
+  "image": "group/capture.bmp",        // .bmp or .png, relative to specs/fixtures/images
   "region": null,                       // or {x,y,width,height} as fractions (0-1) of the image
   "rows": [
     {
@@ -109,7 +111,9 @@ and partly four ground-truth cells that turned out to be recording the cage (see
 - **`carriesForward`** — is this cell inside the separate, larger gold cage that
   marks the Remnant's succession pick? Independent of `tier`: a cell can have its
   own blue frame *and* be the caged one. **A row with no cage at all is normal**
-  and `false` everywhere is a real answer, not a gap.
+  and `false` everywhere is a real answer, not a gap. **Omit the key when the
+  cage was never dictated**: the cell is then not graded for it, exactly as with
+  `tier`. Don't fill it in from the detector's output.
 
 - **`runeId`** — optional, and **not graded here**. Identity is resolved in the
   renderer from the reward text, never from pixels (see
@@ -129,6 +133,44 @@ The 11 files here were ported from `own/ocr-playground/fixtures/ground-truth/`, 
 own README has the longer account of how the dictation was done and what was
 cross-checked against the poe2db recipe table. Three files there are not ported:
 they were never verified (`"skip": true`) on that side either.
+
+`images/external/runeshape-price-checker/` holds six third-party captures from
+RuneshapePriceChecker (MIT; licence, file map and decode cross-check in its
+`NOTICE.md`), imported 2026-12-10 as byte-identical PNGs. Their truth is ours,
+in `ground-truth/external/runeshape-price-checker/`: row text, icon counts and
+gilded cells where RS's C# tests state them (`1080p-1`, `1440p-2`, `1440p-6`),
+otherwise read from the image with `carriesForward` and `tier` omitted
+(`1440p-1`, `-3`, `-4`). `runeId`s come from our recipe table; two 1x rows are
+ambiguous there and carry none (see each file's `notes`). Measured on import,
+with these in the suite: rows 45/59, cell counts 34/59, tier 85/87, cage 135/144.
+The 11 original captures are unchanged; the shortfall is all in the new ones,
+which is the point of importing them. `tools/verify-png-decode.ps1` is the
+one-off that checks `decodePng` against `System.Drawing` for a new PNG import.
+
+`images/external/runehelper/` holds 28 English captures from RuneHelper (MIT; `NOTICE.md`
+there), widths 1280 (7), 1920 (9), 2560 (8) and 3840 (4), imported 2026-12-10 as
+byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row), so
+`tools/truth-from-recipes.ts` derives the truth in `ground-truth/external/runehelper/`: row
+text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
+graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
+truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
+cannot resolve (a "1x" row of a name the table keys by quantity; a skill that exists at
+two levels) have empty cells, one per icon counted by eye, and no `runeId`. With these in
+the suite: rows 264/315, cell counts 193/315, tier 85/87, cage 135/144. Only rows and cell
+counts are graded for them (no cage or tier truth), and the new 28 score rows 219/256 and
+cell counts 159/256: by width 1280 68/66 and 27/66, 1920 80/83 and 72/83, 2560 44/69 and
+38/69, 3840 27/38 and 22/38 (detected/truth; "7/6" means more rows found than truth has).
+
+`images/external/exile-appraiser/` holds 4 English captures from exile-appraiser (MIT; `NOTICE.md`
+there), one per panel tab (runes, uniques, currency, gems), imported 2026-12-10 as byte-identical
+PNGs. They ship OCR output but no truth, so row text is read from the image and the cells come
+from the recipe table as for RuneHelper (`ground-truth/external/exile-appraiser/`); cage and tier
+are omitted, clipped and "Undiscovered" rows are left out. The captures include the tab strip,
+a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands (icons above,
+text below). Each such row is recorded as one row: an assumption, not verified in game
+(`notes/expedition/FINDINGS.md` D3). Measured on import: rows 10/36, cell counts 6/36
+(runes 5/10 and 5/10, uniques 0/11 and 0/11, currency 3/10 and 0/10, gems 2/5 and 1/5), so with
+everything in the suite: rows 274/351, cell counts 199/351, tier 85/87, cage 135/144.
 
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses

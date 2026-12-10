@@ -1,0 +1,171 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Orb of Chance: unknown: Orb of Chance (qty 1); 1x Divine Orb: unknown: Divine Orb (qty 1); 1x Greater Chaos Orb: unknown: Greater Chaos Orb (qty 1); 1x Greater Exalted Orb: unknown: Greater Exalted Orb (qty 1); 1x Greater Regal Orb: unknown: Greater Regal Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "source": "RuneHelper tests/data/en/truth/2560/test01.png.txt",
+  "image": "external/runehelper/2560/test01.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "3x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Jeweller's Orb",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "volcanic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Orb of Chance",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "3x Greater Orb of Transmutation",
+      "cells": [
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "bond"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Orb of Augmentation",
+      "cells": [
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "bond"
+        }
+      ]
+    },
+    {
+      "rewardText": "5x Random Currency",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Divine Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Greater Chaos Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Greater Exalted Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Greater Regal Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Greater Jeweller's Orb",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "cyclonic"
+        }
+      ]
+    }
+  ]
+}
