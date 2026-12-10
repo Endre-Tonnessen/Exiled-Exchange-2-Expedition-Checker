@@ -222,3 +222,47 @@ our OCR output derived from third-party images; the `NOTICE.md` in the matching
 - The bridge does not escape control characters: `external/exile-appraiser/runeshape-runes-en-03.png`
   returns raw BEL (0x07) inside strings. The recorder escapes them to `\u0007`, so they sit in
   the snapshot as real characters once parsed.
+
+## Rune replay
+
+`renderer/specs/expedition-check/rune-replay.test.ts` replays the recorded OCR and the recorded
+vision (both snapshot kinds above) through the renderer's own rune path, as `WidgetExpedition.vue`
+runs it: lines that survive `parseLine` are eligible, `joinEligibleRows` pairs them with strips by
+vertical position, `resolveRowRunes` names the cells. No OpenCV, no game. Each OCR line's box
+becomes region fractions using the vision snapshot's `region` (the whole image where the truth says
+null). Floors live in `rune-replay-baseline.json` (per group and TOTAL); the test fails only when a
+number gets worse (`phantomStrips` and `textWrong` fail when they rise). Re-record with
+`UPDATE_RUNE_REPLAY_BASELINE=1 npx --no -- vitest run specs/expedition-check/rune-replay` from
+`renderer/`; it prints old -> new per group.
+
+Columns, each with a fixed denominator so later changes compare fairly:
+
+- `truthRows`: truth rows whose `rewardText` parses (351, as in the OCR replay). `matched`: those an
+  OCR line matched (313).
+- `joined`: matched rows that got a strip, of `matched`.
+- `countRight`: joined rows whose strip has the truth's cell count, of `joined`.
+- `runesRight`: gradable matched rows (truth has rune ids, `runesGraded`) where every predicted
+  runeId equals truth. An unjoined row is not right.
+- `gildGraded`: every truth slot with a defined `carriesForward`, over matched rows, joined or not.
+  `gildRight`: the slot's predicted value equals truth; a missing strip or cell counts as wrong.
+  Only the own and RS fixtures carry gilding truth.
+- `phantomStrips`: strips with at least one cell that no eligible text row claimed.
+- `textUnique`: matched rows where the reward text alone leaves exactly one recipe (name, level and
+  quantity as `lookupCombination` does them, but without its cell-count filter). `textWrong`: of
+  the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
+
+Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight
+182/296; gildRight 127/165; phantomStrips 10; textUnique 273/313 (wrong 0/270). Per group:
+
+| group | truthRows | matched | joined | countRight | runesRight/graded | gildRight/graded | phantom | textUnique |
+|---|---|---|---|---|---|---|---|---|
+| own | 19 | 18 | 16 | 16 | 16/18 | 82/90 | 0 | 17 |
+| EA | 36 | 36 | 7 | 5 | 5/32 | 0/0 | 0 | 28 |
+| RH 1280 | 66 | 37 | 20 | 12 | 12/32 | 0/0 | 3 | 28 |
+| RH 1920 | 83 | 77 | 71 | 67 | 61/71 | 0/0 | 3 | 66 |
+| RH 2560 | 69 | 68 | 40 | 40 | 40/68 | 0/0 | 3 | 66 |
+| RH 3840 | 38 | 38 | 26 | 23 | 23/38 | 0/0 | 1 | 30 |
+| RS | 40 | 39 | 26 | 26 | 25/37 | 45/75 | 0 | 38 |
+
+`textUnique` 273 against `runesRight` 182 is the headroom a text-first identity step has over
+today's vision-first path.

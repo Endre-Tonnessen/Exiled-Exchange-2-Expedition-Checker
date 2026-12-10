@@ -1,11 +1,16 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { normalize, parseLine } from "@/web/expedition-check/parsing";
-// Cross-package relative import, same reasoning as parse-corpus.test.ts: the
-// module imports nothing, and the real function beats a copy that could drift.
-import { normalizeQuantityPrefix } from "../../../main/src/vision/ocr-text-repair";
+import { parseLine } from "@/web/expedition-check/parsing";
+import {
+  FIXTURES,
+  TRUTH_DIR,
+  loadOcrSnapshot,
+  loadTruth,
+  matchLinesToTruth,
+  parseSnapshotLines,
+  walk,
+} from "./replay-support";
 
 // Replays recorded Windows OCR output (main/specs/fixtures/ocr/, see the README
 // section "OCR snapshots") through the price-check's own parse step and grades
@@ -21,10 +26,8 @@ import { normalizeQuantityPrefix } from "../../../main/src/vision/ocr-text-repai
 //
 // re-records after an improvement (or a new fixture).
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const FIXTURES = path.join(HERE, "..", "..", "..", "main", "specs", "fixtures");
-const TRUTH_DIR = path.join(FIXTURES, "ground-truth");
-const OCR_DIR = path.join(FIXTURES, "ocr");
+// Snapshot loading, truth walking and the line-to-truth pairing live in
+// replay-support.ts, shared with rune-replay.test.ts.
 const BASELINE_PATH = path.join(FIXTURES, "ocr-baseline.json");
 const UPDATING = process.env.UPDATE_OCR_BASELINE === "1";
 
@@ -41,66 +44,32 @@ export interface OcrScore {
   truthUnparsed: number;
 }
 
-// The order production runs in WindowsOcr.ts: trim, repair the quantity prefix,
-// drop empty lines; then the renderer's parseLine.
-export function parseSnapshotLines(texts: string[]) {
-  return texts
-    .map((t) => normalizeQuantityPrefix(t.trim()))
-    .filter((t) => t.length > 0)
-    .map((t) => parseLine(t))
-    .filter((r): r is NonNullable<typeof r> => r !== null);
-}
-
-// Greedy in line order; each truth row is matched at most once.
 export function scoreReplay(
   lineTexts: string[],
   truthTexts: string[],
 ): OcrScore {
   const parsed = parseSnapshotLines(lineTexts);
   const truthParsed = truthTexts.map((t) => parseLine(t));
-  const truth = truthParsed.filter((r): r is NonNullable<typeof r> => !!r);
-  const used = new Array<boolean>(truth.length).fill(false);
+  const truthCount = truthParsed.filter((r) => r !== null).length;
   let matched = 0;
   let exactQty = 0;
   let phantom = 0;
-  for (const row of parsed) {
-    const i = truth.findIndex(
-      (t, k) => !used[k] && normalize(t.name) === normalize(row.name),
-    );
+  matchLinesToTruth(parsed, truthParsed).forEach((i, k) => {
     if (i < 0) {
       phantom++;
-      continue;
+      return;
     }
-    used[i] = true;
     matched++;
-    if (truth[i].quantity === row.quantity) exactQty++;
-  }
+    if (truthParsed[i]!.quantity === parsed[k].quantity) exactQty++;
+  });
   return {
-    truthRows: truth.length,
+    truthRows: truthCount,
     matched,
     exactQty,
-    missed: truth.length - matched,
+    missed: truthCount - matched,
     phantom,
-    truthUnparsed: truthTexts.length - truth.length,
+    truthUnparsed: truthTexts.length - truthCount,
   };
-}
-
-interface TruthFile {
-  image: string;
-  rows?: { rewardText?: string }[];
-}
-
-function walk(dir: string, rel = ""): string[] {
-  const out: string[] = [];
-  const entries = fs
-    .readdirSync(dir, { withFileTypes: true })
-    .sort((a, b) => a.name.localeCompare(b.name));
-  for (const e of entries) {
-    const r = rel ? `${rel}/${e.name}` : e.name;
-    if (e.isDirectory()) out.push(...walk(path.join(dir, e.name), r));
-    else if (e.name.endsWith(".json")) out.push(r);
-  }
-  return out;
 }
 
 interface Case {
@@ -111,20 +80,11 @@ interface Case {
 
 function loadCases(): Case[] {
   return walk(TRUTH_DIR).map((name) => {
-    const truth = JSON.parse(
-      fs.readFileSync(path.join(TRUTH_DIR, name), "utf8"),
-    ) as TruthFile;
+    const truth = loadTruth(name);
     const texts = (truth.rows ?? []).map((r) => r.rewardText);
     const gradable =
       texts.length > 0 && texts.every((t) => typeof t === "string" && t);
-    const snap = path.join(OCR_DIR, `${truth.image}.ocr.json`);
-    const lines = fs.existsSync(snap)
-      ? (
-          JSON.parse(fs.readFileSync(snap, "utf8")) as {
-            lines: { text: string }[];
-          }
-        ).lines.map((l) => l.text)
-      : null;
+    const lines = loadOcrSnapshot(truth.image)?.lines.map((l) => l.text) ?? null;
     return {
       name,
       truthTexts: gradable ? (texts as string[]) : null,
