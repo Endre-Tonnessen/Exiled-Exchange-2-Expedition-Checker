@@ -38,13 +38,11 @@ import {
 
 // Substitutes the REAL OpenCV build for the module that normally holds it.
 //
-// wasm-bindings.ts assigns `cv` inside `init()`, which loads opencv.js with
-// `await import()` - a call that only works because esbuild rewrites it to
-// `require()` when it bundles the worker (see specs/support/cv.ts). Rather than
-// change production code to suit a test, the binding module is replaced here
-// with one holding a genuinely-loaded cv. What is NOT exercised by this is
-// `init()` itself, which is four lines of glue; everything below it is the real
-// thing, running the real OpenCV, on real pixels.
+// wasm-bindings.ts assigns `cv` inside `initCv()`. The real OpenCV is loaded
+// here through the production loader (loadOpenCv, via specs/support/cv.ts), but
+// the live `cv` binding has to be a literal export of the replaced module. What
+// is NOT exercised by this is `initCv()`'s two lines of glue; everything below
+// it is the real thing, running the real OpenCV, on real pixels.
 vi.mock("../../../src/vision/wasm-bindings", async () => {
   const { findCvBinDir, loadRealCv } = await import("../../support/cv");
   const dir = findCvBinDir();
@@ -58,10 +56,7 @@ vi.mock("../../../src/vision/wasm-bindings", async () => {
       mat.data.set(img.data);
       return mat;
     },
-    tessApi: null,
-    init: async () => {},
-    changeLanguage: async () => {},
-    ocrSetImage: () => {},
+    initCv: async () => {},
   };
 });
 
