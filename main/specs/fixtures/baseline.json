@@ -17,6 +17,30 @@
     "tierCorrect": 3,
     "cageCorrect": 4
   },
+  "external/exile-appraiser/runeshape-currency-en-05.json": {
+    "rowsDetected": 3,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/exile-appraiser/runeshape-gems-en-06.json": {
+    "rowsDetected": 2,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/exile-appraiser/runeshape-runes-en-03.json": {
+    "rowsDetected": 5,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/exile-appraiser/runeshape-uniques-en-04.json": {
+    "rowsDetected": 0,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
   "external/runehelper/1280/test00.json": {
     "rowsDetected": 10,
     "cellCountExact": 7,
