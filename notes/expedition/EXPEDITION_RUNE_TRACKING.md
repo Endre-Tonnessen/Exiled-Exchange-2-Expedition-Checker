@@ -80,7 +80,9 @@ other four don't."
 
 **Risk.** Low. Worst case is a visually wrong highlight, not a bad in-game decision.
 
-**Technical note.** EE2 deliberately dropped the OpenCV/Tesseract pixel pipeline when
+**Technical note. Superseded (audit I-62):** the shipped detector is OpenCV on the
+worker thread (`RuneDetector.ts`, `rune-vision.ts`); `EXPEDITION_RUNE_PORT_PLAN.md` has
+the reasoning. The text below is the original scoping and is wrong about that. EE2 deliberately dropped the OpenCV/Tesseract pixel pipeline when
 it moved to Windows OCR (see `EXPEDITION_CHECK.md`'s OCR-engine-history section) —
 this doesn't reintroduce that. Electron's `nativeImage`, already used in
 `WindowsOcr.ts` to encode the cropped region to PNG before OCR, can be read for raw
@@ -96,11 +98,13 @@ produced.
 ### 2. Rune Identity Resolution
 **Intent.** Knowing *a* cell is gilded isn't enough on its own — value varies
 meaningfully by which specific rune it is (see the mechanic doc's tier table:
-`Opulent` alone is worth prioritising (the same rune doesn't stack), `Oath` is a trap
-pick despite also being gilded).
+`Opulent` alone is worth prioritising (the same rune doesn't stack), `Oath` is disputed:
+dangerous but potentially high loot value, rated `neutral`; game text only says it
+summons allies and "immortal waves, no loot" is unconfirmed, see the mechanic doc §4).
 
-**Scope.** Resolve each gilded cell to a specific rune, drawn from the 33-rune
-catalog (`rune-combinations.json`).
+**Scope.** Resolve each gilded cell to a specific rune, drawn from the 33 runes
+that appear in `rune-combinations.json` (the game has 34; Bait is only in a recipe
+the table lacks, audit R-4).
 
 **Shipped, and the comparison below was settled by measurement.** Approach (b),
 reward-name table lookup, is what `rune-identity.ts` implements, and it names
@@ -145,7 +149,7 @@ lookup" sections):
 | How | Reduce the icon to a 64-bit "shape fingerprint"; compare new crops by bit-difference (Hamming distance) against a saved library | Slide a clean reference icon image across the candidate region and score pixel-correlation (`TM_CCOEFF_NORMED`) — the exact technique already proven in production for icon recognition (`HeistGemFinder.ts`, Heist gems) | Normalize the row's existing reward text, look it up in a static `(name → rune order)` table, read off the rune at the gilded index |
 | Covers | Every row (needs a labeled library) | Every row (needs a reference/template library) | Only rows with a named (non-currency) reward |
 | New OCR/capture needed | No | No | No — reuses the existing reward-text field |
-| Reference data needed | Yes — sprite library, build your own (see below) | Yes — same library | Yes — a combinations table; a real 211-entry poe2db.tw one is now available (see below) |
+| Reference data needed | Yes — sprite library, build your own (see below) | Yes — same library | Yes — a combinations table; a real poe2db.tw one is now available (314 entries as shipped; poe2db has 322, see `renderer/public/data/expedition/README.md`) (see below) |
 | Already built here | Yes — `own/ocr-playground`'s "Rune fingerprint" tab | Yes — `own/ocr-playground`'s original "Template match" tab is content-agnostic; works for this today | Yes — `own/ocr-playground`'s "Combination table lookup" tab |
 
 **Testing infrastructure, 2026-09-13:** `own/ocr-playground` now has a structured test

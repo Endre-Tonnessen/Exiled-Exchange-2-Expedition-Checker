@@ -13,8 +13,9 @@ confidence scoring couldn't safely separate from icon-glyph noise, and produced 
 garbage text from the icon glyphs themselves — with no image preprocessing at all. That
 comparison is worth reading before reintroducing Tesseract or any other engine; most of
 the failure modes documented below were specific to Tesseract's character segmentation
-and don't apply to the current engine. If you want the old Tesseract-based
-implementation for reference, it's in git history (search for `ExpeditionOcr.ts`).
+and don't apply to the current engine. The Tesseract-based implementation was never
+committed to this fork's history (audit I-26: no `ExpeditionOcr*` file exists in any
+commit); it survives only in the playground (`own/ocr-playground/`).
 
 Provenance: the parsing/matching algorithm (quantity/name parsing, exact→prefix→fuzzy
 price matching, gem-level safety rule) is ported from a separate third-party project,
@@ -96,9 +97,9 @@ combination happens to render as.
 
 Under Tesseract, this produced three distinct, well-characterized failure modes
 (dark-border-skews-Otsu, icon-glyphs-misread-as-plausible-text, and an unexplained
-missing row) that took real effort to characterize and partially mitigate — see git
-history for `ExpeditionOcr.ts` and the original version of this document if you need
-that history. **Windows OCR does not exhibit any of them**, validated against every
+missing row) that took real effort to characterize and partially mitigate — the
+Tesseract implementation is only in the playground, not in this repo's git history.
+**Windows OCR does not exhibit any of them**, validated against every
 real test capture available (including the exact image that used to reproduce the
 missing-row case — it now reads correctly): no image preprocessing of any kind is
 applied, and it produced zero garbage text from icon glyphs across every test. Whether
@@ -112,8 +113,8 @@ which the current engine doesn't use.
 Windows' recognizer consistently reads the digits `1` and `0` as the look-alike
 letters `I`/`O`, specifically in the leading quantity-prefix token — `"1x"` comes back
 as `"IX"`, `"10x"` as `"IOX"` — never elsewhere in a line, and never for other digits
-(`2x`, `3x`, `5x` etc. read correctly). `WindowsOcr.ts`'s `normalizeQuantityPrefix()`
-fixes this with a line-start-anchored regex before any line reaches the renderer's
+(`2x`, `3x`, `5x` etc. read correctly). `ocr-text-repair.ts`'s `normalizeQuantityPrefix()`
+(called from `WindowsOcr.ts`) fixes this with a line-start-anchored regex before any line reaches the renderer's
 `parsing.ts`. This matters more than it might look: `parsing.ts`'s
 `MULTIPLIER_PATTERN` requires actual digits, so without this fix a real `"10x"` reward
 would silently lose its quantity (or worse, fail to parse as a known item at all) —
@@ -172,8 +173,10 @@ price matching; the gem-level "never guess" safety rule; a raw-OCR debug toggle
 
 Also implemented since this list was written: the standalone continuous-scan
 toggle, as `ExpeditionWidget.continuousScan` plus a user-set `pollIntervalMs`,
-both wired to the settings UI. `ExpeditionWidget.mode` is now vestigial —
-`WidgetExpedition.vue` pins it to `"hotkey"` and nothing reads it. And the whole
+both wired to the settings UI. `ExpeditionWidget.mode` is nearly vestigial —
+`WidgetExpedition.vue` sets it to `"hotkey"` when a widget is created, but
+`Config.ts` still gates registering the scan hotkey on `mode === "hotkey"`, so a
+stored widget with another mode would have no hotkey (audit I-22). And the whole
 succession-rune layer, described below as unbuilt; see
 [EXPEDITION_RUNE_TRACKING.md](./EXPEDITION_RUNE_TRACKING.md) for which of its
 five features shipped.

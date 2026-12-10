@@ -1,7 +1,7 @@
 # Expedition price check
 
-Prices every reward row of the Expedition "Runeshape Combinations" panel with a live
-poe.ninja price, on a hotkey. An experimental layer names each row's runes and flags the
+Prices every reward row of the Expedition "Runeshape Combinations" panel with a
+poe.ninja-based price (served through the upstream app's price mirror), on a hotkey. An experimental layer names each row's runes and flags the
 good and dangerous ones. [Back to the README](../README.md#expedition-price-check)
 
 ## Setup
@@ -50,14 +50,14 @@ In the widget's settings panel (**Edit**, per step 2).
 
 | Marker | Meaning |
 | --- | --- |
-| Filled red, `⚠` | A rune rated *trap*, detected as gilded. Example: the Oath Rune adds waves that are immortal until cleared and drop no loot, in every later encounter. |
+| Filled red, `⚠` | A rune rated *trap*, detected as gilded: currently Oath. It is dangerous but potentially high loot value: game text only says a monster summons allies, and "immortal waves, no loot" is unconfirmed. |
 | Filled green, `★` | A rune rated *great*, detected as gilded. Example: the Opulent Rune raises monster rarity for the rest of the chain. |
 | Dimmed | Rated notable but not detected as gilded, so it affects the single pick only. |
 | Gold underline | A gilded rune, in the two-line display mode. |
 
 The ratings are editable in
-[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json). Six runes are
-rated from community write-ups; the rest report as *unrated*.
+[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json). Ten runes are
+rated from community opinion; the rest report as *unrated*.
 
 ## Limitations
 

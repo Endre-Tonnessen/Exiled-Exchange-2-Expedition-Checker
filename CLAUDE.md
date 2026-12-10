@@ -45,6 +45,8 @@ skill (`.claude/skills/analyze-prior-art/`), which writes to `notes/prior-art/`.
 
 - **Allowed:** `Read`, `Grep`, `Glob`, `git clone` (into `external/` only), and
   `git log` / `show` / `diff` / `fetch` / `pull --ff-only`.
+- **`external/PoeAncientsPriceHelper` is frozen at its clone:** never fetch, pull or
+  browse its upstream, which may be malicious (owner, 2026-12-10).
 - **Never** build, run, install or execute anything there: no `dotnet`, no npm
   or other package manager, no scripts, no built binaries.
 - **After a fetch or pull, review the AI-agent instruction surface first** —
@@ -118,13 +120,11 @@ the overlay over the game window — still doesn't happen there. Owner-confirmed
 start from a VS Code terminal (`ELECTRON_RUN_AS_NODE`, see `RELEASING.md`); use
 Explorer or the Start menu.
 
-**Test baseline (2026-12-08, on `feature/expedition-check`, now `main`):** renderer 583
-passed, 2 skipped, **1 failing — `specs/Parser/augment.test.ts` "BFS > should
-not infinite loop2"**, not yet investigated or checked against upstream. (This
-file used to name a `client-log.test.ts` failure; that test passes now.) main:
-17 passed, 15 skipped — the rune-detection suite skips unless the OpenCV WASM
-the app downloads into `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr` exists
-(or `EE2_CV_BIN_DIR` points at it). In the DevVM `C:` resets every start, so
+**Test baseline:** all tests pass; the rune-detection suite skips without the
+OpenCV WASM the app downloads into `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr`
+(or where `EE2_CV_BIN_DIR` points). Counts are left out on purpose: the earlier
+baseline (one failing `augment.test.ts` test) and its counts were stale within days
+(audit rows I-49 to I-52). A failing test is now news. In the DevVM `C:` resets every start, so
 run the app once per session before trusting a rune-accuracy number.
 
 ## The Expedition features
@@ -146,7 +146,7 @@ constraint on all rune work:** it currently works 100% and must behave
 identically — same timing, same accuracy — whether rune tracking is on, off, or
 broken. Windows-only (`Windows.Media.Ocr` via a PowerShell bridge).
 
-Path: `Shortcuts.ts` → `PoeWindow.screenshot()` → `WindowsOcr.ts` (main thread,
+Path: `Shortcuts.ts` → `GameWindow.screenshot()` → `WindowsOcr.ts` (main thread,
 subprocess) → `MAIN->CLIENT::ocr-text`. Only **text** crosses to the renderer.
 
 ### 2. Succession runes — experimental, off by default
@@ -177,7 +177,10 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - **Only gilded runes propagate**, and **a row can have several.** Published
   guides say one per Remnant and are wrong — `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md`
   records the correction. Never store "the caged rune" as a single value; an
-  earlier version did and silently dropped the rest.
+  earlier version did and silently dropped the rest. The owner has seen it in
+  play: every gilded rune in a row propagates to all later remnants in the
+  chain. No fixture shows two gilded cells in one row yet; add a capture when
+  seen.
 - **Gilding detection is unreliable in practice** — the principal known
   weakness, and the obvious next thing to improve.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
@@ -187,7 +190,10 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   _width_.** An over-wide calibration yields zero rune rows while prices keep
   resolving — a confusing failure worth suspecting early.
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
-  being bundled **so it stays editable in an installed build**. It's opinion;
+  being bundled, meant to stay editable in an installed build. **It does not**
+  (audit I-41): `renderer/dist` is packed inside `app.asar`
+  (`main/electron-builder.yml`), so an installed build has no loose file to edit.
+  An override in the user data folder is on the ROADMAP §18 list. It's opinion;
   most runes are deliberately `unrated`.
 - `ExpeditionRow.vue` is rendered by both the widget and the settings preview,
   so the preview can't drift. Presentation rules live in `rune-display.ts`,
