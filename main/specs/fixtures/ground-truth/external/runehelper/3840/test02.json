@@ -3,6 +3,7 @@
   "source": "RuneHelper tests/data/en/truth/3840/test02.png.txt",
   "image": "external/runehelper/3840/test02.png",
   "region": null,
+  "screenHeight": 2160,
   "rows": [
     {
       "rewardText": "3x Regal Orb",

@@ -3,6 +3,7 @@
   "source": "RuneHelper tests/data/en/truth/3840/test01.png.txt",
   "image": "external/runehelper/3840/test01.png",
   "region": null,
+  "screenHeight": 2160,
   "rows": [
     {
       "rewardText": "1x Orb of Chance",

@@ -192,9 +192,11 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
   sprite assets ship.
-- **A row is only detected when its height is 8–40% of the capture region's
-  _width_.** An over-wide calibration yields zero rune rows while prices keep
-  resolving — a confusing failure worth suspecting early.
+- **A row is only detected when its height is 8–40% of the panel's _width_.** The
+  panel's frame is found inside the region only when a dark or bright surround sits
+  right of it (a busy one still misses), so an over-wide calibration can still yield
+  zero rune rows while prices keep resolving — a confusing failure worth suspecting
+  early.
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
   being bundled, meant to stay editable in an installed build. **It does not**
   (audit I-41): `renderer/dist` is packed inside `app.asar`

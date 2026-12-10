@@ -3,6 +3,7 @@
   "source": "RuneshapePriceChecker tests/src/OCR/RuneTwoGildedRowFixtureTests.cs and tests/src/Runes/RuneCombinationFixtureTests.cs",
   "image": "external/runeshape-price-checker/1440p-6.png",
   "region": null,
+  "screenHeight": 1440,
   "rows": [
     {
       "rewardText": "Skill Level 20: Skyfall",

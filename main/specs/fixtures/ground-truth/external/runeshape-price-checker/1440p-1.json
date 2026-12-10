@@ -3,6 +3,7 @@
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/1 Raw.png (no RS truth beyond the file)",
   "image": "external/runeshape-price-checker/1440p-1.png",
   "region": null,
+  "screenHeight": 1440,
   "rows": [
     {
       "rewardText": "3x Greater Regal Orb",

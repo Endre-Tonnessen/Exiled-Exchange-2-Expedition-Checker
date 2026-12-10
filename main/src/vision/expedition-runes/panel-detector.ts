@@ -33,6 +33,7 @@
 import {
   toHsvMat,
   toGrayMat,
+  columnRangeView,
   hueBandColumnProfile,
   columnHueBandCoverage,
   goldColumnProfile,
@@ -203,15 +204,16 @@ function rowDarkFraction(
 export function detectRowBands(
   grayMat: any,
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
+  scanFromX = 0,
 ): RowBand[] {
   const rows: number = grayMat.rows;
   const cols: number = grayMat.cols;
-  const xMin = Math.round(cols * geometry.marginXFraction);
+  const xMin = Math.max(scanFromX, Math.round(cols * geometry.marginXFraction));
   const xMax = cols - xMin;
   const minLineGapPx = Math.max(1, Math.round(rows * geometry.minLineGapFraction));
   // Fractions of WIDTH - see the constant's own doc comment for why.
-  const minRowHeightPx = Math.round(cols * geometry.minRowHeightFraction);
-  const maxRowHeightPx = Math.round(cols * geometry.maxRowHeightFraction);
+  const minRowHeightPx = Math.round((cols - scanFromX) * geometry.minRowHeightFraction);
+  const maxRowHeightPx = Math.round((cols - scanFromX) * geometry.maxRowHeightFraction);
 
   const boundaryYs: number[] = [];
   for (let y = 0; y < rows; y++) {
@@ -802,6 +804,103 @@ export function classifyRowCells(
 /** How far the gold-profile strip reaches beyond the outer cells, as a fraction of cell width. */
 const STRIP_REACH_FRACTION = 0.12;
 
+// Panel locator: the strongest column step in the crop (the idea is RuneHelper's
+// PanelPreparation.cpp), taken as the panel's frame. Measured 2026-12-10 over all 49
+// fixtures, span 3 and contrast 30:
+//  - RIGHT edge, searched from 0.55 of the width: on tight crops the strongest step is
+//    the panel's own frame at 0.92-1.00 (share of rows 0.28-0.91). With 20% of the width
+//    padded each side, dark and bright noise put it within 4 px of the true edge in every
+//    fixture (share 0.60-0.87); a busy surround (24 px blocks of 10-230) misses about half.
+//  - LEFT edge, searched up to 0.30: on tight crops it also finds INTERNAL edges (cell
+//    frames) as far in as 0.17 at share up to 0.60, which a surround padded edge
+//    (share 0.22-0.88) cannot be told from by strength. So the left edge is only looked
+//    for when the right edge was found: a surround on the right is the sign that the
+//    region is loose, and a tight crop is never narrowed on either side.
+// Why it matters: the row-line test counts dark pixels as a share of the scanned
+// width, and surround columns dilute it (a bright surround found no rows at all).
+const PANEL_EDGE_SPAN = 3;
+const PANEL_EDGE_CONTRAST = 30;
+const NEAR_BEST = 0.85;
+const PANEL_RIGHT_MIN_SHARE = 0.25;
+const PANEL_LEFT_MIN_SHARE = 0.2;
+const PANEL_RIGHT_SEARCH_FROM = 0.55;
+const PANEL_LEFT_SEARCH_TO = 0.3;
+/** A right edge at or beyond this fraction of the width is the crop's own edge: leave it. */
+const PANEL_RIGHT_MAX_FRACTION = 0.9;
+/** A left edge nearer than this fraction of the width is the crop's own edge: leave it. */
+const PANEL_LEFT_MIN_FRACTION = 0.05;
+
+/**
+ * The column with the most rows that step by >= the contrast, and that count. With
+ * `nearest`, the nearest column to the crop's centre whose count is within
+ * NEAR_BEST of the best instead: a busy surround has block edges of its own that can
+ * beat the panel's frame by a few rows (measured: the true edge sat at 0.60-0.68
+ * against a stray 0.63-0.70), but they lie outward of it, never inside.
+ */
+function strongestStep(
+  data: Uint8Array,
+  rows: number,
+  cols: number,
+  from: number,
+  to: number,
+  nearest: "none" | "left" = "none",
+): { x: number; count: number } {
+  const counts: number[] = [];
+  let bestX = -1;
+  let bestCount = 0;
+  for (let x = from; x <= to; x++) {
+    let count = 0;
+    for (let y = 0; y < rows; y++) {
+      const o = y * cols + x;
+      let l = 0;
+      let r = 0;
+      for (let k = 1; k <= PANEL_EDGE_SPAN; k++) {
+        l += data[o - k];
+        r += data[o + k];
+      }
+      if (Math.abs(l - r) >= PANEL_EDGE_CONTRAST * PANEL_EDGE_SPAN) count++;
+    }
+    counts.push(count);
+    if (count > bestCount) {
+      bestCount = count;
+      bestX = x;
+    }
+  }
+  if (nearest === "left" && bestX >= 0) {
+    for (let i = 0; i < counts.length; i++) {
+      if (counts[i] >= bestCount * NEAR_BEST) return { x: from + i, count: counts[i] };
+    }
+  }
+  return { x: bestX, count: bestCount };
+}
+
+/**
+ * The panel's column range inside the crop: [0, cols) when the crop already ends at
+ * the panel or no edge is convincing, otherwise the frame columns found.
+ */
+export function locatePanelColumns(grayMat: any): { left: number; right: number } {
+  const rows: number = grayMat.rows;
+  const cols: number = grayMat.cols;
+  const data: Uint8Array = grayMat.data;
+  const whole = { left: 0, right: cols };
+  if (cols < 4 * PANEL_EDGE_SPAN) return whole;
+  const r = strongestStep(
+    data,
+    rows,
+    cols,
+    Math.floor(cols * PANEL_RIGHT_SEARCH_FROM),
+    cols - PANEL_EDGE_SPAN - 1,
+    "left",
+  );
+  if (r.x < 0 || r.count < PANEL_RIGHT_MIN_SHARE * rows || r.x >= cols * PANEL_RIGHT_MAX_FRACTION) {
+    return whole;
+  }
+  const l = strongestStep(data, rows, cols, PANEL_EDGE_SPAN, Math.floor(cols * PANEL_LEFT_SEARCH_TO));
+  const leftOk =
+    l.x >= cols * PANEL_LEFT_MIN_FRACTION && l.count >= PANEL_LEFT_MIN_SHARE * rows;
+  return { left: leftOk ? l.x : 0, right: r.x };
+}
+
 export interface DetectedRow extends RowBand {
   cells: CellRect[];
   /**
@@ -824,10 +923,24 @@ export function detectPanel(
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
   thresholds: TierThresholds | null = null,
 ): DetectedRow[] {
-  const gray = toGrayMat(bgraMat);
-  const hsv = toHsvMat(bgraMat);
+  // Narrow to the panel's frame first, detect inside it, then shift x back so every
+  // coordinate returned is still a column of the full crop.
+  const full = toGrayMat(bgraMat);
+  const { left, right } = locatePanelColumns(full);
+  full.delete();
+  const narrowed = left > 0 || right < bgraMat.cols;
+  const view = narrowed ? columnRangeView(bgraMat, left, right) : bgraMat;
+  const gray = toGrayMat(view);
+  const hsv = toHsvMat(view);
+  if (narrowed) view.delete();
   try {
-    const bands = keepContiguousRowStack(detectRowBands(gray, geometry));
+    // A surround on the left that the locator could not find (dark noise next to the
+    // panel's own dark left side has no edge) would add dark columns to every row and
+    // make each row read as a boundary line: measured, a dark surround turned all five
+    // rows of full_uncropped_5rows into 4 px slivers. The row-line test therefore
+    // skips the region where the locator would have looked for that edge.
+    const scanFromX = narrowed && left === 0 ? Math.floor(gray.cols * PANEL_LEFT_SEARCH_TO) : 0;
+    const bands = keepContiguousRowStack(detectRowBands(gray, geometry, scanFromX));
     return bands.map((band) => {
       const cells = detectCellsInRow(gray, hsv, band.top, band.bottom, geometry, thresholds);
       const row: DetectedRow = { ...band, cells };
@@ -849,6 +962,10 @@ export function detectPanel(
           width: x1 - x0,
           goldProfile: goldColumnProfile(hsv, x0, x1, zoneTop, zoneBottom, thresholds),
         };
+      }
+      if (left > 0) {
+        row.cells = row.cells.map((c) => ({ ...c, x: c.x + left }));
+        if (row.strip) row.strip = { ...row.strip, x: row.strip.x + left };
       }
       return row;
     });

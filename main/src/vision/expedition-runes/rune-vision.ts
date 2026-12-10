@@ -58,6 +58,11 @@ export function toHsvMat(bgraMat: any): any {
   return hsv;
 }
 
+/** A view of columns [left, right) (no copy); the caller deletes it. */
+export function columnRangeView(mat: any, left: number, right: number): any {
+  return mat.roi(new cv.Rect(left, 0, right - left, mat.rows));
+}
+
 /** BGRA -> single-channel grayscale. Caller owns the returned Mat. */
 export function toGrayMat(bgraMat: any): any {
   const gray = new cv.Mat();
