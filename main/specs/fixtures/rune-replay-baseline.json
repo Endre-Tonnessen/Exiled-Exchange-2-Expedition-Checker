@@ -21,10 +21,10 @@
     "gildGraded": 0,
     "gildRight": 0,
     "phantomStrips": 0,
-    "textUnique": 28,
+    "textUnique": 30,
     "matched": 36,
     "runesGraded": 32,
-    "textGraded": 28,
+    "textGraded": 30,
     "textWrong": 0
   },
   "RH 1280": {
@@ -35,10 +35,10 @@
     "gildGraded": 0,
     "gildRight": 0,
     "phantomStrips": 3,
-    "textUnique": 28,
+    "textUnique": 31,
     "matched": 37,
     "runesGraded": 32,
-    "textGraded": 28,
+    "textGraded": 31,
     "textWrong": 0
   },
   "RH 1920": {
@@ -49,10 +49,10 @@
     "gildGraded": 0,
     "gildRight": 0,
     "phantomStrips": 3,
-    "textUnique": 66,
+    "textUnique": 70,
     "matched": 77,
     "runesGraded": 71,
-    "textGraded": 65,
+    "textGraded": 69,
     "textWrong": 0
   },
   "RH 2560": {
@@ -63,10 +63,10 @@
     "gildGraded": 0,
     "gildRight": 0,
     "phantomStrips": 3,
-    "textUnique": 66,
+    "textUnique": 68,
     "matched": 68,
     "runesGraded": 68,
-    "textGraded": 66,
+    "textGraded": 68,
     "textWrong": 0
   },
   "RH 3840": {
@@ -77,10 +77,10 @@
     "gildGraded": 0,
     "gildRight": 0,
     "phantomStrips": 1,
-    "textUnique": 30,
+    "textUnique": 38,
     "matched": 38,
     "runesGraded": 38,
-    "textGraded": 30,
+    "textGraded": 38,
     "textWrong": 0
   },
   "RS": {
@@ -105,10 +105,10 @@
     "gildGraded": 165,
     "gildRight": 127,
     "phantomStrips": 10,
-    "textUnique": 273,
+    "textUnique": 292,
     "matched": 313,
     "runesGraded": 296,
-    "textGraded": 270,
+    "textGraded": 289,
     "textWrong": 0
   }
 }
