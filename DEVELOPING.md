@@ -94,7 +94,8 @@ cd main && UPDATE_RUNE_BASELINE=1 npx --no -- vitest run specs/vision/expedition
 
 That suite uses the OpenCV build vendored in `main/vendor/opencv/`, so it needs no
 setup; `EE2_CV_BIN_DIR` can point at another build (e.g. APT's `cv-ocr` folder) to
-compare. The app itself does not download OpenCV. Adding your own screenshots is the most useful contribution to the suite —
+compare. The app loads the same vendored build (packaged: `resources/opencv`), so no
+`cv-ocr.zip` step exists. Adding your own screenshots is the most useful contribution to the suite —
 [main/specs/fixtures/README.md](./main/specs/fixtures/README.md) has the recipe.
 
 # Building and releasing

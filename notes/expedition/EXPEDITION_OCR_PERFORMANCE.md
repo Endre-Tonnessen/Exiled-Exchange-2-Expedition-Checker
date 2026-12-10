@@ -174,8 +174,8 @@ Context is the scarce resource here. What actually helps:
 - **Verify once, at the end**: `npx vue-tsc --noEmit`, `npx eslint --ext
   .ts,.vue src`, `npx vitest run` in `renderer/`, and `npx tsc --noEmit` in
   `main/`. Do not re-run the suite after every edit.
-- **Expect all tests to pass.** The rune-detection suite skips without the OpenCV
-  WASM. (An earlier version of this note named a failing `client-log.test.ts` test and
+- **Expect all tests to pass.** The rune-detection suite uses the vendored OpenCV
+  (`main/vendor/opencv`), so it no longer skips. (An earlier version of this note named a failing `client-log.test.ts` test and
   a count; that test passes now, audit I-51.)
 
 ---

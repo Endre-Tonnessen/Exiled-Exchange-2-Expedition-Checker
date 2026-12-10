@@ -124,10 +124,10 @@ Explorer or the Start menu.
 official OpenCV in `main/vendor/opencv/` (README there), so it no longer skips
 (`EE2_CV_BIN_DIR` overrides). Counts are left out on purpose: the earlier
 baseline (one failing `augment.test.ts` test) and its counts were stale within days
-(audit rows I-49 to I-52). A failing test is now news. The app itself does not
-download OpenCV: in-game rune tracking still needs APT's `cv-ocr.zip` unpacked into
-`%APPDATA%\exiled-exchange-2\apt-data\cv-ocr` (`docs/ocr-guide.md`) until production
-is wired to the vendored file.
+(audit rows I-49 to I-52). A failing test is now news. The app loads that same
+vendored OpenCV (`main/src/vision/opencv-path.ts`: `resources/opencv` when packaged,
+`main/vendor/opencv` in dev), lazily on the first rune detection. There is no manual
+`cv-ocr.zip` step: Heist gem OCR, its only user, is removed in this fork.
 
 ## The Expedition features
 

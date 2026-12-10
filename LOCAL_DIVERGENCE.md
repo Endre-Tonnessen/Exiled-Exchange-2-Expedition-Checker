@@ -328,6 +328,29 @@ code rather than in generated data, costs nothing at merge time.
   check `resources/app.asar.unpacked/windows-ocr-recognize.ps1` exists.
 - **Status:** unit-tested path mapping; unpacked file checked in a `--dir` build.
   Not tried in an installed build or in game.
+### 14. OpenCV ships with the app; Heist gem OCR removed
+
+- **Files:** upstream's `main/src/vision/wasm-bindings.ts` (Tesseract and the
+  `import()` of opencv.js gone; `initCv` via `loadOpenCv`), `link-worker.ts`,
+  `link-main.ts`, `main/src/shortcuts/Shortcuts.ts` (the `heist-gems` branch and
+  `updateOptions` call), and `HeistGemFinder.ts` (deleted). New fork files:
+  `opencv-path.ts`, `opencv-loader.ts`, `vision-engines.ts`;
+  `main/electron-builder.fork.yml` gains `extraResources`. `renderer/src` is untouched:
+  the item-search (Heist) setting stays and does nothing.
+- **Why it exists:** the app loads the vendored official OpenCV instead of APT's
+  hand-unpacked zip, whose export never settles when awaited (see
+  `main/vendor/opencv/README.md`). Heist gem OCR is PoE1-only and was the only user
+  of Tesseract and the zip.
+- **Drop it when:** never by itself; re-evaluate only if upstream reworks the vision
+  worker.
+- **Careful:** upstream edits to `HeistGemFinder.ts` arrive as modify/delete
+  conflicts: keep it deleted. Upstream edits to the other three files conflict
+  normally; keep the lazy `ensureCv` and the diagnostic result. After a merge, run
+  a `--dir` build and check `resources/opencv/opencv.js` exists (upstream's own
+  `npm run package` ships no OpenCV).
+- **Status:** unit-tested loader, path and lazy loading; a `--dir` build carries the
+  file. The unpacked build was not run successfully (see the commit notes); not run
+  in game.
 
 ## When a conflict hits
 

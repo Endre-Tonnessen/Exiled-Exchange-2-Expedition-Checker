@@ -4,6 +4,10 @@ title: OCR Guide
 
 This guide will help you to setup and perform OCR using Awakened PoE Trade.
 
+> **Fork note:** Heist gem OCR is removed in this fork, so `cv-ocr.zip` is no longer
+> needed and the steps below do nothing here. The app ships its own OpenCV
+> (`main/vendor/opencv`); Expedition price check uses Windows OCR.
+
 ### OCR Setup ###
 
 1. Download a 6MB archive with OCR files from [here](https://github.com/SnosMe/awakened-poe-trade/releases/download/v3.20.10007/cv-ocr.zip).

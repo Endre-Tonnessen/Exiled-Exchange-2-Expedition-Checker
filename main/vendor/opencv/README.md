@@ -12,6 +12,17 @@ upstream's Heist gem finder; more features will use it.
   `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr` by hand (`docs/ocr-guide.md`).
 - This fork's docs claimed the app downloads it on first run. It does not: no
   download code exists (checked 2026-12-10).
+- Since 2026-12-10 the app ships this file itself and Heist gem OCR (the only user
+  of `cv-ocr.zip`, with Tesseract) is removed.
+
+## How it ships
+
+Packaged builds carry it as an `extraResource` (`main/electron-builder.fork.yml`):
+`resources/opencv/{opencv.js,LICENSE,README.md}`, a real file beside the asar. Path
+per mode (`main/src/vision/opencv-path.ts`): packaged `<resources>/opencv`; unpackaged
+(`npm run dev`, or `electron .` on a `--prod` bundle) `main/vendor/opencv`. The app
+ignores `EE2_CV_BIN_DIR`; only the tests read it. Loading is lazy, on the worker's
+first rune detection.
 - Owner decision 2026-12-10: commit OpenCV's official build, because we will use it
   heavily. Official and verifiable beats the APT zip; no npm package, since the only
   repack (`@techstark/opencv-js`) has a single unverified maintainer. PoE1/Heist
@@ -35,8 +46,9 @@ upstream's Heist gem finder; more features will use it.
 This build's `module.exports` is the emscripten `Module` with a self-returning
 `then`, not a Promise. `await`/`Promise.resolve` on it never settles (measured: 6+
 CPU-minutes of hang vs ~130 ms to ready). Wait for `onRuntimeInitialized` and delete
-the module's own `then` before resolving. Handled in `main/specs/support/cv.ts`
-(`loadRealCv`); any production loader needs the same.
+the module's own `then` before resolving. Handled in
+`main/src/vision/opencv-loader.ts` (`loadOpenCv`), which the app and the tests
+(`specs/support/cv.ts`) both use.
 
 ## Updating
 
@@ -49,7 +61,6 @@ the module's own `then` before resolving. Handled in `main/specs/support/cv.ts`
 ## Considerations
 
 - Each version adds ~11 MB to git history forever. Update rarely.
-- The Apache-2.0 notice must ship with the file, including in any packaged build.
-- The app itself still loads OpenCV from `apt-data/cv-ocr`. Wiring production to
-  this file is a separate decision, not yet made. Only the tests use it today.
+- The Apache-2.0 notice must ship with the file, including in any packaged build
+  (the `extraResources` filter includes `LICENSE`).
 - OpenCV 5.x may change APIs; check before jumping majors.
