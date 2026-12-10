@@ -50,14 +50,14 @@ In the widget's settings panel (**Edit**, per step 2).
 
 | Marker | Meaning |
 | --- | --- |
-| Filled red, `⚠` | A rune rated *trap*, detected as gilded. Example: the Oath Rune adds waves that are immortal until cleared and drop no loot, in every later encounter. |
+| Filled red, `⚠` | A rune rated *trap*, detected as gilded. Currently no rune carries this rating. Oath is dangerous but potentially high loot value (rated neutral, so it gets no marker): game text only says a monster summons allies, and "immortal waves, no loot" is unconfirmed. |
 | Filled green, `★` | A rune rated *great*, detected as gilded. Example: the Opulent Rune raises monster rarity for the rest of the chain. |
 | Dimmed | Rated notable but not detected as gilded, so it affects the single pick only. |
 | Gold underline | A gilded rune, in the two-line display mode. |
 
 The ratings are editable in
-[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json). Six runes are
-rated from community write-ups; the rest report as *unrated*.
+[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json). Ten runes are
+rated from community opinion; the rest report as *unrated*.
 
 ## Limitations
 

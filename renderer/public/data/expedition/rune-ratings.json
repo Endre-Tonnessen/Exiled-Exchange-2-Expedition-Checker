@@ -18,43 +18,72 @@
     },
     {
       "id": "oath",
-      "rating": "trap",
-      "why": "Spawns extra waves that are immortal until cleared AND drop no loot. Propagated, that lands in every later fight in the chain: danger goes up, loot does not. The single most-flagged pick to avoid. GGG has confirmed a rework is coming, so re-check this after a patch.",
-      "source": "timesaver.gg Oath Rune guide (nerf confirmed on Raxxanterax stream, no patch notes as of 2026-07); echoed across community guides",
-      "confidence": "high - the most consistently repeated advice found"
+      "rating": "neutral",
+      "why": "DANGEROUS, but potentially high loot value (owner decision 2026-12-10, sources disagree). Game text (poe2db) says only that a monster summons allies. 'Immortal waves, no loot' (timesaver.gg and others) is UNCONFIRMED; a community thread reports the opposite (several extra waves work like a large pack-size buff, with a bug that can leave monsters unkillable, July 2026). Propagated, it lands in every later fight in the chain, so take it only if your build copes with the extra waves. Re-check after a patch.",
+      "source": "poe2db Oath Rune (game text: 'A Monster summons Allies'); disputed community reports: timesaver.gg (bad pick) versus the r/PathOfExile2 thread of 2026-07-25 (strong). Our notes/expedition/AUDIT.md rows M-47 and R-17.",
+      "confidence": "low - sources contradict each other and neither side is game text. Rated neutral because the schema has no 'dangerous but possibly lucrative' value; the danger is stated here, not by the rating (neutral gets no row marker)."
     },
     {
       "id": "life",
       "rating": "poor",
       "why": "Shared Life. Inflates monster health with no reward attached, and it is called out specifically as dangerous when stacked with Soul - in Expedition's high monster counts that turns into very tanky packs for nothing.",
-      "source": "community guidance flagging Life + Soul + Union of Souls as the stacking combination to be careful with",
-      "confidence": "medium - the warning is about stacking, so a single propagated Life may be milder than this implies"
+      "source": "community opinion (no named source): a warning about Life + Soul stacking. Weak; not game text.",
+      "confidence": "low - community opinion, and the warning is about stacking, so a single propagated Life may be milder than this implies"
     },
     {
       "id": "soul",
       "rating": "poor",
       "why": "Union of Souls. Same family of problem as Life - monster durability up, reward flat - and the two are called out together as the stack to watch for.",
-      "source": "same community guidance as Life",
-      "confidence": "medium - same caveat, the warning is about stacking"
+      "source": "community opinion (same as Life, no named source); not game text.",
+      "confidence": "low - same caveat, the warning is about stacking"
     },
     {
       "id": "wisdom",
       "rating": "poor",
       "why": "Increased Experience - a reward modifier, but not one that pays in loot. Community routing advice is explicitly to SKIP Wisdom when taking it would break an Opulent chain, and that it can be worth passing on a high-slot Remnant that forces Wisdom. Worth having only when nothing better is on offer.",
-      "source": "mmopixel Expedition farming guide (routing advice)",
-      "confidence": "medium - CORRECTS an earlier guess in this file that rated Wisdom 'good' purely because experience is a reward rather than a difficulty modifier. The community view is the opposite in practice. Left as a warning about seeding ratings from first principles."
+      "source": "community opinion (routing advice; the guide named earlier is dropped as a weak source). Not game text.",
+      "confidence": "low - community opinion. CORRECTS an earlier guess in this file that rated Wisdom 'good' purely because experience is a reward rather than a difficulty modifier. Left as a warning about seeding ratings from first principles."
     },
     {
       "id": "bond",
-      "rating": "neutral",
-      "why": "Rare monsters may transfer a modifier on death: fewer Rares overall (especially alongside Power) but each carries more modifiers per wave. More modifiers can mean better rare drops, so this cuts both ways and no source rates it outright good or bad.",
-      "source": "community description of Bond's behaviour in Remnant encounters",
-      "confidence": "low - described mechanically, not rated"
+      "rating": "good",
+      "why": "Increased chance to spawn Rare Monsters, and Rare Monsters have more Monster Modifiers; Rare Monsters may transfer a Mod on death (poe2db). More and stronger Rares means more rare drops, at the price of harder fights.",
+      "source": "Gnejs site top list (community; Bond is in its top six); effect text from poe2db Bond Rune. Rating is community opinion.",
+      "confidence": "medium - the Gnejs top list and the strategy thread both rank Bond high; the effect text is game data"
+    },
+    {
+      "id": "power",
+      "rating": "good",
+      "why": "Upgrades all other Runic Modifiers on the Remnant to a more powerful and rewarding variant (poe2db Power Rune). Strengthens whatever else you propagate, so it pays most next to a good rune.",
+      "source": "Gnejs site top list (community; Power is in its top six); effect text from poe2db Power Rune. Rating is community opinion.",
+      "confidence": "medium - on the Gnejs list and in the strategy thread, but in no ranking as first"
+    },
+    {
+      "id": "time",
+      "rating": "good",
+      "why": "Slain Monsters may respawn as a higher Rarity (effect text from RuneshapePriceChecker's catalog; single source).",
+      "source": "Gnejs site top list (community; Time is in its top six). Rating is community opinion.",
+      "confidence": "medium - on the Gnejs list and in the strategy thread; effect text single-source"
+    },
+    {
+      "id": "death",
+      "rating": "good",
+      "why": "Slain Monsters may merge into stronger Monsters (effect text from RuneshapePriceChecker's catalog; single source).",
+      "source": "Gnejs site top list (community; Death is in its top six). Rating is community opinion.",
+      "confidence": "medium - on the Gnejs list and in the strategy thread; effect text single-source"
+    },
+    {
+      "id": "rebirth",
+      "rating": "good",
+      "why": "Chance to Rebirth on death (effect text from RuneshapePriceChecker's catalog; single source).",
+      "source": "Gnejs site top list (community; Rebirth is in its top six, not in the strategy thread). Rating is community opinion.",
+      "confidence": "low - one community list only; effect text single-source"
     }
   ],
-  "_unrated": "Every other rune - including power, death, time, rebirth, sky, ward, rage, stone, vision, volcanic, adaptive, arcane, celestial, prismatic, protective, tempest, tidal, toxic, cold, fire, lightning, electrocuting, bloodletting, cyclonic, earth, momentum, moon - has no entry on purpose. No community source found that rates them for PROPAGATION specifically, and inventing a rating risks telling you to take a trap. They display as 'unrated'.",
+  "_unrated": "Every other rune - including sky, ward, rage, stone, vision, volcanic, adaptive, arcane, celestial, prismatic, protective, tempest, tidal, toxic, cold, fire, lightning, electrocuting, bloodletting, cyclonic, earth, momentum, moon - has no entry on purpose. No community source found that rates them for PROPAGATION specifically, and inventing a rating risks telling you to take a trap. They display as 'unrated'.",
   "_suggestedLadder": {
-    "note": "One player's ordering, from prior art on this panel. Recorded to react to, NOT used by any code and not verified here. Note it ranks Power 2nd, which no source found during this research supports either way - and it also ranks Oath last, which does match consensus.",
-    "order": ["opulent", "power", "rebirth", "death", "bond", "life", "soul", "time", "oath"]
+    "note": "Owner decision 2026-12-10: Opulent first, then an UNORDERED group of good runes (not a strict order). The earlier ladder (opulent, power, rebirth, death, bond, life, soul, time, oath) was RuneshapePriceChecker's weight order; the Gnejs site orders the group differently (bond, power, time, death, rebirth), and the strategy thread differently again (bond, death, time, power). Only 'Opulent first' is agreed by all. Recorded to react to, NOT read by any code (checked 2026-12-10: only docs mention this key). 'order' keeps its array format and holds the strictly ordered part; the unordered group is in 'good_unordered'.",
+    "order": ["opulent"],
+    "good_unordered": ["bond", "power", "time", "death", "rebirth"]
   }
 }

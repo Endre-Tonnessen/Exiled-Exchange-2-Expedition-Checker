@@ -65,13 +65,15 @@ GE = Grand Expedition.
 ### Sagas
 - **Boss Sagas** (Olroth, Uhtred, Medved, Vorana) are activated before a logbook and force
   that boss onto an island. They can be stacked. Since 0.5.4b they should replace regular
-  islands before GEs, but stacking many in a GE-rich area can still lose GEs.
+  islands before GEs, but stacking many in a GE-rich area can still lose GEs. *(community
+  numbers, unverified: single source, audit M-20.)*
 - **Aldur's Saga** adds one modifier to each GE in the area. The possible modifiers:
   - all remnants at least 5, 6, 7 (rare) or 8 (very rare) runes;
   - one remnant at least 7, 8 (rare) or 9 (very rare);
   - remnants lucky (the rune roll happens twice and the better is kept).
 
-  It's a gamble worth using on areas with 4–5+ GEs; otherwise sell it.
+  It's a gamble worth using on areas with 4–5+ GEs; otherwise sell it. *(community
+  numbers, unverified, audit M-24.)*
 - **Visions of Paradise** replays a GE but clears its special mods, so it's mostly
   useless. Fallen Stars is the exception.
 - Ours: partly in `EXPEDITION_STRATEGY.md`, which has measured profits the site lacks.
@@ -152,10 +154,15 @@ M-9 and M-10).
    order the runes differently from the site's list.
    - Class: opinion, needs owner; medium confidence.
    - Fix: consider rating Bond, Power, Time, Death and Rebirth as good, citing the site.
+   - **Decided (owner 2026-12-10):** all five rated good, citing the site's top list;
+     Opulent first, the rest an unordered group.
 8. **Oath** is "trap" in `rune-ratings.json` and the mechanic doc §4, but "genuinely
    strong" in `EXPEDITION_STRATEGY.md:121`. The site's top six omits it.
    - Class: our internal contradiction; medium confidence.
    - Fix: the owner decides, and both docs say the same.
+   - **Decided (owner 2026-12-10):** disputed; recorded everywhere as dangerous but
+     potentially high loot value, rated neutral. Game text only says a monster summons
+     allies; "immortal waves, no loot" is unconfirmed.
 9. **"Each logbook carries up to three rumours"** (`EXPEDITION_LEAGUE_MECHANIC.md:277`).
    - Class: our error; high confidence.
    - Fix: rumours belong to the area, at most three shown, redrawn as described above.
