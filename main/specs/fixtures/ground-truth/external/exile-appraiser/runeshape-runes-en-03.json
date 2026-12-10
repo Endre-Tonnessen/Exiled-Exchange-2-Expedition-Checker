@@ -1,0 +1,179 @@
+{
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Runes tab. Thrud's Might is an 8-icon row drawn as two bands (icon band above, text band below); it is one row. The 11th row (Rune of Accumulation) is clipped by the bottom edge and left out. Recipe lookup failed (1x Perfect Orb of Transmutation: unknown: Perfect Orb of Transmutation (qty 1); 1x Perfect Orb of Augmentation: unknown: Perfect Orb of Augmentation (qty 1)): those rows have one empty cell per icon counted by eye from the image, and no runeId.",
+  "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-runes-en-03.png (row text read from the image)",
+  "image": "external/exile-appraiser/runeshape-runes-en-03.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Thrud's Might",
+      "cells": [
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Orb of Transmutation",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Orb of Augmentation",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Masterwork Rune",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Rune of Confrontation",
+      "cells": [
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Rune of Reach",
+      "cells": [
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "vision"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Rune of Consistency",
+      "cells": [
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "vision"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Rune of the Blossom",
+      "cells": [
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "protective"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Rune of the Prism",
+      "cells": [
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "protective"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Rune of Foundations",
+      "cells": [
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "protective"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/2560/test03.png.txt",
+  "image": "external/runehelper/2560/test03.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "3x Perfect Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "toxic"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Orb of Annulment",
+      "cells": [
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "power"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Perfect Regal Orb",
+      "cells": [
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "power"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Perfect Orb of Transmutation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "cold"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Perfect Orb of Augmentation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Orb of Annulment",
+      "cells": [
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "power"
+        }
+      ]
+    }
+  ]
+}

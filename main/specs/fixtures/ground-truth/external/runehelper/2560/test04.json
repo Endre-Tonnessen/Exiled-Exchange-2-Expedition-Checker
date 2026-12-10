@@ -1,0 +1,134 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Perfect Exalted Orb: unknown: Perfect Exalted Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "source": "RuneHelper tests/data/en/truth/2560/test04.png.txt",
+  "image": "external/runehelper/2560/test04.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Perfect Exalted Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Crackling Flux",
+      "cells": [
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Blazing Flux",
+      "cells": [
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Chilling Flux",
+      "cells": [
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "moon"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Olroth's Saga",
+      "cells": [
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "power"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Vorana's Saga",
+      "cells": [
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "toxic"
+        }
+      ]
+    }
+  ]
+}

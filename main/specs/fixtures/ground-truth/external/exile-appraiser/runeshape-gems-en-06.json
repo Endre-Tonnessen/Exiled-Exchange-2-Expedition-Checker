@@ -1,0 +1,60 @@
+{
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Gems tab. Five discovered rows. Below them are undiscovered rows (scribbled icons, text 'Undiscovered', two bands each): they carry no recipe, so they are left out; the last one is also clipped by the bottom edge. Recipe lookup failed (1x Skill: Rain of Blades: ambiguous: Skill: Rain of Blades; 1x Skill: Hollow Shell: ambiguous: Skill: Hollow Shell; 1x Skill: Powered by Verisium: ambiguous: Skill: Powered by Verisium; 1x Skill: Remnants of Kalguur: ambiguous: Skill: Remnants of Kalguur): those rows have one empty cell per icon counted by eye from the image, and no runeId.",
+  "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-gems-en-06.png (row text read from the image)",
+  "image": "external/exile-appraiser/runeshape-gems-en-06.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Uncut Spirit Gem (Level 19)",
+      "cells": [
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Rain of Blades",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Hollow Shell",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Powered by Verisium",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Remnants of Kalguur",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    }
+  ]
+}
