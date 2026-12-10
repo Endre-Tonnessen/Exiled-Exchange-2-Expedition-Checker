@@ -24,6 +24,27 @@ export interface RuneBand {
 }
 
 /**
+ * joinRows over only the rows where `eligible[i]` is true; the rest get null and
+ * take no part in the contest. The widget passes "survived parseLine": a rejected
+ * line (panel title, border noise, a wrapped fragment) is never displayed, so it
+ * must not win a strip from a row that is.
+ */
+export function joinEligibleRows<T extends RuneBand>(
+  text: TextBand[],
+  strips: T[],
+  eligible: boolean[],
+): (T | null)[] {
+  const idx = text.map((_, i) => i).filter((i) => eligible[i]);
+  const joined = joinRows(
+    idx.map((i) => text[i]),
+    strips,
+  );
+  const out: (T | null)[] = text.map(() => null);
+  idx.forEach((i, k) => (out[i] = joined[k]));
+  return out;
+}
+
+/**
  * One entry per text row: its strip, or null. A strip goes to at most one row.
  *
  * Today's rule is kept: the text row's centre must fall inside the strip's band

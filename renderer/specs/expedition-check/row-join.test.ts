@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { joinRows } from "@/web/expedition-check/row-join";
+import { joinEligibleRows, joinRows } from "@/web/expedition-check/row-join";
 
 const strip = (y: number, height: number, cells = 1) => ({
   y,
@@ -53,6 +53,38 @@ describe("joinRows", () => {
     expect(near).toEqual([null, s[0]]);
   });
 
+  it("the loser of a contested strip gets null, not a second-choice strip", () => {
+    const s = [strip(0, 0.5), strip(0.5, 0.5)];
+    // both centres (0.25, 0.3125) sit in strip 0; row 1 is nearer none... row 0 wins
+    const r = joinRows(
+      [
+        { y: 0.1875, height: 0.125 }, // centre 0.25 = strip centre
+        { y: 0.25, height: 0.125 }, // centre 0.3125
+      ],
+      s,
+    );
+    expect(r).toEqual([s[0], null]);
+  });
+
+  it("the first of several containing strips wins", () => {
+    const s = [strip(0, 0.5), strip(0.25, 0.5)]; // both contain 0.375
+    expect(joinRows([{ y: 0.3125, height: 0.125 }], s)).toEqual([s[0]]);
+  });
+});
+
+describe("joinEligibleRows", () => {
+  it("an unparsed line must not steal a strip", () => {
+    const s = [strip(0, 1)]; // centre 0.5
+    const text = [
+      { y: 0.1875, height: 0.125 }, // parsed, centre 0.25
+      { y: 0.4375, height: 0.125 }, // unparsed, centre 0.5: nearer
+    ];
+    expect(joinRows(text, s)).toEqual([null, s[0]]); // the old failure mode
+    expect(joinEligibleRows(text, s, [true, false])).toEqual([s[0], null]);
+  });
+});
+
+describe("joinRows edge cases", () => {
   it("returns one entry per text row, empty input included", () => {
     expect(joinRows([], [strip(0, 1)])).toEqual([]);
     expect(joinRows([{ y: 0, height: 0.1 }], [])).toEqual([null]);

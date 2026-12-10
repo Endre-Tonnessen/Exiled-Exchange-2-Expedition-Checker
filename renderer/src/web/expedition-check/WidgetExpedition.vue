@@ -100,7 +100,7 @@ import { keepOneCopy } from "../overlay/keep-one-copy";
 import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsing";
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
-import { joinRows } from "./row-join";
+import { joinEligibleRows } from "./row-join";
 import {
   loadCombinationTable,
   loadRuneRatings,
@@ -665,12 +665,19 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
   );
   const out: DisplayRow[] = [];
   // Off means off: with trackRunes unset the join is not even computed.
+  // Only lines that survive parseLine take part: a rejected line is never shown,
+  // so it must not win a strip from a row that is.
+  const parsedRows = sourceRows.map((r) => parseLine(r.text));
   const strips = props.config.trackRunes
-    ? joinRows(sourceRows, runeRows.value)
+    ? joinEligibleRows(
+        sourceRows,
+        runeRows.value,
+        parsedRows.map((p) => p !== null),
+      )
     : [];
 
   for (const [i, raw] of sourceRows.entries()) {
-    const parsed = parseLine(raw.text);
+    const parsed = parsedRows[i];
     if (!parsed) continue;
 
     const gem = resolveGemKey(parsed.name);
