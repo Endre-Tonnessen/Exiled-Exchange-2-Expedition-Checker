@@ -44,10 +44,12 @@ and partly four ground-truth cells that turned out to be recording the cage (see
    rows, or the whole window. Tight single-row crops are the most useful for
    isolating a specific rune or border colour.
 
-2. **Convert it to BMP.** Fixtures are 24-bit BMP, not PNG, because
-   `@wokwi/bmp-ts` is already a dependency of this package (`HeistGemFinder`
-   decodes `heist-lock.bmp` with it), so the suite needs no image-decoding
-   dependency of its own.
+2. **Use PNG as is, or convert to BMP.** The loader reads both. PNG (8-bit RGB
+   or RGBA, non-interlaced; `specs/support/png.ts`, on `node:zlib`) is for
+   captures that must stay byte-identical, such as third-party ones. BMP works
+   because `@wokwi/bmp-ts` is already a dependency of this package
+   (`HeistGemFinder` decodes `heist-lock.bmp` with it). Neither needs an
+   image-decoding dependency of its own. To make a BMP:
 
    ```powershell
    Add-Type -AssemblyName System.Drawing
@@ -73,7 +75,7 @@ and partly four ground-truth cells that turned out to be recording the cage (see
 {
   "notes": "free text - where the capture came from, what makes it interesting",
   "source": "optional: the file this was derived from, if any",
-  "image": "group/capture.bmp",        // relative to specs/fixtures/images
+  "image": "group/capture.bmp",        // .bmp or .png, relative to specs/fixtures/images
   "region": null,                       // or {x,y,width,height} as fractions (0-1) of the image
   "rows": [
     {
@@ -109,7 +111,9 @@ and partly four ground-truth cells that turned out to be recording the cage (see
 - **`carriesForward`** — is this cell inside the separate, larger gold cage that
   marks the Remnant's succession pick? Independent of `tier`: a cell can have its
   own blue frame *and* be the caged one. **A row with no cage at all is normal**
-  and `false` everywhere is a real answer, not a gap.
+  and `false` everywhere is a real answer, not a gap. **Omit the key when the
+  cage was never dictated**: the cell is then not graded for it, exactly as with
+  `tier`. Don't fill it in from the detector's output.
 
 - **`runeId`** — optional, and **not graded here**. Identity is resolved in the
   renderer from the reward text, never from pixels (see
