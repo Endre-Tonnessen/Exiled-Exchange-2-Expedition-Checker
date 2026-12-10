@@ -287,6 +287,10 @@ type IpcExpeditionRunes = Event<
         /** this slot's rune propagates to every later encounter in the chain */
         carriesForward: boolean;
       }>;
+      /** Gold column profile over the row's strip (rune-slots.ts cuts it into the
+       * recipe's slots). x and width are fractions of the region; goldProfile has
+       * 96 bins across width. Absent when the row has no cells. */
+      strip?: { x: number; width: number; goldProfile: number[] };
     }>;
     /** present only when no rows were found, explaining why */
     diagnostic?: string;

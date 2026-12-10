@@ -77,6 +77,7 @@ export interface OcrSnapshot {
 export interface VisionStrip {
   y: number;
   height: number;
+  strip?: { x: number; width: number; goldProfile: number[] };
   cells: { carriesForward: boolean; tier: "none" | "gold" | "purple" | "blue" }[];
 }
 

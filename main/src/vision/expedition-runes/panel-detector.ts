@@ -35,6 +35,7 @@ import {
   toGrayMat,
   hueBandColumnProfile,
   columnHueBandCoverage,
+  goldColumnProfile,
   type HueBandColumnProfile,
 } from "./rune-vision";
 
@@ -798,8 +799,17 @@ export function classifyRowCells(
   });
 }
 
+/** How far the gold-profile strip reaches beyond the outer cells, as a fraction of cell width. */
+const STRIP_REACH_FRACTION = 0.12;
+
 export interface DetectedRow extends RowBand {
   cells: CellRect[];
+  /**
+   * Gold column profile over the strip (first cell's left edge, padded outward by
+   * the cage reach, to the last cell's right edge), in full-image pixels. Absent
+   * when the row has no cells or no thresholds were given.
+   */
+  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 /**
@@ -818,10 +828,30 @@ export function detectPanel(
   const hsv = toHsvMat(bgraMat);
   try {
     const bands = keepContiguousRowStack(detectRowBands(gray, geometry));
-    return bands.map((band) => ({
-      ...band,
-      cells: detectCellsInRow(gray, hsv, band.top, band.bottom, geometry, thresholds),
-    }));
+    return bands.map((band) => {
+      const cells = detectCellsInRow(gray, hsv, band.top, band.bottom, geometry, thresholds);
+      const row: DetectedRow = { ...band, cells };
+      if (thresholds && cells.length > 0) {
+        // A cage's bars sit a few px OUTSIDE the cell box on both sides. Measured on
+        // the last cell of runeshape 1440p-6 (47px wide): its right bar lands 5-6px
+        // beyond the box, and with no reach on that side the strip ended before the
+        // bar, so a gilded slot read plain. The reach is symmetric so the equal slots
+        // the renderer cuts stay centred on the cells.
+        const first = cells[0];
+        const last = cells[cells.length - 1];
+        const reach = Math.round(first.w * STRIP_REACH_FRACTION);
+        const x0 = Math.max(0, first.x - reach);
+        const x1 = Math.min(hsv.cols, last.x + last.w + reach);
+        const zoneTop = Math.min(...cells.map((c) => c.y));
+        const zoneBottom = Math.max(...cells.map((c) => c.y + c.h));
+        row.strip = {
+          x: x0,
+          width: x1 - x0,
+          goldProfile: goldColumnProfile(hsv, x0, x1, zoneTop, zoneBottom, thresholds),
+        };
+      }
+      return row;
+    });
   } finally {
     gray.delete();
     hsv.delete();

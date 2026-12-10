@@ -223,6 +223,18 @@ our OCR output derived from third-party images; the `NOTICE.md` in the matching
   returns raw BEL (0x07) inside strings. The recorder escapes them to `\u0007`, so they sit in
   the snapshot as real characters once parsed.
 
+Each row's `strip` (Task 6) also carries `goldProfile`: 96 bins across the strip, each the peak
+per-column share of gold-band pixels (hue 20-32, S >= 100) down the icon zone. The strip runs from the
+first cell's left edge to the last cell's right edge, reaching 12% of a cell width outward on both sides
+(a cage's bars sit outside the cell box: the last cell of RS 1440p-6 has its right bar 5-6 px beyond
+it). The brief asked for the top and bottom border rows; those were measured first and are weak (mean
+gold share on caged cells 0.01-0.20 against 0.00-0.02 plain), whereas a cage is two vertical bars. The
+renderer cuts the profile into the recipe's N slots (`rune-slots.ts`).
+
+Detector cost (I-6), median of 20 runs on `full_live_images/full_uncropped_5rows.bmp` (472x520), run
+before and after the profile, interleaved, three repeats: 4.1 / 4.0 / 4.3 ms before, 4.8 / 4.3 / 4.6 ms
+after, so about +0.4 ms (+8%). Measured with a throwaway test, no timing gate is committed.
+
 ## Rune replay
 
 `renderer/specs/expedition-check/rune-replay.test.ts` replays the recorded OCR and the recorded
@@ -254,6 +266,18 @@ Columns, each with a fixed denominator so later changes compare fairly:
   quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
   the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
 
+Task 6 slot gilding, measured on the 135 truth slots that have a strip passing the pitch check (32
+gilded, 103 plain; the 30 slots of unjoined rows have no strip). Per-slot score = the weaker of the left
+and right edge peaks of the equal-width slot (see `rune-slots.ts`): plain min 0.00 / max 0.02, gilded
+min 0.00 / p10 0.33 / median 0.50 / p90 0.52 / max 0.55, 4 of the 32 below 0.10 (RS 1080p-1, whose thin
+cage peaks 0.19-0.20 on one side and 0.04-0.08 on the other). Thresholds: >= 0.10 gilded, <= 0.03 plain,
+between them null. The slot pitch check is 0.45-1.5 band heights, not the brief's 0.6-1.5: the true
+pitch of the 206 joined strips runs 0.43-1.13 and rows of 6-8 runes sit at 0.51-0.55, so 0.6 rejected
+66 of 129 truth rows. Gilding when the cell count equals the recipe's (own / RS / TOTAL gildRight):
+cells only 82 / 45 / 127; profile only 81 / 51 / 132; either (the shipped rule) 82 / 51 / 133. Rows
+whose cell count differs gain nothing in this corpus (no gradable gilded slot among them); the gain
+is all in count-agreeing rows the cell classification misses (RS 1440p-6's last slot, five rows).
+
 Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight
 182/296; gildRight 127/165; phantomStrips 10; textUnique 273/313 (wrong 0/270). Per group:
 
@@ -266,6 +290,8 @@ Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; r
 | RH 2560 | 69 | 68 | 40 | 40 | 40/68 | 0/0 | 3 | 66 |
 | RH 3840 | 38 | 38 | 26 | 23 | 23/38 | 0/0 | 1 | 30 |
 | RS | 40 | 39 | 26 | 26 | 25/37 | 45/75 | 0 | 38 |
+
+Task 6 (gold profile, below): RS gildRight 45 -> 51, TOTAL 127 -> 133 of 165, every other column and group unchanged.
 
 Task 4 numbers above (strip-first). After Task 5 (name-first): runesRight 294/296, runesRightJoined 195,
 joined 206 (the nearest-band-above rule is capped at 0.25 text heights, see row-join.ts), the rest

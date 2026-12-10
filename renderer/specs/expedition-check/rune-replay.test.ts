@@ -140,6 +140,9 @@ export function scoreFixture(
     }));
   const parsed = rows.map((r) => parseLine(r.text));
   const strips = vision.result.rows;
+  // Capture region width over height in pixels: what the widget computes from the
+  // window size, here from the snapshot's image size and recorded region.
+  const regionAspect = (vision.region.width * vision.width) / (vision.region.height * vision.height);
   const joined = joinEligibleRows(
     rows,
     strips,
@@ -168,7 +171,7 @@ export function scoreFixture(
     }
     // Name-first: the text picks the recipe whether or not a strip joined, and the
     // strip (when there is one) only supplies the count hint and the gilding.
-    const predicted = resolveRowRunes(table, null, rows[li].text, strip);
+    const predicted = resolveRowRunes(table, null, rows[li].text, strip, regionAspect);
     if (gradable) {
       s.runesGraded++;
       if (sameRunes(predicted.map((r) => r.runeId), truthIds)) {
@@ -288,6 +291,21 @@ describe("fixtureGroup", () => {
     expect(fixtureGroup("external/exile-appraiser/a.png")).toBe("EA");
     expect(fixtureGroup("external/runehelper/1920/a.png")).toBe("RH 1920");
     expect(fixtureGroup("external/runeshape-price-checker/a.png")).toBe("RS");
+  });
+});
+
+describe("gilding from the gold profile", () => {
+  // Review focus: rows with two gilded slots. Task 5 (cell classification only)
+  // read the last slot of every 1440p-6 row as plain; the slot profile finds it.
+  it("RS 1440p-6 gilding is better than Task 5's 29/40", () => {
+    const image = "external/runeshape-price-checker/1440p-6.png";
+    const truth = loadTruth("external/runeshape-price-checker/1440p-6.json");
+    const ocr = loadOcrSnapshot(image)!;
+    const vision = loadVisionSnapshot(image)!;
+    const s = scoreFixture(truth, ocr.lines, vision, ocr.height, loadCombinationTable());
+    // 40 graded slots; the rest read null (no strip joined, or a slot too weak to call).
+    expect(s.gildGraded).toBe(40);
+    expect(s.gildRight).toBeGreaterThanOrEqual(34);
   });
 });
 
