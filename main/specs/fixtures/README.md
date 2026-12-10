@@ -134,6 +134,19 @@ own README has the longer account of how the dictation was done and what was
 cross-checked against the poe2db recipe table. Three files there are not ported:
 they were never verified (`"skip": true`) on that side either.
 
+`images/external/runeshape-price-checker/` holds six third-party captures from
+RuneshapePriceChecker (MIT; licence, file map and decode cross-check in its
+`NOTICE.md`), imported 2026-12-10 as byte-identical PNGs. Their truth is ours,
+in `ground-truth/external/runeshape-price-checker/`: row text, icon counts and
+gilded cells where RS's C# tests state them (`1080p-1`, `1440p-2`, `1440p-6`),
+otherwise read from the image with `carriesForward` and `tier` omitted
+(`1440p-1`, `-3`, `-4`). `runeId`s come from our recipe table; two 1x rows are
+ambiguous there and carry none (see each file's `notes`). Measured on import,
+with these in the suite: rows 45/59, cell counts 34/59, tier 85/87, cage 135/144.
+The 11 original captures are unchanged; the shortfall is all in the new ones,
+which is the point of importing them. `tools/verify-png-decode.ps1` is the
+one-off that checks `decodePng` against `System.Drawing` for a new PNG import.
+
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.

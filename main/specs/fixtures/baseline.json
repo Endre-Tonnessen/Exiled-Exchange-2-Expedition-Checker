@@ -17,6 +17,42 @@
     "tierCorrect": 3,
     "cageCorrect": 4
   },
+  "external/runeshape-price-checker/1080p-1.json": {
+    "rowsDetected": 3,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 13
+  },
+  "external/runeshape-price-checker/1440p-1.json": {
+    "rowsDetected": 5,
+    "cellCountExact": 4,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1440p-2.json": {
+    "rowsDetected": 4,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 6
+  },
+  "external/runeshape-price-checker/1440p-3.json": {
+    "rowsDetected": 4,
+    "cellCountExact": 3,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1440p-4.json": {
+    "rowsDetected": 6,
+    "cellCountExact": 4,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1440p-6.json": {
+    "rowsDetected": 6,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 29
+  },
   "full_live_images/full_uncropped_5rows.json": {
     "rowsDetected": 5,
     "cellCountExact": 5,
