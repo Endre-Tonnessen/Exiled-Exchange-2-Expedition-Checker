@@ -36,16 +36,40 @@ const EDGE_REACH_BINS = 3;
 
 /**
  * Slot pitch must be a plausible rune cell, in band heights. The brief said
- * 0.6-1.5; measured on the 206 joined strips the true pitch runs 0.48-1.13 (rows
- * of 6-8 runes have smaller cells: 0.51-0.55), and 0.6 rejected 66 of 129 truth
- * rows. 0.45 keeps all of them.
+ * 0.6-1.5. Re-measured in the fix round on the 199 joined rows whose cell count
+ * equals the recipe's (so the strip is the right width): min 0.53, p10 0.54,
+ * median 0.94, max 1.13, and 61 of the 199 (the 6-8 rune rows) are below 0.6. So
+ * 0.6 would null them all; 0.45 keeps every one. (Count-MISMATCHED strips reach
+ * down to 0.43, but those are not the true pitch.)
  */
 const PITCH_MIN = 0.45;
 const PITCH_MAX = 1.5;
 
+/**
+ * A strip cut into N slots must also agree with the strip's OWN detected cells:
+ * stripWidth / (N * cellPitch) is ~1 when the strip really spans N cells. The
+ * pitch gate above cannot tell a strip one cell short (N-1 of N detected) from a
+ * valid one, and the N slots would then be SHIFTED onto the wrong runes. Measured
+ * on the 15 count-mismatched joined rows of the corpus (M detected, N recipe;
+ * cellPitch = median spacing of cell x): one short (M = N-1) 0.64-0.90, two short
+ * 0.78, one too many (M = N+1) 1.14-1.19. A strip with the right extent reads
+ * about 1.0 (reach 12% of a cell each side). Tolerance 0.08 nulls all 15; it
+ * leaves only strips whose cells were mis-split inside the right extent.
+ */
+export const CELL_PITCH_TOLERANCE = 0.08;
+
 /** Edge score of each of `count` equal slots, or null when the strip cannot be cut sensibly. */
-export function slotGoldShares(strip: GoldStrip, count: number, regionAspect: number): number[] | null {
+export function slotGoldShares(
+  strip: GoldStrip,
+  count: number,
+  regionAspect: number,
+  cellPitch?: number,
+): number[] | null {
   if (!Number.isInteger(count) || count < 1) return null;
+  // cellPitch (fraction of the region's width), when given, is the pitch of the
+  // strip's own detected cells; null when the extent disagrees with it.
+  if (cellPitch !== undefined && !(Math.abs(strip.width / (count * cellPitch) - 1) <= CELL_PITCH_TOLERANCE))
+    return null;
   if (strip.goldProfile.length !== GOLD_BINS) return null;
   if (!(strip.height > 0) || !(regionAspect > 0)) return null;
   // pitch per slot in units of the band height; regionAspect = regionWidthPx / regionHeightPx
@@ -81,8 +105,9 @@ export function slotsForStrip(
   strip: GoldStrip,
   count: number,
   regionAspect: number,
+  cellPitch?: number,
 ): { gilded: boolean | null }[] | null {
-  const shares = slotGoldShares(strip, count, regionAspect);
+  const shares = slotGoldShares(strip, count, regionAspect, cellPitch);
   if (!shares) return null;
   return shares.map((s) => ({ gilded: s >= GILDED_MIN ? true : s <= PLAIN_MAX ? false : null }));
 }

@@ -123,6 +123,8 @@ export function scoreFixture(
   vision: VisionSnapshot,
   imageHeight: number,
   table: CombinationTable,
+  /** optional sink: the predicted carriesForward of every matched row, in truth-row order of matching */
+  predictedGilding?: (boolean | null)[][],
 ): RuneReplayDetail {
   const s: RuneReplayDetail = { ...EMPTY };
   const truthRows = truth.rows ?? [];
@@ -179,6 +181,7 @@ export function scoreFixture(
         if (strip) s.runesRightJoined++;
       }
     }
+    predictedGilding?.push(predicted.map((r) => r.carriesForward));
     cells.forEach((c, i) => {
       if (typeof c.carriesForward !== "boolean") return;
       s.gildGraded++;
@@ -302,10 +305,17 @@ describe("gilding from the gold profile", () => {
     const truth = loadTruth("external/runeshape-price-checker/1440p-6.json");
     const ocr = loadOcrSnapshot(image)!;
     const vision = loadVisionSnapshot(image)!;
-    const s = scoreFixture(truth, ocr.lines, vision, ocr.height, loadCombinationTable());
+    const gilding: (boolean | null)[][] = [];
+    const s = scoreFixture(truth, ocr.lines, vision, ocr.height, loadCombinationTable(), gilding);
     // 40 graded slots; the rest read null (no strip joined, or a slot too weak to call).
     expect(s.gildGraded).toBe(40);
     expect(s.gildRight).toBeGreaterThanOrEqual(34);
+    // Review focus 5: a row with two gilded slots reports both.
+    const truthTwo = (truth.rows ?? []).filter(
+      (r) => (r.cells ?? []).filter((c) => c.carriesForward === true).length >= 2,
+    );
+    expect(truthTwo.length).toBeGreaterThan(0);
+    expect(gilding.some((g) => g.filter((x) => x === true).length >= 2)).toBe(true);
   });
 });
 

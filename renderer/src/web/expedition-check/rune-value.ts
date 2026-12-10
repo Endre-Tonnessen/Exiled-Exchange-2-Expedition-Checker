@@ -122,21 +122,20 @@ export interface ResolvedRune {
 
 /** What resolveRowRunes needs of a detected strip: its cells' gilding and frame, and the gold profile. */
 export interface RowStrip {
-  cells: Array<{ carriesForward: boolean; tier: ResolvedRune["tier"] }>;
+  cells: Array<{ carriesForward: boolean; tier: ResolvedRune["tier"]; x?: number }>;
   /** band height, fraction of the region's height */
   height?: number;
   /** gold column profile over the strip; see rune-slots.ts */
   strip?: { x: number; width: number; goldProfile: number[] };
 }
 
-/**
- * How gilding is read when the strip's cell count already equals the recipe's.
- * "cells": the cell classification alone (Task 5 behaviour). "profile": the gold
- * profile alone. "either": gilded when the cells OR the profile say so, otherwise
- * the cells' answer. Replay gildRight, own / RS / TOTAL of 90 / 75 / 165, measured
- * in task 6: see the README's "Rune replay" section.
- */
-export const GILDING_WHEN_COUNTS_AGREE: "cells" | "profile" | "either" = "either";
+/** Median spacing of the cells' left edges (fraction of the region's width); undefined with fewer than 2 cells with an x. */
+function detectedCellPitch(cells: RowStrip["cells"]): number | undefined {
+  const xs = cells.map((c) => c.x).filter((x): x is number => x !== undefined);
+  if (xs.length < 2) return undefined;
+  const gaps = xs.slice(1).map((x, i) => x - xs[i]).sort((a, b) => a - b);
+  return gaps[Math.floor(gaps.length / 2)];
+}
 
 /**
  * Names every rune of the recipe the reward text selects, and attaches its verdict.
@@ -167,22 +166,23 @@ export function resolveRowRunes(
   if (found.status !== "resolved") return [];
   const slots = found.recipe.runes;
   const aligned = cells.length === slots.length;
+  // With a different cell count the strip's extent is checked against its own
+  // cells' pitch (see CELL_PITCH_TOLERANCE); fewer than 2 cells cannot give one,
+  // so such a strip is not cut at all (a one-cell strip of a 2-rune recipe would
+  // otherwise be cut into shifted slots).
+  const cellPitch = aligned ? undefined : detectedCellPitch(cells);
   const profileSlots =
     strip?.strip && strip.height !== undefined && regionAspect !== undefined &&
-    (!aligned || GILDING_WHEN_COUNTS_AGREE !== "cells")
-      ? slotsForStrip(
-          { ...strip.strip, height: strip.height },
-          slots.length,
-          regionAspect,
-        )
+    (aligned || cellPitch !== undefined)
+      ? slotsForStrip({ ...strip.strip, height: strip.height }, slots.length, regionAspect, cellPitch)
       : null;
+  // Counts agree: gilded when the cells OR the gold profile say so, else the
+  // cells' answer. Replay gildRight (own / RS / TOTAL of 90 / 75 / 165): cells
+  // only 82 / 45 / 127, profile only 81 / 51 / 132, either 82 / 51 / 133 (README).
   const gilding = (index: number): boolean | null => {
     if (!aligned) return profileSlots ? profileSlots[index].gilded : null;
     const cell = cells[index].carriesForward;
-    if (!profileSlots || GILDING_WHEN_COUNTS_AGREE === "cells") return cell;
-    const p = profileSlots[index].gilded;
-    if (GILDING_WHEN_COUNTS_AGREE === "profile") return p;
-    return p === true ? true : cell;
+    return profileSlots?.[index].gilded === true ? true : cell;
   };
   return slots.map((runeId, index) => {
     const verdict = runeVerdict(ratings, runeId);

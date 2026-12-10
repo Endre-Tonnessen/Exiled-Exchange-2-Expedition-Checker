@@ -272,11 +272,17 @@ and right edge peaks of the equal-width slot (see `rune-slots.ts`): plain min 0.
 min 0.00 / p10 0.33 / median 0.50 / p90 0.52 / max 0.55, 4 of the 32 below 0.10 (RS 1080p-1, whose thin
 cage peaks 0.19-0.20 on one side and 0.04-0.08 on the other). Thresholds: >= 0.10 gilded, <= 0.03 plain,
 between them null. The slot pitch check is 0.45-1.5 band heights, not the brief's 0.6-1.5: the true
-pitch of the 206 joined strips runs 0.43-1.13 and rows of 6-8 runes sit at 0.51-0.55, so 0.6 rejected
-66 of 129 truth rows. Gilding when the cell count equals the recipe's (own / RS / TOTAL gildRight):
-cells only 82 / 45 / 127; profile only 81 / 51 / 132; either (the shipped rule) 82 / 51 / 133. Rows
+pitch of the 199 joined rows whose cell count equals the recipe's runs 0.53-1.13 (p10 0.54, median
+0.94), and 61 of them, the 6-8 rune rows, sit below 0.6, so 0.6 would null them all. Gilding when the cell count equals the recipe's (own / RS / TOTAL gildRight):
+cells only 82 / 45 / 127; profile only 81 / 51 / 132; either (the shipped rule) 82 / 51 / 133. A strip whose
+cell count differs is cut only when its width agrees with N times its own cells' pitch (median spacing)
+within 0.08 (fix round; a strip one cell short would otherwise get shifted slots). On the 15
+count-mismatched joined rows that ratio is 0.64-0.90 (short) or 1.14-1.19 (one extra), so all 15 now read
+null; a one-cell strip cannot give a pitch and is never cut. Rows
 whose cell count differs gain nothing in this corpus (no gradable gilded slot among them); the gain
 is all in count-agreeing rows the cell classification misses (RS 1440p-6's last slot, five rows).
+Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
+truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
 Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight
 182/296; gildRight 127/165; phantomStrips 10; textUnique 273/313 (wrong 0/270). Per group:

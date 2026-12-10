@@ -38,6 +38,16 @@ describe("slotsForStrip", () => {
     const r = slotsForStrip(strip(p, 0.5), 5, 1)!;
     expect(r[2].gilded).toBe(true);
   });
+  it("a strip one cell short gives null gilding, not shifted slots", () => {
+    // N=6, 5 cells detected 0.08 apart: the strip is 5 pitches wide, not 6
+    const p = profile(6, { 1: 0.9 });
+    expect(slotsForStrip(strip(p, 0.42), 6, 1, 0.08)).toBeNull();
+    // a strip that does span 6 pitches still cuts
+    expect(slotsForStrip(strip(p, 0.5), 6, 1, 0.08)).not.toBeNull();
+  });
+  it("N=2 with the strip of one cell gives null", () => {
+    expect(slotsForStrip(strip(profile(2, { 0: 0.9 }), 0.1), 2, 1, 0.1)).toBeNull();
+  });
   it("pitch out of range -> null", () => {
     // 0.5 / (2 * 0.1) = 2.5x the band height: too wide for 2 slots
     expect(slotsForStrip(strip(profile(2, { 0: 0.9 })), 2, 1)).toBeNull();
