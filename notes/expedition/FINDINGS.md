@@ -50,6 +50,12 @@ Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test
 | R19 | The renderer item-search (Heist gem) hotkey setting still exists and now does nothing; upstream's Heist-only helpers in `main/src/vision/utils.ts` and the unused `language` parameter of `Shortcuts.updateActions` stay (upstream dead code kept on purpose) | opencv report findings 3, 4, 6; review M9 | parked |
 | R20 | New text files get LF to CRLF warnings: no `.gitattributes` text rule. Measured harmless for tests (JSON parsers; images are binary); it shows only in hashes of text files (the bridge hash is now LF-normalised) | Tasks 6, 8, final review M2, M10 | open (low) |
 | R21 | `main/scripts` is covered by neither `tsc` nor ESLint (`eslint src`); the renderer lint skips `specs` too | Tasks 5-6 reports | open (low) |
+| R22 | `powershell.exe` was spawned by bare name (`WindowsOcr.ts`, the recorder): Windows looks in the current directory and earlier PATH entries first, so a planted `powershell.exe` would run on every price check. Same-user persistence, not escalation; predates the fork | security review 2026-12-10 (L1) | fixed (full System32 path, branch `fix/security-review-followups`) |
+| R23 | Shipped `resources/opencv/opencv.js` (run with full Node rights in the worker) and the unpacked `.ps1` sit in user-writable folders (per-user install; portable unpacks to `%TEMP%`). No worse than the `.exe` and `app.asar`, and better than the old `apt-data` | security review (L2) | open (low); optional: check opencv.js SHA-256 at load |
+| R24 | Test-only PNG decoder (`main/specs/support/png.ts`) has no size caps: `inflateSync` without `maxOutputLength`, buffer sized from IHDR. A hostile fixture could exhaust memory in a test run (no memory corruption) | security review (L3) | open (low); cap width/height and pass `maxOutputLength` |
+| R25 | The packaged `app.asar` carries ~250 dev packages (eslint and friends, ~59 MB) because `main/package-lock.json` lacks `"dev": true` flags, so electron-builder packs them as production. Never loaded (main.js/vision.js are bundled), but dead code in every install; predates the fork | security review (I3) | open → ROADMAP §19 |
+| R26 | OCR snapshots record `windowsBuild` and `engineLanguage` ("English (United Kingdom)"): a mild machine fingerprint in a public repo | security review (I5) | open (owner's call) |
+| R27 | The renderer can still send the Heist `heist-gems` OCR action; main now ignores it since Heist was removed (#58). Functional only | security review (I6) | parked (renderer left untouched on purpose) |
 
 ## Gaps (cases no fixture covers)
 
@@ -93,6 +99,8 @@ Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test
 | W10 | HARVEST.md cites the branch `fix/ocr-control-chars`, which goes stale once merged | fixed (HARVEST.md now cites PR #56) |
 
 ## Provenance notes
+
+- Security review 2026-12-10 (opus, branch `feat/expedition-refactor` vs `main`): verdict safe to run, no Critical/High. `main/vendor/opencv/opencv.js` re-verified against a fresh download of the official 4.12.0 docs zip (digest matches GitHub's); all 38 imported PNGs byte-identical to the clones, structurally clean, test-only; no external code, dependency or lockfile change reaches the app; no test or fixture file is packaged.
 
 - PA's `LICENSE` in the clone was created locally on 2026-12-10, not by upstream; MIT rests on the owner's word.
 - RS's MIT notice names "2020 Alexander Drozdov", likely a copied template; kept as written.

@@ -862,6 +862,44 @@ and claims no repo file records. Re-measure each, or turn it into a test.
 
 ---
 
+## 19. Trim the dependencies — less code is safer code
+
+Owner's request (2026-12-10): check whether every package is actually needed, and drop
+what isn't. Each package is code that runs on the owner's PC or in the build, and a
+supply-chain risk on every bump.
+
+**Where things stand (measured 2026-12-10):**
+
+- `main`: 2 runtime dependencies (`electron-overlay-window`, `uiohook-napi`), 16 dev
+  dependencies, 632 packages in the lockfile. Only 363 carry `"dev": true`, so
+  electron-builder packs ~250 dev packages (eslint and friends, ~59 MB) into every
+  `app.asar` (FINDINGS R25, security review 2026-12-10). They are never loaded:
+  `main.js` and `vision.js` are esbuild bundles. Cause: the lockfile was written by an
+  older npm (the same reason `npm ci` needs `--legacy-peer-deps`, see CLAUDE.md).
+- `renderer`: 18 runtime dependencies, 17 dev, 489 packages in the lockfile. Everything
+  is bundled by Vite into `renderer/dist`, so only code actually imported ships; unused
+  packages cost install time and supply-chain surface, not app size.
+
+**Steps, cheapest first:**
+
+1. Fix the packing of `main`: regenerate `main/package-lock.json` with the current npm
+   (pinned versions unchanged, then `npm ci` + tests + a `--dir` build), or exclude
+   `node_modules/**` in `electron-builder.fork.yml` and include only the two native
+   modules and their runtime deps (`node-gyp-build`, ...). Check: the asar shrinks, and
+   the packaged app still starts (the `node-gyp-build` crash on 2026-12-10 shows what a
+   missing runtime dep looks like).
+2. Find unused packages: grep each `dependencies`/`devDependencies` entry for imports,
+   config or script use; candidates to check first in `renderer`: `animate.css`,
+   `dot-prop`, `object-hash`, `sockette`, `neverthrow`, `@sindresorhus/fnv1a`. Removing
+   an upstream dependency is a local divergence (`LOCAL_DIVERGENCE.md`) and a merge
+   hazard on every upstream `package.json` change, so weigh each one.
+3. Replace small single-use packages with a few lines of our own code where it is
+   clearly simpler.
+4. Re-run the full suites, a `--dir` build and a start of the packaged app after each.
+
+**Not worth it:** swapping large frameworks (Vue, Tailwind, Electron) or the native
+hook modules; the overlay needs them.
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,

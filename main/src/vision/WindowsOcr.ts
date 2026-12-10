@@ -72,10 +72,22 @@ export function resolveOcrScriptPath(dir: string): string {
 
 const SCRIPT_PATH = resolveOcrScriptPath(__dirname);
 
+// Full path, not a bare "powershell.exe": Windows searches the current directory
+// (and every earlier PATH entry) for a bare name first, so a planted
+// powershell.exe there would run on every price check (security review
+// 2026-12-10, FINDINGS S1).
+const POWERSHELL_PATH = path.join(
+  process.env.SystemRoot ?? "C:\\Windows",
+  "System32",
+  "WindowsPowerShell",
+  "v1.0",
+  "powershell.exe",
+);
+
 async function runPowerShell(imagePath: string): Promise<string> {
   return await new Promise((resolve, reject) => {
     execFile(
-      "powershell.exe",
+      POWERSHELL_PATH,
       ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SCRIPT_PATH, imagePath],
       // A hung subprocess must not be able to wedge future OCR calls for the rest
       // of the session - this runs unattended for as long as the app is open,
