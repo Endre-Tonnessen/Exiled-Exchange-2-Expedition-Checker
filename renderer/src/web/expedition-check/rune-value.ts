@@ -6,7 +6,7 @@
 // and bundling it would put it out of the user's reach in an installed build.
 
 import {
-  lookupCombination,
+  resolveRecipe,
   type CombinationTable,
   type Combination,
 } from "./rune-identity";
@@ -111,40 +111,73 @@ export interface ResolvedRune {
   runeId: string | null;
   rating: RuneRating;
   why: string | null;
-  /** this slot propagates to every later encounter in the chain */
-  carriesForward: boolean;
+  /** this slot propagates to every later encounter in the chain; null when
+   * vision did not confirm it (no strip, or a strip whose cell count differs
+   * from the recipe's). Null is "unknown", never "not gilded". */
+  carriesForward: boolean | null;
   /** the rune's own frame colour, as detected - independent of the cage */
   tier: "none" | "gold" | "purple" | "blue";
 }
 
+
+/** What resolveRowRunes needs of a detected strip: its cells' gilding and frame. */
+export interface RowStrip {
+  cells: Array<{ carriesForward: boolean; tier: ResolvedRune["tier"] }>;
+}
+
 /**
- * Names every rune in one row and attaches its verdict.
+ * Names every rune of the recipe the reward text selects, and attaches its verdict.
  *
- * Resolves EVERY cell, not just the caged one. Detecting the cage is the least
- * reliable part of the vision layer, but a player can see the cage perfectly
- * well themselves - what they cannot do at a glance is name the rune inside it.
- * So label them all and let the eye pick; the detected cage is a convenience on
- * top, not a dependency.
+ * Name-first: the TEXT picks the recipe (resolveRecipe), so names show whenever
+ * the text resolves, with or without vision. The strip only contributes (a) its
+ * cell count as a tie-break between recipes the text cannot separate, and (b) the
+ * per-slot gilding, when its cell count equals the recipe's. With a different
+ * count the cells cannot be paired with slots reliably, so every slot's gilding
+ * is null (unknown) rather than shifted onto the wrong rune; slot cutting is a
+ * later task.
+ *
+ * Lists EVERY slot, not just the gilded one: a player can see the cage perfectly
+ * well themselves, what they cannot do at a glance is name the rune inside it.
+ * An ambiguous or unmatched text gives no runes at all, never a guess.
  */
 export function resolveRowRunes(
   table: CombinationTable,
   ratings: RuneRatingsFile | null,
   rewardText: string,
-  cells: Array<{ carriesForward: boolean; tier: ResolvedRune["tier"] }>,
+  strip: RowStrip | null,
 ): ResolvedRune[] {
-  return cells.map((cell, index) => {
-    const lookup = lookupCombination(table, rewardText, cells.length, index);
-    const runeId = lookup.status === "resolved" ? lookup.rune : null;
+  const cells = strip?.cells ?? [];
+  const found = resolveRecipe(table, rewardText, cells.length > 0 ? cells.length : undefined);
+  if (found.status !== "resolved") return [];
+  const slots = found.recipe.runes;
+  const aligned = cells.length === slots.length;
+  return slots.map((runeId, index) => {
     const verdict = runeVerdict(ratings, runeId);
     return {
       index,
       runeId,
       rating: verdict.rating,
       why: verdict.why,
-      carriesForward: cell.carriesForward,
-      tier: cell.tier,
+      carriesForward: aligned ? cells[index].carriesForward : null,
+      tier: aligned ? cells[index].tier : "none",
     };
   });
+}
+
+/**
+ * The widget's per-row entry point, kept pure so "off means off" is testable:
+ * with `trackRunes` unset nothing is resolved and the table is not touched.
+ * `table` is null while the data is still loading.
+ */
+export function runesForRewardRow(
+  trackRunes: boolean,
+  table: CombinationTable | null,
+  ratings: RuneRatingsFile | null,
+  rewardText: string,
+  strip: RowStrip | null,
+): ResolvedRune[] {
+  if (!trackRunes || !table) return [];
+  return resolveRowRunes(table, ratings, rewardText, strip);
 }
 
 export type { CombinationTable, Combination };

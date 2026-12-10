@@ -248,7 +248,7 @@ Columns, each with a fixed denominator so later changes compare fairly:
   Only the own and RS fixtures carry gilding truth.
 - `phantomStrips`: strips with at least one cell that no eligible text row claimed.
 - `textUnique`: matched rows where the reward text alone leaves exactly one recipe (name, level and
-  quantity as `lookupCombination` does them, but without its cell-count filter). `textWrong`: of
+  quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
   the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
 
 Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight

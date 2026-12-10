@@ -20,9 +20,16 @@ describe("joinRows", () => {
     expect(joinRows([{ y: 0.375, height: 0.25 }], s)).toEqual([s[0]]); // centre 0.5
   });
 
-  it("centre between bands gets null", () => {
+  it("a centre far from every band gets null", () => {
+    // Was "between bands" before the search zone: a text row 0.1 tall at 0.35 now
+    // reaches the band above it (0..0.25), so the test moves out of the zone.
     const s = [strip(0.0, 0.25), strip(0.5, 0.25)];
-    expect(joinRows([{ y: 0.35, height: 0.1 }], s)).toEqual([null]); // centre 0.4
+    expect(joinRows([{ y: 0.9, height: 0.02 }], s)).toEqual([null]);
+  });
+
+  it("a centre between bands takes the nearer band above, inside the zone", () => {
+    const s = [strip(0.0, 0.25), strip(0.5, 0.25)];
+    expect(joinRows([{ y: 0.35, height: 0.1 }], s)).toEqual([s[0]]); // centre 0.4
   });
 
   it("a zero-cell band is never joined", () => {
@@ -90,5 +97,46 @@ describe("joinRows edge cases", () => {
   it("returns one entry per text row, empty input included", () => {
     expect(joinRows([], [strip(0, 1)])).toEqual([]);
     expect(joinRows([{ y: 0, height: 0.1 }], [])).toEqual([null]);
+  });
+});
+
+describe("joinRows search zone (-3.0 / +2.0 text heights)", () => {
+  // Text row: y 0.5, height 0.04 -> centre 0.52, zone [0.38, 0.62].
+  const text = { y: 0.5, height: 0.04 };
+
+  it("joinRows claims a band above the text inside the zone", () => {
+    const s = [strip(0.3, 0.1)]; // 0.3..0.4: centre 0.35, overlaps the zone at 0.38..0.4
+    expect(joinRows([text], s)).toEqual([s[0]]);
+  });
+
+  it("a band entirely above the zone is not claimed", () => {
+    expect(joinRows([text], [strip(0.2, 0.1)])).toEqual([null]); // ends at 0.3
+  });
+
+  it("a band below the text is not claimed, even inside the zone", () => {
+    // Rune strips sit above their reward text; one below belongs to the next row.
+    expect(joinRows([text], [strip(0.56, 0.04)])).toEqual([null]);
+  });
+
+  it("the band containing the centre beats a nearer band above", () => {
+    const s = [strip(0.38, 0.1), strip(0.45, 0.2)]; // second contains 0.52
+    expect(joinRows([text], s)).toEqual([s[1]]);
+  });
+
+  it("with no containing band, the nearest band above wins", () => {
+    const s = [strip(0.3, 0.05), strip(0.4, 0.05)]; // centres 0.325 and 0.425
+    expect(joinRows([text], s)).toEqual([s[1]]);
+  });
+
+  it("the at-most-once rule still applies to a band claimed from above", () => {
+    const s = [strip(0.3, 0.1)];
+    const r = joinRows(
+      [
+        { y: 0.5, height: 0.04 }, // centre 0.52
+        { y: 0.4, height: 0.04 }, // centre 0.42, nearer to 0.35
+      ],
+      s,
+    );
+    expect(r).toEqual([null, s[0]]);
   });
 });
