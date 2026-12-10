@@ -1,5 +1,5 @@
 {
-  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Currency tab, 10 complete rows. Perfect Orb of Augmentation (8 icons) and Orb of Chance 2x (6 icons) are drawn as two bands each. Recipe lookup failed (1x Orb of Chance: unknown: Orb of Chance (qty 1); 1x Divine Orb: unknown: Divine Orb (qty 1)): those rows have one empty cell per icon counted by eye from the image, and no runeId.",
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Currency tab, 10 complete rows. Perfect Orb of Augmentation (8 icons) and Orb of Chance 2x (6 icons) are drawn as two bands each",
   "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-currency-en-05.png (row text read from the image)",
   "image": "external/exile-appraiser/runeshape-currency-en-05.png",
   "region": null,
@@ -79,11 +79,21 @@
     {
       "rewardText": "1x Orb of Chance",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rebirth"
+        }
       ]
     },
     {
@@ -109,10 +119,18 @@
     {
       "rewardText": "1x Divine Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "life"
+        }
       ]
     },
     {

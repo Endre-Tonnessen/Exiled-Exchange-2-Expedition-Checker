@@ -1,5 +1,5 @@
 {
-  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Runes tab. Thrud's Might is an 8-icon row drawn as two bands (icon band above, text band below); it is one row. The 11th row (Rune of Accumulation) is clipped by the bottom edge and left out. Recipe lookup failed (1x Perfect Orb of Transmutation: unknown: Perfect Orb of Transmutation (qty 1); 1x Perfect Orb of Augmentation: unknown: Perfect Orb of Augmentation (qty 1)): those rows have one empty cell per icon counted by eye from the image, and no runeId.",
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Runes tab. Thrud's Might is an 8-icon row drawn as two bands (icon band above, text band below); it is one row. The 11th row (Rune of Accumulation) is clipped by the bottom edge and left out",
   "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-runes-en-03.png (row text read from the image)",
   "image": "external/exile-appraiser/runeshape-runes-en-03.png",
   "region": null,
@@ -36,21 +36,41 @@
     {
       "rewardText": "1x Perfect Orb of Transmutation",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "celestial"
+        }
       ]
     },
     {
       "rewardText": "1x Perfect Orb of Augmentation",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "rebirth"
+        }
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Orb of Annulment: unknown: Orb of Annulment (qty 1); 1x Perfect Chaos Orb: unknown: Perfect Chaos Orb (qty 1); 1x Perfect Exalted Orb: unknown: Perfect Exalted Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
   "source": "RuneHelper tests/data/en/truth/1920/test02.png.txt",
   "image": "external/runehelper/1920/test02.png",
   "region": null,
@@ -7,12 +7,24 @@
     {
       "rewardText": "1x Orb of Annulment",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "vision"
+        }
       ]
     },
     {
@@ -41,12 +53,24 @@
     {
       "rewardText": "1x Perfect Chaos Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "celestial"
+        }
       ]
     },
     {
@@ -98,12 +122,24 @@
     {
       "rewardText": "1x Perfect Exalted Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "oath"
+        }
       ]
     }
   ]
