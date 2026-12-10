@@ -82,6 +82,7 @@ cd renderer && npm run lint
 
 # main
 cd main && npx --no -- tsc --noEmit        # typecheck (covers specs/ too)
+cd main && npm run check-types             # the above plus scripts/*.mjs (checkJs); CI runs only the first
 cd main && npx --no -- vitest run          # tests
 cd main && node build/script.mjs --prod    # bundle (incl. the vision worker)
 cd main && npm run lint
