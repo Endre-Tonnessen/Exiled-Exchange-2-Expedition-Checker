@@ -281,7 +281,11 @@ count-mismatched joined rows that ratio is 0.64-0.90 (short) or 1.14-1.19 (one e
 null; a one-cell strip cannot give a pitch and is never cut. Rows
 whose cell count differs gain nothing in this corpus (no gradable gilded slot among them); the gain
 is all in count-agreeing rows the cell classification misses (RS 1440p-6's last slot, five rows).
-Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
+Remaining gap, by choice (owner: null is an acceptable answer, correctness over coverage): a row
+whose cell count differs now gets no slot gilding unless its strip width agrees with N cell pitches, and
+a one-cell strip never does; the 0.08 tolerance was picked once from the measured gap and not tuned to
+win rows back. A strip of the right extent that merely mis-split its cells is still cut, which is
+the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
 Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight
