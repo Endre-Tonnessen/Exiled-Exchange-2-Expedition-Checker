@@ -14,6 +14,7 @@ const table: CombinationTable = {
     { name: "Windrise", level: 20, runes: ["cold", "fire", "sky", "oath"] },
     { name: "Chaos Orb", level: null, runes: ["fire", "cold"] },
     { name: "Chaos Orb", level: null, runes: ["lightning", "cold"] },
+    { name: "Duo Charm", level: 20, runes: ["fire", "cold"] },
   ],
 };
 const ratings = {
@@ -75,6 +76,91 @@ describe("resolveRowRunes (name-first)", () => {
     );
     expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
     expect(runes.every((r) => r.carriesForward === null)).toBe(true);
+  });
+
+  // A 3-slot recipe, a 2-cell strip: the cells cannot be paired, but the gold
+  // profile cuts the strip into the recipe's 3 slots. Bars (narrow peaks) at the
+  // edges of slots 0 and 2.
+  const barProfile = () => {
+    const p = new Array<number>(96).fill(0);
+    for (const b of [0, 31, 64, 95]) p[b] = 0.5;
+    return p;
+  };
+  // Detected cells 0.1 of the region apart: 0.3 / (3 slots * 0.1) = 1.0 of the cell pitch.
+  const withProfile = (cells: ReturnType<typeof cell>[], width = 0.3) => ({
+    ...strip(cells.map((c, i) => ({ ...c, x: 0.05 + i * 0.1 }))),
+    strip: { x: 0.05, width, goldProfile: barProfile() },
+  });
+
+  it("a strip whose cell count differs is cut into the recipe's slots by its gold profile", () => {
+    const runes = resolveRowRunes(
+      table,
+      ratings,
+      "Skill Level 20: Skyfall",
+      withProfile([cell(true), cell(false)]),
+      1, // pitch 0.3 / (3 * 0.1) = 1.0 band heights
+    );
+    expect(runes.map((r) => r.carriesForward)).toEqual([true, false, true]);
+  });
+
+  it("an implausible pitch leaves the gilding null", () => {
+    const runes = resolveRowRunes(
+      table,
+      ratings,
+      "Skill Level 20: Skyfall",
+      withProfile([cell(true), cell(false)]),
+      5, // 5.0 band heights per slot
+    );
+    expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
+    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
+  });
+
+  it("a strip one cell short gives null gilding, not shifted slots", () => {
+    // Recipe of 3, 2 cells detected 0.1 apart and a strip only 0.2 wide: the 3
+    // slots would each be 0.067 wide and land on the wrong runes.
+    const runes = resolveRowRunes(
+      table,
+      ratings,
+      "Skill Level 20: Skyfall",
+      withProfile([cell(true), cell(false)], 0.2),
+      1,
+    );
+    expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
+    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
+  });
+
+  it("a one-cell strip of a 2-rune recipe gives null gilding", () => {
+    const runes = resolveRowRunes(
+      table,
+      ratings,
+      "Level 20: Duo Charm",
+      withProfile([cell(true)], 0.2),
+      1,
+    );
+    expect(runes.map((r) => r.runeId)).toEqual(["fire", "cold"]);
+    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
+  });
+
+  it("without a region aspect the profile is not used", () => {
+    const runes = resolveRowRunes(
+      table,
+      ratings,
+      "Skill Level 20: Skyfall",
+      withProfile([cell(true), cell(false)]),
+    );
+    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
+  });
+
+  it("matching counts: a cell that says gilded stays gilded, a profile peak adds one", () => {
+    const runes = resolveRowRunes(
+      table,
+      ratings,
+      "Skill Level 20: Skyfall",
+      withProfile([cell(false), cell(true), cell(false)]),
+      1,
+    );
+    // slot 0 and 2 from the profile, slot 1 from the cells
+    expect(runes.map((r) => r.carriesForward)).toEqual([true, true, true]);
   });
 
   it("an ambiguous name gives no runes", () => {

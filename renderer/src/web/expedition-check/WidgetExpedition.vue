@@ -282,6 +282,7 @@ interface RuneRow {
   y: number;
   height: number;
   cells: RuneCell[];
+  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 const runeRows = shallowRef<RuneRow[]>([]);
@@ -727,7 +728,17 @@ function runesForTextRow(raw: RawRow, strip: RuneRow | null): ResolvedRune[] {
     runeRatings.value,
     raw.text,
     strip,
+    regionAspect(),
   );
+}
+
+// Region width over region height, in screen pixels: the overlay spans the game
+// window, so the calibrated fractions scale with window.innerWidth/innerHeight
+// (same basis as regionHeightVh). rune-slots.ts needs it for its pitch check.
+function regionAspect(): number | undefined {
+  const r = props.config.region;
+  if (!r || !r.width || !r.height) return undefined;
+  return (r.width * window.innerWidth) / (r.height * window.innerHeight);
 }
 
 // Ranks by total value among this poll's own resolved rows - relative, not an

@@ -48,6 +48,13 @@ export interface RuneRowResult {
   /** height of the row band, fraction (0-1) of the region's height */
   height: number;
   cells: RuneCellResult[];
+  /**
+   * Gold column profile over the strip, for cutting it into the recipe's slots in
+   * the renderer (rune-slots.ts). Fractions are of the region. Absent when the
+   * row has no cells. `goldProfile` has GOLD_PROFILE_BINS entries across `width`:
+   * per-bin peak share of gold-band pixels down the icon zone.
+   */
+  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 export interface RuneDetectionResult {
@@ -100,6 +107,11 @@ export function detectExpeditionRunes(
           : [];
 
       return {
+        strip: row.strip && {
+          x: row.strip.x / cropped.width,
+          width: row.strip.width / cropped.width,
+          goldProfile: row.strip.goldProfile,
+        },
         y: row.top / cropped.height,
         height: (row.bottom - row.top) / cropped.height,
         cells: classified.map((c, index) => ({
