@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "image": "Basic_test_1/rows_cropped_2rows.bmp",
+  "width": 478,
+  "height": 102,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+  },
+  "result": {
+    "rows": [
+      {
+        "y": 0.5098039215686274,
+        "height": 0.37254901960784315,
+        "cells": [
+          {
+            "index": 0,
+            "x": 0.02510460251046025,
+            "width": 0.0794979079497908,
+            "y": 0.5098039215686274,
+            "height": 0.23529411764705882,
+            "tier": "none",
+            "carriesForward": false
+          },
+          {
+            "index": 1,
+            "x": 0.10460251046025104,
+            "width": 0.0794979079497908,
+            "y": 0.5098039215686274,
+            "height": 0.23529411764705882,
+            "tier": "none",
+            "carriesForward": true
+          },
+          {
+            "index": 2,
+            "x": 0.18410041841004185,
+            "width": 0.07740585774058577,
+            "y": 0.5098039215686274,
+            "height": 0.23529411764705882,
+            "tier": "none",
+            "carriesForward": false
+          },
+          {
+            "index": 3,
+            "x": 0.2615062761506276,
+            "width": 0.0794979079497908,
+            "y": 0.5098039215686274,
+            "height": 0.23529411764705882,
+            "tier": "none",
+            "carriesForward": false
+          }
+        ]
+      }
+    ]
+  }
+}

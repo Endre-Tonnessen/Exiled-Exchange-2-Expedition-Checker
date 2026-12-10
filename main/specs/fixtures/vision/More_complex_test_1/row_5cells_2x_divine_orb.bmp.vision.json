@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "image": "More_complex_test_1/row_5cells_2x_divine_orb.bmp",
+  "width": 465,
+  "height": 46,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+  },
+  "result": {
+    "rows": [
+      {
+        "y": 0.13043478260869565,
+        "height": 0.8043478260869565,
+        "cells": [
+          {
+            "index": 0,
+            "x": 0.002150537634408602,
+            "width": 0.08817204301075268,
+            "y": 0.13043478260869565,
+            "height": 0.5,
+            "tier": "none",
+            "carriesForward": false
+          },
+          {
+            "index": 1,
+            "x": 0.09032258064516129,
+            "width": 0.08817204301075268,
+            "y": 0.13043478260869565,
+            "height": 0.5,
+            "tier": "none",
+            "carriesForward": false
+          },
+          {
+            "index": 2,
+            "x": 0.17849462365591398,
+            "width": 0.07311827956989247,
+            "y": 0.13043478260869565,
+            "height": 0.5,
+            "tier": "blue",
+            "carriesForward": true
+          },
+          {
+            "index": 3,
+            "x": 0.25161290322580643,
+            "width": 0.08817204301075268,
+            "y": 0.13043478260869565,
+            "height": 0.5,
+            "tier": "none",
+            "carriesForward": false
+          },
+          {
+            "index": 4,
+            "x": 0.33978494623655914,
+            "width": 0.08817204301075268,
+            "y": 0.13043478260869565,
+            "height": 0.5,
+            "tier": "none",
+            "carriesForward": false
+          }
+        ]
+      }
+    ]
+  }
+}
