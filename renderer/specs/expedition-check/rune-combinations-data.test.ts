@@ -22,6 +22,15 @@ describe("shipped rune-combinations.json", () => {
   test("passes the refresh script's checks", () => {
     expect(checkCombinations(table)).toEqual([]);
   });
+
+  // poe2db prints "xN" only for stacks; a single item has no suffix and is 1,
+  // not 0. Row text always says "1x ..." for those, so 0 can never match.
+  test("no recipe has quantity below 1", () => {
+    const bad = table.combinations.filter(
+      (c: { quantity: number }) => !(c.quantity >= 1),
+    );
+    expect(bad).toEqual([]);
+  });
 });
 
 describe("checkCombinations", () => {
@@ -52,6 +61,12 @@ describe("checkCombinations", () => {
     expect(text).toMatch(/no name/);
     expect(text).toMatch(/2-10 runes/);
     expect(text).toMatch(/notarune/);
+    expect(
+      checkCombinations(
+        { ...ok, combinations: [{ name: "Q", quantity: 0, runes: ["earth", "stone"] }] },
+        { minCount: 1 },
+      ).join(" "),
+    ).toMatch(/Q: quantity 0/);
   });
 
   test("enforces the minimum count", () => {
@@ -99,14 +114,14 @@ describe("parseRuneshapePage", () => {
       {
         name: "Animus Exchange",
         level: 20,
-        quantity: 0,
+        quantity: 1,
         tier: "Lv70+",
         runes: ["arcane", "prismatic"],
       },
       {
         name: "5x Random Currency",
         level: 0,
-        quantity: 0,
+        quantity: 1,
         tier: "Lv70+",
         runes: ["adaptive", "opulent"],
       },
