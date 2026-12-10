@@ -6,6 +6,8 @@ import type { QuestDataFile } from "@/web/quest-tracker/data/types";
 import { readQuestFilesFromDisk, loadQuestDataFromDisk } from "./support/disk-data";
 import { validateQuestData } from "./support/validate-data";
 
+// Arbitrary JSON, mutated by the tests to provoke each validator error.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Files = Record<QuestDataFile, any>;
 
 async function files(): Promise<Files> {

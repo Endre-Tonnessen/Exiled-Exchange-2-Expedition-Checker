@@ -42,8 +42,8 @@ describe("route marker", () => {
     e.undoJump("Testa");
     expect(e.routeObjectiveDone("Testa", "o-G1_town")).toBe(false);
     expect(e.routeObjectiveDone("Testa", "o-G1_2")).toBe(false);
-    expect(e.overrides()["Testa"].items["route:o-G1_2"]?.done).toBe(false);
-    expect(e.overrides()["Testa"].items["route:o-G1_town"]).toBeUndefined();
+    expect(e.overrides().Testa.items["route:o-G1_2"]?.done).toBe(false);
+    expect(e.overrides().Testa.items["route:o-G1_town"]).toBeUndefined();
   });
 
   it("entering the hideout after accepting a jump keeps undo", () => {
