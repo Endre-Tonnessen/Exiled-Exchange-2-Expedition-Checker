@@ -829,6 +829,8 @@ with the owner.
 
 **Scoped 2026-12-10:** [notes/expedition/REVIEW.md](notes/expedition/REVIEW.md) has the
 comparison, the tests to add and the ranked options, and ends with four owner decisions.
+[notes/expedition/HARVEST.md](notes/expedition/HARVEST.md) ranks what the `external/` tools
+offer it: fixtures with ground truth, test machinery, data, code.
 
 **Watch:** the price check must keep working identically while this happens
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
