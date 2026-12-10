@@ -206,15 +206,14 @@ Plan: [notes/plans/2026-12-10-expedition-refactor.md](../plans/2026-12-10-expedi
 
 | Status | Tests |
 |---|---|
-| Done | #5 (parse corpus), #17 (OCR snapshots + replay) |
-| Partial | #2 (`resolvePrice` typo cases only), #6 (via the parse corpus), #13 (`ocr-json.ts`) |
-| Open, in the plan | #1, #3, #4, #7, #8, #9, #11 |
+| Done | #1 (`rune-display.test.ts`), #2 (`price-match-boundaries.test.ts`, Task 8), #3 (round trip over all 322, Task 4), #4 (`rune-replay.test.ts`, Task 3), #5 (parse corpus), #7 (`packaging-config.test.ts`, Task 8), #8 (`rune-ratings-data.test.ts`, Task 8), #9 (`channel-order.test.ts`, Task 8; settles I-3), #11 (`row-join.test.ts`, Task 2), #17 (OCR snapshots + replay) |
+| Partial | #6 (via the parse corpus), #13 (`ocr-json.ts`) |
 | Open | #10, #12, #14-16, #18 |
 
 **Options:**
-- Done: 2.
-- Re-ranked: 9 (name-first) moves to the front. The reward text alone fixes the rune list for 273/313 OCR-read rows and 326/351 truth rows, with 0 wrong (measured over the 49 fixtures).
-- In the plan: 1 (partly), 3 (rune side only), 8, 9; 10 is replaced by the panel locator.
+- Done: 2; 8 (row join extracted with one strip per text row, Task 2; a cell-count mismatch gives null slots, Task 5); 9 (name-first, measured: the reward text alone fixes the rune list for 292/313 OCR-read rows with 0 wrong, 294/296 gradable rows named); 1 (Tier 1 done, Tier 2 only #11).
+- 3: rune side only (Task 4's `resolveRecipe`). The price-side fix (B5) is open, ROADMAP §18.
+- 10: replaced by the panel locator (Task 7); it is guarded and on, and the busy-surround limit is recorded in `main/specs/fixtures/README.md`.
 - Deferred: 4-7.
 
 **Decisions:**

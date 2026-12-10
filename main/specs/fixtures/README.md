@@ -33,6 +33,10 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
+Current suite (49 captures, 351 truth rows, after the refactor; equals `baseline.json`): rows 270/351
+(+4 phantom), cell counts 199, tier 85/87, cage 135/144. The 2026-09-17 block above is the original
+11-capture scorecard, kept for the history of the two fixes below.
+
 At the time of the port these read `tier 79/82` and `cage 74/87`. Both moved on
 2026-09-17: the cage gain is a real detector fix, the tier gain is partly a fix
 and partly four ground-truth cells that turned out to be recording the cage (see
@@ -343,22 +347,33 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight
-182/296; gildRight 127/165; phantomStrips 10; textUnique 273/313 (wrong 0/270). Per group:
+Final numbers (after Task 7; these equal `rune-replay-baseline.json`), TOTAL: truthRows 351; matched
+313; joined 206/313; countRight 189/206; runesRight 294/296 (`runesRightJoined` 195); gildRight 133/165;
+phantomStrips 10; textUnique 292/313 (textWrong 0/289). Per group:
 
-| group | truthRows | matched | joined | countRight | runesRight/graded | gildRight/graded | phantom | textUnique |
-|---|---|---|---|---|---|---|---|---|
-| own | 19 | 18 | 16 | 16 | 16/18 | 82/90 | 0 | 17 |
-| EA | 36 | 36 | 7 | 5 | 5/32 | 0/0 | 0 | 28 |
-| RH 1280 | 66 | 37 | 20 | 12 | 12/32 | 0/0 | 3 | 28 |
-| RH 1920 | 83 | 77 | 71 | 67 | 61/71 | 0/0 | 3 | 66 |
-| RH 2560 | 69 | 68 | 40 | 40 | 40/68 | 0/0 | 3 | 66 |
-| RH 3840 | 38 | 38 | 26 | 23 | 23/38 | 0/0 | 1 | 30 |
-| RS | 40 | 39 | 26 | 26 | 25/37 | 45/75 | 0 | 38 |
+| group | truthRows | matched | joined | countRight | runesRight/graded | runesRightJoined | gildRight/graded | phantom | textUnique |
+|---|---|---|---|---|---|---|---|---|---|
+| own | 19 | 18 | 16 | 16 | 18/18 | 16 | 82/90 | 0 | 17 |
+| EA | 36 | 36 | 7 | 5 | 32/32 | 7 | 0/0 | 0 | 30 |
+| RH 1280 | 66 | 37 | 20 | 12 | 31/32 | 17 | 0/0 | 3 | 31 |
+| RH 1920 | 83 | 77 | 71 | 67 | 70/71 | 64 | 0/0 | 3 | 70 |
+| RH 2560 | 69 | 68 | 40 | 40 | 68/68 | 40 | 0/0 | 3 | 68 |
+| RH 3840 | 38 | 38 | 26 | 23 | 38/38 | 26 | 0/0 | 1 | 38 |
+| RS | 40 | 39 | 26 | 26 | 37/37 | 25 | 51/75 | 0 | 38 |
 
-Task 6 (gold profile, below): RS gildRight 45 -> 51, TOTAL 127 -> 133 of 165, every other column and group unchanged.
+How the numbers moved, in order (each task's own gain is in its README section above or its PR):
 
-Task 4 numbers above (strip-first). After Task 5 (name-first): runesRight 294/296, runesRightJoined 195,
-joined 206 (the nearest-band-above rule is capped at 0.25 text heights, see row-join.ts), the rest
-unchanged. Before it, `textUnique` 273 against `runesRight` 182 was the headroom a text-first identity step had over
-today's vision-first path.
+| step | what moved |
+|---|---|
+| Task 3 (baseline) | joined 206, countRight 189, runesRight 182/296, gildRight 127/165, phantom 10, textUnique 273/313 |
+| Task 4 (`resolveRecipe`) | textUnique 273 -> 292 (EA 28 -> 30, RH 1280 28 -> 31, RH 1920 66 -> 70, RH 2560 66 -> 68, RH 3840 30 -> 38); textWrong 0/289 |
+| Task 5 (name-first) | runesRight 182 -> 294/296 (redefined, see above); like-for-like `runesRightJoined` 182 -> 195; the nearest-band-above rule is capped at 0.25 text heights (it rests on 4 rows) |
+| Task 6 (gold profile) | gildRight 127 -> 133/165 (RS 45 -> 51); 0 of 15 count-mismatched rows shifted |
+| Task 7 (locator) | no baseline moved; cost below |
+
+Joined stays at 206 of 313: the rest is vision recall (for example RH 2560 test00 has 3 strips for about
+9 text rows), which neither name-first nor the locator changes.
+
+Detector cost (I-6), last measured with the locator on: about 5.7 ms median on the 472x520 capture, 20.6-21.7 ms on the
+largest (1018x1099). The Task 6 profile added about 0.4 ms, the locator 0.5-0.6 ms. Throwaway
+measurements, no timing gate; the rune detector runs only with rune tracking on.
