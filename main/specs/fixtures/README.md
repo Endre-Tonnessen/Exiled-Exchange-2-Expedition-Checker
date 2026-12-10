@@ -172,11 +172,25 @@ a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands
 text below). Each such row is recorded as one row: an assumption, not verified in game
 (`notes/expedition/FINDINGS.md` D3). Measured on import: rows 10/36, cell counts 6/36
 (runes 5/10 and 5/10, uniques 0/11 and 0/11, currency 3/10 and 0/10, gems 2/5 and 1/5), so with
-everything in the suite: rows 274/351, cell counts 199/351, tier 85/87, cage 135/144.
+everything in the suite: rows 274/351 detected, cell counts 199/351, tier 85/87, cage 135/144. Since the phantom split (see Vision snapshots) the same run reads rows 270/351 (+4 phantom).
 
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.
+
+## Vision snapshots
+
+`vision/<image path>.vision.json` holds the detector's own output for every image (49 files), so
+renderer tests, which cannot load OpenCV, can replay the vision step. Same layout as `ocr/`.
+Schema (`schema: 1`): `image`, `width`, `height`, `region` (the fractions the suite passes) and
+`result` (`RuneDetectionResult` without `elapsed`, so the file is deterministic). The suite compares
+each snapshot to a fresh run and fails on any difference; `UPDATE_RUNE_BASELINE=1` rewrites them
+together with `baseline.json`. Re-record only for a deliberate detector change and review the diff.
+
+The suite's `rows` figure is `rowsFound = min(detected, truth)`; detections beyond the truth count are
+printed as `(+N phantom)`. Measured 2026-12-10: rows 270/351 (+4 phantom), the four being RH 1280/test03,
+test05 and 2560/test02, test04 (7 detected, 6 in truth). The old figure, 274, counted them as hits.
+Rows still pair with truth by index, so the figure is a ceiling on rows actually right.
 
 ## OCR snapshots
 
