@@ -174,11 +174,9 @@ Context is the scarce resource here. What actually helps:
 - **Verify once, at the end**: `npx vue-tsc --noEmit`, `npx eslint --ext
   .ts,.vue src`, `npx vitest run` in `renderer/`, and `npx tsc --noEmit` in
   `main/`. Do not re-run the suite after every edit.
-- **`renderer/specs/web/client-log.test.ts` has one failing test** —
-  "Should parse full campaign client log". It is upstream's, last touched in
-  `d26f74f9` by the upstream author, and neither it nor its source has been
-  touched by any Expedition work. Expect `580 passed | 1 failed`. Do not chase
-  it and do not report it as a regression.
+- **Expect all tests to pass.** The rune-detection suite skips without the OpenCV
+  WASM. (An earlier version of this note named a failing `client-log.test.ts` test and
+  a count; that test passes now, audit I-51.)
 
 ---
 

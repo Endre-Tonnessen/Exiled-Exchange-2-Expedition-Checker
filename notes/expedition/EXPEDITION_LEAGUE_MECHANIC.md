@@ -141,8 +141,9 @@ This is the min-max layer the user is scoping tooling for.
 
 *(Cross-checked two ways: general community description of a blue/purple/gold
 color-coding — e.g. the user's own description and multiple guides — corroborated
-against a **third-party open-source tool's shipped game-data file**, which lists all 34 Ezomyte Runeshapes
-with their actual in-game tooltip effect text, `rare` flag, and confirmed tier for the
+against a **third-party open-source tool's shipped game-data file** (its rune catalog), which lists all 34 Ezomyte Runeshapes
+(audit 2026-12-10: our recipe table uses 33 of them; the 34th, Bait, appears only in the
+Krillson's Bay Key recipe, one of the 8 recipes the table lacks) with their actual in-game tooltip effect text, `rare` flag, and confirmed tier for the
 subset the tool's author has verified in-game. That file is static reference data — a
 plain list of a public video game's rune names/effects/colors, the kind of thing any
 price-checking or wiki tool needs — not executable code; reading it for its game-data
@@ -279,8 +280,7 @@ UI each thing appears — should be verified before any code depends on them.
   specific destination island with a specific modifier or reward set: "Fallen Stars"
   leads to a Moor with Runestone 8–10, and "Cold as ice" to Frigid Bluffs with an Old
   Expedition. The game shows **at most three** at a time, drawn from the area's fixed
-  set, and draws them again when an inventory item is moved or a Saga is activated.
-  The rumours seen across several draws give a lower bound on the area's special
+  set, and draws them again when an inventory item is moved or a Saga is activated.  The rumours seen across several draws give a lower bound on the area's special
   islands. Fewer than three shown is the whole set. One rumour can stand for several
   copies of its island. The logbook then reveals the islands. (Source: the Gnejs site
   cross-check, `notes/prior-art/poe-gnejs-expedition.md`, 2026-12-08. The redraw
@@ -289,8 +289,9 @@ UI each thing appears — should be verified before any code depends on them.
   the panel indicates that one line is among the best outcomes available and another is
   near-worthless. This is the same shape of problem as §3's reward rows.
 - **Sagas appear to be a separate mechanism, not the thing that shows rumours.** A Saga
-  is used on an unexplored area of the waters and forces a specific boss encounter —
-  Olroth's Saga guarantees Olroth, and so on. **Aldur's Saga is the exception**: rather
+  is right-clicked active in the inventory and applies to the **next Logbook**, not to an
+  area: it forces a specific boss encounter in the biome that Logbook reveals —
+  Olroth's Saga guarantees Olroth, and so on (poe2db item text: "consumed when triggered"). **Aldur's Saga is the exception**: rather
   than spawning a boss, it adds one modifier to each Grand Expedition in the area. The
   modifier is one of: all remnants at least 5, 6, 7 (rare) or 8 (very rare) runes; one
   remnant at least 7, 8 (rare) or 9 (very rare); or remnants lucky (rune roll taken
@@ -307,29 +308,36 @@ UI each thing appears — should be verified before any code depends on them.
 A hand-compiled tier list of **19 rumours** (`S+` down to `D`, each with its destination
 island and modifier set) is staged in the sibling playground project at
 `own/ocr-playground/rumours/`; its `SOURCE.md` has the provenance. Cross-checking it against
-poe2db on 2026-09-17 found **agreement on every island the two sources share** —
-Castaway → Gold, Untainted Paradise → Experience, Moment of Zen → travelling merchant,
-and Obscure Island / Secluded Temple / Mournful Cliffside / Sprawling Jungle → Olroth /
-Uhtred / Vorana / Medved.
+poe2db on 2026-09-17 found agreement on the islands the two sources share, with four
+exceptions found later (audit 2026-12-10): the labels of two pairs of rumours are swapped
+in the staged data (see below). The agreeing islands: Castaway → Gold, Untainted Paradise →
+Experience, Moment of Zen → travelling merchant, and Obscure Island / Secluded Temple /
+Mournful Cliffside / Sprawling Jungle → Olroth / Uhtred / Vorana / Medved.
 
-It is nonetheless **not complete**: poe2db lists *The Fractured Lake* (mirrored rare
+It was nonetheless **not complete**: poe2db lists *The Fractured Lake* (mirrored rare
 monsters, Fragmented Mirror) and *The Jade Isles* (three Manoki bosses), neither of
-which appears in the staged 19, and the staged file itself estimates 30+ exist.
+which appears in the staged 19. The full set is 20, not "30+" as the staged file guessed
+(poe2db's rumour page and poe2pricer's game-text table both list exactly 20).
 
 **Correction (2026-12-08, Gnejs cross-check):** the known set is **20**: 10 standard,
 5 unique-map and 5 boss rumours. The staged file lacks **Crazed Chieftain**, which
 leads to the Jade Isles, a boss that is not an expedition and can drop Rakiata's Flow.
 That accounts for poe2db's Jade Isles. The staged file also files **Fallen Stars** as
 standard with mod "Runestones", where it is a unique map with "Runestone 8–10". The
-staged file is not yet corrected. The open items, including two probably swapped
-rumour labels, are in `notes/prior-art/poe-gnejs-expedition.md`.
+staged file is not yet corrected. The open items are in
+`notes/prior-art/poe-gnejs-expedition.md`. Two pairs of rumour labels are swapped in the
+staged data, and poe2db plus poe2pricer's game-text table confirm it: "Warm but risky" is
+Grazed Prairie (Azmeri Spirits) and "Wild roaming free" is Lush Isle; "Somethin' fishy" is
+Barren Atoll (strongboxes) and "Bleak and awful" is Bleached Shoals (gold). The staged
+data has each pair the other way round.
 
 ### One detail that matters disproportionately for OCR
 
 **Rumour lines render in the game's handwritten italic parchment font**, not the block
 text the reward rows use. The staged tier data carries an `aliases[]` field precisely
-because that font produces mangled readings — "Nothin' to drink" for "Nothing to drink",
-"Somethin' fishy" for "Something Fishy". Whether Windows OCR can read this font at all
+because that font produces mangled readings. (Audit 2026-12-10: that example was wrong.
+"Nothin' to drink" and "Somethin' fishy" are the game's own spellings, per poe2db and
+poe2pricer's game-text table, not OCR errors, so the aliases should be the primary names.) Whether Windows OCR can read this font at all
 is untested and is the single question that decides what a rumour feature costs to
 build; see `ROADMAP.md` §5.
 

@@ -71,8 +71,8 @@ advisor" scores runes by an untested formula, and RuneHelper's master dropped it
   file as a baseline, and accepts a downloaded copy only if it validates and isn't
   older (`RuneHelper/recipes/RecipeDatabase.cpp:208-250`). Its notes say "Gasp" and
   "Enrage" are icon art names, and the display names are Volcanic and Rage.
-- How we do it today / what we lack: `rune-combinations.json` holds 314 recipes, fetched
-  2026-09-14, with no scraper. ROADMAP §6 calls that the highest-risk gap.
+- How we do it today / what we lack: `rune-combinations.json` holds 314 recipes (poe2db has
+  322), fetched 2026-09-14 and copied from RuneshapePriceChecker, with no scraper of ours. ROADMAP §6 calls that the highest-risk gap.
 - Proposed verdict: take. Write our own scraper from their documented page structure.
   Diff their 322 against our 314 first, since theirs is newer. Record the Volcanic/Gasp
   answer under ROADMAP §6, unverified in game. Don't use their update proxy. Mind the

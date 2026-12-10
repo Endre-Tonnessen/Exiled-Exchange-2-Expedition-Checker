@@ -11,7 +11,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 | Project | What it is | Stack | License | Analysed at | Note |
 | --- | --- | --- | --- | --- | --- |
 | PoeAncientsPriceHelper (github.com/pedro-quiterio/PoeAncientsPriceHelper) | Expedition reward price overlay, plus Island Rumours and a ritual chime | C# / .NET 10, WPF + WinForms, Windows.Media.Ocr | none | acbff64 (2026-12-08) | [poe-ancients-price-helper.md](poe-ancients-price-helper.md) |
-| RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker) | Expedition reward price overlay with gilded-rune detection, rune ladder, per-run carried set and Island Rumours | C# / .NET, WPF + WinForms, Windows OCR / Tesseract | none | 70498f4 (2026-12-08) | [runeshape-price-checker.md](runeshape-price-checker.md) |
+| RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker) | Expedition reward price overlay with gilded-rune detection, rune ladder, per-run carried set and Island Rumours | C# / .NET, WPF + WinForms, Windows OCR / Tesseract | MIT | 70498f4 (2026-12-08) | [runeshape-price-checker.md](runeshape-price-checker.md) |
 | ExileCompass (github.com/juddisjudd/exilecompass) | PoE2 campaign checklist with log-driven progress, permanent rewards, stash regex, voice control | Tauri 2 (Rust) + SvelteKit | MIT | 3096e77 (2026-12-08) | [exilecompass.md](exilecompass.md) |
 | exile-leveling (github.com/HeartofPhos/exile-leveling) | PoE1 levelling route guide — PoE1 only | TypeScript, React 19 | MIT | d6951db (2026-12-08) | [exile-leveling.md](exile-leveling.md) |
 | ExilePact2 (github.com/S-Borkowski/ExilePact2) | PoE2 campaign quest tracker, waystone search builder, crafting helper | Tauri 2 (Rust) + Svelte | MIT; quest data from poe2db | f27f8ff (2026-12-08) | [exilepact2.md](exilepact2.md) |
@@ -22,7 +22,7 @@ Note files are named by the kebab-case of the project name (`RuneshapePriceCheck
 | MrW Overlay for POE 2 (github.com/kadircelebi/mrw-overlay-poe2) | All-in-one PoE2 companion: price check, live-price loot filter, crafting sim, Expedition prices with choice history | Go + Wails, Svelte, Windows.Media.Ocr | MIT (code; poe2db data CC BY-NC-SA per its NOTICE) | 8c42c09 (2026-12-08) | [mrw-overlay-poe2.md](mrw-overlay-poe2.md) |
 | RuneHelper (github.com/Denzeriko/RuneHelper), with fork expeditionWiz | Runeshape price overlay: own CNN OCR in 9 languages, recipe database with scraper, value per wave | C++20, ImGui; Windows + Linux | MIT | 9752f77 (2026-12-08) | [runehelper.md](runehelper.md) |
 | ExileAppraiser (github.com/cxloi/exile-appraiser) | PoE1/PoE2 price check, floating menu, regex bookmarks, stash prices, screen recognition; Traditional Chinese + English | not checked | MIT (LICENSE; also a `LICENSES/` folder and NOTICE.md, not yet read) | 44fc631 (2026-12-06) | not analysed yet |
-| Gnejs PoE Tools, Expedition pages (poe.gnejs.app/poe2/expedition) | Expedition guide site: rumour table, sagas, rune tiers, Liquid Verisium; cross-checked against our docs | website (snapshot) | none stated | snapshot 2026-12-08 | [poe-gnejs-expedition.md](poe-gnejs-expedition.md) |
+| Gnejs PoE Tools, Expedition pages (poe.gnejs.app/poe2/expedition) | Expedition guide site: rumour table, sagas, rune tiers, Liquid Verisium; cross-checked against our docs | website (snapshot) | none stated; owner: data free to use (2026-12-10) | snapshot 2026-12-08 | [poe-gnejs-expedition.md](poe-gnejs-expedition.md) |
 
 ## Note template
 

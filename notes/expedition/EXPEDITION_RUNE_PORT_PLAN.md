@@ -25,7 +25,7 @@ request itself.
 The renderer **never receives pixels**. Today's path is:
 
 ```
-Shortcuts.ts  poeWindow.screenshot()          → full-window BGRA ImageData
+Shortcuts.ts  GameWindow.screenshot()         → full-window BGRA ImageData
               OcrWorker.ocrExpeditionPanel()  → direct call, NOT via the worker
               → crop → PNG → powershell → Windows.Media.Ocr → text lines
               → IPC "MAIN->CLIENT::ocr-text" { paragraphs, rows[{text,y,height}] }
@@ -37,8 +37,9 @@ cannot live in the widget where the current parsing does.
 It does not need to. The vision **worker thread** already exists
 (`link-worker.ts`), already has OpenCV bound (`wasm-bindings`), and already
 runs `findHeistGems` there. And the playground's dependency on OpenCV turns
-out to be shallow — `cvtColor`, `Mat`, `Rect`, `resize`, `matchTemplate`,
-`Size`, all of which that binding already provides. So the detection core
+out to be shallow. The shipped detector uses `cvtColor`, `Mat`, `Rect` and
+`roi`/`clone` (audit I-66; the plan listed `resize` and `matchTemplate`, which the
+shipped code does not call), all of which that binding already provides. So the detection core
 ports into `main/src/vision/` essentially as-is.
 
 That placement also gives the isolation requirement for free:
@@ -62,11 +63,11 @@ Phases 1-4 are built and committed. Phase 5 is not started; the design leaves
 room for it but nothing is scaffolded yet.
 
 **What has actually been verified:** both projects typecheck, both lint clean,
-the esbuild worker bundle contains the new detector, and 51 renderer tests pass
-(26 of them new, ported from the playground's suite). One test,
-`specs/web/client-log.test.ts`, fails — it was checked against a clean stash of
-the parent commit and fails identically there, so it is pre-existing and
-unrelated.
+the esbuild worker bundle contains the new detector, and the renderer tests ran,
+including 26 new ones ported from the playground's suite. One test,
+`specs/web/client-log.test.ts`, failed at the time, but it passes now. Test counts
+are left out here on purpose: the current rule is "all tests pass; the rune-detection
+suite skips without the OpenCV WASM" (audit I-51, I-52).
 
 **What has NOT been verified:** the feature running against the live game. That
 needs Path of Exile 2 open on the Combinations panel, which cannot be done from
