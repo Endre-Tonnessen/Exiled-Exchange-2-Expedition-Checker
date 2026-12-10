@@ -120,12 +120,14 @@ the overlay over the game window — still doesn't happen there. Owner-confirmed
 start from a VS Code terminal (`ELECTRON_RUN_AS_NODE`, see `RELEASING.md`); use
 Explorer or the Start menu.
 
-**Test baseline:** all tests pass; the rune-detection suite skips without the
-OpenCV WASM the app downloads into `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr`
-(or where `EE2_CV_BIN_DIR` points). Counts are left out on purpose: the earlier
+**Test baseline:** all tests pass; the rune-detection suite uses the vendored
+official OpenCV in `main/vendor/opencv/` (README there), so it no longer skips
+(`EE2_CV_BIN_DIR` overrides). Counts are left out on purpose: the earlier
 baseline (one failing `augment.test.ts` test) and its counts were stale within days
-(audit rows I-49 to I-52). A failing test is now news. In the DevVM `C:` resets every start, so
-run the app once per session before trusting a rune-accuracy number.
+(audit rows I-49 to I-52). A failing test is now news. The app itself does not
+download OpenCV: in-game rune tracking still needs APT's `cv-ocr.zip` unpacked into
+`%APPDATA%\exiled-exchange-2\apt-data\cv-ocr` (`docs/ocr-guide.md`) until production
+is wired to the vendored file.
 
 ## The Expedition features
 

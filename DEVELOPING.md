@@ -92,10 +92,9 @@ After genuinely improving detection, re-record the floor:
 cd main && UPDATE_RUNE_BASELINE=1 npx --no -- vitest run specs/vision/expedition-runes
 ```
 
-That suite needs the OpenCV WASM the app downloads on its first run, into
-`%APPDATA%\exiled-exchange-2\apt-data\cv-ocr`; `EE2_CV_BIN_DIR` can point elsewhere.
-Without it those tests skip rather than fail, so run the app once before trusting a
-number. Adding your own screenshots is the most useful contribution to the suite —
+That suite uses the OpenCV build vendored in `main/vendor/opencv/`, so it needs no
+setup; `EE2_CV_BIN_DIR` can point at another build (e.g. APT's `cv-ocr` folder) to
+compare. The app itself does not download OpenCV. Adding your own screenshots is the most useful contribution to the suite —
 [main/specs/fixtures/README.md](./main/specs/fixtures/README.md) has the recipe.
 
 # Building and releasing
