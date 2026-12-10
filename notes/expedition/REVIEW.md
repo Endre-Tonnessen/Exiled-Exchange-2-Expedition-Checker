@@ -160,6 +160,19 @@ What the others do better:
 17. Record OCR output per committed fixture (`*.ocr.json`, EA-style; check for personal data) and replay it through parse → price key → rune ids as a golden file, RH-style, with phantom/missed counts and a floor.
 18. Gilding fixtures with decoys and a hovered row (C2/C3 evidence).
 
+## Do we need to recognise runes at all?
+
+Not their names. Measured on the 322-recipe table (2026-12-10): 260 of 284 reward names
+fix the exact rune list on their own; the other 24 need the quantity too (Arcanist's
+Etcher 2x/4x/6x), which OCR reads anyway. So identity needs only text, as today.
+
+Pixels are still needed for **gilding** (which runes propagate), the point of the feature.
+But the name also gives the **rune count**, so vision could stop *finding* cells and just
+test for a gold frame at positions predicted from that count (RH's `RuneTileLocator`
+places tiles from the recipe count). That drops the "missed cell shifts every later
+rune" failure and most of the calibration dependence (C4's goal, cheaper).
+Unverified premise: the panel always shows the recipe's runes, in recipe order.
+
 ## Refactor options, ranked
 
 | # | Option | Value | Cost | Risk to the price check |
@@ -172,9 +185,10 @@ What the others do better:
 | 6 | **C7 gate + skip-unchanged** | Idle cost drops to a capture and a diff | Medium | Medium: a wrong gate hides prices; measure first |
 | 7 | **C1 row stability** | Stops one-frame wrong prices | Medium | Low-medium: stale lock risk |
 | 8 | **Rune join hardening:** cell-count check, join tolerance, show `diagnostic` | Fewer silent wrong names; the calibration failure becomes visible | Low | None (rune layer is opt-in) |
-| 9 | **C4 cell-regularity row finding** | Removes calibration dependence | High | None, but unmeasured gain |
+| 9 | **Name-first runes:** rune count from the recipe, gilding tested at predicted positions | Simpler vision, no cell-finding errors | Medium | None (opt-in layer); verify the premise on fixtures first |
+| 10 | **C4 cell-regularity row finding** | Removes calibration dependence | High | None, but unmeasured gain; 9 may make it unnecessary |
 
-Order: 1 → 2 → 3/4 → then 5-8 by what the corpus shows. 9 last.
+Order: 1 → 2 → 3/4 → then 5-9 by what the corpus shows. 10 last.
 
 ## Decisions for the owner
 
