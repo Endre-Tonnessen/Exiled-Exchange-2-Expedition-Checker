@@ -50,6 +50,28 @@ let loading: Promise<any> | null = null;
  * process is slow and pointless.
  */
 export function loadRealCv(binDir: string): Promise<any> {
-  loading ??= Promise.resolve(requireCjs(path.join(binDir, "opencv.js")));
+  loading ??= readyCv(requireCjs(path.join(binDir, "opencv.js")));
   return loading;
+}
+
+/**
+ * Two export shapes exist. Awakened PoE Trade's cv-ocr.zip (2023) exports a real
+ * Promise. OpenCV's official build (docs.opencv.org, or opencv-<ver>-docs.zip on
+ * its GitHub release) exports the Module object, which has its own `then` that
+ * hands back the Module itself - so `Promise.resolve(module)` or `await module`
+ * adopts it forever: measured 2026-12-10 with 4.12.0, 6+ CPU-minutes and no
+ * result, while onRuntimeInitialized fired after 129 ms.
+ */
+function readyCv(exported: any): Promise<any> {
+  if (exported instanceof Promise) return exported;
+  return new Promise((resolve) => {
+    const done = () => {
+      // Drop the self-returning `then` before resolving, or resolve() adopts it
+      // and loops exactly as above.
+      delete exported.then;
+      resolve(exported);
+    };
+    if (exported.Mat) done();
+    else exported.onRuntimeInitialized = done;
+  });
 }
