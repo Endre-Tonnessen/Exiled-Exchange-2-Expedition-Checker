@@ -34,7 +34,7 @@ export function buildPriceIndex(entries: FlatPriceEntry[]): PriceIndex {
 export interface ResolvedPrice {
   entry: FlatPriceEntry;
   matchedKey: string;
-  /** true for an exact/digit-folded/prefix match, or a high-confidence (>=0.92) fuzzy one */
+  /** true for an exact/digit-folded/unambiguous-prefix match, or a high-confidence (>=0.92) fuzzy one */
   exact: boolean;
 }
 
@@ -63,17 +63,23 @@ export function resolvePrice(
   }
 
   if (lookup.length >= PREFIX_MIN_LENGTH) {
-    let bestKey: string | null = null;
+    // R31: a prefix counts only when exactly one key has it. A truncated read
+    // that several keys share ("farrul s rune") used to take the shortest key
+    // with exact:true, a confident price for a possibly different item. The
+    // widget shows any non-null result as a price, so the ambiguous case must
+    // return nothing here and fall through to fuzzy (which may also find nothing).
+    let prefixKey: string | null = null;
+    let ambiguous = false;
     for (const key of index.byName.keys()) {
-      if (
-        key.startsWith(lookup) &&
-        (bestKey === null || key.length < bestKey.length)
-      ) {
-        bestKey = key;
+      if (!key.startsWith(lookup)) continue;
+      if (prefixKey !== null) {
+        ambiguous = true;
+        break;
       }
+      prefixKey = key;
     }
-    if (bestKey !== null) {
-      return { entry: index.byName.get(bestKey)!, matchedKey: bestKey, exact: true };
+    if (prefixKey !== null && !ambiguous) {
+      return { entry: index.byName.get(prefixKey)!, matchedKey: prefixKey, exact: true };
     }
   }
 
