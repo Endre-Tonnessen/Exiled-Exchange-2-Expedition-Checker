@@ -1,0 +1,100 @@
+# Expedition findings log
+
+Every bug, risk and improvement found while harvesting `external/` and importing its
+fixtures (started 2026-12-10, owner's request). Input for the redesign the owner expects
+(capture: whole screen or region, calibration, row finding). One line each; evidence first.
+Status: **open**, **fixing** (branch named), **fixed** (commit), **parked**.
+
+Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test or data),
+**design** (what other tools do better), **doc** (a doc says something false).
+
+## Bugs
+
+| # | Finding | Evidence | Status |
+|---|---|---|---|
+| B1 | Rune identity can't match any "1x" reward: the scraper stores single items as quantity 0 (`renderer/scripts/update-rune-combinations.mjs:163` defaults to 0 when poe2db shows no `xN`), so `lookupCombination` finds no quantity-1 recipe and keeps an ambiguous pool | All 29 "1x" rows in RH's panels: icon count equals the quantity-0 recipe's rune count | fixed (PR #53) |
+| B2 | The rune tests hung forever with OpenCV's official `opencv.js`: the loader `Promise.resolve`d a Module whose own `then` returns itself | 6+ CPU-minutes, no result; ready in ~130 ms via `onRuntimeInitialized` | fixed (85dec3fd for the tests; vendored in PR #54) |
+| B3 | "Skill: X" rows are ambiguous between the level-0 and level-20 recipes of the same skill | 13 RH rows; the text carries no level. After Task 8, 17 such rows (RH test04 at 2 widths, EA gems) still lack a recipe cell | open: check how live rune identity resolves them |
+| B4 | The OCR bridge's JSON can hold raw C0 control characters (a BEL, 0x07, inside a line): PS 5.1 `ConvertTo-Json` leaves them unescaped, so the bare `JSON.parse` at `main/src/vision/WindowsOcr.ts:116` throws and the whole price check fails for that capture | Reproduced on `runeshape-runes-en-03.png` (1 of 49); Task 6 report, session 2 diagnosis | fixed (PR #56: new `ocr-json.ts` + unit test) |
+| B5 | The price path (`parseLine`) and the rune path (`normalizeComboRowText`) parse the same OCR line differently: 14 known disagreements (4 price, 12 rune), pinned in `KNOWN_DISAGREEMENTS`. Rune path: `3 x Divine Orb` (space before the x) loses its quantity (`rune-identity.ts` ~L82, start-anchored `^\s*(\d+)x\s+`); leading junk before an `Nx` marker or a bare digit/look-alike (`e l8 n 1x ...`, `I Chaos Orb`, `1 Exalted Orb`) stays glued to the name and loses the quantity | Task 5 findings 1-2; high on the behaviour, medium on real-world frequency (currency rows rarely reach the rune lookup) | open |
+| B6 | `parseLine("0RB OF ALCHEMY")` returns name "alchemy", qty 1: LEADING_NOISE eats a digit-led first word that is really part of the name | Task 5 finding 3; medium (price-match's digit-fold fallback not run on it) | open |
+| B7 | `parseLine("5Exalted Orb")`: a quantity glued to the name gives qty 1 (wrong price total) and keeps the "5" in the name | Task 5 finding 4; high on the output, real frequency unknown | open |
+| B8 | The OpenCV loader (`wasm-bindings`) `await`ed the official `opencv.js` thenable, which never settles | opencv plan findings | fixed (PR #58) |
+| B9 | Init loaded Tesseract first, so a missing Tesseract/OpenCV file also broke the CV load | opencv plan findings | fixed (PR #58) (Heist gem OCR and Tesseract removed main-side) |
+| B10 | Upstream `link-worker` `_changeLangPromise` rethrows its failure on every later call | opencv plan findings | fixed (PR #58) (`changeLanguage` removed) |
+| B11 | `truth-from-recipes.ts` doesn't parse `Skill Level N: Name` rows although the table has e.g. Detonate Living at level 20, resolvable via `level` | Task 8 finding 1; high | open |
+| B12 | RS truth rows 1440p-2 and 1440p-3 still carry two ambiguous "1x" rows with no runeId; the cause may have been B1, outside Task 8's RH/EA scope | Task 8 finding 3; medium | open: re-derive |
+
+## Risks
+
+| # | Finding | Evidence | Status |
+|---|---|---|---|
+| R1 | Rune tracking may silently not work in an installed app: it needs `opencv.js` in `apt-data/cv-ocr`, which only a manual cv-ocr.zip download provides | No download code exists; ran the app in the DevVM, nothing appeared | fixed (PR #58) (app loads the vendored 4.12.0, `apt-data` gone); packaged first load unverified, see R7 |
+| R2 | A hovered row gets a gold wash that can fake a gilded frame | RS notes (RUNE-4); no capture of ours or theirs shows it | open: needs an own capture |
+| R3 | The rune suite's "rows" score counts extra detected rows as hits, so it overstates accuracy | RH 1280/test03 scores 7/6 | open |
+| R4 | 43 hand-counted cell rows in the RH fixtures can't be regenerated: re-running the truth tool empties them | Task 3 report. Task 8 re-derived the "1x" rows from the recipe table (rows without recipe cells 51 -> 18, 65e33bd7); the 18 left are Skill ambiguity (B3, B11) | open (narrowed to those 18) |
+| R5 | `main/electron-builder.yml` didn't pack `main/vendor/`, so production wiring of the vendored OpenCV would ship without it and without the Apache-2.0 LICENSE | vendor-opencv side agent | fixed (PR #58) (`extraResources` in `electron-builder.fork.yml`, 3d468e7b) |
+| R6 | An OpenCV load failure was invisible: zero rune rows and no message, like a miscalibrated region (diagnostic printed only with `logKeys`; the Node message holds install paths) | opencv-review I2; the app has no log file and the worker can't log | fixed (PR #58) (960005bd: one `error` line per session, first line only) |
+| R7 | The packaged app hasn't loaded OpenCV from `resources/opencv` in Electron (the load is lazy, on first rune detection). A `--dir` build from a real `node_modules` ran 12 s without a dialog, with `opencv.js` and LICENSE in `resources/opencv`; a Node-worker smoke test loaded the bundle in 160 ms and remembered a failed load | opencv-review I1, ledger | open: in-game check by the owner; compare the first press with runes on and off, since the load now runs in parallel with that press's OCR |
+| R8 | A packaged build from a git worktree whose `node_modules` is a junction misses dependencies (electron-builder marks them "extraneous"; `node-gyp-build` absent, startup dialog) | opencv report finding 1; confirmed an artefact (245 packages in the asar with a real `node_modules`) | open: build from a real `node_modules`; worktrees also need `npm run make-index-files` in `renderer` |
+| R9 | CI runs only `specs/quest-tracker` of the renderer suite (`.github/workflows/ci.yml:57-64`), so `parse-corpus.test.ts` and `ocr-replay.test.ts` aren't enforced on the release PR; the workflow comment cites the `augment.test.ts` failure, which is fixed | Harvest final review I1 | open: owner's OK needed (workflow edits were allowed for the release pipeline only) |
+| R10 | All price data comes via `api.exiledexchange2.dev` (upstream's mirror; `Prices.ts`, `proxy.ts`) with no fallback if upstream retires it | external-resources agent; high | open |
+| R11 | `renderer/public/data/quest-tracker/*.json` has `game_version` 4.5.3, probably not a PoE2 client version, so the DESIGN.md section 13 version check may never trigger | external-resources agent; low | open |
+| R12 | CLAUDE.md says poe2db data is free to reuse; `notes/prior-art/README.md` says MrW's poe2db data is CC BY-NC-SA | external-resources agent; medium | open: the owner's decision covers it unless a note says otherwise |
+| R13 | The OCR snapshots were recorded under the en-GB engine (the VM profile has only en-GB), not en-US; replay scores may shift on en-US | Tasks 6-7; likely minor | open (an en-US re-record needs a DevVM repo change) |
+| R14 | A BEL in the middle of an OCR line stays in the line text after the B4 fix (harmless to parsing); the `.ps1` bridge could escape control characters itself | BEL-fix review; medium / low | open |
+| R15 | Raw quantity misreads (`IX`, `lx`, `IOX` for `1x`/`10x`) are frequent in OCR output, so replay and price check depend on `normalizeQuantityPrefix` | Task 6 report | open (by design; keep covered) |
+| R16 | `ocr-replay.test.ts:46-52` copies the trim, repair and filter steps of `WindowsOcr.ts:121-136` and can drift if production's order changes. It scores parsing only (exact `normalize(name)` match), so 313/351 is a lower bound on rows priced in play | Final review M4, M5 | open: add a pointer comment in `WindowsOcr.ts` when next touched (the README now says "lower bound") |
+| R17 | `truth-from-recipes.ts`: the "some entry has quantity > 0" rule is always true since PR #53, so a count the table lacks for a name now throws instead of being ignored | Task 8 finding 2; medium; fine today | open: note in the tool header; revisit if such a name appears |
+| R18 | A timeout is memoised like any OpenCV load failure: a slow first load (11 MB parse, AV scan) disables runes until restart; the real-Promise (APT) branch of `opencv-loader.ts:40-43` has no timeout | opencv-review M5-M6; low (30 s is generous; only the vendored file is loaded) | open |
+| R19 | The renderer item-search (Heist gem) hotkey setting still exists and now does nothing; upstream's Heist-only helpers in `main/src/vision/utils.ts` and the unused `language` parameter of `Shortcuts.updateActions` stay (upstream dead code kept on purpose) | opencv report findings 3, 4, 6; review M9 | parked |
+| R20 | New text files get LF to CRLF warnings: no `.gitattributes` text rule. Measured harmless for tests (JSON parsers; images are binary); it shows only in hashes of text files (the bridge hash is now LF-normalised) | Tasks 6, 8, final review M2, M10 | open (low) |
+| R21 | `main/scripts` is covered by neither `tsc` nor ESLint (`eslint src`); the renderer lint skips `specs` too | Tasks 5-6 reports | open (low) |
+
+## Gaps (cases no fixture covers)
+
+| # | Finding | Status |
+|---|---|---|
+| G1 | Hovered row, HDR, a real 4K capture: in none of the five tools | open: own captures |
+| G2 | Gilding truth exists only for RS captures (1080p-1, 1440p-2, 1440p-6) and our 11; the RH, EA and other RS captures have none | open: owner offered to look at images |
+| G3 | `initCv` and the `detectExpeditionRunes` diagnostic branch in `link-worker.ts` have no vitest coverage (the rune tests mock `wasm-bindings`); a reviewer smoke test in a Node worker covered them once. A permanent test needs a `createWorkerBody(engines)` export without `Comlink.expose` | open (opencv-review M8) |
+| G4 | Task 5-6 test hygiene, grouped: a null `parseLine` counts as a rune disagreement (latent; no corpus entry hits it); the PA rune-path rows are weak evidence (PA's already-normalised input); `record-ocr-snapshots.mjs` leaves a partial snapshot set when one image fails (it exits 1) and reports `"undefined"` for a missing `engineLanguage` | open (Minors, deferred) |
+| G5 | Task 7 test hygiene, grouped: a `truthUnparsed` rise isn't gated (a `parseLine` regression also lowers `matched`); update mode overwrites a lower score without printing it; one `it` covers all 49 fixtures. The silent skipped-fixture hole is closed (`missingFloors`, 307f05d2) | open (Minors, deferred) |
+| G6 | Replay weak spots not inspected: RH 1280 px captures score worst (test01 5/11, test02 4/11, test03 2/6; phantoms equal misses, so misread names, maybe low-resolution OCR rather than a parser bug); `runeshape-gems-en-06` has 4 phantoms on 5/5 matched, probably non-reward text parsed as rows | open (low confidence in either cause) |
+
+## Design lessons from the other tools
+
+| # | Finding | Evidence |
+|---|---|---|
+| D1 | Our detector does poorly on other players' captures: RS rows 28/40, cell counts 17/40; RH rows 219/256, cells 159/256; EA rows 10/36, cells 6/36 (uniques tab 0/11). Our own 11 fixtures: 17/19 | Tasks 2-4, rune suite |
+| D2 | Panel layout varies: text level with the icons (RS 2 Raw) or icons as a band above the text (RH 2560, EA). The 2560 panels score worst | Tasks 2-3 |
+| D3 | Rows with 6+ icons wrap into two bands: icons above, text below with no icons. Recorded as one row each; **assumed, not verified in game** | EA runes-03 (Thrud's Might), currency-05 |
+| D4 | Two gilded runes in one row is common, not rare (RS 6 Raw: cells 1 and 5 on most rows; 4 Raw similar) | RS captures |
+| D5 | A gilded cell is wider than a plain one (gold frame plus three tabs); RS sizes cells by a bevel line and rejects decoy lines (row bar edge, capture edge) because a real bevel breaks at the gaps between cells | RS tests |
+| D6 | The 1080p capture gets 0/4 cell counts right; cells are ~34 px there | RS 1080p-1 |
+| D7 | EA locates the panel on the full screen when the user's box misses, and skips unchanged frames with a 64 px thumbnail diff | HARVEST D2/D3 |
+| D8 | Name-first runes (REVIEW option 9) holds on every row checked: the image's rune count equals the recipe's. Task 8 re-derived the "1x" truth cells from the recipe table without changing any row that already had runeIds; suite totals stayed put (rows 274/351, cells 199/351) | RH and EA spot checks, Task 4 review, Task 8 review |
+| D9 | Our recipe table equals RH's exactly (322 entries, 260 names, same quantities and rune order; RH's `level` is the lower bound of our `tier`); EA's 29 names are all in ours. Not independent evidence: both come from poe2db | Task 8 |
+| D10 | OCR golden replay over 49 snapshots: 313 of 351 truth rows matched, 311 with exact quantity, 38 missed, 46 phantom, 0 unparsed truth | Task 7, final review |
+
+## Docs that are wrong
+
+| # | Finding | Status |
+|---|---|---|
+| W1 | CLAUDE.md, DEVELOPING.md: "the app downloads OpenCV on its first run" - it doesn't | fixed (PR #54) |
+| W2 | REVIEW overstates PA's tests (one `MergeReads` test) and undercounts EA's fake-clock cases (44 + 11, not ~25) | noted in HARVEST |
+| W3 | `WindowsOcr.ts` comments (~L47-55, 101) and CLAUDE.md ("see `HeistGemFinder.ts`") refer to Heist/Tesseract code that no longer exists | fixed (PR #58) (comment-only edits, 960005bd) |
+| W4 | DEVELOPING.md and README still pointed to `docs/ocr-guide.md` for the manual cv-ocr step; the guide's APT v3.20.10007 zip (2023) may vanish | fixed (PR #58) (manual step gone; the `docs/` edit is recorded in LOCAL_DIVERGENCE row 14) |
+| W5 | CLAUDE.md and `docs/ocr-guide.md` give the wrong user-data folder for fork builds (the fork uses its own app-name folder) | fixed (PR #58): CLAUDE.md no longer names an apt-data folder; `docs/ocr-guide.md` has the fork note |
+| W6 | The `cv.ts` comment about esbuild is wrong | fixed (PR #58, `main/specs/support/cv.ts` comment corrected) |
+| W7 | `LOCAL_DIVERGENCE.md` doesn't record the last merged upstream tag | open (medium) |
+| W8 | The Windows OCR language-pack requirement is documented nowhere | open |
+| W9 | HARVEST.md: "293 of ours" mixed entries and names (231 names), the PA URL lacked `https://`, "GGPK 4.5.5.2" had no source | fixed (5c1779f7, 7434afa5) |
+| W10 | HARVEST.md cites the branch `fix/ocr-control-chars`, which goes stale once merged | fixed (HARVEST.md now cites PR #56) |
+
+## Provenance notes
+
+- PA's `LICENSE` in the clone was created locally on 2026-12-10, not by upstream; MIT rests on the owner's word.
+- RS's MIT notice names "2020 Alexander Drozdov", likely a copied template; kept as written.
+- EA's docs claim RS and PA have no licence.
+- Checked and false: "the README downloads-badge link is wrong" (the remote is the Expedition-Checker repo) and "`@wokwi/bmp-ts` is unused" (`main/specs/support/fixtures.ts` imports it for the BMP fixtures).

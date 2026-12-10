@@ -1,0 +1,232 @@
+{
+ "schema": 1,
+ "image": "external/exile-appraiser/runeshape-gems-en-06.png",
+ "width": 736,
+ "height": 837,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "Gems",
+   "words": [
+    {
+     "text": "Gems",
+     "x": 335,
+     "y": 28,
+     "width": 46,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "IX Uncut Spirit Gem (Level 19)",
+   "words": [
+    {
+     "text": "IX",
+     "x": 352,
+     "y": 87,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Uncut",
+     "x": 382,
+     "y": 85,
+     "width": 67,
+     "height": 18
+    },
+    {
+     "text": "Spirit",
+     "x": 459,
+     "y": 84,
+     "width": 58,
+     "height": 24
+    },
+    {
+     "text": "Gem",
+     "x": 527,
+     "y": 85,
+     "width": 48,
+     "height": 18
+    },
+    {
+     "text": "(Level",
+     "x": 585,
+     "y": 83,
+     "width": 61,
+     "height": 25
+    },
+    {
+     "text": "19)",
+     "x": 656,
+     "y": 85,
+     "width": 29,
+     "height": 23
+    }
+   ]
+  },
+  {
+   "text": "Skill: Rain of Blades",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 466,
+     "y": 146,
+     "width": 51,
+     "height": 20
+    },
+    {
+     "text": "Rain",
+     "x": 529,
+     "y": 147,
+     "width": 46,
+     "height": 19
+    },
+    {
+     "text": "of",
+     "x": 586,
+     "y": 146,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Blades",
+     "x": 617,
+     "y": 146,
+     "width": 68,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Skill: Hollow Shell",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 482,
+     "y": 209,
+     "width": 51,
+     "height": 20
+    },
+    {
+     "text": "Hollow",
+     "x": 545,
+     "y": 209,
+     "width": 80,
+     "height": 20
+    },
+    {
+     "text": "Shell",
+     "x": 634,
+     "y": 209,
+     "width": 50,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Skill: Powered by Verisium",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 385,
+     "y": 272,
+     "width": 51,
+     "height": 20
+    },
+    {
+     "text": "Powered",
+     "x": 448,
+     "y": 272,
+     "width": 95,
+     "height": 20
+    },
+    {
+     "text": "by",
+     "x": 552,
+     "y": 272,
+     "width": 25,
+     "height": 26
+    },
+    {
+     "text": "Verisium",
+     "x": 586,
+     "y": 273,
+     "width": 99,
+     "height": 19
+    }
+   ]
+  },
+  {
+   "text": "Skill: Remnants of Kalguur",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 386,
+     "y": 335,
+     "width": 51,
+     "height": 20
+    },
+    {
+     "text": "Remnants",
+     "x": 449,
+     "y": 337,
+     "width": 110,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 569,
+     "y": 335,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Kalguur",
+     "x": 600,
+     "y": 335,
+     "width": 86,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "UUiscovered",
+   "words": [
+    {
+     "text": "UUiscovered",
+     "x": 566,
+     "y": 445,
+     "width": 120,
+     "height": 24
+    }
+   ]
+  },
+  {
+   "text": "UUiscovered",
+   "words": [
+    {
+     "text": "UUiscovered",
+     "x": 566,
+     "y": 553,
+     "width": 120,
+     "height": 24
+    }
+   ]
+  },
+  {
+   "text": "UUiscovered",
+   "words": [
+    {
+     "text": "UUiscovered",
+     "x": 566,
+     "y": 661,
+     "width": 120,
+     "height": 24
+    }
+   ]
+  }
+ ]
+}

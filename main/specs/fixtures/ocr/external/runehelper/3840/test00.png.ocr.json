@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/3840/test00.png",
+ "width": 993,
+ "height": 1083,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Uhtred's Sidereus",
+   "words": [
+    {
+     "text": "lx",
+     "x": 572,
+     "y": 141,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Uhtred's",
+     "x": 625,
+     "y": 133,
+     "width": 164,
+     "height": 36
+    },
+    {
+     "text": "Sidereus",
+     "x": 807,
+     "y": 134,
+     "width": 164,
+     "height": 35
+    }
+   ]
+  },
+  {
+   "text": "lx Medved's Tending",
+   "words": [
+    {
+     "text": "lx",
+     "x": 559,
+     "y": 303,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Medved's",
+     "x": 612,
+     "y": 295,
+     "width": 182,
+     "height": 36
+    },
+    {
+     "text": "Tending",
+     "x": 810,
+     "y": 296,
+     "width": 162,
+     "height": 45
+    }
+   ]
+  },
+  {
+   "text": "lx Kolr's Hunt",
+   "words": [
+    {
+     "text": "lx",
+     "x": 692,
+     "y": 465,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Kolr's",
+     "x": 745,
+     "y": 457,
+     "width": 106,
+     "height": 36
+    },
+    {
+     "text": "Hunt",
+     "x": 871,
+     "y": 461,
+     "width": 101,
+     "height": 32
+    }
+   ]
+  },
+  {
+   "text": "lx Thrud's Might",
+   "words": [
+    {
+     "text": "lx",
+     "x": 638,
+     "y": 627,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Thrud's",
+     "x": 687,
+     "y": 619,
+     "width": 149,
+     "height": 36
+    },
+    {
+     "text": "Might",
+     "x": 856,
+     "y": 620,
+     "width": 117,
+     "height": 45
+    }
+   ]
+  },
+  {
+   "text": "lx Katla's Gloom",
+   "words": [
+    {
+     "text": "lx",
+     "x": 647,
+     "y": 789,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Katla's",
+     "x": 700,
+     "y": 781,
+     "width": 126,
+     "height": 36
+    },
+    {
+     "text": "Gloom",
+     "x": 844,
+     "y": 782,
+     "width": 127,
+     "height": 35
+    }
+   ]
+  },
+  {
+   "text": "lx Vorana's Carnage",
+   "words": [
+    {
+     "text": "lx",
+     "x": 571,
+     "y": 951,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Vorana's",
+     "x": 621,
+     "y": 943,
+     "width": 171,
+     "height": 36
+    },
+    {
+     "text": "Carnage",
+     "x": 810,
+     "y": 947,
+     "width": 161,
+     "height": 42
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/3840/test02.png.txt",
+  "image": "external/runehelper/3840/test02.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "3x Regal Orb",
+      "cells": [
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Artificer's Orb",
+      "cells": [
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "4x Blacksmith's Whetstone",
+      "cells": [
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "adaptive"
+        }
+      ]
+    },
+    {
+      "rewardText": "4x Arcanist's Etcher",
+      "cells": [
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "adaptive"
+        }
+      ]
+    },
+    {
+      "rewardText": "4x Armourer's Scrap",
+      "cells": [
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "adaptive"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Regal Orb",
+      "cells": [
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Gemcutter's Prism",
+      "cells": [
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Glassblower's Bauble",
+      "cells": [
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Orb of Transmutation",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "moon"
+        }
+      ]
+    }
+  ]
+}

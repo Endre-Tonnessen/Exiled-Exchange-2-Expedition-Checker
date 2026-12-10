@@ -1,0 +1,95 @@
+{
+  "notes": "RS 1440p capture of narrow rows (their 2 Raw.png). Icon counts 5,5,2,2,2 and 'gilded rune first in every row' come from RS's test; row text read from the image (RS does not give it); runeIds from our rune-combinations.json. carriesForward true at cell 0 and false elsewhere, per RS. Row 3 is hovered in the capture. tier omitted: RS does not dictate frame colour. Unresolved: row 4 (1x Orb of Transmutation) has no runeId. Our table lists that name twice with the same cell count (quantity 0 and 2), and lookupCombination cannot tell which a 1x row means (ambiguous), so the cells carry no runeId rather than a guess.",
+  "source": "RuneshapePriceChecker tests/src/OCR/RuneNarrowRowFixtureTests.cs",
+  "image": "external/runeshape-price-checker/1440p-2.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Courtesan Mannan's Rune of Cruelty",
+      "cells": [
+        {
+          "carriesForward": true,
+          "runeId": "bloodletting"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "cold"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "toxic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "time"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "volcanic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Lady Hestra's Rune of Winter",
+      "cells": [
+        {
+          "carriesForward": true,
+          "runeId": "tidal"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "cold"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "cyclonic"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "time"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Lesser Stone Rune",
+      "cells": [
+        {
+          "carriesForward": true,
+          "runeId": "stone"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "cold"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Lesser Inspiration Rune",
+      "cells": [
+        {
+          "carriesForward": true,
+          "runeId": "rebirth"
+        },
+        {
+          "carriesForward": false,
+          "runeId": "cold"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Orb of Transmutation",
+      "cells": [
+        {
+          "carriesForward": true
+        },
+        {
+          "carriesForward": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+ "schema": 1,
+ "image": "external/runeshape-price-checker/1440p-2.png",
+ "width": 663,
+ "height": 715,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "IX Courtesan Mannan's Rune of Cruelty",
+   "words": [
+    {
+     "text": "IX",
+     "x": 284,
+     "y": 18,
+     "width": 17,
+     "height": 13
+    },
+    {
+     "text": "Courtesan",
+     "x": 308,
+     "y": 17,
+     "width": 92,
+     "height": 15
+    },
+    {
+     "text": "Mannan's",
+     "x": 409,
+     "y": 15,
+     "width": 86,
+     "height": 17
+    },
+    {
+     "text": "Rune",
+     "x": 503,
+     "y": 17,
+     "width": 45,
+     "height": 15
+    },
+    {
+     "text": "of",
+     "x": 555,
+     "y": 15,
+     "width": 19,
+     "height": 17
+    },
+    {
+     "text": "Cruelty",
+     "x": 580,
+     "y": 15,
+     "width": 67,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "Lady Rune of Winter",
+   "words": [
+    {
+     "text": "Lady",
+     "x": 317,
+     "y": 76,
+     "width": 49,
+     "height": 26
+    },
+    {
+     "text": "Rune",
+     "x": 477,
+     "y": 78,
+     "width": 55,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 541,
+     "y": 76,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Winter",
+     "x": 570,
+     "y": 77,
+     "width": 77,
+     "height": 19
+    }
+   ]
+  },
+  {
+   "text": "IX Lesser Stone Rune",
+   "words": [
+    {
+     "text": "IX",
+     "x": 414,
+     "y": 143,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Lesser",
+     "x": 444,
+     "y": 141,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Stone",
+     "x": 519,
+     "y": 141,
+     "width": 62,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 591,
+     "y": 141,
+     "width": 55,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Lesser Inspiration Rune",
+   "words": [
+    {
+     "text": "IX",
+     "x": 353,
+     "y": 206,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Lesser",
+     "x": 383,
+     "y": 204,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Inspiration",
+     "x": 459,
+     "y": 203,
+     "width": 120,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 591,
+     "y": 204,
+     "width": 55,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Orb of Transmutation",
+   "words": [
+    {
+     "text": "IX",
+     "x": 370,
+     "y": 269,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Orb",
+     "x": 399,
+     "y": 265,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "of",
+     "x": 448,
+     "y": 265,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Transmutation",
+     "x": 477,
+     "y": 266,
+     "width": 167,
+     "height": 19
+    }
+   ]
+  }
+ ]
+}

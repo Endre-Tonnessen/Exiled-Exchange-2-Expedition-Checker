@@ -1,0 +1,182 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/3840/test00.png.txt",
+  "image": "external/runehelper/3840/test00.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Uhtred's Sidereus",
+      "cells": [
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "cold"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Medved's Tending",
+      "cells": [
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "protective"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "adaptive"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Kolr's Hunt",
+      "cells": [
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "moon"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Thrud's Might",
+      "cells": [
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Katla's Gloom",
+      "cells": [
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Vorana's Carnage",
+      "cells": [
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "stone"
+        }
+      ]
+    }
+  ]
+}

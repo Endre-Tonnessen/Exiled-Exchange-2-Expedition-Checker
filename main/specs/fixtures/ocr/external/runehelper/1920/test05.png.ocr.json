@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/1920/test05.png",
+ "width": 510,
+ "height": 556,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Uhtred's Sidereus",
+   "words": [
+    {
+     "text": "lx",
+     "x": 329,
+     "y": 60,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "Uhtred's",
+     "x": 351,
+     "y": 58,
+     "width": 67,
+     "height": 13
+    },
+    {
+     "text": "Sidereus",
+     "x": 426,
+     "y": 58,
+     "width": 68,
+     "height": 13
+    }
+   ]
+  },
+  {
+   "text": "IX Medved's Tending",
+   "words": [
+    {
+     "text": "IX",
+     "x": 327,
+     "y": 142,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Medved's",
+     "x": 349,
+     "y": 139,
+     "width": 72,
+     "height": 13
+    },
+    {
+     "text": "Tending",
+     "x": 428,
+     "y": 139,
+     "width": 66,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "lx Kolr's Hunt",
+   "words": [
+    {
+     "text": "lx",
+     "x": 381,
+     "y": 222,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "Kolr's",
+     "x": 403,
+     "y": 220,
+     "width": 42,
+     "height": 13
+    },
+    {
+     "text": "Hunt",
+     "x": 454,
+     "y": 221,
+     "width": 40,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "IX Thrud's Might",
+   "words": [
+    {
+     "text": "IX",
+     "x": 358,
+     "y": 304,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Thrud's",
+     "x": 378,
+     "y": 301,
+     "width": 61,
+     "height": 13
+    },
+    {
+     "text": "Might",
+     "x": 448,
+     "y": 301,
+     "width": 47,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "IX Katla's Gloom",
+   "words": [
+    {
+     "text": "IX",
+     "x": 365,
+     "y": 385,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Katla's",
+     "x": 387,
+     "y": 382,
+     "width": 49,
+     "height": 13
+    },
+    {
+     "text": "Gloom",
+     "x": 444,
+     "y": 382,
+     "width": 50,
+     "height": 13
+    }
+   ]
+  },
+  {
+   "text": "IX Vorana's Carnage",
+   "words": [
+    {
+     "text": "IX",
+     "x": 333,
+     "y": 466,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Vorana's",
+     "x": 353,
+     "y": 463,
+     "width": 69,
+     "height": 13
+    },
+    {
+     "text": "Carnage",
+     "x": 430,
+     "y": 464,
+     "width": 65,
+     "height": 16
+    }
+   ]
+  }
+ ]
+}
