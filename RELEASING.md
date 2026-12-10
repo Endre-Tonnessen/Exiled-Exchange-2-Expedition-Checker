@@ -185,7 +185,52 @@ electron-builder bump:
   updater reports "No published versions on GitHub". That's the fork's repo
   answering.
 
-## Syncing upstream before a release
+### Checking OpenCV in a packaged build (R7)
+
+FINDINGS R7. A `--dir` build ran 12 s without a dialog, but nobody has watched the
+packaged app load OpenCV on a real rune scan.
+
+**Build** (about 1 minute once `node_modules` exist; the renderer build is 10 s). A
+test version keeps it from being mistaken for a release:
+
+```sh
+cd renderer && npm run build
+cd ../main && node build/script.mjs --prod
+npx --no -- electron-builder --win --x64 --config electron-builder.fork.yml \
+  --publish never -c.extraMetadata.version=0.16.3-tonna.3-r7test
+```
+
+Output is in `main/dist/`: `Tonna-Exiled-Exchange-2-0.16.3-tonna.3-r7test-portable.exe`
+and `...-Setup-...-r7test.exe`. Confirm `main/dist/win-unpacked/resources/opencv/`
+holds `opencv.js`, `LICENSE` and `README.md`.
+
+**Which file to run.** Use the portable. The installer and the portable use the
+same settings folder (`%APPDATA%\tonna-exiled-exchange-2`) and the same app id as
+an installed fork build, so the Setup `.exe` would replace the installed copy, and
+a running installed copy blocks the portable (single instance): quit it first. A
+published release would update an installed copy by itself; an `r7test` version
+sorts above `tonna.3` and would not be offered a downgrade.
+
+**Check** (start it from Explorer, not a VS Code terminal; see the traps above):
+
+1. Settings, then the Expedition Price Check widget: leave **Track succession
+   runes (experimental)** off. Put the game's Runeshape Combinations panel on screen
+   and press the **Scan Runeshape panel** hotkey as the first press after starting
+   the app. Note how long until the price column shows. Quit the app.
+2. Start it again. Turn **Track succession runes (experimental)** on (the capture
+   region must already fit the panel). Again make the first press after starting
+   the app. Compare: the price column must appear as fast as in step 1, since the
+   OpenCV load runs in parallel with the OCR.
+3. Success: rune names and gilding marks appear on the rows a moment after the
+   prices, and no error dialog shows.
+4. Failure: no rune marks on any row, or an error dialog. Open Settings, **Debug**
+   tab (the log lives in memory for this session only, there is no file). A line
+   `error [Shortcuts] rune detection unavailable: OpenCV could not be loaded ...`
+   means the packaged load failed. It is logged once per session. Zero rune rows
+   without that line is a calibration problem instead (the region), not R7.
+   Tick the Debug tab's hotkey logging box to also get a line per scan with the row
+   and cell counts and the detection time.
+
 
 See `LOCAL_DIVERGENCE.md` → Syncing. In short:
 1. Fetch the `upstream` remote and merge an upstream **release tag**
@@ -202,7 +247,10 @@ See `LOCAL_DIVERGENCE.md` → Syncing. In short:
   - the installed updater finding and applying a newer fork release (needs two
     published releases);
   - price check and rune tracking in game from a packaged build.
-- **First run** downloads the OpenCV runtime into `%APPDATA%\tonna-exiled-exchange-2`.
+- **OpenCV ships in the build** (`resources\opencv`, vendored from
+  `main/vendor/opencv`) and loads lazily on the first rune scan. Nothing is
+  downloaded. Whether it loads in the packaged app is still unconfirmed in game:
+  see the next section.
 - **Settings don't carry over from upstream automatically.** Copy
   `%APPDATA%\exiled-exchange-2\apt-data\config.json` across before the first start
   if you want them.
