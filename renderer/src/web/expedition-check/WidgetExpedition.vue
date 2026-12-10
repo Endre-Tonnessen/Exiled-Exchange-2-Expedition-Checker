@@ -104,7 +104,7 @@ import { joinEligibleRows } from "./row-join";
 import {
   loadCombinationTable,
   loadRuneRatings,
-  resolveRowRunes,
+  runesForRewardRow,
   type CombinationTable,
   type RuneRatingsFile,
   type ResolvedRune,
@@ -624,8 +624,9 @@ interface DisplayRow {
    * row is never colored regardless of this or the colorCodeValues setting).
    * See buildRows() for how ties are handled. */
   valueTier: "high" | "mid" | "low" | null;
-  /** Every rune in this row, named where possible - empty when the rune layer
-   * is off, or when no detected rune row lined up with this text line.
+  /** Every rune of the recipe the reward text names - empty when the rune layer
+   * is off or the text does not resolve to one recipe. Names do not need a
+   * detected strip; the strip only adds per-slot gilding (null when absent).
    *
    * Gilding is a property of each rune (`carriesForward`), NOT a single "the
    * caged one" field: a row can carry more than one gilded rune. An earlier
@@ -713,15 +714,20 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
 // Which text line belongs to which rune row is decided by joinRows (row-join.ts),
 // over ALL text lines at once because a strip may go to only one of them.
 //
-// Identity is then resolved from the row's RAW text (not the price-matching
-// `parsed.name`, which has been stripped for a different purpose) against the
-// recipe table - see rune-identity.ts.
+// Name-first: the recipe is picked from the row's RAW text (not the
+// price-matching `parsed.name`, which has been stripped for a different purpose)
+// against the recipe table - see rune-identity.ts - so names show whenever the
+// text resolves, strip or not. The strip, when joined, only adds its cell count
+// as a tie-break and the per-slot gilding. Off means off: runesForRewardRow
+// returns before touching the table when trackRunes is unset.
 function runesForTextRow(raw: RawRow, strip: RuneRow | null): ResolvedRune[] {
-  if (!props.config.trackRunes) return [];
-  const table = comboTable.value;
-  if (!table) return []; // data still loading
-  if (!strip) return [];
-  return resolveRowRunes(table, runeRatings.value, raw.text, strip.cells);
+  return runesForRewardRow(
+    props.config.trackRunes,
+    comboTable.value,
+    runeRatings.value,
+    raw.text,
+    strip,
+  );
 }
 
 // Ranks by total value among this poll's own resolved rows - relative, not an

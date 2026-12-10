@@ -242,13 +242,16 @@ Columns, each with a fixed denominator so later changes compare fairly:
 - `joined`: matched rows that got a strip, of `matched`.
 - `countRight`: joined rows whose strip has the truth's cell count, of `joined`.
 - `runesRight`: gradable matched rows (truth has rune ids, `runesGraded`) where every predicted
-  runeId equals truth. An unjoined row is not right.
+  runeId equals truth, strip or not (name-first). **Redefined in Task 5**: before it counted joined
+  rows only (an unjoined row was wrong), so the old 182 and the new 294 are not comparable.
+  `runesRightJoined` is the like-for-like successor: `runesRight` among rows that got a strip
+  (182 under the old rule; 195 now, because resolveRecipe with the count hint beats the old lookup).
 - `gildGraded`: every truth slot with a defined `carriesForward`, over matched rows, joined or not.
   `gildRight`: the slot's predicted value equals truth; a missing strip or cell counts as wrong.
   Only the own and RS fixtures carry gilding truth.
 - `phantomStrips`: strips with at least one cell that no eligible text row claimed.
 - `textUnique`: matched rows where the reward text alone leaves exactly one recipe (name, level and
-  quantity as `lookupCombination` does them, but without its cell-count filter). `textWrong`: of
+  quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
   the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
 
 Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; runesRight
@@ -264,5 +267,7 @@ Measured 2026-12-10, TOTAL: truthRows 351; joined 206/313; countRight 189/206; r
 | RH 3840 | 38 | 38 | 26 | 23 | 23/38 | 0/0 | 1 | 30 |
 | RS | 40 | 39 | 26 | 26 | 25/37 | 45/75 | 0 | 38 |
 
-`textUnique` 273 against `runesRight` 182 is the headroom a text-first identity step has over
+Task 4 numbers above (strip-first). After Task 5 (name-first): runesRight 294/296, runesRightJoined 195,
+joined 206 (the nearest-band-above rule is capped at 0.25 text heights, see row-join.ts), the rest
+unchanged. Before it, `textUnique` 273 against `runesRight` 182 was the headroom a text-first identity step had over
 today's vision-first path.

@@ -12,12 +12,11 @@ import { fileURLToPath } from "node:url";
 import {
   normalizeComboRowText,
   isFewCharsAway,
-  lookupCombination,
   resolveRecipe,
   type Combination,
   type CombinationTable,
 } from "@/web/expedition-check/rune-identity";
-import { runeVerdict, resolveRowRunes, moreUrgent } from "@/web/expedition-check/rune-value";
+import { runeVerdict, moreUrgent } from "@/web/expedition-check/rune-value";
 
 const realTable: CombinationTable = JSON.parse(
   readFileSync(
@@ -123,138 +122,6 @@ describe("isFewCharsAway", () => {
     expect(isFewCharsAway("pr0tect1ve", "protective")).toBe(true); // 2 substitutions
     expect(isFewCharsAway("pr0t3ct1ve", "protective")).toBe(false); // 3
   });
-});
-
-describe("lookupCombination - synthetic table (edge cases isolated from real data)", () => {
-  const table: CombinationTable = {
-    combinations: [
-      {
-        name: "Skyfall",
-        level: 20,
-        runes: ["tempest", "celestial", "protective", "ward", "wisdom", "oath"],
-      },
-      // Same name, different level+shape - level/count must disambiguate.
-      { name: "Skyfall", level: 0, runes: ["cold", "sky", "fire"] },
-      // Two DIFFERENT combos sharing name+count, disagreeing at index 0.
-      { name: "Chaos Orb", level: null, runes: ["fire", "cold"] },
-      { name: "Chaos Orb", level: null, runes: ["lightning", "cold"] },
-      // Same name+count, but with quantity data (like the real table's
-      // "Arcanist's Etcher") - quantity should resolve what count cannot.
-      { name: "Ancient Charm", level: null, quantity: 2, runes: ["fire", "cold"] },
-      { name: "Ancient Charm", level: null, quantity: 4, runes: ["lightning", "cold"] },
-    ],
-  };
-
-  it("resolves on exact name + level + count", () => {
-    const r = lookupCombination(table, "Skill Level 20: Skyfall", 6, 5);
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("oath");
-  });
-
-  it("disambiguates on cell count alone when no level is stated", () => {
-    const r = lookupCombination(table, "Skyfall", 3, 1);
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("sky");
-  });
-
-  it("still resolves through a 1-character OCR typo", () => {
-    const r = lookupCombination(table, "Skill Level 20: Skyfa1l", 6, 0); // '1' for 'l'
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("tempest");
-  });
-
-  it("reports ambiguous rather than guessing when candidates disagree at the index", () => {
-    const r = lookupCombination(table, "Chaos Orb", 2, 0); // fire vs lightning
-    expect(r.status).toBe("ambiguous");
-    expect(r.candidates).toHaveLength(2);
-  });
-
-  it("resolves when candidates disagree elsewhere but AGREE at the index", () => {
-    const r = lookupCombination(table, "Chaos Orb", 2, 1); // both 'cold'
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("cold");
-  });
-
-  it("reports no-match rather than throwing on an unknown name", () => {
-    expect(lookupCombination(table, "Totally Unknown Reward", 4, 0).status).toBe("no-match");
-  });
-
-  it("reports bad-index for an out-of-range cell", () => {
-    expect(lookupCombination(table, "Skill Level 20: Skyfall", 6, 9).status).toBe("bad-index");
-  });
-
-  it("strips a quantity prefix cleanly rather than leaving it to fuzzy-match luck", () => {
-    // Used to be a real sharp edge: an un-stripped "3x " prefix only sometimes
-    // survived fuzzy matching by accidental character-count luck. It is parsed
-    // into its own field now, so this is an exact name match every time - and
-    // this table has no quantity data for "Chaos Orb", so count alone still
-    // cannot separate fire from lightning.
-    expect(lookupCombination(table, "3x Chaos Orb", 2, 0).status).toBe("ambiguous");
-  });
-
-  it("uses quantity to disambiguate what name and count cannot", () => {
-    const two = lookupCombination(table, "2x Ancient Charm", 2, 0);
-    expect(two.status).toBe("resolved");
-    expect(two.rune).toBe("fire");
-
-    const four = lookupCombination(table, "4x Ancient Charm", 2, 0);
-    expect(four.status).toBe("resolved");
-    expect(four.rune).toBe("lightning");
-  });
-
-  it("falls back to the full pool when a quantity matches nothing", () => {
-    // 9x does not exist for Ancient Charm. Narrowing to zero candidates would
-    // be worse than not narrowing, so both survivors remain and correctly
-    // report ambiguous rather than no-match.
-    expect(lookupCombination(table, "9x Ancient Charm", 2, 0).status).toBe("ambiguous");
-  });
-});
-
-describe("lookupCombination - against the real shipped table", () => {
-  // Reproduces the first real end-to-end result from ocr-playground's UI:
-  // "Skill Level 20: Rain of Blades" resolved to "rage" at cell 5 of 6. Pinned
-  // so a change to the matching logic - or a poe2db data refresh - cannot
-  // silently break it.
-  it("resolves Rain of Blades cell 5 of 6 to rage", () => {
-    const r = lookupCombination(realTable, "Skill Level 20: Rain of Blades", 6, 5);
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("rage");
-    expect(r.candidates).toHaveLength(1);
-  });
-
-  it("treats the level-0 variant of the same name as 3 cells, not 6", () => {
-    const r = lookupCombination(realTable, "Rain of Blades", 3, 0);
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("arcane");
-  });
-
-  // Single items have no "xN" on poe2db and were stored as quantity 0, so a
-  // "1x ..." row matched no recipe and stayed ambiguous. Each pair below shares
-  // a name and a cell count; only the quantity tells them apart.
-  it("resolves a '1x' row to the single-item recipe", () => {
-    const regal = lookupCombination(realTable, "1x Regal Orb", 2, 0);
-    expect(regal.status).toBe("resolved");
-    expect(regal.rune).toBe("adaptive");
-    const transmute = lookupCombination(realTable, "1x Orb of Transmutation", 2, 0);
-    expect(transmute.status).toBe("resolved");
-    expect(transmute.rune).toBe("tempest");
-  });
-
-  it("still resolves a '2x' row to the quantity-2 recipe", () => {
-    const r = lookupCombination(realTable, "2x Regal Orb", 2, 0);
-    expect(r.status).toBe("resolved");
-    expect(r.rune).toBe("cyclonic");
-  });
-
-  it("rows without a quantity (skills, uniques) resolve as before", () => {
-    expect(lookupCombination(realTable, "Skill Level 20: Rain of Blades", 6, 5).rune).toBe("rage");
-    const u = lookupCombination(realTable, "5x Random Currency", 5, 0);
-    expect(u.status).toBe("resolved");
-    expect(u.rune).toBe("adaptive");
-  });
-
-  // Rune ids and table size are checked in rune-combinations-data.test.ts,
-  // against the same rules the refresh script enforces.
 });
 
 describe("normalizeComboRowText - quantity lookalikes (rune side only)", () => {
@@ -480,50 +347,35 @@ describe("runeVerdict", () => {
   });
 });
 
-describe("resolveRowRunes", () => {
-  const table: CombinationTable = {
-    combinations: [
-      { name: "Skyfall", level: 20, runes: ["opulent", "oath", "sky"] },
-    ],
-  };
-  const ratings = {
-    runes: [
-      { id: "opulent", rating: "great" as const, why: "rarity" },
-      { id: "oath", rating: "trap" as const, why: "no loot" },
-    ],
+// Ported from the removed lookupCombination tests: what they pinned (a first real
+// end-to-end result, and the '1x' single-item recipes that used to stay ambiguous)
+// is still true of the recipe the text selects. Rune ids and table size are
+// checked in rune-combinations-data.test.ts.
+describe("resolveRecipe - pinned real-table cases", () => {
+  const runesOf = (text: string, hint?: number) => {
+    const r = resolveRecipe(realTable, text, hint);
+    return r.status === "resolved" ? r.recipe.runes : r.status;
   };
 
-  it("names every cell in the row and carries the cage flag through", () => {
-    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", [
-      { carriesForward: false, tier: "blue" },
-      { carriesForward: true, tier: "none" },
-      { carriesForward: false, tier: "none" },
-    ]);
-    expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
-    expect(runes.map((r) => r.rating)).toEqual(["great", "trap", "unrated"]);
-    expect(runes.find((r) => r.carriesForward)?.runeId).toBe("oath");
-    // Tier and cage are independent layers and must not overwrite each other:
-    // cell 0 has a frame colour but NO cage, cell 1 is caged with a plain frame.
-    //
-    // Cell 0 was "gold" until 2026-09-17. The detector cannot produce that -
-    // there is no gold frame, only a gold cage, and the cage is what
-    // carriesForward already records (EXPEDITION_LEAGUE_MECHANIC.md §5.1). A
-    // test pinning a state nothing upstream can emit passes forever and keeps
-    // the retracted model looking supported, so it is "blue" now: the one
-    // non-plain frame colour that has actually been observed.
-    expect(runes[0].tier).toBe("blue");
-    expect(runes[0].carriesForward).toBe(false);
-    expect(runes[1].tier).toBe("none");
+  it("'Skill Level 20: Rain of Blades' is the 6-rune recipe ending in rage, from text alone", () => {
+    const r = runesOf("Skill Level 20: Rain of Blades");
+    expect(Array.isArray(r) && r).toHaveLength(6);
+    expect((r as string[])[5]).toBe("rage");
   });
 
-  it("returns a slot per cell even when the reward text resolves to nothing", () => {
-    // A row still shows N runes on screen; listing fewer would read as a bug.
-    const runes = resolveRowRunes(table, ratings, "3x Chaos Orb", [
-      { carriesForward: false, tier: "none" },
-      { carriesForward: true, tier: "none" },
-    ]);
-    expect(runes).toHaveLength(2);
-    expect(runes.every((r) => r.runeId === null)).toBe(true);
-    expect(runes.every((r) => r.rating === "unrated")).toBe(true);
+  it("the level-0 variant of the same name is the 3-rune one", () => {
+    const r = runesOf("Rain of Blades", 3) as string[];
+    expect(r).toHaveLength(3);
+    expect(r[0]).toBe("arcane");
+  });
+
+  it("a '1x' row resolves to the single-item recipe, '2x' to the quantity-2 one", () => {
+    expect((runesOf("1x Regal Orb", 2) as string[])[0]).toBe("adaptive");
+    expect((runesOf("1x Orb of Transmutation", 2) as string[])[0]).toBe("tempest");
+    expect((runesOf("2x Regal Orb", 2) as string[])[0]).toBe("cyclonic");
+  });
+
+  it("rows without a quantity resolve as before", () => {
+    expect((runesOf("5x Random Currency", 5) as string[])[0]).toBe("adaptive");
   });
 });

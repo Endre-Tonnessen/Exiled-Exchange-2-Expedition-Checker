@@ -124,87 +124,11 @@ export function isFewCharsAway(a: string, b: string): boolean {
   return distance(a, b) <= budget;
 }
 
-export type CombinationLookup =
-  | {
-      status: "resolved";
-      rune: string;
-      cleaned: string;
-      level: number | null;
-      quantity: number | null;
-      candidates: Combination[];
-    }
-  | {
-      status: "ambiguous" | "no-match" | "bad-index";
-      rune?: undefined;
-      cleaned: string;
-      level: number | null;
-      quantity: number | null;
-      candidates: Combination[];
-    };
-
-/**
- * Resolves the rune at `cellIndex` of a row whose reward text is `rawRowText`
- * and which shows `cellCount` runes.
- *
- * Never guesses. Narrows candidates by cell count, then name (exact, then
- * fuzzy), then level, then quantity - and reports "resolved" only when every
- * surviving candidate agrees on the rune at that index. Anything else comes back
- * as "ambiguous" / "no-match" / "bad-index" for the caller to render as unknown.
- */
-export function lookupCombination(
-  table: CombinationTable,
-  rawRowText: string,
-  cellCount: number,
-  cellIndex: number,
-): CombinationLookup {
-  const { key, level, quantity, cleaned } = normalizeComboRowText(rawRowText);
-  const sameCount = table.combinations.filter((c) => c.runes.length === cellCount);
-  const withKey = sameCount.map((c) => ({ c, key: normalizeComboRowText(c.name).key }));
-
-  let pool = withKey.filter((e) => e.key === key).map((e) => e.c);
-  if (pool.length === 0) {
-    pool = withKey.filter((e) => isFewCharsAway(e.key, key)).map((e) => e.c);
-  }
-  if (pool.length === 0) {
-    return { status: "no-match", cleaned, level, quantity, candidates: [] };
-  }
-
-  if (level !== null) {
-    const byLevel = pool.filter((c) => c.level === level);
-    if (byLevel.length > 0) pool = byLevel;
-  }
-  // Same name + same cell count can still be two different real recipes,
-  // distinguished only by quantity (e.g. "Arcanist's Etcher" 2x vs 4x both have
-  // 2 runes, but different ones). Only narrows when it actually narrows to
-  // something: a table with no quantity data for this name leaves the pool
-  // untouched rather than filtering everything away.
-  if (quantity !== null) {
-    const byQuantity = pool.filter((c) => c.quantity === quantity);
-    if (byQuantity.length > 0) pool = byQuantity;
-  }
-
-  if (cellIndex < 0 || cellIndex >= cellCount) {
-    return { status: "bad-index", cleaned, level, quantity, candidates: pool };
-  }
-
-  const runesAtIndex = new Set(pool.map((c) => c.runes[cellIndex]));
-  if (runesAtIndex.size === 1) {
-    return {
-      status: "resolved",
-      rune: [...runesAtIndex][0],
-      cleaned,
-      level,
-      quantity,
-      candidates: pool,
-    };
-  }
-  return { status: "ambiguous", cleaned, level, quantity, candidates: pool };
-}
-
 // ---------------------------------------------------------------------------
 // resolveRecipe: which recipe does this reward text mean, WITHOUT the cell count.
 //
-// lookupCombination above needs the vision layer's cell count to even start, so
+// The old lookup (removed with the name-first widget) needed the vision layer's
+// cell count to even start, so
 // one wrong count loses the whole row. The replay measured the text alone
 // settling most rows (FINDINGS D11: 16/16/7 counts), so the count is demoted to
 // an optional tie-break that can only split candidates, never override a unique

@@ -25,7 +25,7 @@ import {
 // The end-to-end rune replay: recorded OCR (ocr/) plus recorded vision (vision/)
 // go through the renderer's own rune path, the way WidgetExpedition.vue runs it:
 // parseLine decides which text rows are eligible, joinEligibleRows pairs them
-// with strips by vertical position, resolveRowRunes names the cells. The result
+// with strips by vertical position, resolveRowRunes names the recipe's runes from the text and takes gilding from the strip. The result
 // is graded against ground truth. No OpenCV, no game, no Windows.
 //
 // This is the ONE score the rest of the refactor moves (REVIEW Tier 1 #4): later
@@ -47,8 +47,13 @@ export interface RuneReplayScore {
   joined: number;
   /** Joined rows whose strip has the truth's cell count. */
   countRight: number;
-  /** Gradable matched rows (truth has rune ids) where every predicted runeId equals truth. */
+  /** Gradable matched rows (truth has rune ids) where every predicted runeId equals truth.
+   * REDEFINED in Task 5: before it counted joined rows only (182); now every matched row,
+   * strip or not (name-first). Compare across tasks with runesRightJoined. */
   runesRight: number;
+  /** runesRight restricted to rows that got a strip. The like-for-like successor of
+   * the pre-Task-5 runesRight (strip-first, joined rows only): 182 then is not 294 now. */
+  runesRightJoined: number;
   /** Truth slots with a defined carriesForward, across matched rows, joined or not. */
   gildGraded: number;
   /** Of those, slots whose predicted carriesForward equals truth (missing counts as wrong). */
@@ -76,6 +81,7 @@ const EMPTY: RuneReplayDetail = {
   joined: 0,
   countRight: 0,
   runesRight: 0,
+  runesRightJoined: 0,
   gildGraded: 0,
   gildRight: 0,
   phantomStrips: 0,
@@ -160,17 +166,21 @@ export function scoreFixture(
       s.joined++;
       if (strip.cells.length === cells.length) s.countRight++;
     }
+    // Name-first: the text picks the recipe whether or not a strip joined, and the
+    // strip (when there is one) only supplies the count hint and the gilding.
+    const predicted = resolveRowRunes(table, null, rows[li].text, strip);
     if (gradable) {
       s.runesGraded++;
-      if (strip) {
-        const predicted = resolveRowRunes(table, null, rows[li].text, strip.cells);
-        if (sameRunes(predicted.map((r) => r.runeId), truthIds)) s.runesRight++;
+      if (sameRunes(predicted.map((r) => r.runeId), truthIds)) {
+        s.runesRight++;
+        if (strip) s.runesRightJoined++;
       }
     }
     cells.forEach((c, i) => {
       if (typeof c.carriesForward !== "boolean") return;
       s.gildGraded++;
-      if (strip?.cells[i]?.carriesForward === c.carriesForward) s.gildRight++;
+      // A null (vision unconfirmed) never equals a boolean, so it counts as wrong.
+      if (predicted[i]?.carriesForward === c.carriesForward) s.gildRight++;
     });
 
     const pool = textOnlyRecipe(table, rows[li].text);
@@ -217,7 +227,7 @@ function compare(
 const fmt = (s: RuneReplayDetail) =>
   `truthRows ${s.truthRows}; joined ${s.joined}/${s.matched} matched; ` +
   `countRight ${s.countRight}/${s.joined} joined; ` +
-  `runesRight ${s.runesRight}/${s.runesGraded} gradable; ` +
+  `runesRight ${s.runesRight}/${s.runesGraded} gradable (joined only ${s.runesRightJoined}); ` +
   `gildRight ${s.gildRight}/${s.gildGraded}; phantomStrips ${s.phantomStrips}; ` +
   `textUnique ${s.textUnique}/${s.matched} matched ` +
   `(wrong ${s.textWrong}/${s.textGraded} gradable)`;
