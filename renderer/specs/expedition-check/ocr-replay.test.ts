@@ -138,6 +138,25 @@ function loadBaseline(): Record<string, OcrScore> {
   return JSON.parse(fs.readFileSync(BASELINE_PATH, "utf8"));
 }
 
+// A baseline entry whose fixture is no longer graded (snapshot deleted, truth
+// rewardText removed) would otherwise drop its floor without any failure.
+function missingFloors(
+  baseline: Record<string, OcrScore>,
+  scores: Record<string, OcrScore>,
+): string[] {
+  return Object.keys(baseline)
+    .filter((k) => !(k in scores))
+    .map((k) => `${k}: has a baseline entry but was not graded (no snapshot or no truth rewardText)`);
+}
+
+describe("missingFloors", () => {
+  const sc = { truthRows: 1, matched: 1, exactQty: 1, missed: 0, phantom: 0, truthUnparsed: 0 };
+  it("reports a baseline entry that has no score", () => {
+    expect(missingFloors({ a: sc, b: sc }, { a: sc })).toHaveLength(1);
+    expect(missingFloors({ a: sc }, { a: sc })).toEqual([]);
+  });
+});
+
 describe("scoreReplay", () => {
   it("scores the panel title alone as zero rows: parseLine rejects it", () => {
     // 'phantom only if parseLine accepts the title': it does not.
@@ -205,9 +224,7 @@ describe("OCR golden replay", () => {
     }
     const sum = (k: keyof OcrScore) =>
       Object.values(scores).reduce((a, s) => a + s[k], 0);
-    // eslint-disable-next-line no-console
     console.table(rows);
-    // eslint-disable-next-line no-console
     console.log(
       `OCR replay totals: matched ${sum("matched")}/${sum("truthRows")}, ` +
         `exact qty ${sum("exactQty")}, phantom ${sum("phantom")}, ` +
@@ -215,13 +232,14 @@ describe("OCR golden replay", () => {
         `or no snapshot): ${skipped.length ? skipped.join(", ") : "none"}`,
     );
 
+    failures.push(...missingFloors(baseline, scores));
+
     if (UPDATING) {
       fs.writeFileSync(
         BASELINE_PATH,
         JSON.stringify(scores, null, 2) + "\n",
       );
-      // eslint-disable-next-line no-console
-      console.log(`Re-recorded baseline: ${BASELINE_PATH}`);
+        console.log(`Re-recorded baseline: ${BASELINE_PATH}`);
       return;
     }
     expect(failures, "re-record with UPDATE_OCR_BASELINE=1").toEqual([]);

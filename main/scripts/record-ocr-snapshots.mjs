@@ -42,7 +42,7 @@ async function windowsBuild() {
     "-NoProfile",
     "-Command",
     "$k = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'; \"$($k.CurrentBuild).$($k.UBR)\"",
-  ]);
+  ], { timeout: 15_000 });
   return stdout.trim();
 }
 
@@ -71,7 +71,12 @@ async function recognize(imagePath) {
   return JSON.parse(stdout);
 }
 
-const bridgeSha256 = createHash("sha256").update(readFileSync(bridge)).digest("hex");
+// CRLF normalised to LF: a checkout with core.autocrlf has a CRLF working copy, so
+// hashing raw bytes gives a different value than the committed (LF) blob. This
+// way the hash equals `git cat-file -p HEAD:<path> | sha256sum` on any checkout.
+const bridgeSha256 = createHash("sha256")
+  .update(readFileSync(bridge, "utf8").replace(/\r\n/g, "\n"))
+  .digest("hex");
 const build = await windowsBuild();
 const recordedUtc = new Date().toISOString();
 const images = walk(imagesDir);

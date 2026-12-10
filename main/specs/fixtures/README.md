@@ -184,16 +184,19 @@ this work has already made once.
 (49 files, `external/` ones included), so a test can replay the OCR step without Windows or the
 game. Over the 49 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
 `ocr-baseline.json`) matches 313 of 351 truth rows, exact quantity on 311, 38 missed, 46
-phantom lines, 0 truth rows unparsable. Imported fixtures that score low are expected; the
+phantom lines, 0 truth rows unparsable. This scores parsing only: production also resolves
+names to prices, which can rescue near-misses, so 313/351 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
 baseline records scores, not answers. Regenerate from the repo root, on Windows only:
 `node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
 (`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
 `ok:false`.
 
 Schema (`schema: 1`): `image`, `width`, `height`, `recordedUtc`, `windowsBuild`, `engineLanguage`,
-`bridgeSha256` (of the .ps1), and `lines[]` with `text` and `words[]` (`text`, `x`, `y`, `width`,
+`bridgeSha256` (SHA-256 of the .ps1 with CRLF normalised to LF, so it matches the committed blob), and `lines[]` with `text` and `words[]` (`text`, `x`, `y`, `width`,
 `height`). Field names follow exile-appraiser's snapshot schema where they overlap (`schema`,
-`lines[].words[]`; MIT, see `images/external/exile-appraiser/NOTICE.md`).
+`lines[].words[]`; MIT, see `images/external/exile-appraiser/NOTICE.md`). The snapshots under `ocr/external/` are
+our OCR output derived from third-party images; the `NOTICE.md` in the matching
+`images/external/*/` folder covers them.
 
 - `lines` are the bridge's raw output: `normalizeQuantityPrefix` is not applied, so a replay runs
   the repair itself and a change to it shows up. Misreads such as `IX` or `lx` for `1x` are
