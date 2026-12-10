@@ -2,11 +2,11 @@
 //
 // Two things here are not obvious and cost an afternoon each if rediscovered:
 //
-// 1. `opencv.js` is NOT in this repository. The app downloads it at runtime into
-//    the user's data directory (see link-main.ts's `binDir`). So these tests go
-//    looking for that download and skip cleanly when it isn't there - a machine
-//    that has never run the app tells you nothing about the detector, and a
-//    failure there would be noise.
+// 1. `opencv.js` IS in this repository now: OpenCV's official build under
+//    main/vendor/opencv (see its README). The app itself does not download it;
+//    users unpack APT's cv-ocr.zip into the data directory by hand (link-main.ts's
+//    `binDir`). Candidates are tried in order: EE2_CV_BIN_DIR, the vendored copy,
+//    then that data directory. The tests skip cleanly only if all are missing.
 //
 // 2. It must be loaded as CommonJS, via createRequire - NOT with `import()`.
 //    wasm-bindings.ts uses `await import("file://" + ...)`, which works in the
@@ -21,17 +21,19 @@
 import fs from "fs";
 import path from "path";
 import { createRequire } from "module";
+import { fileURLToPath } from "url";
 
 const requireCjs = createRequire(import.meta.url);
 
 /**
- * The directory the app downloads its OpenCV/Tesseract WASM builds into, or null
- * if it isn't there. `EE2_CV_BIN_DIR` overrides, for a machine that keeps it
- * somewhere else.
+ * A directory holding `opencv.js`, or null. `EE2_CV_BIN_DIR` wins (for a machine
+ * that keeps it somewhere else), then the vendored official build, then the
+ * user's apt-data/cv-ocr (APT's build, unpacked by hand).
  */
 export function findCvBinDir(): string | null {
   const candidates: string[] = [];
   if (process.env.EE2_CV_BIN_DIR) candidates.push(process.env.EE2_CV_BIN_DIR);
+  candidates.push(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../vendor/opencv"));
   if (process.env.APPDATA) {
     candidates.push(path.join(process.env.APPDATA, "exiled-exchange-2", "apt-data", "cv-ocr"));
   }
@@ -44,12 +46,33 @@ export function findCvBinDir(): string | null {
 let loading: Promise<any> | null = null;
 
 /**
- * The real OpenCV build the app itself uses - not a stub. `opencv.js`'s
- * module.exports is the emscripten ready-promise, so this resolves to the cv
- * namespace once the WASM is instantiated. Cached: instantiating it twice in one
+ * A real OpenCV build - not a stub. Cached: instantiating it twice in one
  * process is slow and pointless.
+ *
+ * The export shape differs by build. APT's exports a Promise of the cv namespace.
+ * The official build exports the emscripten Module itself, which carries a
+ * self-returning `then`: `Promise.resolve(module)` keeps unwrapping it forever and
+ * never settles (measured: 6+ CPU-minutes of hang, vs ~130 ms to ready). So for a
+ * non-Promise we wait for `onRuntimeInitialized` and delete the module's own
+ * `then` before resolving.
  */
 export function loadRealCv(binDir: string): Promise<any> {
-  loading ??= Promise.resolve(requireCjs(path.join(binDir, "opencv.js")));
+  loading ??= new Promise((resolve, reject) => {
+    try {
+      const cv = requireCjs(path.join(binDir, "opencv.js"));
+      if (typeof cv?.then === "function" && cv instanceof Promise) {
+        resolve(cv);
+        return;
+      }
+      const ready = () => {
+        delete cv.then;
+        resolve(cv);
+      };
+      if (cv.Mat) ready();
+      else cv.onRuntimeInitialized = ready;
+    } catch (e) {
+      reject(e);
+    }
+  });
   return loading;
 }
