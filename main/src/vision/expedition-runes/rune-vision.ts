@@ -10,8 +10,8 @@
 // !! CHANNEL ORDER !!
 // The playground worked on RGBA (canvas pixels). Everything here works on
 // BGRA, because that is what `PoeWindow.screenshot()` produces and what
-// `cropImageFraction` passes through - the same assumption HeistGemFinder.ts
-// already encodes with its COLOR_BGR2GRAY / COLOR_BGR2HSV calls. This is not a
+// `cropImageFraction` passes through - the same assumption upstream's removed
+// Heist finder encoded with its COLOR_BGR2GRAY / COLOR_BGR2HSV calls. This is not a
 // cosmetic difference: with the channels swapped, red and blue trade places, so
 // a gold cage border (hue ~20-32) would read as blue and every cage would be
 // missed while plain cells reported as tiered. Any future caller feeding RGBA

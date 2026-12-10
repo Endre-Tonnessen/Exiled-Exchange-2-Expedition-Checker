@@ -155,7 +155,6 @@ export class Shortcuts {
     this.stashScroll = stashScroll;
     this.logKeys = logKeys;
     this.clipboard.updateOptions(restoreClipboard);
-    this.ocrWorker.updateOptions(language);
 
     const copyItemShortcut = mergeTwoHotkeys(
       "Ctrl + C",
@@ -302,33 +301,6 @@ export class Shortcuts {
                 : undefined,
               this.gameConfig.showModsKey,
             );
-          } else if (
-            entry.action.type === "ocr-text" &&
-            entry.action.target === "heist-gems"
-          ) {
-            if (process.platform !== "win32") return;
-
-            const { action } = entry;
-            const pressTime = Date.now();
-            const imageData = this.poeWindow.screenshot();
-            this.ocrWorker
-              .findHeistGems({
-                width: this.poeWindow.bounds.width,
-                height: this.poeWindow.bounds.height,
-                data: imageData,
-              })
-              .then((result) => {
-                this.server.sendEventTo("last-active", {
-                  name: "MAIN->CLIENT::ocr-text",
-                  payload: {
-                    target: action.target,
-                    pressTime,
-                    ocrTime: result.elapsed,
-                    paragraphs: result.recognized.map((p) => p.text),
-                  },
-                });
-              })
-              .catch(() => {});
           } else if (
             entry.action.type === "ocr-text" &&
             entry.action.target === "expedition-price"
