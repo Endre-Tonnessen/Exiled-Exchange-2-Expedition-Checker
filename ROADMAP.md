@@ -799,6 +799,33 @@ guide then shrinks to a link.
 
 ---
 
+## 18. Expedition OCR and row recognition: refactor, improve, test
+
+**What:** refactor and improve the Expedition OCR pipeline and what surrounds it
+(capture, row recognition, text repair, price matching, rune vision), with far more
+unit tests.
+
+**Why:** be sure of the implementation without much manual testing in game (owner,
+2026-12-10). The owner also believes our approach is dated next to other tools. The
+docs audit (`notes/expedition/AUDIT.md`) found the installed build missing the OCR
+script entirely: something tests should have caught.
+
+**Where it lives:** branch `feat/expedition-refactor`, the branch for all large
+Expedition work.
+
+**How to start:** scope first, no implementation. Compare our pipeline with how the
+`external/` tools do it: OCR engine, finding the panel, splitting rows, keeping a row's
+reading stable. Use PoeAncientsPriceHelper, RuneshapePriceChecker, RuneHelper,
+exile-appraiser and poe2pricer, and fold in CANDIDATES C1, C4 and C7 plus §4's options.
+Their tests and fixtures may show what is worth testing. Then rank the options and pick
+with the owner.
+
+**Watch:** the price check must keep working identically while this happens
+(CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
+discovery.
+
+---
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,

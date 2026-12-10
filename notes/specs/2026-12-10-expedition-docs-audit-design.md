@@ -43,8 +43,9 @@ Fishy" pairing).
 
 ## How
 
-1. **Branch** `feat/expedition-audit` off `main`; the ledger and doc fixes go there
-   and reach `main` in one release PR (merge commit).
+1. **Branch** `docs/expedition-audit`, PR'd into `feat/expedition-refactor` (owner,
+   2026-12-10: the branch for all large Expedition work, cut from the release
+   candidate), which reaches `main` in one release PR (merge commit).
 2. **Three subagents in parallel, split by topic rather than by doc**, so each one
    sees every doc's statements on its topic:
    - **Mechanic:** logbooks, rumours, sagas, islands, remnants, explosives, currency
