@@ -283,6 +283,13 @@ export function resolveRecipe(
   }
   if (pool.length === 0) return { status: "no-match", cleaned };
 
+  // A fuzzy pool can span different NAMES. Narrowing it by level, quantity or
+  // count could then leave one survivor and call it resolved although the name
+  // itself was a coin flip ("Foo" vs "Fob"), so say "name" before any filter.
+  if (new Set(pool.map((c) => normalizeComboRowText(c.name).key)).size > 1) {
+    return { status: "ambiguous", reason: "name", candidates: pool, cleaned };
+  }
+
   if (level !== null) {
     const byLevel = pool.filter((c) => recipeLevel(c) === level);
     if (byLevel.length > 0) pool = byLevel;

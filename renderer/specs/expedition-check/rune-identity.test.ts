@@ -347,6 +347,23 @@ describe("resolveRecipe - synthetic table", () => {
     expect(resolveRecipe(table, "Skill: Skyfall", 9).status).toBe("ambiguous");
   });
 
+  it("a fuzzy pool spanning two names is ambiguous/name, even if a level would single one out", () => {
+    const t: CombinationTable = {
+      combinations: [
+        { name: "Foo", level: 20, runes: ["a", "b"] },
+        { name: "Foo", level: 0, runes: ["a"] },
+        { name: "Fob", level: 0, runes: ["c", "d"] },
+      ],
+    };
+    // "Fox" is one edit from both names; level 20 would leave only Foo.
+    const r = resolveRecipe(t, "Skill Level 20: Fox", 2);
+    expect(r.status).toBe("ambiguous");
+    if (r.status === "ambiguous") {
+      expect(r.reason).toBe("name");
+      expect(r.candidates).toHaveLength(3);
+    }
+  });
+
   it("reports no-match for an unknown name", () => {
     expect(resolveRecipe(table, "Totally Unknown Reward").status).toBe("no-match");
   });
@@ -405,7 +422,9 @@ describe("resolveRecipe - against the real shipped table", () => {
     // IS another recipe's name is skipped: that is a real name, not a typo.
     const keys = new Set(all.map((c) => normalizeComboRowText(c.name).key));
     const names = [...new Map(all.map((c) => [c.name, c])).values()];
-    const subs = "nrme01l";
+    // Letters only: a digit substitution changes the name's digits, which the
+    // digit guard refuses outright, so it would pass without testing anything.
+    const subs = "nrme";
     const bad: string[] = [];
     for (const c of names) {
       const base = normalizeComboRowText(c.name).cleaned;
