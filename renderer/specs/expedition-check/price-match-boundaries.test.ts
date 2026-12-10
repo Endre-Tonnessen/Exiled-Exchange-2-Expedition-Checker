@@ -153,6 +153,20 @@ describe("resolvePrice prefix stage", () => {
     expect(r?.exact).toBe(true);
   });
 
+  // R31 follow-up: with the prefix stage ambiguous, fuzzy sees both keys at the
+  // same score (2 edits in 22 = 0.909); insertion order must not pick the price.
+  it("a fuzzy tie between two different keys gives no answer, in either order", () => {
+    const grace = entry("Farrul's Rune of Grace");
+    const grave = entry("Farrul's Rune of Grave");
+    expect(resolvePrice("farrul s rune of gra", buildPriceIndex([grace, grave]))).toBeNull();
+    expect(resolvePrice("farrul s rune of gra", buildPriceIndex([grave, grace]))).toBeNull();
+  });
+
+  it("a strictly better fuzzy match still beats a worse one", () => {
+    const idx = buildPriceIndex([entry("Farrul's Rune of Grace"), entry("Farrul's Rune of Grave")]);
+    expect(resolvePrice("farrul s rune of grac", idx)?.matchedKey).toBe("farrul s rune of grace");
+  });
+
   it("an ambiguous prefix falls through to fuzzy, which may still find the key (R31)", () => {
     // 2 keys share "abcdefghijklm"; the lookup is also 1 edit from the shorter key.
     const idx = buildPriceIndex([entry("abcdefghijklmn"), entry("abcdefghijklmnopqrstuvwx")]);

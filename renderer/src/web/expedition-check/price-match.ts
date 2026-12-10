@@ -69,16 +69,13 @@ export function resolvePrice(
     // widget shows any non-null result as a price, so the ambiguous case must
     // return nothing here and fall through to fuzzy (which may also find nothing).
     let prefixKey: string | null = null;
-    let ambiguous = false;
+    let matches = 0;
     for (const key of index.byName.keys()) {
       if (!key.startsWith(lookup)) continue;
-      if (prefixKey !== null) {
-        ambiguous = true;
-        break;
-      }
+      if (++matches > 1) break;
       prefixKey = key;
     }
-    if (prefixKey !== null && !ambiguous) {
+    if (matches === 1 && prefixKey !== null) {
       return { entry: index.byName.get(prefixKey)!, matchedKey: prefixKey, exact: true };
     }
   }
@@ -103,6 +100,9 @@ function bestFuzzyMatch(
 ): { key: string; score: number } | null {
   let bestKey: string | null = null;
   let bestScore = FUZZY_THRESHOLD;
+  // A tie between different keys is ambiguous (R31 follow-up): insertion order
+  // would otherwise decide which price the widget shows.
+  let tied = false;
 
   for (let len = Math.max(0, name.length - 3); len <= name.length + 3; len++) {
     const bucket = index.keysByLength.get(len);
@@ -113,9 +113,12 @@ function bestFuzzyMatch(
       if (score > bestScore) {
         bestScore = score;
         bestKey = key;
+        tied = false;
+      } else if (score === bestScore && bestKey !== null) {
+        tied = true;
       }
     }
   }
 
-  return bestKey !== null ? { key: bestKey, score: bestScore } : null;
+  return bestKey !== null && !tied ? { key: bestKey, score: bestScore } : null;
 }
