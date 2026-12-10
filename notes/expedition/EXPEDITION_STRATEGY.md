@@ -179,8 +179,10 @@ What 0.5.5 added:
   available from Act 4 onward.
 - **Expedition Tablets** in Standard and Forbidden Rites. Multiple tablets stack to alter
   Expedition content on maps, and can spawn **two Expeditions in one area**.
-- **Using 4 tablets adds an additional Verisium Remnant and +35% increased Kalguuran Expedition
-  density.**
+- **Tablet count is stepwise** (patch notes, per number of tablets; corrected in the
+  2026-12-10 audit, the old text had it as one bonus at 4): 1 adds a Kalguuran Expedition;
+  2 add an additional Verisium Remnant and 35% increased Kalguuran Expedition density; 3 add
+  another Kalguuran Expedition; 4 add another Verisium Remnant and another 35% density.
 - New tablet modifiers: increased Expedition Explosive AoE; increased Quantity of Logbooks from
   Runic Monsters; Expeditions contain Additional Bosses encased in ice; Expeditions contain
   Additional Verisium Sentries.
@@ -204,9 +206,10 @@ rarity of items, monster rarity, rare monsters, pack size, magic monsters, gold,
 > expedition farming.** This is the mechanical reason behind CraftyXII's observation that a blue
 > performed the same as a 50div rare — he found the effect without knowing the cause.
 
-**2. Run four tablets.** 0.5.5 gives a breakpoint at four: **+1 Verisium Remnant and +35%
-increased Kalguuran Expedition density**, regardless of what is on them. Four cheap tablets beat
-two expensive ones.
+**2. Run two or four tablets.** 0.5.5 gives the Verisium Remnant and the +35% increased
+Kalguuran Expedition density at **two** tablets and repeats both at **four**, regardless of
+what is on them. It is not a single breakpoint at four. Whether four cheap tablets beat two
+expensive ones is untested.
 
 ### Buy — adds remnants or runes
 
@@ -281,7 +284,7 @@ reinforces buying cheap over chasing a named mod. The meaning of those columns w
 CraftyXII's headline was that tablets and their modifiers have near-zero effect on monster
 spawns or currency inside Grand Expeditions. 0.5.5 shipped a **dedicated Expedition Tablet**
 whose modifiers are stated in mechanical terms: an extra Verisium Remnant and +35% expedition
-density at 4 tablets. That is a direct, quantified effect on the exact things he measured.
+density at 2 tablets, repeated at 4. That is a direct, quantified effect on the exact things he measured.
 
 **Treat the "buy the cheapest irradiated tablet" advice as expired for the new tablet type.**
 The finding may well still hold for *generic* map tablets — his result was that rarity,

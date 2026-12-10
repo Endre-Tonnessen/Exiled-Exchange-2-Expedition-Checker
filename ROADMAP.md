@@ -32,9 +32,12 @@ to open it should eventually become a reason to open this app instead.
 ## Where things stand today
 
 ```
-cd main && npx vitest run          # 31 tests
-cd renderer && npx vitest run      # 584 tests, 2 skipped, all passing (2026-09-17)
+cd main && npx vitest run
+cd renderer && npx vitest run
 ```
+
+All tests pass; the rune-detection suite skips without the OpenCV WASM. (Counts are
+left out on purpose: they aged within days, see the audit ledger rows I-49 to I-52.)
 
 Rune detection accuracy, graded over 11 real captures (19 rows, 95 cells):
 
@@ -186,7 +189,7 @@ section is only about whether and how to build something on top of it.
 
 **What to build:** read the rumour list and mark each line with its value tier,
 in place. The game gives no indication which lines are good, and the spread is
-enormous — "Fallen Stars" → Runestones is top-tier, "Wild, Roaming Free" → Azmeri
+enormous — "Fallen Stars" → Runestones is top-tier, "Warm but risky" → Azmeri
 Spirits is bottom.
 
 **The list isn't fixed** (corrected 2026-12-08): rumours belong to the area, at most
@@ -245,7 +248,7 @@ existing bridge answers it:
   stays user-editable without touching the catalog.
 - **Matching** → reuse the *algorithm* in `price-match.ts`, not the prices. Its
   exact → digit-folded → prefix → fuzzy ladder is generic string resolution, and
-  it should work **better** here: 19–30 entries is a far smaller closed vocabulary
+  it should work **better** here: 20 entries is a far smaller closed vocabulary
   than the price index, so the thresholds can be much looser before collisions
   become possible. `buildPriceIndex` keys by normalised name; a rumour index keys
   by name *and* every alias, which is the same shape.
@@ -705,8 +708,10 @@ names it the definitive reference for how Expedition works as a mechanic, from h
    headless-browser or scraping tool to do it (DevVM rule). Plain HTTP fetches of the
    pages come first.
 2. Record the snapshot date and the site's terms. No licence is stated, as the
-   poe2pricer note found for its rumour ratings, so take knowledge only, in our own
-   words, and copy no text or images.
+   poe2pricer note found for its rumour ratings. **Owner decision 2026-12-10: the
+   site's data is free to use however we like**, so the first version of this plan
+   ("take knowledge only, copy no text or images") no longer applies. Keep a source
+   note with anything taken, as for poe2db.
 3. Write the knowledge base under `notes/` from it. Check
    `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md` against it point by point.
 
@@ -714,17 +719,22 @@ names it the definitive reference for how Expedition works as a mechanic, from h
 `SNAPSHOT.md` listing the URLs and dates. It has six server-rendered pages: basics,
 logbook planner, rumours, sagas, rune proliferation and liquid verisium. That's about
 9 KB of text in all, with a plain-text copy beside each page. No licence or terms are
-stated. Rune ratings and rumour ratings are credited to community sheets. **It's a
+stated on the site (the folder also holds an MIT `LICENSE` with no named holder; see
+audit row X-3, likely an artefact of the snapshot session). Rune ratings and rumour ratings are credited to community sheets. **It's a
 short player guide, not a deep mechanic reference.** It holds the rumour table (20
 rumours with map, mod and rating), a top-six rune list, and one-paragraph
 explanations. So it is a cross-check for our mechanic doc, not a replacement.
 
 **Cross-check done 2026-12-08:**
 [notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md)
-lists 18 inconsistencies, our errors first, and none is corrected yet. The site and our
-staged rumour data both carry the "Something Fishy" / "Bleak and Awful" pairing that
-poe2pricer's game-text table calls swapped. Both may descend from the same sheet, so
-agreement between them proves nothing. Settle it in game.
+lists 18 inconsistencies, our errors first. Items 3, 5, 6, 9, 10, 11, 16 and 18 are
+corrected; the rest are open. The claim-by-claim result is in the audit ledger,
+[notes/expedition/AUDIT.md](notes/expedition/AUDIT.md) (2026-12-10). The site and our
+staged rumour data both carry the "Something Fishy" / "Bleak and Awful" pairing, which
+poe2db and poe2pricer's game-text table show is swapped: "Somethin' fishy" is Barren
+Atoll and "Bleak and awful" is Bleached Shoals (ledger rows M-9, M-10). The two sources
+descend from one sheet, so their agreement counted once. An optional look at Barren
+Atoll in game would add a first-hand check.
 
 **Watch:** the mechanic doc holds corrections measured in play that published guides
 got wrong (several gilded runes per row). Where the site and an observed fact
