@@ -3,6 +3,7 @@
   "source": "RuneHelper tests/data/en/truth/2560/test06.png.txt",
   "image": "external/runehelper/2560/test06.png",
   "region": null,
+  "screenHeight": 1440,
   "rows": [
     {
       "rewardText": "1x Uhtred's Saga",

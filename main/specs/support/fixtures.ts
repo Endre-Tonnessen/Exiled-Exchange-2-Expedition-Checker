@@ -77,6 +77,12 @@ export interface GroundTruth {
   /** Path under specs/fixtures/images. */
   image: string;
   region: { x: number; y: number; width: number; height: number } | null;
+  /**
+   * Height in px of the game screen the capture was taken at, where known (RuneHelper: from
+   * the folder width at 16:9; RuneShape: from the file name). Most fixtures are crops, so
+   * the image's own height says nothing about it. Unset: the detector runs unscaled.
+   */
+  screenHeight?: number;
   rows: GroundTruthRow[];
 }
 

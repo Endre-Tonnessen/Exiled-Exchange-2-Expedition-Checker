@@ -3,6 +3,7 @@
   "source": "RuneHelper tests/data/en/truth/1920/test03.png.txt",
   "image": "external/runehelper/1920/test03.png",
   "region": null,
+  "screenHeight": 1080,
   "rows": [
     {
       "rewardText": "3x Perfect Exalted Orb",
