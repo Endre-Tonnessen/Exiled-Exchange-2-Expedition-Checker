@@ -18,10 +18,10 @@
     },
     {
       "id": "oath",
-      "rating": "neutral",
+      "rating": "trap",
       "why": "DANGEROUS, but potentially high loot value (owner decision 2026-12-10, sources disagree). Game text (poe2db) says only that a monster summons allies. 'Immortal waves, no loot' (timesaver.gg and others) is UNCONFIRMED; a community thread reports the opposite (several extra waves work like a large pack-size buff, with a bug that can leave monsters unkillable, July 2026). Propagated, it lands in every later fight in the chain, so take it only if your build copes with the extra waves. Re-check after a patch.",
       "source": "poe2db Oath Rune (game text: 'A Monster summons Allies'); disputed community reports: timesaver.gg (bad pick) versus the r/PathOfExile2 thread of 2026-07-25 (strong). Our notes/expedition/AUDIT.md rows M-47 and R-17.",
-      "confidence": "low - sources contradict each other and neither side is game text. Rated neutral because the schema has no 'dangerous but possibly lucrative' value; the danger is stated here, not by the rating (neutral gets no row marker)."
+      "confidence": "low - sources contradict each other and neither side is game text. Kept as 'trap' so the widget still flags it in red (owner: keep it marked as dangerous); the possible loot upside is stated here, since the schema has no 'dangerous but lucrative' value."
     },
     {
       "id": "life",

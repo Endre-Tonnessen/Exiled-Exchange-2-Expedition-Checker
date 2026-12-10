@@ -50,7 +50,7 @@ In the widget's settings panel (**Edit**, per step 2).
 
 | Marker | Meaning |
 | --- | --- |
-| Filled red, `⚠` | A rune rated *trap*, detected as gilded. Currently no rune carries this rating. Oath is dangerous but potentially high loot value (rated neutral, so it gets no marker): game text only says a monster summons allies, and "immortal waves, no loot" is unconfirmed. |
+| Filled red, `⚠` | A rune rated *trap*, detected as gilded: currently Oath. It is dangerous but potentially high loot value: game text only says a monster summons allies, and "immortal waves, no loot" is unconfirmed. |
 | Filled green, `★` | A rune rated *great*, detected as gilded. Example: the Opulent Rune raises monster rarity for the rest of the chain. |
 | Dimmed | Rated notable but not detected as gilded, so it affects the single pick only. |
 | Gold underline | A gilded rune, in the two-line display mode. |
