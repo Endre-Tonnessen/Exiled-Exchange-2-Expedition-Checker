@@ -3,6 +3,7 @@
   "source": "RuneHelper tests/data/en/truth/1280/test04.png.txt",
   "image": "external/runehelper/1280/test04.png",
   "region": null,
+  "screenHeight": 720,
   "rows": [
     {
       "rewardText": "1x Support: Healing Runes",

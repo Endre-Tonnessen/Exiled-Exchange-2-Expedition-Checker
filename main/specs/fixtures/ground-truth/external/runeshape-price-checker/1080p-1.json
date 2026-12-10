@@ -3,6 +3,7 @@
   "source": "RuneshapePriceChecker tests/src/OCR/Rune1080pFixtureTests.cs (Truth array)",
   "image": "external/runeshape-price-checker/1080p-1.png",
   "region": null,
+  "screenHeight": 1080,
   "rows": [
     {
       "rewardText": "10x Divine Orb",

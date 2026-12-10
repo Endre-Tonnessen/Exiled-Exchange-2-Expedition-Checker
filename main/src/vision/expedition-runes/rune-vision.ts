@@ -58,6 +58,11 @@ export function toHsvMat(bgraMat: any): any {
   return hsv;
 }
 
+/** A view of columns [left, right) (no copy); the caller deletes it. */
+export function columnRangeView(mat: any, left: number, right: number): any {
+  return mat.roi(new cv.Rect(left, 0, right - left, mat.rows));
+}
+
 /** BGRA -> single-channel grayscale. Caller owns the returned Mat. */
 export function toGrayMat(bgraMat: any): any {
   const gray = new cv.Mat();
@@ -161,4 +166,48 @@ export function columnHueBandCoverage(
     if (s >= satMin && h >= hueMin && h <= hueMax) matched++;
   }
   return matched / height;
+}
+
+/** Bins in a strip's gold profile. Fixed: the renderer cuts the profile into recipe slots (rune-slots.ts) and must agree. */
+export const GOLD_PROFILE_BINS = 96;
+
+/**
+ * Per-column gold coverage across a strip, pooled into GOLD_PROFILE_BINS bins.
+ *
+ * Column coverage is the share of rows in [yMin, yMax) whose pixel is in the gold
+ * hue band at the gold saturation floor (the same test the cell splitter and the
+ * cage check use). A cage is a pair of VERTICAL gold bars at a cell's edges, so
+ * it shows up here as narrow tall peaks; the horizontal border rows were measured
+ * first and are weak (mean gold share 0.01-0.20 on caged cells, task 6), which is
+ * why the profile reads the full zone height instead of the top and bottom rows.
+ *
+ * Bins take the MAX of their columns, not the mean: a bar is 2-3px wide and a bin
+ * a few px, so averaging would dilute it by whatever parchment shares the bin.
+ */
+export function goldColumnProfile(
+  hsvMat: any,
+  xMin: number,
+  xMax: number,
+  yMin: number,
+  yMax: number,
+  thresholds: Pick<HueBandThresholds, "goldMin" | "goldMax" | "goldSatMin">,
+  bins: number = GOLD_PROFILE_BINS,
+): number[] {
+  const out = new Array<number>(bins).fill(0);
+  const width = xMax - xMin;
+  if (width <= 0) return out;
+  const perColumn: number[] = [];
+  for (let x = xMin; x < xMax; x++) {
+    perColumn.push(
+      columnHueBandCoverage(hsvMat, x, yMin, yMax, thresholds.goldMin, thresholds.goldMax, thresholds.goldSatMin),
+    );
+  }
+  for (let b = 0; b < bins; b++) {
+    const from = Math.min(width - 1, Math.floor((b * width) / bins));
+    const to = Math.max(from + 1, Math.floor(((b + 1) * width) / bins));
+    let best = 0;
+    for (let i = from; i < Math.min(to, width); i++) best = Math.max(best, perColumn[i]);
+    out[b] = best;
+  }
+  return out;
 }

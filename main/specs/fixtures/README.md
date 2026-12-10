@@ -33,6 +33,10 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
+Current suite (49 captures, 351 truth rows, after the refactor; equals `baseline.json`): rows 270/351
+(+4 phantom), cell counts 199, tier 85/87, cage 135/144. The 2026-09-17 block above is the original
+11-capture scorecard, kept for the history of the two fixes below.
+
 At the time of the port these read `tier 79/82` and `cage 74/87`. Both moved on
 2026-09-17: the cage gain is a real detector fix, the tier gain is partly a fix
 and partly four ground-truth cells that turned out to be recording the cage (see
@@ -77,6 +81,7 @@ and partly four ground-truth cells that turned out to be recording the cage (see
   "source": "optional: the file this was derived from, if any",
   "image": "group/capture.bmp",        // .bmp or .png, relative to specs/fixtures/images
   "region": null,                       // or {x,y,width,height} as fractions (0-1) of the image
+  "screenHeight": 1440,                 // optional, recorded data only: screen height in px; nothing reads it until scaling is revisited
   "rows": [
     {
       "rewardText": "1x Warding Rune of Hollowing",
@@ -172,11 +177,25 @@ a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands
 text below). Each such row is recorded as one row: an assumption, not verified in game
 (`notes/expedition/FINDINGS.md` D3). Measured on import: rows 10/36, cell counts 6/36
 (runes 5/10 and 5/10, uniques 0/11 and 0/11, currency 3/10 and 0/10, gems 2/5 and 1/5), so with
-everything in the suite: rows 274/351, cell counts 199/351, tier 85/87, cage 135/144.
+everything in the suite: rows 274/351 detected, cell counts 199/351, tier 85/87, cage 135/144. Since the phantom split (see Vision snapshots) the same run reads rows 270/351 (+4 phantom).
 
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.
+
+## Vision snapshots
+
+`vision/<image path>.vision.json` holds the detector's own output for every image (49 files), so
+renderer tests, which cannot load OpenCV, can replay the vision step. Same layout as `ocr/`.
+Schema (`schema: 1`): `image`, `width`, `height`, `region` (the fractions the suite passes) and
+`result` (`RuneDetectionResult` without `elapsed`, so the file is deterministic). The suite compares
+each snapshot to a fresh run and fails on any difference; `UPDATE_RUNE_BASELINE=1` rewrites them
+together with `baseline.json`. Re-record only for a deliberate detector change and review the diff.
+
+The suite's `rows` figure is `rowsFound = min(detected, truth)`; detections beyond the truth count are
+printed as `(+N phantom)`. Measured 2026-12-10: rows 270/351 (+4 phantom), the four being RH 1280/test03,
+test05 and 2560/test02, test04 (7 detected, 6 in truth). The old figure, 274, counted them as hits.
+Rows still pair with truth by index, so the figure is a ceiling on rows actually right.
 
 ## OCR snapshots
 
@@ -208,3 +227,151 @@ our OCR output derived from third-party images; the `NOTICE.md` in the matching
 - The bridge does not escape control characters: `external/exile-appraiser/runeshape-runes-en-03.png`
   returns raw BEL (0x07) inside strings. The recorder escapes them to `\u0007`, so they sit in
   the snapshot as real characters once parsed.
+
+Each row's `strip` (Task 6) also carries `goldProfile`: 96 bins across the strip, each the peak
+per-column share of gold-band pixels (hue 20-32, S >= 100) down the icon zone. The strip runs from the
+first cell's left edge to the last cell's right edge, reaching 12% of a cell width outward on both sides
+(a cage's bars sit outside the cell box: the last cell of RS 1440p-6 has its right bar 5-6 px beyond
+it). The brief asked for the top and bottom border rows; those were measured first and are weak (mean
+gold share on caged cells 0.01-0.20 against 0.00-0.02 plain), whereas a cage is two vertical bars. The
+renderer cuts the profile into the recipe's N slots (`rune-slots.ts`).
+
+Detector cost (I-6), median of 20 runs on `full_live_images/full_uncropped_5rows.bmp` (472x520), run
+before and after the profile, interleaved, three repeats: 4.1 / 4.0 / 4.3 ms before, 4.8 / 4.3 / 4.6 ms
+after, so about +0.4 ms (+8%). Measured with a throwaway test, no timing gate is committed.
+
+## Panel locator and scaling (Task 7)
+
+**Locator** (`locatePanelColumns` in `panel-detector.ts`): the strongest column step (span 3, contrast 30,
+RuneHelper's idea) in the right part of the crop is taken as the panel's right frame; the left frame
+is looked for only when the right one was found. The crop is only narrowed when the right edge sits
+left of 0.90 of the width, and the strip behind it is a uniform surround (range <= 100 over 16 px in half the rows; an
+internal edge has panel content there, synthetic test `plausibility guard`), so a tight crop is
+not touched: all 49 vision snapshots, the rune suite
+(270/351 +4 phantom, cells 199, tier 85/87, cage 135/144) and the replay baseline are unchanged. Measured
+on the 49 fixtures: tight crops put the step at 0.92-1.00 of the width; padded 20% / 10% (RuneHelper's
+offsets) with dark (15-70) or bright (150-240) noise it lands within 4-6 px of the true edge in every
+one. Row heights are then measured against the panel's width, or, when the left frame is not found,
+against the width right of 0.30 of the crop; that row-line scan runs from 0.30 to the right margin
+(it used to stop at 0.70, mirroring the raised left edge; both spans measured identical on the 15 loose
+crops and 49 snapshots, so the span that matches the rule was kept).
+
+Loose-crop tests (`loose crop (...) surround`, seeded noise, five fixtures: own 5rows, own 3rows, own
+opulent 2rows, RS 1440p-1, RH 1920/test03): dark and bright must stay within 1 row of the tight score,
+rows found, cell counts and phantoms. Before the locator 12 of 15 variants failed (bright 0/4 rows
+on 5rows); now dark and bright pass, 10 of 10. **Known limit:** a busy surround (24 px blocks of
+10-230 plus grain) has step edges as strong as the frame, so the right edge is missed on 3 of the 5
+(1/3, 2/5 and 1/5 rows found against 3, 5, 5 tight; the earlier "1/4, 1/2, 2/4" was mis-recorded); only the phantom bound is held for it. A dark
+left surround next to the panel's own dark left side has no real edge: it is found at share 0.2 (the
+threshold, set from the three dark fixtures that need it), and a left edge is only trusted once the
+right one is found.
+
+**Scaling to 1440 was tried and REMOVED** (owner, final review). Revisit it when the detector's pixel-sized constants are made scale-relative. The code scaled the crop by `1440 / screenHeight` (INTER_AREA down, cubic up) before detection; it shipped opt-in only and is deleted, with its `EE2_SCALE_TEST` test plumbing. The `screenHeight` field stays in the ground truth as recorded data, unused until then. The measurement it was removed on (the
+`screenHeight` values in the ground truth: RuneHelper from the folder width at 16:9, 1280 -> 720,
+1920 -> 1080, 2560 -> 1440, 3840 -> 2160; RuneShape from the file name, 1080p and 1440p; own and
+exile-appraiser unset, so unscaled), rows found / cell counts, old -> new:
+
+| group | rows | cells |
+|---|---|---|
+| RH 1280 (x2.00) | 66 -> 33 | 27 -> 1 |
+| RH 1920 (x1.33) | 80 -> 35 | 72 -> 17 |
+| RH 2560 (x1.00) | 42 -> 42 | 38 -> 38 |
+| RH 3840 (x0.67) | 27 -> 30 | 22 -> 11 |
+| RS (1080 x1.33, 1440 x1.00) | unchanged | unchanged; cage 48 -> 44 with linear upscaling |
+| own, EA | unchanged (unscaled) | unchanged |
+
+TOTAL rows 270 -> 195. The 2560 group is unchanged because its scale is 1, so its 3 strips for about
+9 text rows (test00) are not a scale problem. Linear instead of cubic upscaling was tried once and was
+no better (1280 40 rows / 0 cells). Likely cause, not verified: the sizes are mostly fractions
+already, and resampling changes the 4 px row border that the line test and the contiguous-stack gap
+(`max(6, 15% of a row)`) are written around.
+
+Detector cost (median of 20, same throwaway method as above, locator on): 5.6-5.9 ms on
+`full_uncropped_5rows` (472x520) of which the locator is 0.5-0.6 ms (about +10%; the figure above was
+4.0-4.8 ms on an earlier, quieter run, so compare the locator share, not the totals). The largest
+image, RH 3840/test02 (1018x1099): 20.6-21.7 ms, locator 2.0 ms; with the scale to 1440 on (x0.67)
+22.8-23.4 ms.
+
+## Rune replay
+
+`renderer/specs/expedition-check/rune-replay.test.ts` replays the recorded OCR and the recorded
+vision (both snapshot kinds above) through the renderer's own rune path, as `WidgetExpedition.vue`
+runs it: lines that survive `parseLine` are eligible, `joinEligibleRows` pairs them with strips by
+vertical position, `resolveRowRunes` names the cells. No OpenCV, no game. Each OCR line's box
+becomes region fractions using the vision snapshot's `region` (the whole image where the truth says
+null). Floors live in `rune-replay-baseline.json` (per group and TOTAL); the test fails only when a
+number gets worse (`phantomStrips` and `textWrong` fail when they rise). Re-record with
+`UPDATE_RUNE_REPLAY_BASELINE=1 npx --no -- vitest run specs/expedition-check/rune-replay` from
+`renderer/`; it prints old -> new per group.
+
+Columns, each with a fixed denominator so later changes compare fairly:
+
+- `truthRows`: truth rows whose `rewardText` parses (351, as in the OCR replay). `matched`: those an
+  OCR line matched (313).
+- `joined`: matched rows that got a strip, of `matched`.
+- `countRight`: joined rows whose strip has the truth's cell count, of `joined`.
+- `runesRight`: gradable matched rows (truth has rune ids, `runesGraded`) where every predicted
+  runeId equals truth, strip or not (name-first). **Redefined in Task 5**: before it counted joined
+  rows only (an unjoined row was wrong), so the old 182 and the new 294 are not comparable.
+  `runesRightJoined` is the like-for-like successor: `runesRight` among rows that got a strip
+  (182 under the old rule; 195 now, because resolveRecipe with the count hint beats the old lookup).
+- `gildGraded`: every truth slot with a defined `carriesForward`, over matched rows, joined or not.
+  `gildRight`: the slot's predicted value equals truth; a missing strip or cell counts as wrong.
+  Only the own and RS fixtures carry gilding truth.
+- `phantomStrips`: strips with at least one cell that no eligible text row claimed.
+- `textUnique`: matched rows where the reward text alone leaves exactly one recipe (name, level and
+  quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
+  the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
+
+Task 6 slot gilding, measured on the 135 truth slots that have a strip passing the pitch check (32
+gilded, 103 plain; the 30 slots of unjoined rows have no strip). Per-slot score = the weaker of the left
+and right edge peaks of the equal-width slot (see `rune-slots.ts`): plain min 0.00 / max 0.02, gilded
+min 0.00 / p10 0.33 / median 0.50 / p90 0.52 / max 0.55, 4 of the 32 below 0.10 (RS 1080p-1, whose thin
+cage peaks 0.19-0.20 on one side and 0.04-0.08 on the other). Thresholds: >= 0.10 gilded, <= 0.03 plain,
+between them null. The slot pitch check is 0.45-1.5 band heights, not the brief's 0.6-1.5: the true
+pitch of the 199 joined rows whose cell count equals the recipe's runs 0.53-1.13 (p10 0.54, median
+0.94), and 61 of them, the 6-8 rune rows, sit below 0.6, so 0.6 would null them all. Gilding when the cell count equals the recipe's (own / RS / TOTAL gildRight):
+cells only 82 / 45 / 127; profile only 81 / 51 / 132; either (the shipped rule) 82 / 51 / 133. A strip whose
+cell count differs is cut only when its width agrees with N times its own cells' pitch (median spacing)
+within 0.08 (fix round; a strip one cell short would otherwise get shifted slots). On the 15
+count-mismatched joined rows that ratio is 0.64-0.90 (short) or 1.14-1.19 (one extra), so all 15 now read
+null; a one-cell strip cannot give a pitch and is never cut. Rows
+whose cell count differs gain nothing in this corpus (no gradable gilded slot among them); the gain
+is all in count-agreeing rows the cell classification misses (RS 1440p-6's last slot, five rows).
+Remaining gap, by choice (owner: null is an acceptable answer, correctness over coverage): a row
+whose cell count differs now gets no slot gilding unless its strip width agrees with N cell pitches, and
+a one-cell strip never does; the 0.08 tolerance was picked once from the measured gap and not tuned to
+win rows back. A strip of the right extent that merely mis-split its cells is still cut, which is
+the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
+truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
+
+Final numbers (after Task 7; these equal `rune-replay-baseline.json`), TOTAL: truthRows 351; matched
+313; joined 206/313; countRight 189/206; runesRight 294/296 (`runesRightJoined` 195); gildRight 133/165;
+phantomStrips 10; textUnique 292/313 (textWrong 0/289). Per group:
+
+| group | truthRows | matched | joined | countRight | runesRight/graded | runesRightJoined | gildRight/graded | phantom | textUnique |
+|---|---|---|---|---|---|---|---|---|---|
+| own | 19 | 18 | 16 | 16 | 18/18 | 16 | 82/90 | 0 | 17 |
+| EA | 36 | 36 | 7 | 5 | 32/32 | 7 | 0/0 | 0 | 30 |
+| RH 1280 | 66 | 37 | 20 | 12 | 31/32 | 17 | 0/0 | 3 | 31 |
+| RH 1920 | 83 | 77 | 71 | 67 | 70/71 | 64 | 0/0 | 3 | 70 |
+| RH 2560 | 69 | 68 | 40 | 40 | 68/68 | 40 | 0/0 | 3 | 68 |
+| RH 3840 | 38 | 38 | 26 | 23 | 38/38 | 26 | 0/0 | 1 | 38 |
+| RS | 40 | 39 | 26 | 26 | 37/37 | 25 | 51/75 | 0 | 38 |
+
+How the numbers moved, in order (each task's own gain is in its README section above or its PR):
+
+| step | what moved |
+|---|---|
+| Task 3 (baseline) | joined 206, countRight 189, runesRight 182/296, gildRight 127/165, phantom 10, textUnique 273/313 |
+| Task 4 (`resolveRecipe`) | textUnique 273 -> 292 (EA 28 -> 30, RH 1280 28 -> 31, RH 1920 66 -> 70, RH 2560 66 -> 68, RH 3840 30 -> 38); textWrong 0/289 |
+| Task 5 (name-first) | runesRight 182 -> 294/296 (redefined, see above); like-for-like `runesRightJoined` 182 -> 195; the nearest-band-above rule is capped at 0.25 text heights (it rests on 4 rows) |
+| Task 6 (gold profile) | gildRight 127 -> 133/165 (RS 45 -> 51); 0 of 15 count-mismatched rows shifted |
+| Task 7 (locator) | no baseline moved; cost below |
+
+Joined stays at 206 of 313: the rest is vision recall (for example RH 2560 test00 has 3 strips for about
+9 text rows), which neither name-first nor the locator changes.
+
+Detector cost (I-6), last measured with the locator on: about 5.7 ms median on the 472x520 capture, 20.6-21.7 ms on the
+largest (1018x1099). The Task 6 profile added about 0.4 ms, the locator 0.5-0.6 ms. Throwaway
+measurements, no timing gate; the rune detector runs only with rune tracking on.

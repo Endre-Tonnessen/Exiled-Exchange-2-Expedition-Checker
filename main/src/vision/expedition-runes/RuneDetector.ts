@@ -48,6 +48,13 @@ export interface RuneRowResult {
   /** height of the row band, fraction (0-1) of the region's height */
   height: number;
   cells: RuneCellResult[];
+  /**
+   * Gold column profile over the strip, for cutting it into the recipe's slots in
+   * the renderer (rune-slots.ts). Fractions are of the region. Absent when the
+   * row has no cells. `goldProfile` has GOLD_PROFILE_BINS entries across `width`:
+   * per-bin peak share of gold-band pixels down the icon zone.
+   */
+  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 export interface RuneDetectionResult {
@@ -63,11 +70,11 @@ export interface RuneDetectionResult {
  * Never throws for image reasons: a bad frame, a stale region or a panel that
  * is not open should come back as zero rows, not an exception - this runs on a
  * poll timer for as long as the overlay is up.
+ *
+ * No resolution scaling: scaling the crop to a 1440 reference was tried and removed
+ * (it measured worse, rows 270 -> 195 of 351; see FINDINGS R33 and ROADMAP §18).
  */
-export function detectExpeditionRunes(
-  screenshot: ImageData,
-  rect: FractionRect,
-): RuneDetectionResult {
+export function detectExpeditionRunes(screenshot: ImageData, rect: FractionRect): RuneDetectionResult {
   const start = performance.now();
   const cropped = cropImageFraction(screenshot, rect);
   if (cropped.width < 8 || cropped.height < 8) {
@@ -93,13 +100,29 @@ export function detectExpeditionRunes(
       const classified =
         row.cells.length > 0
           ? classifyRowCells(
-              (cell: CellRect) => bgra.roi(new cv.Rect(cell.x, cell.y, cell.w, cell.h)).clone(),
+              (cell: CellRect) => {
+                // The roi view must be deleted: in OpenCV.js it keeps the parent buffer
+                // alive, so every undeleted view leaked the whole crop per detection
+                // (measured with the vendored build: 200 x 1000x1000 BGRA, heap
+                // 134 MB -> 1074 MB; with the view deleted it stayed at 134 MB).
+                const view = bgra.roi(new cv.Rect(cell.x, cell.y, cell.w, cell.h));
+                try {
+                  return view.clone();
+                } finally {
+                  view.delete();
+                }
+              },
               row.cells,
               DEFAULT_TIER_THRESHOLDS,
             )
           : [];
 
       return {
+        strip: row.strip && {
+          x: row.strip.x / cropped.width,
+          width: row.strip.width / cropped.width,
+          goldProfile: row.strip.goldProfile,
+        },
         y: row.top / cropped.height,
         height: (row.bottom - row.top) / cropped.height,
         cells: classified.map((c, index) => ({

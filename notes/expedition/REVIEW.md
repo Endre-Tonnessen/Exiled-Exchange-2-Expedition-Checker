@@ -83,8 +83,9 @@ was built or run. Points marked *(inferred)* were not read directly.
   (`asarUnpack` + `resolveOcrScriptPath`) has a string test only; nothing checks the
   YAML glob or the built output.
 - **Rune vision diagnostics are dropped:** the renderer receives `diagnostic` but never
-  shows it, so "zero rune rows, prices fine" stays silent. A possible WASM Mat leak at
-  `RuneDetector.ts:96` *(inferred, unverified)*.
+  shows it, so "zero rune rows, prices fine" stays silent. A WASM Mat leak in
+  `RuneDetector.ts` (the cell-crop `roi` view was never deleted) *(verified and fixed in
+  `fix/final-review`, FINDINGS R39)*.
 - **Preprocessing.** We send the crop as is. PA inverts and upscales 3x; RS binarises
   per row; EA found ×1.5 and ×2 scaling *worse* than ×1 or ×3. A cheap A/B on our
   fixtures would show whether invert or ×3 helps; until then, leave it.
@@ -198,12 +199,40 @@ Order: 1 → 2 → 3/4 → then 5-9 by what the corpus shows. 10 last.
 3. Resident PowerShell (option 5) or in-process OCR (a native module, a new dependency)?
 4. Which gate for C7: EA's change diff, RS's panel test, or both measured first?
 
+## Status and decisions (2026-12-10, later)
+
+Plan: [notes/plans/2026-12-10-expedition-refactor.md](../plans/2026-12-10-expedition-refactor.md).
+
+**Tests, checked against the specs:**
+
+| Status | Tests |
+|---|---|
+| Done | #1 (`rune-display.test.ts`), #2 (`price-match-boundaries.test.ts`, Task 8), #3 (round trip over all 322, Task 4), #4 (`rune-replay.test.ts`, Task 3), #5 (parse corpus), #7 (`packaging-config.test.ts`, Task 8), #8 (`rune-ratings-data.test.ts`, Task 8), #9 (`channel-order.test.ts`, Task 8; settles I-3), #11 (`row-join.test.ts`, Task 2), #17 (OCR snapshots + replay) |
+| Partial | #6 (via the parse corpus), #13 (`ocr-json.ts`) |
+| Open | #10, #12, #14-16, #18 |
+
+**Options:**
+- Done: 2; 8 (row join extracted with one strip per text row, Task 2; a cell-count mismatch gives null slots, Task 5); 9 (name-first, measured: the reward text alone fixes the rune list for 292/313 OCR-read rows with 0 wrong, 294/296 gradable rows named); 1 (Tier 1 done, Tier 2 only #11).
+- 3: rune side only (Task 4's `resolveRecipe`). The price-side fix (B5) is open, ROADMAP §18.
+- 10: replaced by the panel locator (Task 7); it is guarded and on, and the busy-surround limit is recorded in `main/specs/fixtures/README.md`.
+- Deferred: 4-7.
+
+**Decisions:**
+
+| # | Answer |
+|---|---|
+| 1 | Scoring first, then name-first |
+| 2 | No new captures unless nothing else works |
+| 3 | Deferred; resident PowerShell when picked up |
+| 4 | Deferred, measure first |
+| New: capture region | Keep the user region; vision finds the panel inside it |
+
 ## Not verified
 
 (Settled 2026-12-10, see HARVEST.md: our recipe table matches RuneHelper's on all 322 entries and
 exile-appraiser's 29 names; RuneHelper's source is poe2db too, so that is not independent.)
 
-The `exact` flag being unread; the Mat leak; Constrained Language Mode; whether
+The `exact` flag being unread; the Mat leak (since verified and fixed, R39); Constrained Language Mode; whether
 Stone/Storm actually mis-resolves; every latency figure from the other tools (none
 claim one except EA). exile-appraiser has no prior-art note yet (it contains a
 `CLAUDE.md` and `.claude/skills/`, not read).

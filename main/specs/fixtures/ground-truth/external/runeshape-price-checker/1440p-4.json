@@ -3,6 +3,7 @@
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/4 Raw.png (no RS truth beyond the file; 5 Raw.png is byte-identical and was skipped)",
   "image": "external/runeshape-price-checker/1440p-4.png",
   "region": null,
+  "screenHeight": 1440,
   "rows": [
     {
       "rewardText": "3x Perfect Orb of Transmutation",
