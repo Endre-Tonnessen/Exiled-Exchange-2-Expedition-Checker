@@ -205,7 +205,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
   sprite assets ship. Names no longer depend on vision (replay 294/296 gradable
-  rows, 0 wrong).
+  rows named; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
+  `rune-replay-baseline.json`).
 - **A row is only detected when its height is 8–40% of the panel's _width_.** When
   the locator finds the right edge but not the left, the "width" is the scanned width,
   which skips the left 30% (0.7x the width; `PANEL_LEFT_SEARCH_TO` in `panel-detector.ts`). The panel's frame is found inside

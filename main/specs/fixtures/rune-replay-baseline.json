@@ -12,7 +12,9 @@
     "matched": 18,
     "runesGraded": 18,
     "textGraded": 17,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "EA": {
     "truthRows": 36,
@@ -27,7 +29,9 @@
     "matched": 36,
     "runesGraded": 32,
     "textGraded": 30,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "RH 1280": {
     "truthRows": 66,
@@ -42,7 +46,9 @@
     "matched": 37,
     "runesGraded": 32,
     "textGraded": 31,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "RH 1920": {
     "truthRows": 83,
@@ -57,7 +63,9 @@
     "matched": 77,
     "runesGraded": 71,
     "textGraded": 69,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "RH 2560": {
     "truthRows": 69,
@@ -72,7 +80,9 @@
     "matched": 68,
     "runesGraded": 68,
     "textGraded": 68,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "RH 3840": {
     "truthRows": 38,
@@ -87,7 +97,9 @@
     "matched": 38,
     "runesGraded": 38,
     "textGraded": 38,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "RS": {
     "truthRows": 40,
@@ -102,7 +114,9 @@
     "matched": 39,
     "runesGraded": 37,
     "textGraded": 36,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   },
   "TOTAL": {
     "truthRows": 351,
@@ -117,6 +131,8 @@
     "matched": 313,
     "runesGraded": 296,
     "textGraded": 289,
-    "textWrong": 0
+    "textWrong": 0,
+    "runesWrong": 0,
+    "gildFalsePos": 0
   }
 }
