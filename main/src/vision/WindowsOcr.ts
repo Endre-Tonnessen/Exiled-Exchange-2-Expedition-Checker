@@ -6,6 +6,7 @@ import * as path from "path";
 import * as crypto from "crypto";
 import { cropImageFraction, FractionRect, ImageData } from "./utils";
 import { normalizeQuantityPrefix } from "./ocr-text-repair";
+import { escapeControlChars } from "./ocr-json";
 
 export interface ExpeditionOcrLine {
   text: string;
@@ -113,7 +114,7 @@ export async function ocrExpeditionPanel(
   try {
     await fs.writeFile(imagePath, pngBuffer);
     const stdout = await runPowerShell(imagePath);
-    const result: WindowsOcrResponse = JSON.parse(stdout);
+    const result: WindowsOcrResponse = JSON.parse(escapeControlChars(stdout));
     if (!result.ok) {
       throw new Error(result.error ?? "Unknown error from Windows OCR bridge");
     }
