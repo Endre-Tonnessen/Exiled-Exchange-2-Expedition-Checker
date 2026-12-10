@@ -3,8 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalize, parseLine } from "@/web/expedition-check/parsing";
 import {
-  isFewCharsAway,
-  normalizeComboRowText,
+  resolveRecipe,
   type Combination,
   type CombinationTable,
 } from "@/web/expedition-check/rune-identity";
@@ -146,37 +145,15 @@ export function fixtureGroup(image: string): string {
   return "own";
 }
 
-// Key of each recipe name, computed once per table: the lookup below runs per row.
-const keyCache = new WeakMap<CombinationTable, { c: Combination; key: string }[]>();
-function keyed(table: CombinationTable) {
-  let k = keyCache.get(table);
-  if (!k) {
-    k = table.combinations.map((c) => ({ c, key: normalizeComboRowText(c.name).key }));
-    keyCache.set(table, k);
-  }
-  return k;
-}
-
 /**
- * The recipes a reward text can mean, from the text alone: today's identity
- * logic (lookupCombination's name, level and quantity steps) WITHOUT its
- * cell-count filter. A row is "text-unique" when exactly one recipe is left.
- * That is the ceiling for naming runes without trusting the vision layer's
- * cell count. Task 4 swaps this for the production resolver.
+ * The recipes a reward text can mean, from the text alone: the production
+ * resolver (resolveRecipe) with no cell-count hint, so the replay grades the
+ * code that ships rather than a copy of it. A row is "text-unique" when exactly
+ * one recipe is left. That is the ceiling for naming runes without trusting the
+ * vision layer's cell count.
  */
 export function textOnlyRecipe(table: CombinationTable, rawText: string): Combination[] {
-  const { key, level, quantity } = normalizeComboRowText(rawText);
-  const all = keyed(table);
-  let pool = all.filter((e) => e.key === key).map((e) => e.c);
-  if (pool.length === 0) pool = all.filter((e) => isFewCharsAway(e.key, key)).map((e) => e.c);
-  if (pool.length === 0) return [];
-  if (level !== null) {
-    const byLevel = pool.filter((c) => c.level === level);
-    if (byLevel.length > 0) pool = byLevel;
-  }
-  if (quantity !== null) {
-    const byQuantity = pool.filter((c) => c.quantity === quantity);
-    if (byQuantity.length > 0) pool = byQuantity;
-  }
-  return pool;
+  const r = resolveRecipe(table, rawText);
+  if (r.status === "resolved") return [r.recipe];
+  return r.status === "ambiguous" ? r.candidates : [];
 }

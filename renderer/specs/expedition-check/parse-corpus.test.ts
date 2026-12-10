@@ -61,10 +61,6 @@ const KNOWN_DISAGREEMENTS: Record<string, [Verdict[], string]> = {
     ["rune-identity"],
     'Same as "1 Orb of Alchemy": a bare digit prefix stays in the rune path\'s cleaned text.',
   ],
-  "3 x Divine Orb": [
-    ["rune-identity"],
-    'Space before the x: the price path reads qty 3, the rune path\'s /^\\s*(\\d+)x\\s+/ needs them adjacent, so quantity is null and "3 x" stays in cleaned. A real quantity loss.',
-  ],
   "1 mystic alloy": [
     ["rune-identity"],
     'Bare "1" prefix, as in "1 Orb of Alchemy". (PA\'s input is already lowercased by its own normaliser.)',
