@@ -81,7 +81,7 @@ and partly four ground-truth cells that turned out to be recording the cage (see
   "source": "optional: the file this was derived from, if any",
   "image": "group/capture.bmp",        // .bmp or .png, relative to specs/fixtures/images
   "region": null,                       // or {x,y,width,height} as fractions (0-1) of the image
-  "screenHeight": 1440,                 // optional: height in px of the screen it was taken at
+  "screenHeight": 1440,                 // optional, recorded data only: screen height in px; nothing reads it until scaling is revisited
   "rows": [
     {
       "rewardText": "1x Warding Rune of Hollowing",
@@ -266,9 +266,7 @@ left surround next to the panel's own dark left side has no real edge: it is fou
 threshold, set from the three dark fixtures that need it), and a left edge is only trusted once the
 right one is found.
 
-**Scaling to 1440 is NOT on.** Revisit it when the detector's pixel-sized constants are made scale-relative. `detectExpeditionRunes(shot, rect, { referenceHeight, screenHeight })`
-can scale the crop by `referenceHeight / screenHeight` (INTER_AREA down, cubic up), but it is opt-in:
-unset, nothing is scaled and the worker never sets it. Measured with `EE2_SCALE_TEST=1` (the
+**Scaling to 1440 was tried and REMOVED** (owner, final review). Revisit it when the detector's pixel-sized constants are made scale-relative. The code scaled the crop by `1440 / screenHeight` (INTER_AREA down, cubic up) before detection; it shipped opt-in only and is deleted, with its `EE2_SCALE_TEST` test plumbing. The `screenHeight` field stays in the ground truth as recorded data, unused until then. The measurement it was removed on (the
 `screenHeight` values in the ground truth: RuneHelper from the folder width at 16:9, 1280 -> 720,
 1920 -> 1080, 2560 -> 1440, 3840 -> 2160; RuneShape from the file name, 1080p and 1440p; own and
 exile-appraiser unset, so unscaled), rows found / cell counts, old -> new:

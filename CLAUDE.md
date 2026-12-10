@@ -196,8 +196,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   records the correction. Never store "the caged rune" as a single value; an
   earlier version did and silently dropped the rest. The owner has seen it in
   play: every gilded rune in a row propagates to all later remnants in the
-  chain. No fixture shows two gilded cells in one row yet; add a capture when
-  seen.
+  chain. RuneShape 1440p-6 has rows with several gilded cells (pinned by
+  `rune-replay.test.ts`); no OWN capture does yet, so add one when seen.
 - **Gilding detection is the weakest part:** replay 133/165 slots (RS 51/75).
   The thresholds were fit and scored on the same corpus, and false positives on
   RH/EA are unmeasured (`notes/expedition/FINDINGS.md` R34, R35). `null` is an
@@ -205,13 +205,15 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
   sprite assets ship. Names no longer depend on vision (replay 294/296 gradable
-  rows, 0 wrong).
-- **A row is only detected when its height is 8–40% of the panel's _width_.** The
-  panel's frame is found inside the region only when a dark or bright surround sits
-  right of it (a busy one still misses), so an over-wide calibration can still yield
-  zero rune rows while prices keep resolving — a confusing failure worth suspecting
-  early. Reference-height scaling exists but is off: it cut rows found 270 to 195
-  (FINDINGS R33).
+  rows named; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
+  `rune-replay-baseline.json`).
+- **A row is only detected when its height is 8–40% of the panel's _width_.** When
+  the locator finds the right edge but not the left, the "width" is the scanned width,
+  which skips the left 30% (0.7x the width; `PANEL_LEFT_SEARCH_TO` in `panel-detector.ts`). The panel's frame is found inside
+  the region only when a dark or bright surround sits right of it (a busy one still
+  misses), so an over-wide calibration can still yield zero rune rows while prices keep
+  resolving — a confusing failure worth suspecting early. There is no resolution
+  scaling: it was tried and removed (rows found 270 to 195, FINDINGS R33).
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
   being bundled, meant to stay editable in an installed build. **It does not**
   (audit I-41): `renderer/dist` is packed inside `app.asar`

@@ -108,7 +108,9 @@ export function loadRuneRatings(): Promise<RuneRatingsFile> {
 
 export interface ResolvedRune {
   index: number;
-  /** null when the reward text could not be resolved to a single recipe */
+  /** Always a recipe rune from resolveRowRunes: an ambiguous or unmatched row returns no
+   * runes at all (name-first), so null is not produced; the type keeps it for callers
+   * that build a rune of their own. */
   runeId: string | null;
   rating: RuneRating;
   why: string | null;

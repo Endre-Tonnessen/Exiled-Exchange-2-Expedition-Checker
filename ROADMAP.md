@@ -837,7 +837,7 @@ has the order:
 1. Honest scoring.
 2. Name-first runes: the text picks the recipe; vision only reads gilding per slot.
 3. Slots from the recipe count.
-4. Reference-height scaling.
+4. Reference-height scaling (built, measured worse, then removed).
 5. A panel locator inside the user region.
 
 The owner's decisions are recorded in REVIEW.md. Deferred here: request ids, resident
@@ -851,17 +851,17 @@ PowerShell, the gate, row stability, and the price-side B5 fix.
    the join is by vertical position (`row-join.ts`); gradable rows named 294/296 (was 182).
 3. Slots from the recipe count: gold-profile gilding, gildRight 127 -> 133/165; a strip whose cell
    count differs is cut only when its width fits N cell pitches, otherwise `null`.
-4. Panel locator inside the user region: on, guarded. Reference-height scaling: built, **off** (it
-   cut rows found 270 -> 195).
+4. Panel locator inside the user region: on, guarded. Reference-height scaling: built, then **removed** (it
+   cut rows found 270 -> 195; the numbers are in the fixtures README).
 5. Tier 1 tests #1-#4 and #7-#9, and Tier 2 #11, of REVIEW.md.
 
 **Follow-ups from the execution** (one line each; the evidence is in FINDINGS R32-R37):
-- Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling.
+- Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling (re-add it; the code is gone).
 - Locator: a busy surround still misses the right edge (3 of 5); its guard constant (100) comes from synthetic noise only.
 - Gilding thresholds were fit and scored on the same corpus; false positives on RH are unmeasured.
 - Count-mismatch slot cutting has no real-data check (no gradable gilded slot among the 15 rows).
 - The 0.25 nearest-above cap rests on 4 rows.
-- Own and EA fixtures have no `screenHeight` (owner to supply), so they run unscaled.
+- Own and EA fixtures have no `screenHeight` (owner to supply); the field is unused until scaling is revisited.
 - Price-side B5 (a shared normaliser) and the two price-match behaviours R30/R31 belong together.
 
 **After this plan, not scheduled:**

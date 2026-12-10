@@ -74,6 +74,15 @@ export interface RuneReplayDetail extends RuneReplayScore {
   textGraded: number;
   /** Of those, rows whose single recipe's runes differ from truth. A ceiling. */
   textWrong: number;
+  /**
+   * Gradable matched rows that SHOW runes (a non-empty answer) differing from truth. A
+   * ceiling, and the promise behind "correctness over coverage": an ambiguous row answers
+   * [] (not counted here), it never guesses. Pins CLAUDE.md's "0 wrong".
+   */
+  runesWrong: number;
+  /** Slots predicted gilded (carriesForward true) whose truth is false. A ceiling: a
+   * wrong "worth propagating" flag is worse than an unread (null) slot. */
+  gildFalsePos: number;
 }
 
 const EMPTY: RuneReplayDetail = {
@@ -90,6 +99,8 @@ const EMPTY: RuneReplayDetail = {
   runesGraded: 0,
   textGraded: 0,
   textWrong: 0,
+  runesWrong: 0,
+  gildFalsePos: 0,
 };
 
 type Fractions = { y: number; height: number };
@@ -179,6 +190,8 @@ export function scoreFixture(
       if (sameRunes(predicted.map((r) => r.runeId), truthIds)) {
         s.runesRight++;
         if (strip) s.runesRightJoined++;
+      } else if (predicted.length > 0) {
+        s.runesWrong++;
       }
     }
     predictedGilding?.push(predicted.map((r) => r.carriesForward));
@@ -187,6 +200,7 @@ export function scoreFixture(
       s.gildGraded++;
       // A null (vision unconfirmed) never equals a boolean, so it counts as wrong.
       if (predicted[i]?.carriesForward === c.carriesForward) s.gildRight++;
+      else if (predicted[i]?.carriesForward === true) s.gildFalsePos++;
     });
 
     const pool = textOnlyRecipe(table, rows[li].text);
@@ -210,8 +224,13 @@ function add(a: RuneReplayDetail, b: RuneReplayDetail): RuneReplayDetail {
   return out;
 }
 
-// Which direction is "worse" for each number: lower for all but these two.
-const CEILINGS: (keyof RuneReplayDetail)[] = ["phantomStrips", "textWrong"];
+// Which direction is "worse" for each number: lower for all but these (ceilings: fail if they rise).
+const CEILINGS: (keyof RuneReplayDetail)[] = [
+  "phantomStrips",
+  "textWrong",
+  "runesWrong",
+  "gildFalsePos",
+];
 // Denominators (truthRows, matched, ...) are graded as floors too: a fixture
 // that silently drops out lowers them, which then fails like any other drop.
 const FIELDS = Object.keys(EMPTY) as (keyof RuneReplayDetail)[];
@@ -233,8 +252,8 @@ function compare(
 const fmt = (s: RuneReplayDetail) =>
   `truthRows ${s.truthRows}; joined ${s.joined}/${s.matched} matched; ` +
   `countRight ${s.countRight}/${s.joined} joined; ` +
-  `runesRight ${s.runesRight}/${s.runesGraded} gradable (joined only ${s.runesRightJoined}); ` +
-  `gildRight ${s.gildRight}/${s.gildGraded}; phantomStrips ${s.phantomStrips}; ` +
+  `runesRight ${s.runesRight}/${s.runesGraded} gradable (joined only ${s.runesRightJoined}, wrong ${s.runesWrong}); ` +
+  `gildRight ${s.gildRight}/${s.gildGraded} (false positives ${s.gildFalsePos}); phantomStrips ${s.phantomStrips}; ` +
   `textUnique ${s.textUnique}/${s.matched} matched ` +
   `(wrong ${s.textWrong}/${s.textGraded} gradable)`;
 

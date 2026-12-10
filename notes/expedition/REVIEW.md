@@ -83,8 +83,9 @@ was built or run. Points marked *(inferred)* were not read directly.
   (`asarUnpack` + `resolveOcrScriptPath`) has a string test only; nothing checks the
   YAML glob or the built output.
 - **Rune vision diagnostics are dropped:** the renderer receives `diagnostic` but never
-  shows it, so "zero rune rows, prices fine" stays silent. A possible WASM Mat leak at
-  `RuneDetector.ts:96` *(inferred, unverified)*.
+  shows it, so "zero rune rows, prices fine" stays silent. A WASM Mat leak in
+  `RuneDetector.ts` (the cell-crop `roi` view was never deleted) *(verified and fixed in
+  `fix/final-review`, FINDINGS R39)*.
 - **Preprocessing.** We send the crop as is. PA inverts and upscales 3x; RS binarises
   per row; EA found ×1.5 and ×2 scaling *worse* than ×1 or ×3. A cheap A/B on our
   fixtures would show whether invert or ×3 helps; until then, leave it.
@@ -231,7 +232,7 @@ Plan: [notes/plans/2026-12-10-expedition-refactor.md](../plans/2026-12-10-expedi
 (Settled 2026-12-10, see HARVEST.md: our recipe table matches RuneHelper's on all 322 entries and
 exile-appraiser's 29 names; RuneHelper's source is poe2db too, so that is not independent.)
 
-The `exact` flag being unread; the Mat leak; Constrained Language Mode; whether
+The `exact` flag being unread; the Mat leak (since verified and fixed, R39); Constrained Language Mode; whether
 Stone/Storm actually mis-resolves; every latency figure from the other tools (none
 claim one except EA). exile-appraiser has no prior-art note yet (it contains a
 `CLAUDE.md` and `.claude/skills/`, not read).

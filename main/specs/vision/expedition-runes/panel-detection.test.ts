@@ -103,12 +103,10 @@ function visionSnapshot(
   imagePath: string,
   image: { width: number; height: number },
   region: { x: number; y: number; width: number; height: number },
-  screenHeight?: number,
 ) {
   const { elapsed: _elapsed, ...result } = detectExpeditionRunes(
     image as Parameters<typeof detectExpeditionRunes>[0],
     region,
-    screenHeightOpts(screenHeight),
   );
   return JSON.parse(
     JSON.stringify({
@@ -121,14 +119,6 @@ function visionSnapshot(
     }),
   );
 }
-
-// Fixtures are crops, so the image's height is not the screen's: the ground truth's
-// screenHeight is passed along. Scaling to the 1440 reference is OPT-IN in the detector
-// (it measured worse), so it only happens here with EE2_SCALE_TEST=1, which is how the
-// README's old -> new table is reproduced. Fixtures with no screenHeight never scale.
-const SCALE_TEST = process.env.EE2_SCALE_TEST === "1";
-const screenHeightOpts = (screenHeight?: number) =>
-  SCALE_TEST && screenHeight ? { referenceHeight: 1440, screenHeight } : {};
 
 const binDir = findCvBinDir();
 const fixtures = loadAllGroundTruth();
@@ -250,7 +240,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
       const image = loadFixtureImage(data.image);
       const rect = data.region ?? { x: 0, y: 0, width: 1, height: 1 };
 
-      const detected = detectExpeditionRunes(image, rect, screenHeightOpts(data.screenHeight));
+      const detected = detectExpeditionRunes(image, rect);
       const score = grade(data, detected);
       results.set(name, score);
 
@@ -304,7 +294,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
     it(`vision snapshot matches the current detector: ${name}`, () => {
       const image = loadFixtureImage(data.image);
       const region = data.region ?? { x: 0, y: 0, width: 1, height: 1 };
-      const snap = visionSnapshot(data.image, image, region, data.screenHeight);
+      const snap = visionSnapshot(data.image, image, region);
       const file = path.join(VISION_DIR, `${data.image}.vision.json`);
       if (UPDATING) {
         fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -315,6 +305,33 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
       expect(snap).toEqual(JSON.parse(fs.readFileSync(file, "utf8")));
     });
   }
+
+  // WASM heap leak guard. In OpenCV.js a roi() view keeps the parent buffer alive until the
+  // view itself is deleted; the cell crops once leaked the whole crop per detection
+  // (measured: 200 x 1000x1000 BGRA, heap 134 MB -> 1074 MB; 134 MB once views are deleted).
+  // The heap only grows (emscripten never shrinks it), so its size after a warm-up run is a
+  // stable bound. Asserted on the largest fixture so the leak per call dwarfs the bound.
+  it("does not grow the WASM heap across repeated detections", async () => {
+    const { loadRealCv } = await import("../../support/cv");
+    const cv = await loadRealCv(binDir!);
+    const heap = () => (cv.HEAPU8 as Uint8Array).length;
+    const sizes = fixtures.map((f) => {
+      const img = loadFixtureImage(f.data.image);
+      return { f, px: img.width * img.height };
+    });
+    const { f } = sizes.sort((a, b) => b.px - a.px)[0];
+    const image = loadFixtureImage(f.data.image);
+    const rect = f.data.region ?? { x: 0, y: 0, width: 1, height: 1 };
+    const run = () => detectExpeditionRunes(image, rect);
+    expect(run().rows.length).toBeGreaterThan(0); // the cell-crop path must actually run
+    run();
+    const before = heap();
+    for (let i = 0; i < 100; i++) run();
+    const grown = heap() - before;
+    expect(grown, `heap grew ${(grown / 1048576).toFixed(1)} MB over 100 detections`).toBeLessThan(
+      32 * 1048576,
+    );
+  });
 
   // Never throws for image reasons, whatever it is handed - this runs on a poll
   // timer while the overlay is up, so an exception here would be a crash loop.
@@ -349,13 +366,12 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
     for (const kind of ["dark", "bright", "busy"] as const) {
       it(`loose crop (${kind} surround) scores within 1 row of the tight one: ${name}`, () => {
         const image = loadFixtureImage(fx.data.image);
-        const opts = screenHeightOpts(fx.data.screenHeight);
         const rect = fx.data.region ?? { x: 0, y: 0, width: 1, height: 1 };
-        const tight = grade(fx.data, detectExpeditionRunes(image, rect, opts));
+        const tight = grade(fx.data, detectExpeditionRunes(image, rect));
         const padded = padWithSurround(image, kind);
         const loose = grade(
           fx.data,
-          detectExpeditionRunes(padded, { x: 0, y: 0, width: 1, height: 1 }, opts),
+          detectExpeditionRunes(padded, { x: 0, y: 0, width: 1, height: 1 }),
         );
         expect(loose.rowsPhantom).toBeLessThanOrEqual(tight.rowsPhantom + 1);
         // KNOWN LIMIT: a busy surround (24 px blocks of 10-230 plus grain) has step edges of
