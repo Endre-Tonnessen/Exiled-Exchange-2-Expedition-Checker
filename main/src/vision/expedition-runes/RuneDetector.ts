@@ -64,62 +64,17 @@ export interface RuneDetectionResult {
   diagnostic?: string;
 }
 
-/** Scales this close to 1 are skipped: resampling would only blur. */
-const SCALE_DEADBAND = 0.03;
-/** Guards a bogus screen height from asking for a huge or empty image. */
-const MIN_SCALE = 0.25;
-const MAX_SCALE = 4;
-
-export interface DetectOptions {
-  /**
-   * Height the crop is scaled to match (1440 is the reference the pixel-sized constants
-   * were tuned on). OPT-IN: unset means no scaling. Measured 2026-12-10 over the fixtures
-   * that know their screen height, scaling to 1440 made the rune suite worse
-   * (rows 270 -> 195 of 351; RuneHelper 1280 66 -> 33, 1920 80 -> 35, 3840 cells 22 -> 11,
-   * 2560 unchanged because its scale is 1), see the README. The detector's own sizes are
-   * mostly fractions already, and resampling thickens or thins the 4 px row borders
-   * that its line test and the contiguous-stack gap are written around.
-   */
-  referenceHeight?: number;
-  /**
-   * Height of the screen the crop was cut from. Defaults to the screenshot's own
-   * height, which is right in the app; fixtures are crops, so a test passes it.
-   */
-  screenHeight?: number;
-}
-
-/**
- * Scales the crop by referenceHeight / screenHeight so one set of pixel sizes fits
- * every resolution: at 2560x1440 the detector found 3 strips for about 9 text rows
- * (RuneHelper 2560/test00). Area averaging going down, cubic going up. Returns the
- * input itself when no scaling applies; the caller deletes only what is not it.
- */
-function scaleToReference(mat: any, scale: number): any {
-  if (!Number.isFinite(scale) || Math.abs(scale - 1) <= SCALE_DEADBAND) return mat;
-  const s = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
-  const size = new cv.Size(Math.max(8, Math.round(mat.cols * s)), Math.max(8, Math.round(mat.rows * s)));
-  const out = new cv.Mat();
-  try {
-    cv.resize(mat, out, size, 0, 0, s < 1 ? cv.INTER_AREA : cv.INTER_CUBIC);
-  } catch (e) {
-    out.delete();
-    throw e;
-  }
-  return out;
-}
-
 /**
  * Detects rune rows and cells in the calibrated region of a screenshot.
  *
  * Never throws for image reasons: a bad frame, a stale region or a panel that
  * is not open should come back as zero rows, not an exception - this runs on a
  * poll timer for as long as the overlay is up.
+ *
+ * No resolution scaling: scaling the crop to a 1440 reference was tried and removed
+ * (it measured worse, rows 270 -> 195 of 351; see FINDINGS R33 and ROADMAP §18).
  */
-export function detectExpeditionRunes(
-  screenshot: ImageData,
-  rect: FractionRect,
-  opts: DetectOptions = {},
-): RuneDetectionResult {
+export function detectExpeditionRunes(screenshot: ImageData, rect: FractionRect): RuneDetectionResult {
   const start = performance.now();
   const cropped = cropImageFraction(screenshot, rect);
   if (cropped.width < 8 || cropped.height < 8) {
@@ -128,19 +83,8 @@ export function detectExpeditionRunes(
 
   // BGRA, straight from the native screenshot - every hue threshold downstream
   // assumes that byte order. See rune-vision.ts's channel-order note.
-  const original = cvMatFromImage(cropped);
-  let bgra: any = original;
+  const bgra = cvMatFromImage(cropped);
   try {
-    bgra = scaleToReference(
-      original,
-      opts.referenceHeight === undefined
-        ? 1
-        : opts.referenceHeight / (opts.screenHeight ?? screenshot.height),
-    );
-    // Everything below is in the scaled pixels; the output is fractions of the region,
-    // so the scale never leaves this function and the renderer join is unaffected.
-    cropped.width = bgra.cols;
-    cropped.height = bgra.rows;
     const detected = detectPanel(bgra, PANEL_GEOMETRY_DEFAULTS, DEFAULT_TIER_THRESHOLDS);
     if (detected.length === 0) {
       return {
@@ -156,7 +100,18 @@ export function detectExpeditionRunes(
       const classified =
         row.cells.length > 0
           ? classifyRowCells(
-              (cell: CellRect) => bgra.roi(new cv.Rect(cell.x, cell.y, cell.w, cell.h)).clone(),
+              (cell: CellRect) => {
+                // The roi view must be deleted: in OpenCV.js it keeps the parent buffer
+                // alive, so every undeleted view leaked the whole crop per detection
+                // (measured with the vendored build: 200 x 1000x1000 BGRA, heap
+                // 134 MB -> 1074 MB; with the view deleted it stayed at 134 MB).
+                const view = bgra.roi(new cv.Rect(cell.x, cell.y, cell.w, cell.h));
+                try {
+                  return view.clone();
+                } finally {
+                  view.delete();
+                }
+              },
               row.cells,
               DEFAULT_TIER_THRESHOLDS,
             )
@@ -184,7 +139,6 @@ export function detectExpeditionRunes(
 
     return { elapsed: performance.now() - start, rows };
   } finally {
-    if (bgra !== original) bgra.delete();
-    original.delete();
+    bgra.delete();
   }
 }
