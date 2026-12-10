@@ -827,6 +827,9 @@ exile-appraiser and poe2pricer, and fold in CANDIDATES C1, C4 and C7 plus §4's 
 Their tests and fixtures may show what is worth testing. Then rank the options and pick
 with the owner.
 
+**Scoped 2026-12-10:** [notes/expedition/REVIEW.md](notes/expedition/REVIEW.md) has the
+comparison, the tests to add and the ranked options, and ends with four owner decisions.
+
 **Watch:** the price check must keep working identically while this happens
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.

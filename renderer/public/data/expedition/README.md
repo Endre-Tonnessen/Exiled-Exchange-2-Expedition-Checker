@@ -90,8 +90,9 @@ and which came from search summaries behind a 403, is in
 
 Expect ratings to shift between patches. The `oath` entry is disputed: game text only
 says a monster summons allies, and "immortal waves, no loot" is unconfirmed. It is
-recorded as dangerous but potentially high loot value (owner decision 2026-12-10), rated
-`neutral` because the schema has no value for that. Re-check after a major update.
+recorded as dangerous but potentially high loot value (owner decision 2026-12-10). It
+stays rated `trap` so the widget still flags it; the loot upside is in its `why` text.
+Re-check after a major update.
 
 ### Editing it
 
