@@ -78,4 +78,33 @@
 - [ ] **Step 2:** Collect the `check in game` rows into the checklist. Each entry says what to look at and where.
 - [ ] **Step 3:** Point the Gnejs note's status line and ROADMAP §14 at the ledger.
 - [ ] **Step 4:** Check the staged diff for personal data, then commit.
-- [ ] **Step 5:** Push and open the release PR into `main`.
+- [ ] **Step 5:** Push and PR into `feat/expedition-refactor` (the release PR into `main` goes from `feat/0.16.3-tonna.3`, the release candidate).
+
+### Task 5: Recipe table: complete it and make refreshing it a process (ledger R-1, X-2; ROADMAP §6)
+
+Today `rune-combinations.json` is a byte-for-byte copy of RuneshapePriceChecker's file
+(itself scraped from poe2db by that tool's `scripts/update-rune-combinations.ps1`), 8
+recipes short of poe2db's 322. Neither repo can re-scrape it on its own: the two tools
+copy from each other. Fix that by owning the refresh.
+
+**Files:**
+- Create: `renderer/scripts/update-rune-combinations.mjs` (Node, no new dependencies)
+- Create: `renderer/specs/expedition/rune-combinations-data.test.ts`
+- Modify: `renderer/public/data/expedition/rune-combinations.json`, its `README.md`, ROADMAP §6
+
+- [ ] **Step 1: Data test, failing first.** It loads the shipped JSON and asserts: every
+  rune id is in the known rune set; no two recipes share the same ordered runes; every
+  entry has a name and 2–10 runes; `source` and `fetchedUtc` are present; the count is at
+  least 322.
+- [ ] **Step 2: Refresh script.** It fetches `https://poe2db.tw/Runeshape_Combinations`,
+  parses the table, and writes the JSON in the existing format, with `source` and
+  `fetchedUtc`. It prints a diff against the old file (added, removed, changed) and
+  refuses to write a result that fails the Step 1 checks. Ideas from RuneshapePriceChecker's
+  script and RuneHelper's scraper (both MIT); if any code is reused, keep their notice.
+- [ ] **Step 3:** Run it, review the diff (expect the 8 recipes R-1 lists), then run the
+  identity tests (`rune-identity`) to check that nothing that resolved before stops
+  resolving.
+- [ ] **Step 4:** The README says how and when to refresh (after each patch that
+  touches Expedition), and that RuneshapePriceChecker's file is a cross-check, not a
+  source: the two share an origin. Update ROADMAP §6 ("no way to refresh") to match.
+- [ ] **Step 5: Commit**, then PR into `feat/expedition-refactor`.
