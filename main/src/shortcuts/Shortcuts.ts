@@ -27,6 +27,7 @@ export class Shortcuts {
   private logKeys = false;
   private areaTracker: WidgetAreaTracker;
   private clipboard: HostClipboard;
+  private cvLoadFailureLogged = false;
 
   static async create(
     logger: Logger,
@@ -150,12 +151,12 @@ export class Shortcuts {
     stashScroll: boolean,
     logKeys: boolean,
     restoreClipboard: boolean,
+    // Unused since Heist gem OCR was removed; kept for upstream's signature.
     language: string,
   ) {
     this.stashScroll = stashScroll;
     this.logKeys = logKeys;
     this.clipboard.updateOptions(restoreClipboard);
-    this.ocrWorker.updateOptions(language);
 
     const copyItemShortcut = mergeTwoHotkeys(
       "Ctrl + C",
@@ -304,33 +305,6 @@ export class Shortcuts {
             );
           } else if (
             entry.action.type === "ocr-text" &&
-            entry.action.target === "heist-gems"
-          ) {
-            if (process.platform !== "win32") return;
-
-            const { action } = entry;
-            const pressTime = Date.now();
-            const imageData = this.poeWindow.screenshot();
-            this.ocrWorker
-              .findHeistGems({
-                width: this.poeWindow.bounds.width,
-                height: this.poeWindow.bounds.height,
-                data: imageData,
-              })
-              .then((result) => {
-                this.server.sendEventTo("last-active", {
-                  name: "MAIN->CLIENT::ocr-text",
-                  payload: {
-                    target: action.target,
-                    pressTime,
-                    ocrTime: result.elapsed,
-                    paragraphs: result.recognized.map((p) => p.text),
-                  },
-                });
-              })
-              .catch(() => {});
-          } else if (
-            entry.action.type === "ocr-text" &&
             entry.action.target === "expedition-price"
           ) {
             this.logger.write(
@@ -458,6 +432,20 @@ export class Shortcuts {
     this.ocrWorker
       .detectExpeditionRunes(screenshot, region)
       .then((result) => {
+        // A failed OpenCV load is memoised in the worker, so every capture
+        // would return it again; log it once per session. Always, not only with
+        // logKeys: otherwise a broken install looks exactly like a miscalibrated
+        // region (zero rows, no message). First line only: Node's "Require
+        // stack:" carries absolute install paths.
+        if (
+          !this.cvLoadFailureLogged &&
+          result.diagnostic?.startsWith("OpenCV could not be loaded")
+        ) {
+          this.cvLoadFailureLogged = true;
+          this.logger.write(
+            `error [Shortcuts] rune detection unavailable: ${result.diagnostic.split("\n")[0]}`,
+          );
+        }
         if (this.logKeys) {
           const cells = result.rows.reduce((n, r) => n + r.cells.length, 0);
           const caged = result.rows.reduce(

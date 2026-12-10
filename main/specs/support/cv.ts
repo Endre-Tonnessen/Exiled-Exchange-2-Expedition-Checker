@@ -1,40 +1,35 @@
 // OpenCV bootstrap for the pixel tests.
 //
-// Two things here are not obvious and cost an afternoon each if rediscovered:
+// `opencv.js` IS in this repository: OpenCV's official build under
+// main/vendor/opencv (see its README), which is also what the app loads
+// (opencv-path.ts). Candidates are tried in order: EE2_CV_BIN_DIR (tests only;
+// the app ignores it), then the vendored copy. The tests skip cleanly only if
+// both are missing.
 //
-// 1. `opencv.js` is NOT in this repository. The app downloads it at runtime into
-//    the user's data directory (see link-main.ts's `binDir`). So these tests go
-//    looking for that download and skip cleanly when it isn't there - a machine
-//    that has never run the app tells you nothing about the detector, and a
-//    failure there would be noise.
-//
-// 2. It must be loaded as CommonJS, via createRequire - NOT with `import()`.
-//    wasm-bindings.ts uses `await import("file://" + ...)`, which works in the
-//    shipped app only because esbuild bundles that worker to CJS and rewrites
-//    the call to `require()`. Under a real ESM loader the same file throws:
-//    its UMD tail does a bare `Module = {}` (a ReferenceError in strict mode),
-//    and the emscripten body underneath calls `require("fs")` and reads
-//    `__filename`, neither of which exists in an ES module. createRequire gives
-//    it the CJS environment it actually needs, which is also the environment it
-//    gets in production.
+// It is loaded through the production loader (opencv-loader.ts), so the rune
+// suite exercises the same readiness handling as the app. That loader uses
+// CommonJS `require`, not `import()`: opencv.js's UMD tail does a bare
+// `Module = {}` (a ReferenceError in an ES module) and the emscripten body calls
+// `require("fs")` and reads `__filename`. (An earlier comment here said esbuild
+// rewrites `import()` to `require()`; it does not - the old `import()` worked
+// only because Node loads an untyped .js file as CommonJS.)
 
 import fs from "fs";
 import path from "path";
 import { createRequire } from "module";
+import { loadOpenCv } from "../../src/vision/opencv-loader";
+import { fileURLToPath } from "url";
 
 const requireCjs = createRequire(import.meta.url);
 
 /**
- * The directory the app downloads its OpenCV/Tesseract WASM builds into, or null
- * if it isn't there. `EE2_CV_BIN_DIR` overrides, for a machine that keeps it
- * somewhere else.
+ * A directory holding `opencv.js`, or null. `EE2_CV_BIN_DIR` wins (for a machine
+ * that keeps it somewhere else), then the vendored official build.
  */
 export function findCvBinDir(): string | null {
   const candidates: string[] = [];
   if (process.env.EE2_CV_BIN_DIR) candidates.push(process.env.EE2_CV_BIN_DIR);
-  if (process.env.APPDATA) {
-    candidates.push(path.join(process.env.APPDATA, "exiled-exchange-2", "apt-data", "cv-ocr"));
-  }
+  candidates.push(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../vendor/opencv"));
   for (const dir of candidates) {
     if (fs.existsSync(path.join(dir, "opencv.js"))) return dir;
   }
@@ -43,35 +38,8 @@ export function findCvBinDir(): string | null {
 
 let loading: Promise<any> | null = null;
 
-/**
- * The real OpenCV build the app itself uses - not a stub. `opencv.js`'s
- * module.exports is the emscripten ready-promise, so this resolves to the cv
- * namespace once the WASM is instantiated. Cached: instantiating it twice in one
- * process is slow and pointless.
- */
+/** A real OpenCV build - not a stub. Cached: instantiating it twice is slow and pointless. */
 export function loadRealCv(binDir: string): Promise<any> {
-  loading ??= readyCv(requireCjs(path.join(binDir, "opencv.js")));
+  loading ??= loadOpenCv(binDir, (p) => requireCjs(p));
   return loading;
-}
-
-/**
- * Two export shapes exist. Awakened PoE Trade's cv-ocr.zip (2023) exports a real
- * Promise. OpenCV's official build (docs.opencv.org, or opencv-<ver>-docs.zip on
- * its GitHub release) exports the Module object, which has its own `then` that
- * hands back the Module itself - so `Promise.resolve(module)` or `await module`
- * adopts it forever: measured 2026-12-10 with 4.12.0, 6+ CPU-minutes and no
- * result, while onRuntimeInitialized fired after 129 ms.
- */
-function readyCv(exported: any): Promise<any> {
-  if (exported instanceof Promise) return exported;
-  return new Promise((resolve) => {
-    const done = () => {
-      // Drop the self-returning `then` before resolving, or resolve() adopts it
-      // and loops exactly as above.
-      delete exported.then;
-      resolve(exported);
-    };
-    if (exported.Mat) done();
-    else exported.onRuntimeInitialized = done;
-  });
 }

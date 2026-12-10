@@ -120,12 +120,14 @@ the overlay over the game window — still doesn't happen there. Owner-confirmed
 start from a VS Code terminal (`ELECTRON_RUN_AS_NODE`, see `RELEASING.md`); use
 Explorer or the Start menu.
 
-**Test baseline:** all tests pass; the rune-detection suite skips without the
-OpenCV WASM the app downloads into `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr`
-(or where `EE2_CV_BIN_DIR` points). Counts are left out on purpose: the earlier
+**Test baseline:** all tests pass; the rune-detection suite uses the vendored
+official OpenCV in `main/vendor/opencv/` (README there), so it no longer skips
+(`EE2_CV_BIN_DIR` overrides). Counts are left out on purpose: the earlier
 baseline (one failing `augment.test.ts` test) and its counts were stale within days
-(audit rows I-49 to I-52). A failing test is now news. In the DevVM `C:` resets every start, so
-run the app once per session before trusting a rune-accuracy number.
+(audit rows I-49 to I-52). A failing test is now news. The app loads that same
+vendored OpenCV (`main/src/vision/opencv-path.ts`: `resources/opencv` when packaged,
+`main/vendor/opencv` in dev), lazily on the first rune detection. There is no manual
+`cv-ocr.zip` step: Heist gem OCR, its only user, is removed in this fork.
 
 ## The Expedition features
 
@@ -138,6 +140,9 @@ constrains no code, but records what the mechanic actually rewards.
 
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
+
+`notes/EXTERNAL_RESOURCES.md` lists the outside data, binaries and tools that need
+updating over time (poe2db, OpenCV, poe.ninja, upstream, ...) and where each procedure is.
 
 ### 1. Price check — works, and must keep working
 
@@ -171,7 +176,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 
 ## Facts that are easy to get wrong
 
-- **Screenshots are BGRA**, not RGBA (see `HeistGemFinder.ts`). Swap them and
+- **Screenshots are BGRA**, not RGBA (see the CHANNEL ORDER comment in
+  `main/src/vision/expedition-runes/rune-vision.ts`). Swap them and
   red/blue trade places, so every gold gilded frame reads as blue. Hue bands are
   on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`.
 - **Only gilded runes propagate**, and **a row can have several.** Published
