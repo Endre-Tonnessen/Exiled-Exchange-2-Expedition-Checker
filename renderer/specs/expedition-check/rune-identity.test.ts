@@ -226,24 +226,33 @@ describe("lookupCombination - against the real shipped table", () => {
     expect(r.rune).toBe("arcane");
   });
 
-  it("only ever references rune ids the catalog actually has", () => {
-    const known = new Set([
-      "adaptive", "arcane", "bait", "bloodletting", "bond", "celestial", "cold",
-      "cyclonic", "death", "earth", "electrocuting", "fire", "life", "lightning",
-      "momentum", "moon", "oath", "opulent", "power", "prismatic", "protective",
-      "rage", "rebirth", "sky", "soul", "stone", "tempest", "tidal", "time",
-      "toxic", "vision", "volcanic", "ward", "wisdom",
-    ]);
-    const unknown = new Set<string>();
-    for (const c of realTable.combinations) {
-      for (const r of c.runes) if (!known.has(r)) unknown.add(r);
-    }
-    expect([...unknown]).toEqual([]);
+  // Single items have no "xN" on poe2db and were stored as quantity 0, so a
+  // "1x ..." row matched no recipe and stayed ambiguous. Each pair below shares
+  // a name and a cell count; only the quantity tells them apart.
+  it("resolves a '1x' row to the single-item recipe", () => {
+    const regal = lookupCombination(realTable, "1x Regal Orb", 2, 0);
+    expect(regal.status).toBe("resolved");
+    expect(regal.rune).toBe("adaptive");
+    const transmute = lookupCombination(realTable, "1x Orb of Transmutation", 2, 0);
+    expect(transmute.status).toBe("resolved");
+    expect(transmute.rune).toBe("tempest");
   });
 
-  it("ships real coverage, not a placeholder", () => {
-    expect(realTable.combinations.length).toBeGreaterThanOrEqual(200);
+  it("still resolves a '2x' row to the quantity-2 recipe", () => {
+    const r = lookupCombination(realTable, "2x Regal Orb", 2, 0);
+    expect(r.status).toBe("resolved");
+    expect(r.rune).toBe("cyclonic");
   });
+
+  it("rows without a quantity (skills, uniques) resolve as before", () => {
+    expect(lookupCombination(realTable, "Skill Level 20: Rain of Blades", 6, 5).rune).toBe("rage");
+    const u = lookupCombination(realTable, "5x Random Currency", 5, 0);
+    expect(u.status).toBe("resolved");
+    expect(u.rune).toBe("adaptive");
+  });
+
+  // Rune ids and table size are checked in rune-combinations-data.test.ts,
+  // against the same rules the refresh script enforces.
 });
 
 describe("runeVerdict", () => {

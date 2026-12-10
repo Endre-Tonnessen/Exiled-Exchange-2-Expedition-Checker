@@ -6,14 +6,15 @@ should be treated differently.
 
 ## `rune-combinations.json` — game data
 
-poe2db.tw's Runeshape Combinations recipes: 314 entries, each a reward name plus
+poe2db.tw's Runeshape Combinations recipes: all 322, each a reward name plus
 the **ordered** list of runes that produces it.
 
-**Source (corrected 2026-12-10).** This file is a copy of `ocr/rune-combinations.json`
-from RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker, MIT), not a scrape
-we made. The content is identical, `fetchedUtc` included. That tool's data comes from
-poe2db.tw, which the file's `source` field names. Their licence notice, kept as MIT
-requires:
+**Source.** Scraped from poe2db.tw by `renderer/scripts/update-rune-combinations.mjs`
+since 2026-12-10. Before that, this file was a copy of `ocr/rune-combinations.json` from
+RuneshapePriceChecker (github.com/guybnd/RuneshapePriceChecker, MIT), 8 recipes short
+(audit R-1); our script reproduces those 314 exactly and adds the 8. Its approach
+follows that tool's `scripts/update-rune-combinations.ps1`; no code was copied. Their
+licence notice, kept for the earlier copy and the borrowed approach:
 
 > MIT License
 >
@@ -37,14 +38,8 @@ requires:
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
-**Not complete.** poe2db lists 322 recipes; this file has 314. Eight are missing:
-"5x Random Currency", "Krillson's Bay Key", "Rare Unique Item", "Uncut Skill Gem",
-"Uncut Spirit Gem", "Uncut Support Gem", "Verisium Pile" and "Very Rare Unique item"
-(audit row R-1). A reward with no entry cannot resolve to runes. Adding them is a data
-change planned in ROADMAP §18.
-
 ```json
-{ "name": "Adaptive Alloy", "level": 0, "quantity": 0, "tier": "Lv30-74",
+{ "name": "Adaptive Alloy", "level": 0, "quantity": 1, "tier": "Lv30-74",
   "runes": ["earth", "rebirth", "stone"] }
 ```
 
@@ -52,10 +47,25 @@ That ordering is what makes identity resolution possible at all: the panel
 never names the runes it displays, but reward name + cell position identifies
 one exactly. See `rune-identity.ts`.
 
-This is a **fact about the game** and can be re-derived from poe2db at any
-time. It goes stale when GGG changes recipes, so refresh it from poe2db after a
-major patch rather than trusting it indefinitely (there is no refresh path yet,
-ROADMAP §6). It arrived here by way of `own/ocr-playground/rune-combinations/`.
+This is a **fact about the game** and goes stale when GGG changes recipes.
+
+**Refreshing.** After every patch that touches Expedition, run from `renderer/`:
+
+```shell
+node scripts/update-rune-combinations.mjs --dry-run   # fetch, check, list changes
+node scripts/update-rune-combinations.mjs             # same, then write
+```
+
+It lists added (`+`), removed (`-`) and re-tiered (`~`) recipes, and refuses to
+write a table that fails the checks in
+`specs/expedition-check/rune-combinations-data.test.ts`: at least 322 recipes,
+2-10 runes each, only known rune ids, no exact duplicates. A new rune id fails on
+purpose; add it to `KNOWN_RUNES` in the script once it's understood. Removed or
+changed recipes deserve a look before committing: identity resolution trusts this
+file completely. Then run the renderer tests.
+
+RuneshapePriceChecker's and RuneHelper's copies are cross-checks, not second
+sources: all of them come from poe2db.
 
 ## `rune-ratings.json` — opinion, and meant to be edited
 

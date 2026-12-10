@@ -291,7 +291,7 @@ evidence is below.
 
 | What | Kind | Fails how | Refreshes how | Risk |
 | --- | --- | --- | --- | --- |
-| `rune-combinations.json` (314 of poe2db's 322 recipes) | poe2db data, copied from RuneshapePriceChecker (MIT) | **Silently wrong rune names.** Identity resolution is entirely this file | **No tooling exists** — see below | **Highest** |
+| `rune-combinations.json` (322 recipes, all of poe2db's) | poe2db data, scraped by our own script | **Silently wrong rune names.** Identity resolution is entirely this file | `renderer/scripts/update-rune-combinations.mjs`, guarded by a data test — see below | **Highest** |
 | `rune-ratings.json` (6 runes) | Hand-compiled opinion | Recommends a trap, or misses one | Hand-edited; no date stamp | High |
 | `PANEL_GEOMETRY_DEFAULTS`, `DEFAULT_TIER_THRESHOLDS` | Pixel calibration | Rows/cells/cages misdetected after any UI restyle, or a new *frame* colour | Hand-tuned against captures | Medium — **but now has a tripwire** (§2) |
 | `parsing.ts` literals — `"runeshape"`, `skill\|spirit\|support`, gem level regex | UI text | Panel-open detection and gem pricing stop working | Hand-edited | Medium; also breaks under localisation |
@@ -299,17 +299,15 @@ evidence is below.
 | Prices | Live trade API | Self-correcting | Automatic | **Lowest** |
 | `items.ndjson`, `stats.ndjson`, `remnants.json` | Upstream `dataParser`, GGG-derived | Upstream's problem | **Free, on merging upstream** | Lowest |
 
-### The single biggest hole: there is no way to refresh the recipe table
+### The recipe table now refreshes from poe2db (done 2026-12-10)
 
-`rune-combinations.json` carries `"source": "https://poe2db.tw/Runeshape_Combinations"`
-and `"fetchedUtc": "2026-09-14T03:34:15Z"`. Good provenance — but the script that
-produced it (`update-rune-combinations.ps1`) lives in the read-only sibling project
-and was **deliberately not copied**. Neither this repo nor the playground can
-re-scrape.
-
-So today, refreshing the single highest-risk file means writing a scraper from
-scratch. **Writing that script is the highest-value item in this section**, and it is
-worth doing before it is needed rather than during a patch scramble.
+Until 2026-12-10 the table was a copy of RuneshapePriceChecker's file, 8 recipes short
+of poe2db's 322 (audit R-1), and nothing here could re-scrape it.
+`renderer/scripts/update-rune-combinations.mjs` now fetches poe2db, prints what changed
+and refuses to write a table that fails the checks in
+`renderer/specs/expedition-check/rune-combinations-data.test.ts`. How and when to run it:
+`renderer/public/data/expedition/README.md`. Still single-source: the upstream
+cross-check (item 2 below) would give it a second one.
 
 ### Evidence the drift is already here
 
@@ -354,8 +352,7 @@ file from the other without checking in game first.**
 
 In value order:
 
-1. **Write the re-scrape script** and keep it in this repo. Without it the
-   highest-risk file is unmaintainable.
+1. ~~**Write the re-scrape script**~~ — done 2026-12-10, see above.
 2. **Turn the upstream comparison into a standing test.** Cross-check
    `rune-combinations.json` against `remnants.json` and fail on new disagreements.
    That converts a one-off investigation into a tripwire that fires the next time
@@ -366,8 +363,8 @@ In value order:
    was taken from. `rune-combinations.json` does two of three; `rune-ratings.json`
    does none.
 5. **Write down a refresh procedure per file** in
-   `renderer/public/data/expedition/README.md` — that README already says "re-scrape
-   after a major patch" without saying how.
+   `renderer/public/data/expedition/README.md` — done for the recipe table; the
+   ratings are hand-edited opinion and have none.
 6. **Re-check ratings after balance patches.** The `oath` entry already notes a
    signalled rework.
 
