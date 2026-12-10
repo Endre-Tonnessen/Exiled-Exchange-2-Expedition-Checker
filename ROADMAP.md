@@ -834,6 +834,30 @@ with the owner.
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.
 
+**From the docs audit** (`notes/expedition/AUDIT.md`, owner decision 2026-12-10): numbers
+and claims no repo file records. Re-measure each, or turn it into a test.
+
+- I-3: native screenshots are BGRA and the hue bands read right live. A unit test with a
+  synthetic BGRA buffer could settle the byte order and hue scale without the game; today
+  the fixtures are 24-bit BMPs, so they prove neither. Then reword CLAUDE.md to what was
+  measured.
+- I-6: the rune detector costs 2.2-3.6 ms per capture (median of 20 runs). The throwaway
+  test is gone; re-measure and record it in `main/specs/fixtures/README.md`.
+- I-7: a single scan costs about 300 ms wall, about 18 ms of it the OCR engine (five runs).
+  Measured once, not recorded; re-time with the `elapsedMs` the bridge prints and keep the log.
+- I-24: Windows OCR misreads only 1 and 0, only in the leading quantity token. Back
+  "every capture" with a list of captures, or a test over the fixtures.
+- I-38: poe2scout API facts (no CORS headers, `/api/leagues` 400, 24 h averages) have no
+  captured output. Re-check and date-stamp before building on them.
+- I-59: gilding detection under HDR and f.lux is untested. Capture under each and add a
+  fixture or drop the warning.
+- I-64: the dHash and gold-pixel numbers in the tracking doc come from a third-party tool
+  with no recorded source. Re-derive from `external/` or label them unverified.
+- I-73: the performance doc says the rune layer's cost was never measured; once I-6 is
+  recorded, update it to cite the figure.
+- R-25: "identity from the recipe table beats pixel matching, 37/52 vs 3/52" lives only in
+  `own/ocr-playground/` (gitignored). Rerun as a test over the committed fixtures, or soften.
+
 ---
 
 ## Adding to this file
