@@ -29,57 +29,17 @@ type Verdict = "price-check" | "rune-identity";
 // raw -> [which check disagrees, one-line reason]. Keys are unique across
 // sources (checked by a test below).
 const KNOWN_DISAGREEMENTS: Record<string, [Verdict[], string]> = {
-  "I Chaos Orb": [
-    ["rune-identity"],
-    'Price path drops the lone "I" token; the rune path keeps it (cleaned "I Chaos Orb", quantity null): its garbled-marker rule needs a trailing x.',
-  ],
-  "l Chaos Orb": [
-    ["rune-identity"],
-    'Same as "I Chaos Orb": a lone look-alike "l" stays in the rune path\'s cleaned text.',
-  ],
   "O Chaos Orb": [
-    ["price-check", "rune-identity"],
-    'RS reads a lone "O" as quantity 2; we treat it as leading noise (qty 1) and the rune path keeps it in cleaned. Nothing in the string says it was a 2, so RS\'s answer is a guess.',
+    ["price-check"],
+    `RS reads a lone "O" as quantity 2; we treat it as leading noise (qty 1), on both paths since row-text.ts. Nothing in the string says it was a 2, so RS's answer is a guess.`,
   ],
   "Uncut Skill Cem Level 19": [
     ["price-check"],
     'RS drops the gem level; parseLine keeps "level 19" in the name. Gem rows are resolved later by resolveGemKey, so this is only a disagreement about where the level is removed.',
   ],
   "0RB OF ALCHEMY": [
-    ["price-check", "rune-identity"],
-    'RS reads the leading 0 as qty 2 and recovers "Orb of Alchemy"; we drop "0RB" as noise and keep "alchemy" (qty 1), which will not price-match. Rune path keeps the whole line, no quantity.',
-  ],
-  "5Exalted Orb": [
     ["price-check"],
-    'RS splits a glued digit off the name (qty 5); we need an "Nx" marker, so qty is 1 and the name "5exalted orb". The rune path agrees with ours.',
-  ],
-  "1 Orb of Alchemy": [
-    ["rune-identity"],
-    'Bare "1" with no x: the price path strips it; the rune path leaves it in cleaned with quantity null.',
-  ],
-  "1 Exalted Orb": [
-    ["rune-identity"],
-    'Same as "1 Orb of Alchemy": a bare digit prefix stays in the rune path\'s cleaned text.',
-  ],
-  "1 mystic alloy": [
-    ["rune-identity"],
-    'Bare "1" prefix, as in "1 Orb of Alchemy". (PA\'s input is already lowercased by its own normaliser.)',
-  ],
-  "1 1 adaptive alloy": [
-    ["rune-identity"],
-    "Two junk digits: the price path strips both, the rune path neither. PA states no quantity; the corpus says 1.",
-  ],
-  "e l8 n 1x the greatwolf s rune of willpower": [
-    ["rune-identity"],
-    "Junk tokens before the Nx marker: the price path skips to the marker; the rune path matches a marker only at the line start, so it keeps all of it and loses qty 1.",
-  ],
-  "oa a 1x greater orb of transmutation": [
-    ["rune-identity"],
-    "Same as the previous entry: junk before the marker defeats the start-anchored rune-path regex.",
-  ],
-  "b l38 unique quarterstaff": [
-    ["rune-identity"],
-    "Junk tokens and no marker: the price path strips them, the rune path keeps them in cleaned.",
+    'RS reads the leading 0 as qty 2; we read it as the letter O of "ORB" (all-caps word: FINDINGS B6) and recover "orb of alchemy", but nothing in the string proves a count, so qty stays 1. Both paths now agree on the name.',
   ],
 };
 

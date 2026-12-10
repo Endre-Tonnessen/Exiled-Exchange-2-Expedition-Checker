@@ -124,21 +124,54 @@ describe("resolvePrice prefix stage", () => {
     expect(resolvePrice("farrul s", idx)).toBeNull(); // 8 chars
   });
 
-  it("picks the shortest key when several share the prefix", () => {
+  // R31: this used to pick the shortest key with exact:true, so a truncated read
+  // got a confident price for a different, shorter item. An ambiguous prefix now
+  // gives no prefix answer (no price beats a wrong price); fuzzy then runs and,
+  // with this much length gap, finds nothing.
+  it("gives no answer when several keys share the prefix (R31)", () => {
     const idx = buildPriceIndex([
       entry("Farrul's Rune of the Hunt"),
       entry("Farrul's Rune of Grace"),
       entry("Farrul's Rune of the Hunt Extended"),
     ]);
-    const r = resolvePrice("farrul s rune", idx);
-    expect(r?.matchedKey).toBe("farrul s rune of grace");
+    expect(resolvePrice("farrul s rune", idx)).toBeNull();
   });
 
-  it("picks the shortest key regardless of insertion order", () => {
+  it("an ambiguous prefix is null regardless of insertion order (R31)", () => {
     const entries = [entry("Farrul's Rune of Grace"), entry("Farrul's Rune of the Hunt")];
-    const forward = resolvePrice("farrul s rune", buildPriceIndex(entries));
-    const backward = resolvePrice("farrul s rune", buildPriceIndex([...entries].reverse()));
-    expect(forward?.matchedKey).toBe(backward?.matchedKey);
+    expect(resolvePrice("farrul s rune", buildPriceIndex(entries))).toBeNull();
+    expect(resolvePrice("farrul s rune", buildPriceIndex([...entries].reverse()))).toBeNull();
+  });
+
+  it("still matches a prefix that only one key has, even if other keys share a shorter one (R31)", () => {
+    const idx = buildPriceIndex([
+      entry("Farrul's Rune of the Hunt"),
+      entry("Farrul's Rune of Grace"),
+    ]);
+    const r = resolvePrice("farrul s rune of t", idx);
+    expect(r?.matchedKey).toBe("farrul s rune of the hunt");
+    expect(r?.exact).toBe(true);
+  });
+
+  // R31 follow-up: with the prefix stage ambiguous, fuzzy sees both keys at the
+  // same score (2 edits in 22 = 0.909); insertion order must not pick the price.
+  it("a fuzzy tie between two different keys gives no answer, in either order", () => {
+    const grace = entry("Farrul's Rune of Grace");
+    const grave = entry("Farrul's Rune of Grave");
+    expect(resolvePrice("farrul s rune of gra", buildPriceIndex([grace, grave]))).toBeNull();
+    expect(resolvePrice("farrul s rune of gra", buildPriceIndex([grave, grace]))).toBeNull();
+  });
+
+  it("a strictly better fuzzy match still beats a worse one", () => {
+    const idx = buildPriceIndex([entry("Farrul's Rune of Grace"), entry("Farrul's Rune of Grave")]);
+    expect(resolvePrice("farrul s rune of grac", idx)?.matchedKey).toBe("farrul s rune of grace");
+  });
+
+  it("an ambiguous prefix falls through to fuzzy, which may still find the key (R31)", () => {
+    // 2 keys share "abcdefghijklm"; the lookup is also 1 edit from the shorter key.
+    const idx = buildPriceIndex([entry("abcdefghijklmn"), entry("abcdefghijklmnopqrstuvwx")]);
+    const r = resolvePrice("abcdefghijklm", idx);
+    expect(r?.matchedKey).toBe("abcdefghijklmn");
   });
 
   it("returns the top-level exact hit even when a longer key shares it as a prefix", () => {

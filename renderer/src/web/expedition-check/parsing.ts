@@ -3,22 +3,10 @@
 // tool, and tuned against real OCR output from this exact panel - see the regex
 // comments below for what each one is compensating for.
 
+import { DIGIT_FOLD_MAP, splitRowQuantity } from "./row-text";
+
 const NON_WORD_SPACE = /[^\w\s]/g;
 const MULTI_SPACE = /\s+/g;
-
-// leading "Nx" quantity marker; "6x5" (digit right after) is deliberately excluded so a
-// misread stack-count-of-a-stack-count doesn't get parsed as the multiplier.
-const MULTIPLIER_PATTERN = /(?<![a-z0-9])(\d{1,3})\s*x(?![0-9])/;
-
-// A leading "Nx" even when OCR glued it to the name ("6xarcanist...").
-const LEADING_QUANTITY = /^\s*\d{1,3}\s*x(?![0-9])/;
-
-// Runs of 1-2 char tokens, or digit-bearing tokens without a 3+ letter run - this is the
-// junk OCR produces from the recipe-cost icon column bleeding into the crop.
-const LEADING_NOISE = /^(?:\S{1,2}\s+|(?!\S*\p{L}{3})\S*\d\S*\s+)+/u;
-
-const QUANTITY_MARKER = /(?<!\w)\d+\s*x\s+/;
-const LEADING_NON_ALPHA = /^[^\p{L}\p{N}]+/u;
 
 // Trailing bracketed count, e.g. "(3)" - a gem's "(Level 19)" has a space and more than
 // 3 chars inside, so it never matches this.
@@ -39,13 +27,6 @@ export function normalize(text: string): string {
 
 // Reverses OCR's letter->digit confusions on the game's stylized font, as a fallback
 // lookup key when a normalized name contains a digit that's probably actually a letter.
-const DIGIT_FOLD_MAP: Record<string, string> = {
-  0: "o",
-  1: "l",
-  5: "s",
-  8: "b",
-};
-
 export function digitFold(text: string): string {
   return text.replace(/[0158]/g, (d) => DIGIT_FOLD_MAP[d]);
 }
@@ -53,17 +34,6 @@ export function digitFold(text: string): string {
 function stripTrailingStackCount(raw: string): string {
   const s = raw.replace(TRAILING_STACK_COUNT, "").trimEnd();
   return s.replace(TRAILING_BARE_STACK_COUNT, "").trimEnd();
-}
-
-function stripLeadingNoise(normalized: string): string {
-  let s = normalized.replace(LEADING_QUANTITY, "");
-  s = s.replace(LEADING_NOISE, "");
-  const qm = s.match(QUANTITY_MARKER);
-  if (qm && qm.index !== undefined) {
-    s = s.slice(qm.index + qm[0].length);
-  }
-  s = s.replace(LEADING_NON_ALPHA, "");
-  return s.trim();
 }
 
 export interface ParsedRow {
@@ -77,16 +47,13 @@ export interface ParsedRow {
 // Returns null for lines that don't look like a reward row at all (the panel title, OCR
 // noise from the border texture, etc.) rather than a low-confidence guess.
 export function parseLine(raw: string): ParsedRow | null {
-  const normalizedRaw = normalize(stripTrailingStackCount(raw));
-  if (normalizedRaw.length === 0) return null;
+  const stripped = stripTrailingStackCount(raw);
+  if (normalize(stripped).length === 0) return null;
 
-  const multiplierMatch = normalizedRaw.match(MULTIPLIER_PATTERN);
-  const explicitQuantity = multiplierMatch !== null;
-  const quantity = multiplierMatch
-    ? Math.min(parseInt(multiplierMatch[1], 10), 999)
-    : 1;
-
-  const name = stripLeadingNoise(normalizedRaw);
+  // Quantity and name text come from the one splitter the rune path shares
+  // (row-text.ts); only the key building below is this path's own.
+  const { quantity, explicitQuantity, rest } = splitRowQuantity(stripped);
+  const name = normalize(rest);
 
   // The panel's own title ("Runeshape Combinations") OCRs cleanly enough to otherwise
   // pass as a (unpriced) row - reject it explicitly, matching the reference app.
