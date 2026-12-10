@@ -878,10 +878,9 @@ discovery.
 **From the docs audit** (`notes/expedition/AUDIT.md`, owner decision 2026-12-10): numbers
 and claims no repo file records. Re-measure each, or turn it into a test.
 
-- I-3 (the byte order is settled: `channel-order.test.ts`, Task 8; the CLAUDE.md reword is still to do): native screenshots are BGRA and the hue bands read right live. A unit test with a
-  synthetic BGRA buffer could settle the byte order and hue scale without the game; today
-  the fixtures are 24-bit BMPs, so they prove neither. Then reword CLAUDE.md to what was
-  measured.
+- I-3: done. Native screenshots are BGRA; `channel-order.test.ts` (Task 8) pins the byte
+  order with a synthetic buffer, and CLAUDE.md cites it. The fixtures are 24-bit BMPs, so
+  they never proved it.
 - I-6: done. Re-measured 2026-12-10 and recorded in `main/specs/fixtures/README.md`: about 5.7 ms
   on a 472x520 capture with the profile and locator (they add 0.4 and 0.5 ms), 21 ms on the largest.
 - I-7: a single scan costs about 300 ms wall, about 18 ms of it the OCR engine (five runs).
