@@ -39,7 +39,7 @@ licence notice, kept for the earlier copy and the borrowed approach:
 > SOFTWARE.
 
 ```json
-{ "name": "Adaptive Alloy", "level": 0, "quantity": 0, "tier": "Lv30-74",
+{ "name": "Adaptive Alloy", "level": 0, "quantity": 1, "tier": "Lv30-74",
   "runes": ["earth", "rebirth", "stone"] }
 ```
 

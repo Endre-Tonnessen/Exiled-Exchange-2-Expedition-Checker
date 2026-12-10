@@ -87,6 +87,9 @@ export function checkCombinations(table, { minCount = MIN_RECIPES } = {}) {
     for (const r of runes) {
       if (!KNOWN_RUNES.has(r)) problems.push(`${label}: unknown rune "${r}"`);
     }
+    if (c?.quantity !== undefined && !(c.quantity >= 1)) {
+      problems.push(`${label}: quantity ${c.quantity}, expected 1 or more`);
+    }
     // Only exact duplicates are an error. Different rewards sharing one rune
     // sequence is normal in the game (every Thaumaturgic Flux level, Unique
     // Gloves/Boots, ...) and harmless here: identity resolution only needs the
@@ -160,7 +163,9 @@ export function parseRuneshapePage(html) {
     const name = textOf(link ? link[1] : nameSpan);
     const suffix = link ? textOf(link[2]) : "";
     const level = Number(suffix.match(/\(Level (\d+)\)/)?.[1] ?? 0);
-    const quantity = Number(suffix.match(/\bx(\d+)\b/)?.[1] ?? 0);
+    // poe2db prints "xN" only for stacks. A single item has no suffix and is 1:
+    // the panel reads "1x Regal Orb", which a stored 0 could never match.
+    const quantity = Number(suffix.match(/\bx(\d+)\b/)?.[1] ?? 1);
 
     // Rune icons all live under .../Expedition/Remnant/; the reward link and
     // the price link don't, so this can't pick up a reward that is itself a rune.
