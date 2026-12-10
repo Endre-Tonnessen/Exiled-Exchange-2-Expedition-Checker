@@ -27,6 +27,7 @@
 // see EXPEDITION_RUNE_PORT_PLAN.md.
 
 import { distance } from "fastest-levenshtein";
+import { splitRowQuantity } from "./row-text";
 
 export interface Combination {
   name: string;
@@ -74,44 +75,19 @@ export function normalizeComboRowText(raw: string): NormalizedRowText {
   if (level === null && prefixMatch) level = Number(prefixMatch[1]);
 
   // Currency/item rewards carry a leading quantity ("3x Chaos Orb", never a
-  // colon-prefixed skill/support row) - strip it into its own field rather than
-  // leaving it entangled in the fuzzy-matched name. By the time real OCR text
-  // reaches here it has already been through WindowsOcr.ts's
-  // normalizeQuantityPrefix, so this normally sees clean digits rather than the
-  // "IX"/"IOX" misreads.
-  let quantity: number | null = null;
-  // `\s?` before the x: "3 x Divine Orb" is a real 3 (the price path reads it;
-  // the start-anchored `(\d+)x` lost it, KNOWN_DISAGREEMENTS in parse-corpus).
-  const qtyMatch = rest.match(/^\s*(\d+)\s?x\s+/i);
-  // A LONE vertical stroke before the x ("lx", "Ix", "|x") is read as a 1: the
-  // generic wreck rule below would drop it and report no count at all, and a
-  // missing count is what leaves "1x Chaos Orb" ambiguous with 2x/3x. Only the 1
-  // is inferred: the lookalikes of other digits (O, D, Q) are guesses.
-  // A quote mark ("'x") is NOT in the set, though it looks like the thinnest 1:
-  // the one capture that has it (RH 1280 test01, "'x Regal Orb") is truly the
-  // 3x recipe (earth, arcane, tidal), and reading it as 1 named the 1x runes.
-  // It is dropped like any other wreck, so the name survives and the count stays
-  // unknown (replay measurement 2026-12-10: textWrong 1 with it, 0 without).
-  const loneOne = rest.match(/^\s*[lI|]\s?x\s+/);
-  if (qtyMatch) {
-    quantity = Number(qtyMatch[1]);
-    rest = rest.slice(qtyMatch[0].length);
-  } else if (loneOne) {
-    quantity = 1;
-    rest = rest.slice(loneOne[0].length);
-  } else {
-    // Sometimes the quantity marker comes back mangled past repair - "DIX
-    // Warding Rune of Bodyguards" for "1x ...", observed on a real capture.
-    // Losing the count is survivable (it only ever narrows a lookup), but
-    // letting the wreckage stay glued to the front loses the NAME too, and the
-    // name is what identifies every rune in the row. So drop a leading token
-    // that can only be a quantity marker: at most three digit-lookalike
-    // characters followed by an x. Deliberately narrow - a real reward name has
-    // never started that way, whereas dropping any short first token would turn
-    // "Perfect Chaos Orb" into the genuinely different "Chaos Orb" recipe.
-    const garbled = rest.match(/^\s*[0-9IOlD|Q'‘’`]{1,3}[xX]\s+/);
-    if (garbled) rest = rest.slice(garbled[0].length);
-  }
+  // colon-prefixed skill/support row) - split it into its own field rather than
+  // leaving it entangled in the fuzzy-matched name. The split is the one the
+  // price path uses (row-text.ts), so the two cannot read a row differently;
+  // the deliberate rune-side decisions (lone l/I/| reads 1, "'x" does not,
+  // garbled "DIX" markers are dropped) live there next to their evidence.
+  // By the time real OCR text reaches here it has already been through
+  // WindowsOcr.ts's normalizeQuantityPrefix, so this normally sees clean digits
+  // rather than the "IX"/"IOX" misreads.
+  const split = splitRowQuantity(rest);
+  const quantity: number | null = split.explicitQuantity
+    ? split.quantity
+    : null;
+  rest = split.rest;
 
   const cleaned = rest.trim();
   const key = cleaned.toLowerCase().replace(/[^a-z0-9]/g, "");

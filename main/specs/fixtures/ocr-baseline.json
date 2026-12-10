@@ -329,10 +329,10 @@
   },
   "full_live_images/full_uncropped_5rows.json": {
     "truthRows": 5,
-    "matched": 4,
-    "exactQty": 4,
-    "missed": 1,
-    "phantom": 1,
+    "matched": 5,
+    "exactQty": 5,
+    "missed": 0,
+    "phantom": 0,
     "truthUnparsed": 0
   },
   "More_complex_test_1/full_uncropped_3rows.json": {
