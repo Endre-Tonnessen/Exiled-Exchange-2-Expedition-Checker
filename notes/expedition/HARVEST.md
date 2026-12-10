@@ -131,7 +131,7 @@ One-off script (not committed), 2026-12-10, our `rune-combinations.json` against
   bound of our `tier` ("Lv30-74" is 30) for all 322. So the table has no scraping error that RH
   does not share. RH's source is poe2db as well, so this is not independent evidence about poe2db.
 - **EA:** its file holds 29 names and no rune lists (names only). All 29 are in our table.
-  The other 293 of ours are not in EA, which is expected: EA's file is a short name list from the game data (GGPK 4.5.5.2).
+  The other 231 of our 260 names are not in EA, which is expected: EA's file is a short name list from the game data (GGPK 4.5.5.2, as its `recipes.json` states).
 - **Not settled:** whether poe2db itself is right, and whether Stone/Storm mis-resolves (REVIEW
   "Not verified" still stands for that).
 
