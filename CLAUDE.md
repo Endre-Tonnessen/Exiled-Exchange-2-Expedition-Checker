@@ -137,6 +137,8 @@ Two separate features sharing one screenshot. All Expedition docs live in
 `EXPEDITION_RUNE_PORT_PLAN.md` (what was built and what wasn't). Alongside them,
 `EXPEDITION_STRATEGY.md` is player-facing game knowledge rather than a spec — it
 constrains no code, but records what the mechanic actually rewards.
+`REVIEW.md` (design review, test status), `FINDINGS.md` (open bugs and risks) and
+`main/specs/fixtures/README.md` (measured scores, replay numbers) hold the measurements.
 
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
@@ -160,13 +162,21 @@ Names each row's runes and flags which are worth propagating. Split across the
 process boundary on purpose:
 
 - **Vision** (`main/src/vision/expedition-runes/`) runs on the **worker thread**
-  where OpenCV already lives. Takes pixels, returns geometry + border
-  classification. Knows nothing about text, recipes or prices.
-- **Identity** (`renderer/src/web/expedition-check/rune-identity.ts`) needs the
-  OCR text the renderer already has, and no pixels.
+  where OpenCV already lives. Takes pixels, finds the panel's frame inside a
+  loose region (the locator), returns geometry, border classification and a
+  per-strip gold profile. Knows nothing about text, recipes or prices.
+- **Identity** (`renderer/src/web/expedition-check/rune-identity.ts`) is
+  name-first: `resolveRecipe` picks the recipe from the OCR text alone, no
+  pixels. Ambiguous text (an L0/L20 skill pair) gives no runes unless the
+  strip's cell count separates the candidates.
 
-They are joined in the renderer **by vertical position**, both reporting
-fractions of the same captured region. So neither waits on the other: detection
+They are joined in the renderer **by vertical position** (`row-join.ts`), both
+reporting fractions of the same captured region. Each `parseLine`-eligible text
+row gets at most one strip: the one containing its centre, else the nearest
+band above within 0.25 text heights. The strip supplies only the count hint and
+per-slot gilding; a strip whose cell count differs from the recipe is cut into
+N slots only if its width fits N of its own cell pitches, else gilding is
+`null`. So neither waits on the other: detection
 runs on the worker while OCR runs in its subprocess, from one shared screenshot
 (so they can't describe different frames). Separate IPC event
 (`MAIN->CLIENT::expedition-runes`), separate settings toggle.
@@ -179,7 +189,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - **Screenshots are BGRA**, not RGBA (see the CHANNEL ORDER comment in
   `main/src/vision/expedition-runes/rune-vision.ts`). Swap them and
   red/blue trade places, so every gold gilded frame reads as blue. Hue bands are
-  on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`.
+  on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`. Pinned by
+  `main/specs/vision/expedition-runes/channel-order.test.ts`.
 - **Only gilded runes propagate**, and **a row can have several.** Published
   guides say one per Remnant and are wrong — `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md`
   records the correction. Never store "the caged rune" as a single value; an
@@ -187,16 +198,20 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   play: every gilded rune in a row propagates to all later remnants in the
   chain. No fixture shows two gilded cells in one row yet; add a capture when
   seen.
-- **Gilding detection is unreliable in practice** — the principal known
-  weakness, and the obvious next thing to improve.
+- **Gilding detection is the weakest part:** replay 133/165 slots (RS 51/75).
+  The thresholds were fit and scored on the same corpus, and false positives on
+  RH/EA are unmeasured (`notes/expedition/FINDINGS.md` R34, R35). `null` is an
+  accepted answer: correctness over coverage.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
-  sprite assets ship.
+  sprite assets ship. Names no longer depend on vision (replay 294/296 gradable
+  rows, 0 wrong).
 - **A row is only detected when its height is 8–40% of the panel's _width_.** The
   panel's frame is found inside the region only when a dark or bright surround sits
   right of it (a busy one still misses), so an over-wide calibration can still yield
   zero rune rows while prices keep resolving — a confusing failure worth suspecting
-  early.
+  early. Reference-height scaling exists but is off: it cut rows found 270 to 195
+  (FINDINGS R33).
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
   being bundled, meant to stay editable in an installed build. **It does not**
   (audit I-41): `renderer/dist` is packed inside `app.asar`

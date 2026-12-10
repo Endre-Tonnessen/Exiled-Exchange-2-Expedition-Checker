@@ -843,6 +843,34 @@ has the order:
 The owner's decisions are recorded in REVIEW.md. Deferred here: request ids, resident
 PowerShell, the gate, row stability, and the price-side B5 fix.
 
+**Done (branch `feat/expedition-refactor`, 2026-12-10).** Measured numbers are in
+`main/specs/fixtures/README.md`; rows fixed are marked in `notes/expedition/FINDINGS.md`.
+1. Honest scoring: rows 270/351 + 4 phantom (was 274); a rune replay over the 49 fixtures
+   (`rune-replay-baseline.json`), with text-only identity as its reference.
+2. Name-first runes: `resolveRecipe` picks the recipe from the text (textUnique 292/313, 0 wrong);
+   the join is by vertical position (`row-join.ts`); gradable rows named 294/296 (was 182).
+3. Slots from the recipe count: gold-profile gilding, gildRight 127 -> 133/165; a strip whose cell
+   count differs is cut only when its width fits N cell pitches, otherwise `null`.
+4. Panel locator inside the user region: on, guarded. Reference-height scaling: built, **off** (it
+   cut rows found 270 -> 195).
+5. Tier 1 tests #1-#4 and #7-#9, and Tier 2 #11, of REVIEW.md.
+
+**Follow-ups from the execution** (one line each; the evidence is in FINDINGS R32-R37):
+- Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling.
+- Locator: a busy surround still misses the right edge (3 of 5); its guard constant (100) comes from synthetic noise only.
+- Gilding thresholds were fit and scored on the same corpus; false positives on RH are unmeasured.
+- Count-mismatch slot cutting has no real-data check (no gradable gilded slot among the 15 rows).
+- The 0.25 nearest-above cap rests on 4 rows.
+- Own and EA fixtures have no `screenHeight` (owner to supply), so they run unscaled.
+- Price-side B5 (a shared normaliser) and the two price-match behaviours R30/R31 belong together.
+
+**After this plan, not scheduled:**
+- REVIEW options 4-7: request ids, resident PowerShell, the gate, row stability.
+- The B5 price-side fix (shared normaliser, option 3), guarded by the OCR replay floor.
+- RH 1280 OCR phantoms (G6; exile-appraiser's vertical-text retry is a lead).
+- Two-band rows beyond what the Task 5 search zone catches (no tool solves it).
+- New captures, only if the release PR's "Not verified" list can't be answered otherwise: ultrawide, a hovered row, two gilded runes in our own capture.
+
 **Watch:** the price check must keep working identically while this happens
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.
@@ -850,12 +878,11 @@ discovery.
 **From the docs audit** (`notes/expedition/AUDIT.md`, owner decision 2026-12-10): numbers
 and claims no repo file records. Re-measure each, or turn it into a test.
 
-- I-3: native screenshots are BGRA and the hue bands read right live. A unit test with a
-  synthetic BGRA buffer could settle the byte order and hue scale without the game; today
-  the fixtures are 24-bit BMPs, so they prove neither. Then reword CLAUDE.md to what was
-  measured.
-- I-6: the rune detector costs 2.2-3.6 ms per capture (median of 20 runs). The throwaway
-  test is gone; re-measure and record it in `main/specs/fixtures/README.md`.
+- I-3: done. Native screenshots are BGRA; `channel-order.test.ts` (Task 8) pins the byte
+  order with a synthetic buffer, and CLAUDE.md cites it. The fixtures are 24-bit BMPs, so
+  they never proved it.
+- I-6: done. Re-measured 2026-12-10 and recorded in `main/specs/fixtures/README.md`: about 5.7 ms
+  on a 472x520 capture with the profile and locator (they add 0.4 and 0.5 ms), 21 ms on the largest.
 - I-7: a single scan costs about 300 ms wall, about 18 ms of it the OCR engine (five runs).
   Measured once, not recorded; re-time with the `elapsedMs` the bridge prints and keep the log.
 - I-24: Windows OCR misreads only 1 and 0, only in the leading quantity token. Back
@@ -866,8 +893,8 @@ and claims no repo file records. Re-measure each, or turn it into a test.
   fixture or drop the warning.
 - I-64: the dHash and gold-pixel numbers in the tracking doc come from a third-party tool
   with no recorded source. Re-derive from `external/` or label them unverified.
-- I-73: the performance doc says the rune layer's cost was never measured; once I-6 is
-  recorded, update it to cite the figure.
+- I-73: the performance doc says the rune layer's cost was never measured; I-6 is now
+  recorded, so update it to cite the figure.
 - R-25: "identity from the recipe table beats pixel matching, 37/52 vs 3/52" lives only in
   `own/ocr-playground/` (gitignored). Rerun as a test over the committed fixtures, or soften.
 
