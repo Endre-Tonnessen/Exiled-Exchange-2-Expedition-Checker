@@ -105,3 +105,42 @@ image is viewed in full; doubtful ones go to the owner.
 - REVIEW overstates PA's tests: one `MergeReads` test, no fixtures or snapshots.
 - REVIEW's "~25" fake-clock cases in EA are 44 + 11.
 - RH's prior-art note: "1280 to 3840" describes crop widths, not screen sizes.
+
+## Done (2026-12-10, branch `feat/harvest-import`)
+
+| Item | Status | Result |
+|---|---|---|
+| A1, A2, A5 (RS captures) | Done | 6 PNGs imported byte-identical, truth in `main/specs/fixtures/ground-truth/external/runeshape-price-checker/`. Gilding truth only where RS's tests state it (1080p-1, 1440p-2, 1440p-6); 1440p-1/-3/-4 have none |
+| A3 (RH panels) | Done | 28 English PNGs; truth derived from the recipe table by `tools/truth-from-recipes.ts` (text is RH's, cells are not dictated) |
+| A4 (EA crops) | Done | 4 English PNGs, one per tab; the 2 zh-Hant ones are left out (English only). Row text read from the image |
+| B1, B2 (parse tables) | Done | `renderer/specs/fixtures/expedition/parse-corpus.json`, run by `parse-corpus.test.ts` |
+| B3 (snapshots) | Done | 49 snapshots under `main/specs/fixtures/ocr/` from our own bridge, via `main/scripts/record-ocr-snapshots.mjs`. Recorded with en-GB Windows OCR, build 26300.9974 (the DevVM has no en-US pack). The bridge's raw-BEL JSON failure on `runeshape-runes-en-03.png` is fixed separately (`fix/ocr-control-chars`); the recorder escapes it meanwhile |
+| B4 (scoring) | Done | `renderer/specs/expedition-check/ocr-replay.test.ts`, baseline `ocr-baseline.json` (scores, not answers). Over 49 fixtures: **313/351 truth rows matched, exact qty 311, missed 38, phantoms 46, truth unparsable 0** |
+| C1 (RH recipes) | Done | Identical to ours (below) |
+| C2 (EA names) | Done | All 29 EA names are in our table |
+| B5-B8, C3, C4, D1-D6 | Not done | B5 to B8 are left for a later plan; every D item waits on REVIEW's decisions; C3 and C4 were not part of this plan |
+
+### C1 and C2: recipe table cross-check
+
+One-off script (not committed), 2026-12-10, our `rune-combinations.json` against RH
+`RuneHelper/resources/combinations.json` (generated 2026-09-24) and EA
+`data/poe2/runeshape/recipes.json`.
+
+- **RH:** both tables have 322 entries and 260 distinct names. No name is in only one. For every
+  name the set of (quantity, rune list in order) is the same, and RH's `level` equals the lower
+  bound of our `tier` ("Lv30-74" is 30) for all 322. So the table has no scraping error that RH
+  does not share. RH's source is poe2db as well, so this is not independent evidence about poe2db.
+- **EA:** its file holds 29 names and no rune lists (names only). All 29 are in our table.
+  The other 293 of ours are not in EA, which is expected: EA's file is a short name list from the game data (GGPK 4.5.5.2).
+- **Not settled:** whether poe2db itself is right, and whether Stone/Storm mis-resolves (REVIEW
+  "Not verified" still stands for that).
+
+### Re-derived "1x" truth rows (after PR #53)
+
+PR #53 stored single items as quantity 1, so `truth-from-recipes.ts` can now look up the "1x"
+rows it could not before. Rows in the RH and EA truth files without recipe cells: 51 before, 18
+after. The 18 left are skills that exist at two levels (`ambiguous`) and
+`Skill Level 20: Detonate Living` (name form the tool does not parse); those keep their
+by-eye cells. Rune-suite totals did not move (rows 274/351, cell counts 199/351, tier 85/87,
+cage 135/144), so the by-eye icon counts agreed with the recipes. The same change broke the
+tool's counted-name lookup ("5x Random Currency", quantity 1 in the table), fixed in the tool.

@@ -39,7 +39,7 @@ SOFTWARE.
 
 ## PA: PoeAncientsPriceHelper
 
-- **Upstream:** github.com/pedro-quiterio/PoeAncientsPriceHelper (frozen clone, not fetched)
+- **Upstream:** https://github.com/pedro-quiterio/PoeAncientsPriceHelper (frozen clone, not fetched)
 - **Clone commit:** `acbff64`
 - **Licence:** MIT, Steve Jungman, on the owner's word. Upstream has no LICENSE file; the
   one in the clone was made locally and is not upstream's, so no licence text is quoted.

@@ -154,8 +154,10 @@ byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row)
 text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
 graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
 truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
-cannot resolve (a "1x" row of a name the table keys by quantity; a skill that exists at
-two levels) have empty cells, one per icon counted by eye, and no `runeId`. With these in
+cannot resolve (a skill that exists at two levels; "Skill Level 20: ...") have empty cells,
+one per icon counted by eye, and no `runeId`. The "1x" rows were in that group until PR #53
+fixed the table to quantity 1; they were re-derived on 2026-12-10 (51 rows without recipe
+cells in the RH and EA files, 18 after) and the rune-suite totals did not change. With these in
 the suite: rows 264/315, cell counts 193/315, tier 85/87, cage 135/144. Only rows and cell
 counts are graded for them (no cage or tier truth), and the new 28 score rows 219/256 and
 cell counts 159/256: by width 1280 68/66 and 27/66, 1920 80/83 and 72/83, 2560 44/69 and
@@ -180,7 +182,10 @@ this work has already made once.
 
 `ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
 (49 files, `external/` ones included), so a test can replay the OCR step without Windows or the
-game. Regenerate from the repo root, on Windows only:
+game. Over the 49 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
+`ocr-baseline.json`) matches 313 of 351 truth rows, exact quantity on 311, 38 missed, 46
+phantom lines, 0 truth rows unparsable. Imported fixtures that score low are expected; the
+baseline records scores, not answers. Regenerate from the repo root, on Windows only:
 `node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
 (`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
 `ok:false`.
