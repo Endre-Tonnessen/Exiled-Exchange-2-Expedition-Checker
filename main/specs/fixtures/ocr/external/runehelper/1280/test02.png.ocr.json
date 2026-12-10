@@ -1,0 +1,361 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/1280/test02.png",
+ "width": 334,
+ "height": 365,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "Thaunnaturgic Flux (Level 19)",
+   "words": [
+    {
+     "text": "Thaunnaturgic",
+     "x": 171,
+     "y": 11,
+     "width": 74,
+     "height": 12
+    },
+    {
+     "text": "Flux",
+     "x": 251,
+     "y": 11,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "(Level",
+     "x": 276,
+     "y": 11,
+     "width": 30,
+     "height": 11
+    },
+    {
+     "text": "19)",
+     "x": 312,
+     "y": 12,
+     "width": 13,
+     "height": 11
+    }
+   ]
+  },
+  {
+   "text": "2x Divine 01b",
+   "words": [
+    {
+     "text": "2x",
+     "x": 252,
+     "y": 44,
+     "width": 10,
+     "height": 7
+    },
+    {
+     "text": "Divine",
+     "x": 268,
+     "y": 43,
+     "width": 32,
+     "height": 8
+    },
+    {
+     "text": "01b",
+     "x": 306,
+     "y": 42,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "3x Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 253,
+     "y": 76,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "Chaos",
+     "x": 269,
+     "y": 74,
+     "width": 31,
+     "height": 9
+    },
+    {
+     "text": "Orb",
+     "x": 306,
+     "y": 74,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "lx Perfect Jeweller's Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 190,
+     "y": 107,
+     "width": 8,
+     "height": 7
+    },
+    {
+     "text": "Perfect",
+     "x": 204,
+     "y": 105,
+     "width": 39,
+     "height": 9
+    },
+    {
+     "text": "Jeweller's",
+     "x": 247,
+     "y": 105,
+     "width": 53,
+     "height": 11
+    },
+    {
+     "text": "Orb",
+     "x": 306,
+     "y": 105,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "lx Orb of Chance",
+   "words": [
+    {
+     "text": "lx",
+     "x": 233,
+     "y": 139,
+     "width": 9,
+     "height": 7
+    },
+    {
+     "text": "Orb",
+     "x": 247,
+     "y": 137,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 272,
+     "y": 137,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "Chance",
+     "x": 287,
+     "y": 137,
+     "width": 38,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "3x Greater C'lt' of T ransnnutation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 145,
+     "y": 170,
+     "width": 11,
+     "height": 8
+    },
+    {
+     "text": "Greater",
+     "x": 161,
+     "y": 169,
+     "width": 41,
+     "height": 8
+    },
+    {
+     "text": "C'lt'",
+     "x": 207,
+     "y": 168,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 232,
+     "y": 168,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "T",
+     "x": 246,
+     "y": 169,
+     "width": 6,
+     "height": 8
+    },
+    {
+     "text": "ransnnutation",
+     "x": 253,
+     "y": 169,
+     "width": 72,
+     "height": 8
+    }
+   ]
+  },
+  {
+   "text": "3x Orb of Augnnentation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 149,
+     "y": 202,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "Orb",
+     "x": 211,
+     "y": 200,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 236,
+     "y": 200,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "Augnnentation",
+     "x": 250,
+     "y": 201,
+     "width": 75,
+     "height": 11
+    }
+   ]
+  },
+  {
+   "text": "fix, Randonn Currency",
+   "words": [
+    {
+     "text": "fix,",
+     "x": 212,
+     "y": 233,
+     "width": 12,
+     "height": 10
+    },
+    {
+     "text": "Randonn",
+     "x": 228,
+     "y": 231,
+     "width": 43,
+     "height": 9
+    },
+    {
+     "text": "Currency",
+     "x": 277,
+     "y": 232,
+     "width": 49,
+     "height": 11
+    }
+   ]
+  },
+  {
+   "text": "lx Divine 01b",
+   "words": [
+    {
+     "text": "lx",
+     "x": 253,
+     "y": 265,
+     "width": 8,
+     "height": 7
+    },
+    {
+     "text": "Divine",
+     "x": 267,
+     "y": 264,
+     "width": 32,
+     "height": 8
+    },
+    {
+     "text": "01b",
+     "x": 305,
+     "y": 263,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Chaos 01b",
+   "words": [
+    {
+     "text": "lx",
+     "x": 208,
+     "y": 296,
+     "width": 8,
+     "height": 7
+    },
+    {
+     "text": "Greater",
+     "x": 222,
+     "y": 295,
+     "width": 41,
+     "height": 8
+    },
+    {
+     "text": "Chaos",
+     "x": 268,
+     "y": 294,
+     "width": 31,
+     "height": 9
+    },
+    {
+     "text": "01b",
+     "x": 305,
+     "y": 294,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Exalted Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 203,
+     "y": 328,
+     "width": 8,
+     "height": 7
+    },
+    {
+     "text": "Greater",
+     "x": 217,
+     "y": 327,
+     "width": 41,
+     "height": 8
+    },
+    {
+     "text": "Exalted",
+     "x": 263,
+     "y": 326,
+     "width": 37,
+     "height": 9
+    },
+    {
+     "text": "Orb",
+     "x": 305,
+     "y": 326,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  }
+ ]
+}

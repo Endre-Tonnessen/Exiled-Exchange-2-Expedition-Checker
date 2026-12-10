@@ -1,0 +1,445 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/2560/test05.png",
+ "width": 673,
+ "height": 735,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "IX Farrul's Rune of the Hunt",
+   "words": [
+    {
+     "text": "IX",
+     "x": 356,
+     "y": 29,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Farrul's",
+     "x": 384,
+     "y": 25,
+     "width": 77,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 471,
+     "y": 27,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 531,
+     "y": 25,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "the",
+     "x": 559,
+     "y": 25,
+     "width": 33,
+     "height": 18
+    },
+    {
+     "text": "Hunt",
+     "x": 601,
+     "y": 27,
+     "width": 53,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Saqawal's Rune of Erosion",
+   "words": [
+    {
+     "text": "IX",
+     "x": 352,
+     "y": 92,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Saqawal's",
+     "x": 379,
+     "y": 88,
+     "width": 100,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 489,
+     "y": 90,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 549,
+     "y": 88,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Erosion",
+     "x": 578,
+     "y": 89,
+     "width": 75,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "IX Craiceann's Rtiine of Warding",
+   "words": [
+    {
+     "text": "IX",
+     "x": 321,
+     "y": 155,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Craiceann's",
+     "x": 348,
+     "y": 151,
+     "width": 119,
+     "height": 18
+    },
+    {
+     "text": "Rtiine",
+     "x": 477,
+     "y": 152,
+     "width": 51,
+     "height": 17
+    },
+    {
+     "text": "of",
+     "x": 537,
+     "y": 151,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Warding",
+     "x": 565,
+     "y": 151,
+     "width": 89,
+     "height": 24
+    }
+   ]
+  },
+  {
+   "text": "IX Masterwork Rune",
+   "words": [
+    {
+     "text": "IX",
+     "x": 438,
+     "y": 218,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Masterwork",
+     "x": 467,
+     "y": 214,
+     "width": 126,
+     "height": 19
+    },
+    {
+     "text": "Rune",
+     "x": 603,
+     "y": 216,
+     "width": 51,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Hollowing",
+   "words": [
+    {
+     "text": "IX",
+     "x": 332,
+     "y": 281,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Warding",
+     "x": 359,
+     "y": 277,
+     "width": 90,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 458,
+     "y": 279,
+     "width": 51,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 518,
+     "y": 277,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Hollowing",
+     "x": 547,
+     "y": 277,
+     "width": 108,
+     "height": 24
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Bodyguards",
+   "words": [
+    {
+     "text": "IX",
+     "x": 317,
+     "y": 344,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Warding",
+     "x": 344,
+     "y": 340,
+     "width": 90,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 443,
+     "y": 342,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 503,
+     "y": 340,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Bodyguards",
+     "x": 532,
+     "y": 340,
+     "width": 122,
+     "height": 24
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Equinox",
+   "words": [
+    {
+     "text": "IX",
+     "x": 359,
+     "y": 407,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Warding",
+     "x": 386,
+     "y": 403,
+     "width": 90,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 485,
+     "y": 405,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 545,
+     "y": 403,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Equinox",
+     "x": 574,
+     "y": 404,
+     "width": 82,
+     "height": 23
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Obsession",
+   "words": [
+    {
+     "text": "IX",
+     "x": 338,
+     "y": 470,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Warding",
+     "x": 365,
+     "y": 466,
+     "width": 90,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 464,
+     "y": 468,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 524,
+     "y": 466,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Obsession",
+     "x": 552,
+     "y": 466,
+     "width": 101,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Armature",
+   "words": [
+    {
+     "text": "IX",
+     "x": 341,
+     "y": 533,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Warding",
+     "x": 368,
+     "y": 529,
+     "width": 90,
+     "height": 24
+    },
+    {
+     "text": "Rune",
+     "x": 467,
+     "y": 531,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 527,
+     "y": 529,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Armature",
+     "x": 554,
+     "y": 531,
+     "width": 100,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Ancient Rune of Witchcraft",
+   "words": [
+    {
+     "text": "IX",
+     "x": 341,
+     "y": 596,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Ancient",
+     "x": 367,
+     "y": 593,
+     "width": 79,
+     "height": 17
+    },
+    {
+     "text": "Rune",
+     "x": 456,
+     "y": 594,
+     "width": 51,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 516,
+     "y": 592,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Witchcraft",
+     "x": 544,
+     "y": 592,
+     "width": 111,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Ancient Rune of Decay",
+   "words": [
+    {
+     "text": "IX",
+     "x": 389,
+     "y": 659,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Ancient",
+     "x": 415,
+     "y": 656,
+     "width": 79,
+     "height": 17
+    },
+    {
+     "text": "Rune",
+     "x": 504,
+     "y": 657,
+     "width": 52,
+     "height": 16
+    },
+    {
+     "text": "of",
+     "x": 564,
+     "y": 655,
+     "width": 20,
+     "height": 18
+    },
+    {
+     "text": "Decay",
+     "x": 593,
+     "y": 657,
+     "width": 61,
+     "height": 22
+    }
+   ]
+  }
+ ]
+}

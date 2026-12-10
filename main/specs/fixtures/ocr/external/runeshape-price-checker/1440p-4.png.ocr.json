@@ -1,0 +1,283 @@
+{
+ "schema": 1,
+ "image": "external/runeshape-price-checker/1440p-4.png",
+ "width": 663,
+ "height": 715,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "3x Perfect Orb of Transmutation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 281,
+     "y": 67,
+     "width": 23,
+     "height": 17
+    },
+    {
+     "text": "Perfect",
+     "x": 314,
+     "y": 63,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 399,
+     "y": 63,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "of",
+     "x": 448,
+     "y": 63,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Transmutation",
+     "x": 477,
+     "y": 64,
+     "width": 167,
+     "height": 19
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Orb of Augmentation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 289,
+     "y": 175,
+     "width": 23,
+     "height": 17
+    },
+    {
+     "text": "Perfect",
+     "x": 322,
+     "y": 171,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 407,
+     "y": 171,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "of",
+     "x": 456,
+     "y": 171,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Augmentation",
+     "x": 485,
+     "y": 172,
+     "width": 159,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "IX Sovereign Alloy",
+   "words": [
+    {
+     "text": "IX",
+     "x": 446,
+     "y": 283,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Sovereign",
+     "x": 475,
+     "y": 280,
+     "width": 105,
+     "height": 25
+    },
+    {
+     "text": "Alloy",
+     "x": 590,
+     "y": 279,
+     "width": 55,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "IX Perfect Chaos Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 415,
+     "y": 391,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Perfect",
+     "x": 445,
+     "y": 387,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Chaos",
+     "x": 530,
+     "y": 387,
+     "width": 66,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 387,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Perfect Exalted Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 402,
+     "y": 499,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Perfect",
+     "x": 432,
+     "y": 495,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Exalted",
+     "x": 518,
+     "y": 495,
+     "width": 79,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 495,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Perfect Orb Of Transmutation",
+   "words": [
+    {
+     "text": "Perfect",
+     "x": 314,
+     "y": 553,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 399,
+     "y": 553,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "Of",
+     "x": 448,
+     "y": 553,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Transmutation",
+     "x": 477,
+     "y": 554,
+     "width": 167,
+     "height": 19
+    }
+   ]
+  },
+  {
+   "text": "IX Perfect Orb of Augmentation",
+   "words": [
+    {
+     "text": "IX",
+     "x": 292,
+     "y": 620,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Perfect",
+     "x": 322,
+     "y": 616,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 407,
+     "y": 616,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "of",
+     "x": 456,
+     "y": 616,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Augmentation",
+     "x": 485,
+     "y": 617,
+     "width": 159,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "3x Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 498,
+     "y": 683,
+     "width": 23,
+     "height": 17
+    },
+    {
+     "text": "Chaos",
+     "x": 530,
+     "y": 679,
+     "width": 66,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 679,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  }
+ ]
+}

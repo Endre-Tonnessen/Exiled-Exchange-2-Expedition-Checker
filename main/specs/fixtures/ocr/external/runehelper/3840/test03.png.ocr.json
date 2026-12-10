@@ -1,0 +1,279 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/3840/test03.png",
+ "width": 1011,
+ "height": 1094,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "lx The Runefather's Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 571,
+     "y": 115,
+     "width": 29,
+     "height": 22
+    },
+    {
+     "text": "The",
+     "x": 610,
+     "y": 108,
+     "width": 58,
+     "height": 28
+    },
+    {
+     "text": "Runefather's",
+     "x": 683,
+     "y": 103,
+     "width": 202,
+     "height": 31
+    },
+    {
+     "text": "Alloy",
+     "x": 896,
+     "y": 102,
+     "width": 79,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "IX Sovereign Alloy",
+   "words": [
+    {
+     "text": "IX",
+     "x": 693,
+     "y": 274,
+     "width": 29,
+     "height": 21
+    },
+    {
+     "text": "Sovereign",
+     "x": 734,
+     "y": 267,
+     "width": 152,
+     "height": 34
+    },
+    {
+     "text": "Alloy",
+     "x": 900,
+     "y": 263,
+     "width": 79,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "IX Mystic Alloy",
+   "words": [
+    {
+     "text": "IX",
+     "x": 743,
+     "y": 360,
+     "width": 29,
+     "height": 21
+    },
+    {
+     "text": "Mystic",
+     "x": 786,
+     "y": 353,
+     "width": 103,
+     "height": 37
+    },
+    {
+     "text": "Alloy",
+     "x": 901,
+     "y": 350,
+     "width": 78,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "IX Prismatic Alloy",
+   "words": [
+    {
+     "text": "IX",
+     "x": 701,
+     "y": 455,
+     "width": 29,
+     "height": 21
+    },
+    {
+     "text": "Prismatic",
+     "x": 743,
+     "y": 447,
+     "width": 149,
+     "height": 28
+    },
+    {
+     "text": "Alloy",
+     "x": 904,
+     "y": 444,
+     "width": 78,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "lx Swift Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 770,
+     "y": 547,
+     "width": 28,
+     "height": 22
+    },
+    {
+     "text": "Swift",
+     "x": 811,
+     "y": 539,
+     "width": 82,
+     "height": 29
+    },
+    {
+     "text": "Alloy",
+     "x": 905,
+     "y": 538,
+     "width": 78,
+     "height": 37
+    }
+   ]
+  },
+  {
+   "text": "lx Cyclonic Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 721,
+     "y": 642,
+     "width": 29,
+     "height": 22
+    },
+    {
+     "text": "Cyclonic",
+     "x": 762,
+     "y": 634,
+     "width": 134,
+     "height": 38
+    },
+    {
+     "text": "Alloy",
+     "x": 908,
+     "y": 632,
+     "width": 78,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "IX Expansive Alloy",
+   "words": [
+    {
+     "text": "IX",
+     "x": 703,
+     "y": 737,
+     "width": 29,
+     "height": 21
+    },
+    {
+     "text": "Expansive",
+     "x": 745,
+     "y": 729,
+     "width": 152,
+     "height": 37
+    },
+    {
+     "text": "Alloy",
+     "x": 910,
+     "y": 726,
+     "width": 78,
+     "height": 37
+    }
+   ]
+  },
+  {
+   "text": "IX Protective Alloy",
+   "words": [
+    {
+     "text": "IX",
+     "x": 697,
+     "y": 831,
+     "width": 28,
+     "height": 21
+    },
+    {
+     "text": "Protective",
+     "x": 739,
+     "y": 823,
+     "width": 160,
+     "height": 28
+    },
+    {
+     "text": "Alloy",
+     "x": 912,
+     "y": 820,
+     "width": 78,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "lx Adaptive Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 723,
+     "y": 924,
+     "width": 29,
+     "height": 22
+    },
+    {
+     "text": "Adaptive",
+     "x": 762,
+     "y": 917,
+     "width": 139,
+     "height": 36
+    },
+    {
+     "text": "Alloy",
+     "x": 914,
+     "y": 914,
+     "width": 78,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "2x Runic Alloy",
+   "words": [
+    {
+     "text": "2x",
+     "x": 770,
+     "y": 1017,
+     "width": 31,
+     "height": 22
+    },
+    {
+     "text": "Runic",
+     "x": 815,
+     "y": 1011,
+     "width": 88,
+     "height": 27
+    },
+    {
+     "text": "Alloy",
+     "x": 915,
+     "y": 1008,
+     "width": 78,
+     "height": 43
+    }
+   ]
+  }
+ ]
+}

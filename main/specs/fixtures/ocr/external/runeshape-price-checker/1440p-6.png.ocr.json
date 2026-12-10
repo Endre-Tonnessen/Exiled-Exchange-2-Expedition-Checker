@@ -1,0 +1,257 @@
+{
+ "schema": 1,
+ "image": "external/runeshape-price-checker/1440p-6.png",
+ "width": 663,
+ "height": 715,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "Skill Level 20: Skyfall",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 414,
+     "y": 63,
+     "width": 44,
+     "height": 20
+    },
+    {
+     "text": "Level",
+     "x": 470,
+     "y": 63,
+     "width": 52,
+     "height": 20
+    },
+    {
+     "text": "20:",
+     "x": 533,
+     "y": 67,
+     "width": 29,
+     "height": 16
+    },
+    {
+     "text": "Skyfall",
+     "x": 573,
+     "y": 63,
+     "width": 71,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "Skill Level 20: Triskelion Cascade",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 279,
+     "y": 171,
+     "width": 44,
+     "height": 20
+    },
+    {
+     "text": "Level",
+     "x": 335,
+     "y": 171,
+     "width": 52,
+     "height": 20
+    },
+    {
+     "text": "20:",
+     "x": 398,
+     "y": 175,
+     "width": 29,
+     "height": 16
+    },
+    {
+     "text": "Triskelion",
+     "x": 437,
+     "y": 171,
+     "width": 109,
+     "height": 20
+    },
+    {
+     "text": "Cascade",
+     "x": 557,
+     "y": 171,
+     "width": 88,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Skill Level 20: Refutation",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 369,
+     "y": 279,
+     "width": 44,
+     "height": 20
+    },
+    {
+     "text": "Level",
+     "x": 425,
+     "y": 279,
+     "width": 52,
+     "height": 20
+    },
+    {
+     "text": "20:",
+     "x": 488,
+     "y": 283,
+     "width": 29,
+     "height": 16
+    },
+    {
+     "text": "Refutation",
+     "x": 529,
+     "y": 279,
+     "width": 115,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Skill Level 20: Runic Reprieve",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 321,
+     "y": 387,
+     "width": 44,
+     "height": 20
+    },
+    {
+     "text": "Level",
+     "x": 377,
+     "y": 387,
+     "width": 52,
+     "height": 20
+    },
+    {
+     "text": "20:",
+     "x": 440,
+     "y": 391,
+     "width": 29,
+     "height": 16
+    },
+    {
+     "text": "Runic",
+     "x": 481,
+     "y": 388,
+     "width": 62,
+     "height": 19
+    },
+    {
+     "text": "Reprieve",
+     "x": 553,
+     "y": 388,
+     "width": 93,
+     "height": 24
+    }
+   ]
+  },
+  {
+   "text": "Skill Level 20: Leylines",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 399,
+     "y": 495,
+     "width": 44,
+     "height": 20
+    },
+    {
+     "text": "Level",
+     "x": 455,
+     "y": 495,
+     "width": 52,
+     "height": 20
+    },
+    {
+     "text": "20:",
+     "x": 518,
+     "y": 499,
+     "width": 29,
+     "height": 16
+    },
+    {
+     "text": "Leylines",
+     "x": 559,
+     "y": 495,
+     "width": 86,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "Skill Level 20: Animus Exchange",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 290,
+     "y": 603,
+     "width": 44,
+     "height": 20
+    },
+    {
+     "text": "Level",
+     "x": 346,
+     "y": 603,
+     "width": 52,
+     "height": 20
+    },
+    {
+     "text": "20:",
+     "x": 409,
+     "y": 607,
+     "width": 29,
+     "height": 16
+    },
+    {
+     "text": "Animus",
+     "x": 448,
+     "y": 604,
+     "width": 84,
+     "height": 19
+    },
+    {
+     "text": "Exchange",
+     "x": 543,
+     "y": 603,
+     "width": 102,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "Support: Healing Runes",
+   "words": [
+    {
+     "text": "Support:",
+     "x": 381,
+     "y": 663,
+     "width": 93,
+     "height": 23
+    },
+    {
+     "text": "Healing",
+     "x": 486,
+     "y": 661,
+     "width": 84,
+     "height": 26
+    },
+    {
+     "text": "Runes",
+     "x": 580,
+     "y": 663,
+     "width": 65,
+     "height": 18
+    }
+   ]
+  }
+ ]
+}

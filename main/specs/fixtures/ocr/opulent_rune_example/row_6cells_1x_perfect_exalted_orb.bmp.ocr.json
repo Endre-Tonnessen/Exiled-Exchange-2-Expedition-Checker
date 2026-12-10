@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "image": "opulent_rune_example/row_6cells_1x_perfect_exalted_orb.bmp",
+ "width": 466,
+ "height": 83,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "IX Perfect Exalted Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 285,
+     "y": 55,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Perfect",
+     "x": 305,
+     "y": 52,
+     "width": 54,
+     "height": 14
+    },
+    {
+     "text": "Exalted",
+     "x": 366,
+     "y": 52,
+     "width": 55,
+     "height": 14
+    },
+    {
+     "text": "Orb",
+     "x": 427,
+     "y": 52,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,480 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/1920/test07.png",
+ "width": 508,
+ "height": 553,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "lx The Greatwolfs Rune of Claws",
+   "words": [
+    {
+     "text": "lx",
+     "x": 220,
+     "y": 21,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "The",
+     "x": 240,
+     "y": 19,
+     "width": 29,
+     "height": 13
+    },
+    {
+     "text": "Greatwolfs",
+     "x": 277,
+     "y": 19,
+     "width": 90,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 376,
+     "y": 20,
+     "width": 39,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 423,
+     "y": 19,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Claws",
+     "x": 445,
+     "y": 19,
+     "width": 46,
+     "height": 13
+    }
+   ]
+  },
+  {
+   "text": "lx Thane Leld's Rune pf Spring",
+   "words": [
+    {
+     "text": "lx",
+     "x": 241,
+     "y": 69,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "Thane",
+     "x": 261,
+     "y": 67,
+     "width": 49,
+     "height": 13
+    },
+    {
+     "text": "Leld's",
+     "x": 318,
+     "y": 67,
+     "width": 42,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 368,
+     "y": 68,
+     "width": 40,
+     "height": 12
+    },
+    {
+     "text": "pf",
+     "x": 416,
+     "y": 67,
+     "width": 16,
+     "height": 16
+    },
+    {
+     "text": "Spring",
+     "x": 438,
+     "y": 68,
+     "width": 53,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "o IX Lady Hestra's Rune of Winter",
+   "words": [
+    {
+     "text": "o",
+     "x": 192,
+     "y": 120,
+     "width": 7,
+     "height": 8
+    },
+    {
+     "text": "IX",
+     "x": 228,
+     "y": 117,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Lady",
+     "x": 250,
+     "y": 114,
+     "width": 35,
+     "height": 17
+    },
+    {
+     "text": "Hestra's",
+     "x": 293,
+     "y": 114,
+     "width": 64,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 366,
+     "y": 115,
+     "width": 39,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 413,
+     "y": 114,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Winter",
+     "x": 435,
+     "y": 115,
+     "width": 56,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "IX Thane Myrk's Rune of Summer",
+   "words": [
+    {
+     "text": "IX",
+     "x": 216,
+     "y": 164,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Thane",
+     "x": 236,
+     "y": 161,
+     "width": 49,
+     "height": 13
+    },
+    {
+     "text": "Myrk's",
+     "x": 294,
+     "y": 161,
+     "width": 53,
+     "height": 17
+    },
+    {
+     "text": "Rune",
+     "x": 356,
+     "y": 162,
+     "width": 39,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 403,
+     "y": 161,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Summer",
+     "x": 425,
+     "y": 162,
+     "width": 67,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "lx Fenumus' Rune of Draining",
+   "words": [
+    {
+     "text": "lx",
+     "x": 245,
+     "y": 210,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "Fenumus'",
+     "x": 267,
+     "y": 208,
+     "width": 76,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 351,
+     "y": 209,
+     "width": 40,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 399,
+     "y": 208,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Draining",
+     "x": 422,
+     "y": 209,
+     "width": 70,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "lx Fenumus' Rune of Spinning",
+   "words": [
+    {
+     "text": "lx",
+     "x": 243,
+     "y": 258,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "Fenumus'",
+     "x": 265,
+     "y": 256,
+     "width": 76,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 349,
+     "y": 257,
+     "width": 41,
+     "height": 15
+    },
+    {
+     "text": "of",
+     "x": 397,
+     "y": 256,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Spinning",
+     "x": 419,
+     "y": 257,
+     "width": 73,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Craiceann's Rune of Recoveryf",
+   "words": [
+    {
+     "text": "IX",
+     "x": 226,
+     "y": 306,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Craiceann's",
+     "x": 247,
+     "y": 303,
+     "width": 93,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 349,
+     "y": 304,
+     "width": 39,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 396,
+     "y": 303,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Recoveryf",
+     "x": 418,
+     "y": 304,
+     "width": 80,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Farrul's Rune of the Hunt",
+   "words": [
+    {
+     "text": "IX",
+     "x": 258,
+     "y": 353,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Farrul's",
+     "x": 280,
+     "y": 350,
+     "width": 59,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 347,
+     "y": 351,
+     "width": 40,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 395,
+     "y": 350,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "the",
+     "x": 417,
+     "y": 350,
+     "width": 25,
+     "height": 13
+    },
+    {
+     "text": "Hunt",
+     "x": 451,
+     "y": 351,
+     "width": 40,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "IX Saqawal's Rune of Erosion",
+   "words": [
+    {
+     "text": "IX",
+     "x": 256,
+     "y": 400,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Saqawal's",
+     "x": 277,
+     "y": 397,
+     "width": 76,
+     "height": 17
+    },
+    {
+     "text": "Rune",
+     "x": 362,
+     "y": 398,
+     "width": 39,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 409,
+     "y": 397,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Erosion",
+     "x": 431,
+     "y": 398,
+     "width": 59,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "IX Craiceann's Rune of Warding",
+   "words": [
+    {
+     "text": "IX",
+     "x": 230,
+     "y": 448,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Craiceann's",
+     "x": 251,
+     "y": 445,
+     "width": 93,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 352,
+     "y": 446,
+     "width": 40,
+     "height": 12
+    },
+    {
+     "text": "of",
+     "x": 400,
+     "y": 445,
+     "width": 16,
+     "height": 13
+    },
+    {
+     "text": "Warding",
+     "x": 422,
+     "y": 445,
+     "width": 69,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "lx Masterwork Rune",
+   "words": [
+    {
+     "text": "lx",
+     "x": 324,
+     "y": 494,
+     "width": 13,
+     "height": 11
+    },
+    {
+     "text": "Masterwork",
+     "x": 345,
+     "y": 492,
+     "width": 98,
+     "height": 13
+    },
+    {
+     "text": "Rune",
+     "x": 451,
+     "y": 493,
+     "width": 40,
+     "height": 12
+    }
+   ]
+  }
+ ]
+}

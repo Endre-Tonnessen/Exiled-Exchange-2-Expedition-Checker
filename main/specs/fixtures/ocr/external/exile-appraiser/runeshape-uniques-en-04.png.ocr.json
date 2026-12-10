@@ -1,0 +1,292 @@
+{
+ "schema": 1,
+ "image": "external/exile-appraiser/runeshape-uniques-en-04.png",
+ "width": 755,
+ "height": 991,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "uwiques",
+   "words": [
+    {
+     "text": "uwiques",
+     "x": 341,
+     "y": 108,
+     "width": 70,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "p Search here",
+   "words": [
+    {
+     "text": "p",
+     "x": 232,
+     "y": 939,
+     "width": 19,
+     "height": 20
+    },
+    {
+     "text": "Search",
+     "x": 257,
+     "y": 937,
+     "width": 71,
+     "height": 20
+    },
+    {
+     "text": "here",
+     "x": 337,
+     "y": 937,
+     "width": 46,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Rare Unique Item",
+   "words": [
+    {
+     "text": "Rare",
+     "x": 507,
+     "y": 165,
+     "width": 47,
+     "height": 18
+    },
+    {
+     "text": "Unique",
+     "x": 565,
+     "y": 164,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Item",
+     "x": 654,
+     "y": 165,
+     "width": 49,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "Unique Ring",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 567,
+     "y": 227,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Ring",
+     "x": 656,
+     "y": 227,
+     "width": 48,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "Unique Belt",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 574,
+     "y": 290,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Belt",
+     "x": 663,
+     "y": 289,
+     "width": 40,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Unique Amulet",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 536,
+     "y": 353,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Amulet",
+     "x": 623,
+     "y": 352,
+     "width": 80,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Unique Wand",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 552,
+     "y": 416,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Wand",
+     "x": 639,
+     "y": 415,
+     "width": 65,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Unique Two Hand Mace",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 431,
+     "y": 479,
+     "width": 79,
+     "height": 24
+    },
+    {
+     "text": "Two",
+     "x": 518,
+     "y": 480,
+     "width": 48,
+     "height": 18
+    },
+    {
+     "text": "Hand",
+     "x": 577,
+     "y": 478,
+     "width": 59,
+     "height": 20
+    },
+    {
+     "text": "Mace",
+     "x": 646,
+     "y": 480,
+     "width": 58,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "Unique Talisman",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 515,
+     "y": 542,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Talisman",
+     "x": 602,
+     "y": 541,
+     "width": 100,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Unique Staff",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 566,
+     "y": 605,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Staff",
+     "x": 654,
+     "y": 604,
+     "width": 52,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Unique Spear",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 556,
+     "y": 668,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Spear",
+     "x": 644,
+     "y": 669,
+     "width": 60,
+     "height": 23
+    }
+   ]
+  },
+  {
+   "text": "Unique Shield",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 550,
+     "y": 731,
+     "width": 79,
+     "height": 24
+    },
+    {
+     "text": "Shield",
+     "x": 638,
+     "y": 730,
+     "width": 66,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "Unique Sceptre",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 536,
+     "y": 794,
+     "width": 78,
+     "height": 24
+    },
+    {
+     "text": "Sceptre",
+     "x": 624,
+     "y": 795,
+     "width": 81,
+     "height": 23
+    }
+   ]
+  },
+  {
+   "text": "x",
+   "words": [
+    {
+     "text": "x",
+     "x": 561,
+     "y": 943,
+     "width": 12,
+     "height": 11
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/2560/test03.png",
+ "width": 683,
+ "height": 737,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "3x Perfect Exalted Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 433,
+     "y": 83,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Perfect",
+     "x": 463,
+     "y": 79,
+     "width": 71,
+     "height": 18
+    },
+    {
+     "text": "Exalted",
+     "x": 544,
+     "y": 79,
+     "width": 72,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 624,
+     "y": 79,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Orb of Annulment",
+   "words": [
+    {
+     "text": "3x",
+     "x": 443,
+     "y": 191,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Orb",
+     "x": 472,
+     "y": 187,
+     "width": 37,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 518,
+     "y": 187,
+     "width": 20,
+     "height": 18
+    },
+    {
+     "text": "Annulment",
+     "x": 545,
+     "y": 187,
+     "width": 116,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Regal Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 450,
+     "y": 299,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Perfect",
+     "x": 480,
+     "y": 295,
+     "width": 71,
+     "height": 18
+    },
+    {
+     "text": "Regal",
+     "x": 561,
+     "y": 295,
+     "width": 54,
+     "height": 24
+    },
+    {
+     "text": "Orb",
+     "x": 624,
+     "y": 295,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Orb of Transmutation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 321,
+     "y": 407,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Perfect",
+     "x": 351,
+     "y": 403,
+     "width": 73,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 431,
+     "y": 403,
+     "width": 37,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 477,
+     "y": 403,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Transmutation",
+     "x": 504,
+     "y": 404,
+     "width": 156,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Orb of Augmentation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 328,
+     "y": 515,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Perfect",
+     "x": 358,
+     "y": 511,
+     "width": 71,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 438,
+     "y": 511,
+     "width": 37,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 484,
+     "y": 511,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Augmentation",
+     "x": 511,
+     "y": 512,
+     "width": 149,
+     "height": 23
+    }
+   ]
+  },
+  {
+   "text": "2x Orb of Annulment",
+   "words": [
+    {
+     "text": "2x",
+     "x": 443,
+     "y": 623,
+     "width": 21,
+     "height": 14
+    },
+    {
+     "text": "Orb",
+     "x": 472,
+     "y": 619,
+     "width": 37,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 518,
+     "y": 619,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Annulment",
+     "x": 545,
+     "y": 619,
+     "width": 116,
+     "height": 18
+    }
+   ]
+  }
+ ]
+}

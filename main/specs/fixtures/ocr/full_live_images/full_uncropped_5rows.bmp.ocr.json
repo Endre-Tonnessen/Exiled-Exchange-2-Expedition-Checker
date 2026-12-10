@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "image": "full_live_images/full_uncropped_5rows.bmp",
+ "width": 472,
+ "height": 520,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "IX Warding Rune of Hollowing",
+   "words": [
+    {
+     "text": "IX",
+     "x": 218,
+     "y": 25,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Warding",
+     "x": 237,
+     "y": 22,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 309,
+     "y": 23,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "of",
+     "x": 352,
+     "y": 22,
+     "width": 17,
+     "height": 14
+    },
+    {
+     "text": "Hollowing",
+     "x": 374,
+     "y": 22,
+     "width": 81,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "DIX Warding Rune of Bodyguards",
+   "words": [
+    {
+     "text": "DIX",
+     "x": 208,
+     "y": 69,
+     "width": 16,
+     "height": 10
+    },
+    {
+     "text": "Warding",
+     "x": 229,
+     "y": 66,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 301,
+     "y": 67,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "of",
+     "x": 344,
+     "y": 66,
+     "width": 17,
+     "height": 14
+    },
+    {
+     "text": "Bodyguards",
+     "x": 366,
+     "y": 66,
+     "width": 90,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Equinox",
+   "words": [
+    {
+     "text": "IX",
+     "x": 238,
+     "y": 113,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Warding",
+     "x": 257,
+     "y": 110,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 329,
+     "y": 111,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "of",
+     "x": 372,
+     "y": 110,
+     "width": 17,
+     "height": 14
+    },
+    {
+     "text": "Equinox",
+     "x": 394,
+     "y": 111,
+     "width": 61,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Obsession",
+   "words": [
+    {
+     "text": "IX",
+     "x": 223,
+     "y": 157,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Warding",
+     "x": 242,
+     "y": 154,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 314,
+     "y": 155,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "of",
+     "x": 357,
+     "y": 154,
+     "width": 17,
+     "height": 14
+    },
+    {
+     "text": "Obsession",
+     "x": 378,
+     "y": 154,
+     "width": 76,
+     "height": 14
+    }
+   ]
+  },
+  {
+   "text": "IX Warding Rune of Armature",
+   "words": [
+    {
+     "text": "IX",
+     "x": 226,
+     "y": 200,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Warding",
+     "x": 245,
+     "y": 197,
+     "width": 66,
+     "height": 18
+    },
+    {
+     "text": "Rune",
+     "x": 317,
+     "y": 198,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "of",
+     "x": 360,
+     "y": 197,
+     "width": 17,
+     "height": 14
+    },
+    {
+     "text": "Armature",
+     "x": 381,
+     "y": 198,
+     "width": 74,
+     "height": 13
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/2560/test02.png",
+ "width": 673,
+ "height": 731,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "IX Thaumaturgic Flux (Level 20)",
+   "words": [
+    {
+     "text": "IX",
+     "x": 322,
+     "y": 80,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Thaumaturgic",
+     "x": 348,
+     "y": 76,
+     "width": 150,
+     "height": 24
+    },
+    {
+     "text": "Flux",
+     "x": 507,
+     "y": 76,
+     "width": 41,
+     "height": 18
+    },
+    {
+     "text": "(Level",
+     "x": 557,
+     "y": 76,
+     "width": 59,
+     "height": 24
+    },
+    {
+     "text": "20)",
+     "x": 625,
+     "y": 78,
+     "width": 30,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "IX Orb of Annulment",
+   "words": [
+    {
+     "text": "IX",
+     "x": 440,
+     "y": 188,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Orb",
+     "x": 467,
+     "y": 184,
+     "width": 37,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 513,
+     "y": 184,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Annulment",
+     "x": 540,
+     "y": 184,
+     "width": 116,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "2x Orb of Chance",
+   "words": [
+    {
+     "text": "2x",
+     "x": 479,
+     "y": 296,
+     "width": 21,
+     "height": 14
+    },
+    {
+     "text": "Orb",
+     "x": 508,
+     "y": 292,
+     "width": 37,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 554,
+     "y": 292,
+     "width": 21,
+     "height": 18
+    },
+    {
+     "text": "Chance",
+     "x": 582,
+     "y": 292,
+     "width": 74,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Perfect Chaos Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 442,
+     "y": 404,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Perfect",
+     "x": 470,
+     "y": 400,
+     "width": 71,
+     "height": 18
+    },
+    {
+     "text": "Chaos",
+     "x": 550,
+     "y": 400,
+     "width": 61,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 620,
+     "y": 400,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Divine Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 514,
+     "y": 512,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Divine",
+     "x": 544,
+     "y": 509,
+     "width": 67,
+     "height": 17
+    },
+    {
+     "text": "Orb",
+     "x": 619,
+     "y": 508,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Void Flux",
+   "words": [
+    {
+     "text": "IX",
+     "x": 533,
+     "y": 620,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Void",
+     "x": 559,
+     "y": 616,
+     "width": 48,
+     "height": 18
+    },
+    {
+     "text": "Flux",
+     "x": 616,
+     "y": 616,
+     "width": 41,
+     "height": 18
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/1280/test03.png",
+ "width": 340,
+ "height": 370,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "3x Perfect Exalted Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 206,
+     "y": 39,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "Perfect",
+     "x": 222,
+     "y": 37,
+     "width": 39,
+     "height": 9
+    },
+    {
+     "text": "Exalted",
+     "x": 266,
+     "y": 37,
+     "width": 37,
+     "height": 9
+    },
+    {
+     "text": "Orb",
+     "x": 308,
+     "y": 37,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "3x 01b of Annulnncnt",
+   "words": [
+    {
+     "text": "3x",
+     "x": 214,
+     "y": 93,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "01b",
+     "x": 230,
+     "y": 91,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 255,
+     "y": 91,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "Annulnncnt",
+     "x": 269,
+     "y": 91,
+     "width": 60,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Regal Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 215,
+     "y": 147,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "Perfect",
+     "x": 231,
+     "y": 145,
+     "width": 39,
+     "height": 9
+    },
+    {
+     "text": "Regal",
+     "x": 275,
+     "y": 145,
+     "width": 27,
+     "height": 12
+    },
+    {
+     "text": "Orb",
+     "x": 308,
+     "y": 145,
+     "width": 19,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Orb of Transnnutation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 150,
+     "y": 201,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "Perfect",
+     "x": 166,
+     "y": 199,
+     "width": 39,
+     "height": 9
+    },
+    {
+     "text": "Orb",
+     "x": 209,
+     "y": 199,
+     "width": 20,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 235,
+     "y": 199,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "Transnnutation",
+     "x": 249,
+     "y": 200,
+     "width": 79,
+     "height": 8
+    }
+   ]
+  },
+  {
+   "text": "3x Perfect Orb of Augnnentation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 153,
+     "y": 255,
+     "width": 10,
+     "height": 8
+    },
+    {
+     "text": "Perfect",
+     "x": 169,
+     "y": 253,
+     "width": 39,
+     "height": 9
+    },
+    {
+     "text": "Orb",
+     "x": 213,
+     "y": 253,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 238,
+     "y": 253,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "Augnnentation",
+     "x": 252,
+     "y": 254,
+     "width": 75,
+     "height": 11
+    }
+   ]
+  },
+  {
+   "text": "2x 01b of Annulnnent",
+   "words": [
+    {
+     "text": "2x",
+     "x": 214,
+     "y": 309,
+     "width": 10,
+     "height": 7
+    },
+    {
+     "text": "01b",
+     "x": 230,
+     "y": 307,
+     "width": 19,
+     "height": 9
+    },
+    {
+     "text": "of",
+     "x": 255,
+     "y": 307,
+     "width": 10,
+     "height": 9
+    },
+    {
+     "text": "Annulnnent",
+     "x": 269,
+     "y": 307,
+     "width": 60,
+     "height": 9
+    }
+   ]
+  }
+ ]
+}

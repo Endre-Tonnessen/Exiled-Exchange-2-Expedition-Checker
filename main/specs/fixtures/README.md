@@ -175,3 +175,28 @@ everything in the suite: rows 274/351, cell counts 199/351, tier 85/87, cage 135
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.
+
+## OCR snapshots
+
+`ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
+(49 files, `external/` ones included), so a test can replay the OCR step without Windows or the
+game. Regenerate from the repo root, on Windows only:
+`node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
+(`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
+`ok:false`.
+
+Schema (`schema: 1`): `image`, `width`, `height`, `recordedUtc`, `windowsBuild`, `engineLanguage`,
+`bridgeSha256` (of the .ps1), and `lines[]` with `text` and `words[]` (`text`, `x`, `y`, `width`,
+`height`). Field names follow exile-appraiser's snapshot schema where they overlap (`schema`,
+`lines[].words[]`; MIT, see `images/external/exile-appraiser/NOTICE.md`).
+
+- `lines` are the bridge's raw output: `normalizeQuantityPrefix` is not applied, so a replay runs
+  the repair itself and a change to it shows up. Misreads such as `IX` or `lx` for `1x` are
+  therefore expected.
+- `engineLanguage` is what the engine reported. The engine takes the Windows user-profile
+  language and the DevVM has only en-GB, so these were recorded with "English (United Kingdom)"
+  rather than en-US; the script accepts any English. Re-record on an en-US machine before
+  trusting dictionary-dependent differences.
+- The bridge does not escape control characters: `external/exile-appraiser/runeshape-runes-en-03.png`
+  returns raw BEL (0x07) inside strings. The recorder escapes them to `\u0007`, so they sit in
+  the snapshot as real characters once parsed.

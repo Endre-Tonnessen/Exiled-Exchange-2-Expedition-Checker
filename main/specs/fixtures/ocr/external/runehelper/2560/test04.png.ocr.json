@@ -1,0 +1,175 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/2560/test04.png",
+ "width": 669,
+ "height": 733,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "724bf1c7f38c350c97ac16154fcd574facf079af5198726e41cd6ae1d8b919ad",
+ "lines": [
+  {
+   "text": "IX Perfect Exalted Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 427,
+     "y": 76,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Perfect",
+     "x": 455,
+     "y": 72,
+     "width": 71,
+     "height": 18
+    },
+    {
+     "text": "Exalted",
+     "x": 536,
+     "y": 72,
+     "width": 72,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 616,
+     "y": 72,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Crackling Flux",
+   "words": [
+    {
+     "text": "IX",
+     "x": 478,
+     "y": 184,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Crackling",
+     "x": 505,
+     "y": 180,
+     "width": 99,
+     "height": 24
+    },
+    {
+     "text": "Flux",
+     "x": 613,
+     "y": 180,
+     "width": 41,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Blazing Flux",
+   "words": [
+    {
+     "text": "IX",
+     "x": 502,
+     "y": 292,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Blazing",
+     "x": 530,
+     "y": 288,
+     "width": 75,
+     "height": 24
+    },
+    {
+     "text": "Flux",
+     "x": 614,
+     "y": 288,
+     "width": 41,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Chilling Flux",
+   "words": [
+    {
+     "text": "IX",
+     "x": 497,
+     "y": 400,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Chilling",
+     "x": 524,
+     "y": 396,
+     "width": 80,
+     "height": 24
+    },
+    {
+     "text": "Flux",
+     "x": 613,
+     "y": 396,
+     "width": 41,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Olroth's Saga",
+   "words": [
+    {
+     "text": "IX",
+     "x": 489,
+     "y": 508,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Olroth's",
+     "x": 516,
+     "y": 504,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Saga",
+     "x": 607,
+     "y": 506,
+     "width": 47,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "IX Vorana's Saga",
+   "words": [
+    {
+     "text": "IX",
+     "x": 481,
+     "y": 616,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Vorana's",
+     "x": 507,
+     "y": 612,
+     "width": 91,
+     "height": 18
+    },
+    {
+     "text": "Saga",
+     "x": 607,
+     "y": 614,
+     "width": 47,
+     "height": 22
+    }
+   ]
+  }
+ ]
+}
