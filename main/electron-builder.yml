@@ -6,9 +6,12 @@ files:
   - "package.json"
   - from: "dist"
     to: "."
-    filter: ["main.js", "vision.js"]
+    filter: ["main.js", "vision.js", "windows-ocr-recognize.ps1"]
   - from: "../renderer/dist"
     to: "."
+# powershell.exe cannot read inside app.asar; see resolveOcrScriptPath (WindowsOcr.ts).
+asarUnpack:
+  - "**/windows-ocr-recognize.ps1"
 extraMetadata:
   main: "main.js"
 nsis:
