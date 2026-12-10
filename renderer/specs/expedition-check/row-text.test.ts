@@ -36,6 +36,17 @@ describe("splitRowQuantity: glued digit, count versus letter misread (B7 vs B6)"
     });
   });
 
+  it("never reads a glued 0 as a count: it is the O misread", () => {
+    expect(splitRowQuantity("0Rb Of Alchemy")).toMatchObject({
+      quantity: 1,
+      explicitQuantity: false,
+    });
+    expect(parseLine("0Rb Of Alchemy")).toMatchObject({
+      quantity: 1,
+      name: "orb of alchemy",
+    });
+  });
+
   it("reads a digit glued to a lowercase word as a misread letter", () => {
     // A misread replaces a word's first letter and the rest keeps its own
     // case, so a lowercase remainder is a word body ("5ulphur" = Sulphur).

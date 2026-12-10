@@ -56,7 +56,9 @@ const GARBLED_MARKER = /^[0-9IOlD|Q'‘’`]{1,3}[xX]\s+/;
 // real glued count ("5EXALTED ORB") reads as a letter: unprovable, and
 // in-game rows are never all caps (that spelling only comes from a third-party
 // corpus line).
-const GLUED_COUNT = /^(\d{1,3})(?=\p{Lu}\p{Ll})/u;
+// A count is 1-999 with no leading 0: a leading 0 is the O misread ("0Rb"), so
+// it falls through to the letter fold instead of giving a zero quantity.
+const GLUED_COUNT = /^([1-9]\d{0,2})(?=\p{Lu}\p{Ll})/u;
 
 // A first token like "0RB": a fold-set digit followed only by letters.
 const GLUED_FOLD = /^([0158])(\p{L}{2,})(?=\s|$)/u;
