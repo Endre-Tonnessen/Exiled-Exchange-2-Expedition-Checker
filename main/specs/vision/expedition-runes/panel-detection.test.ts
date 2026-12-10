@@ -29,6 +29,7 @@ import { describe, it, expect, afterAll, vi } from "vitest";
 import fs from "fs";
 import path from "path";
 import { findCvBinDir } from "../../support/cv";
+import { locatePanelColumns } from "../../../src/vision/expedition-runes/panel-detector";
 import {
   loadAllGroundTruth,
   loadFixtureImage,
@@ -359,7 +360,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
         expect(loose.rowsPhantom).toBeLessThanOrEqual(tight.rowsPhantom + 1);
         // KNOWN LIMIT: a busy surround (24 px blocks of 10-230 plus grain) has step edges of
         // its own about as strong as the panel's frame, so the locator misses the right edge
-        // in 3 of the 5 fixtures (measured 1/4, 1/2 and 2/4 rows found against 4, 2 and 4
+        // in 3 of the 5 fixtures (measured 1/3, 2/5 and 1/5 rows found against 3, 5 and 5
         // tight). Only the phantom bound is held for it; dark and bright must match.
         if (kind === "busy") return;
         expect(loose.rowsFound).toBeGreaterThanOrEqual(tight.rowsFound - 1);
@@ -421,3 +422,33 @@ if (binDir === null) {
     it.skip("skipped: no OpenCV build found - run the app once, or set EE2_CV_BIN_DIR", () => {});
   });
 }
+
+// The locator reads only rows, cols and data, so a plain object stands in for a Mat and
+// these run without OpenCV.
+describe("panel locator plausibility guard", () => {
+  const rows = 100;
+  const cols = 400;
+  // Left of 0.70 of the width: a flat panel body. Right of it: `right(x, y)`.
+  function crop(right: (x: number, y: number) => number) {
+    const data = new Uint8Array(rows * cols);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) data[y * cols + x] = x < 280 ? 128 : right(x, y);
+    }
+    return { rows, cols, data };
+  }
+
+  it("does not narrow a tight crop at a strong internal edge with content on both sides", () => {
+    // 8 px stripes of 40 / 220: a step at 0.70 in every row, then more steps behind it, the
+    // way cells and frames continue right of an internal edge. Without the guard the
+    // locator takes the step at 0.70 as the panel's frame and drops the stripes.
+    const tight = crop((x) => (Math.floor((x - 280) / 8) % 2 === 0 ? 40 : 220));
+    expect(locatePanelColumns(tight)).toEqual({ left: 0, right: cols });
+  });
+
+  it("still narrows when the edge has a uniform surround behind it", () => {
+    const loose = crop((x, y) => 200 + ((x * 7 + y * 13) % 15));
+    const found = locatePanelColumns(loose);
+    expect(found.right).toBeGreaterThanOrEqual(278);
+    expect(found.right).toBeLessThanOrEqual(282);
+  });
+});

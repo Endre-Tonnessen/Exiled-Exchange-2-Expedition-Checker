@@ -241,24 +241,28 @@ after, so about +0.4 ms (+8%). Measured with a throwaway test, no timing gate is
 **Locator** (`locatePanelColumns` in `panel-detector.ts`): the strongest column step (span 3, contrast 30,
 RuneHelper's idea) in the right part of the crop is taken as the panel's right frame; the left frame
 is looked for only when the right one was found. The crop is only narrowed when the right edge sits
-left of 0.90 of the width, so a tight crop is never touched: all 49 vision snapshots, the rune suite
+left of 0.90 of the width, and the strip behind it is a uniform surround (range <= 100 over 16 px in half the rows; an
+internal edge has panel content there, synthetic test `plausibility guard`), so a tight crop is
+not touched: all 49 vision snapshots, the rune suite
 (270/351 +4 phantom, cells 199, tier 85/87, cage 135/144) and the replay baseline are unchanged. Measured
 on the 49 fixtures: tight crops put the step at 0.92-1.00 of the width; padded 20% / 10% (RuneHelper's
 offsets) with dark (15-70) or bright (150-240) noise it lands within 4-6 px of the true edge in every
 one. Row heights are then measured against the panel's width, or, when the left frame is not found,
-against the width right of 0.30 of the crop.
+against the width right of 0.30 of the crop; that row-line scan runs from 0.30 to the right margin
+(it used to stop at 0.70, mirroring the raised left edge; both spans measured identical on the 15 loose
+crops and 49 snapshots, so the span that matches the rule was kept).
 
 Loose-crop tests (`loose crop (...) surround`, seeded noise, five fixtures: own 5rows, own 3rows, own
 opulent 2rows, RS 1440p-1, RH 1920/test03): dark and bright must stay within 1 row of the tight score,
 rows found, cell counts and phantoms. Before the locator 12 of 15 variants failed (bright 0/4 rows
 on 5rows); now dark and bright pass, 10 of 10. **Known limit:** a busy surround (24 px blocks of
 10-230 plus grain) has step edges as strong as the frame, so the right edge is missed on 3 of the 5
-(1/4, 1/2 and 2/4 rows found against 4, 2, 4 tight); only the phantom bound is held for it. A dark
+(1/3, 2/5 and 1/5 rows found against 3, 5, 5 tight; the earlier "1/4, 1/2, 2/4" was mis-recorded); only the phantom bound is held for it. A dark
 left surround next to the panel's own dark left side has no real edge: it is found at share 0.2 (the
 threshold, set from the three dark fixtures that need it), and a left edge is only trusted once the
 right one is found.
 
-**Scaling to 1440 is NOT on.** `detectExpeditionRunes(shot, rect, { referenceHeight, screenHeight })`
+**Scaling to 1440 is NOT on.** Revisit it when the detector's pixel-sized constants are made scale-relative. `detectExpeditionRunes(shot, rect, { referenceHeight, screenHeight })`
 can scale the crop by `referenceHeight / screenHeight` (INTER_AREA down, cubic up), but it is opt-in:
 unset, nothing is scaled and the worker never sets it. Measured with `EE2_SCALE_TEST=1` (the
 `screenHeight` values in the ground truth: RuneHelper from the folder width at 16:9, 1280 -> 720,

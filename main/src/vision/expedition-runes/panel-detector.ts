@@ -209,7 +209,12 @@ export function detectRowBands(
   const rows: number = grayMat.rows;
   const cols: number = grayMat.cols;
   const xMin = Math.max(scanFromX, Math.round(cols * geometry.marginXFraction));
-  const xMax = cols - xMin;
+  // The right end keeps its own margin whatever scanFromX is, so the scanned span is
+  // [scanFromX, cols - margin) and the row-height rule below (fractions of the width
+  // scanned from scanFromX) describes it. Before, xMax mirrored the raised xMin and the
+  // span was [0.30, 0.70]. Measured 2026-12-10 both ways: identical on the 15 loose
+  // crops and on the 49 snapshots, so the span that matches its comment was kept.
+  const xMax = cols - Math.round(cols * geometry.marginXFraction);
   const minLineGapPx = Math.max(1, Math.round(rows * geometry.minLineGapFraction));
   // Fractions of WIDTH - see the constant's own doc comment for why.
   const minRowHeightPx = Math.round((cols - scanFromX) * geometry.minRowHeightFraction);
@@ -825,6 +830,16 @@ const PANEL_RIGHT_MIN_SHARE = 0.25;
 const PANEL_LEFT_MIN_SHARE = 0.2;
 const PANEL_RIGHT_SEARCH_FROM = 0.55;
 const PANEL_LEFT_SEARCH_TO = 0.3;
+/**
+ * Plausibility guard on the right edge: the strip behind it must be a uniform surround
+ * (grey noise of range 55 dark / 90 bright in the loose-crop tests; 100 allows both) in
+ * at least this share of rows. Without it any column from 0.55 to 0.90 with a strong step
+ * narrowed a TIGHT crop, dropping the cells right of it; "a tight crop is never touched"
+ * then rested only on the 49 snapshots.
+ */
+const SURROUND_MAX_RANGE = 100;
+const SURROUND_SAMPLE_PX = 16;
+const SURROUND_MIN_SHARE = 0.5;
 /** A right edge at or beyond this fraction of the width is the crop's own edge: leave it. */
 const PANEL_RIGHT_MAX_FRACTION = 0.9;
 /** A left edge nearer than this fraction of the width is the crop's own edge: leave it. */
@@ -875,6 +890,30 @@ function strongestStep(
 }
 
 /**
+ * Share of rows whose strip just OUTSIDE column `x` is uniform (max - min within
+ * SURROUND_MAX_RANGE over SURROUND_SAMPLE_PX columns). The edge the locator wants has a
+ * surround behind it; an internal edge has panel content (cells, text, frames) on both
+ * sides, whose rows are not uniform.
+ */
+function outerUniformShare(data: Uint8Array, rows: number, cols: number, x: number): number {
+  const from = x + PANEL_EDGE_SPAN + 2;
+  const to = Math.min(cols, from + SURROUND_SAMPLE_PX);
+  if (to - from < 4) return 0;
+  let uniform = 0;
+  for (let y = 0; y < rows; y++) {
+    let lo = 255;
+    let hi = 0;
+    for (let i = from; i < to; i++) {
+      const v = data[y * cols + i];
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    if (hi - lo <= SURROUND_MAX_RANGE) uniform++;
+  }
+  return uniform / rows;
+}
+
+/**
  * The panel's column range inside the crop: [0, cols) when the crop already ends at
  * the panel or no edge is convincing, otherwise the frame columns found.
  */
@@ -895,6 +934,7 @@ export function locatePanelColumns(grayMat: any): { left: number; right: number 
   if (r.x < 0 || r.count < PANEL_RIGHT_MIN_SHARE * rows || r.x >= cols * PANEL_RIGHT_MAX_FRACTION) {
     return whole;
   }
+  if (outerUniformShare(data, rows, cols, r.x) < SURROUND_MIN_SHARE) return whole;
   const l = strongestStep(data, rows, cols, PANEL_EDGE_SPAN, Math.floor(cols * PANEL_LEFT_SEARCH_TO));
   const leftOk =
     l.x >= cols * PANEL_LEFT_MIN_FRACTION && l.count >= PANEL_LEFT_MIN_SHARE * rows;
@@ -926,13 +966,26 @@ export function detectPanel(
   // Narrow to the panel's frame first, detect inside it, then shift x back so every
   // coordinate returned is still a column of the full crop.
   const full = toGrayMat(bgraMat);
-  const { left, right } = locatePanelColumns(full);
-  full.delete();
+  let left: number;
+  let right: number;
+  try {
+    ({ left, right } = locatePanelColumns(full));
+  } finally {
+    full.delete();
+  }
   const narrowed = left > 0 || right < bgraMat.cols;
   const view = narrowed ? columnRangeView(bgraMat, left, right) : bgraMat;
-  const gray = toGrayMat(view);
-  const hsv = toHsvMat(view);
-  if (narrowed) view.delete();
+  let gray: any = null;
+  let hsv: any = null;
+  try {
+    gray = toGrayMat(view);
+    hsv = toHsvMat(view);
+  } catch (e) {
+    gray?.delete();
+    throw e;
+  } finally {
+    if (narrowed) view.delete();
+  }
   try {
     // A surround on the left that the locator could not find (dark noise next to the
     // panel's own dark left side has no edge) would add dark columns to every row and

@@ -99,7 +99,12 @@ function scaleToReference(mat: any, scale: number): any {
   const s = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
   const size = new cv.Size(Math.max(8, Math.round(mat.cols * s)), Math.max(8, Math.round(mat.rows * s)));
   const out = new cv.Mat();
-  cv.resize(mat, out, size, 0, 0, s < 1 ? cv.INTER_AREA : cv.INTER_CUBIC);
+  try {
+    cv.resize(mat, out, size, 0, 0, s < 1 ? cv.INTER_AREA : cv.INTER_CUBIC);
+  } catch (e) {
+    out.delete();
+    throw e;
+  }
   return out;
 }
 
@@ -124,17 +129,18 @@ export function detectExpeditionRunes(
   // BGRA, straight from the native screenshot - every hue threshold downstream
   // assumes that byte order. See rune-vision.ts's channel-order note.
   const original = cvMatFromImage(cropped);
-  const bgra = scaleToReference(
-    original,
-    opts.referenceHeight === undefined
-      ? 1
-      : opts.referenceHeight / (opts.screenHeight ?? screenshot.height),
-  );
-  // Everything below is in the scaled pixels; the output is fractions of the region,
-  // so the scale never leaves this function and the renderer join is unaffected.
-  cropped.width = bgra.cols;
-  cropped.height = bgra.rows;
+  let bgra: any = original;
   try {
+    bgra = scaleToReference(
+      original,
+      opts.referenceHeight === undefined
+        ? 1
+        : opts.referenceHeight / (opts.screenHeight ?? screenshot.height),
+    );
+    // Everything below is in the scaled pixels; the output is fractions of the region,
+    // so the scale never leaves this function and the renderer join is unaffected.
+    cropped.width = bgra.cols;
+    cropped.height = bgra.rows;
     const detected = detectPanel(bgra, PANEL_GEOMETRY_DEFAULTS, DEFAULT_TIER_THRESHOLDS);
     if (detected.length === 0) {
       return {
