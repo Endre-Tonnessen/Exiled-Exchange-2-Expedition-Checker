@@ -165,8 +165,10 @@ cell counts 159/256: by width 1280 68/66 and 27/66, 1920 80/83 and 72/83, 2560 4
 there), one per panel tab (runes, uniques, currency, gems), imported 2026-12-10 as byte-identical
 PNGs. They ship OCR output but no truth, so row text is read from the image and the cells come
 from the recipe table as for RuneHelper (`ground-truth/external/exile-appraiser/`); cage and tier
-are omitted, clipped and "Undiscovered" rows are left out. The captures include the tab strip, a scrollbar and a search box, and rows of 6 or more icons are drawn as
-two bands (icons above, text below). Measured on import: rows 10/36, cell counts 6/36
+are omitted, clipped and "Undiscovered" rows are left out. The captures include the tab strip,
+a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands (icons above,
+text below). Each such row is recorded as one row: an assumption, not verified in game
+(`notes/expedition/FINDINGS.md` D3). Measured on import: rows 10/36, cell counts 6/36
 (runes 5/10 and 5/10, uniques 0/11 and 0/11, currency 3/10 and 0/10, gems 2/5 and 1/5), so with
 everything in the suite: rows 274/351, cell counts 199/351, tier 85/87, cage 135/144.
 
