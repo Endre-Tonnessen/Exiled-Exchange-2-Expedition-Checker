@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Orb of Chance: unknown: Orb of Chance (qty 1); 1x Divine Orb: unknown: Divine Orb (qty 1); 1x Greater Chaos Orb: unknown: Greater Chaos Orb (qty 1); 1x Greater Exalted Orb: unknown: Greater Exalted Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
   "source": "RuneHelper tests/data/en/truth/1920/test01.png.txt",
   "image": "external/runehelper/1920/test01.png",
   "region": null,
@@ -87,11 +87,21 @@
     {
       "rewardText": "1x Orb of Chance",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rebirth"
+        }
       ]
     },
     {
@@ -157,28 +167,52 @@
     {
       "rewardText": "1x Divine Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "life"
+        }
       ]
     },
     {
       "rewardText": "1x Greater Chaos Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "volcanic"
+        }
       ]
     },
     {
       "rewardText": "1x Greater Exalted Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "prismatic"
+        }
       ]
     }
   ]

@@ -11,7 +11,8 @@ const table = {
     { name: "Skyfall", level: 20, quantity: 0, runes: ["tempest", "celestial", "wisdom"] },
     { name: "Twin", level: 0, quantity: 0, runes: ["a"] },
     { name: "Twin", level: 0, quantity: 0, runes: ["b"] },
-    { name: "5x Random Currency", level: 0, quantity: 0, runes: ["x", "y"] },
+    // quantity 1, as in the real table since PR #53: the count is in the name, not the field
+    { name: "5x Random Currency", level: 0, quantity: 1, runes: ["x", "y"] },
     { name: "Healing Runes", level: 0, quantity: 0, runes: ["ward"] },
   ],
 };

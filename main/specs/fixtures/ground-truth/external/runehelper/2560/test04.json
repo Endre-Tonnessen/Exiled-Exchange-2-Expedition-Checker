@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Perfect Exalted Orb: unknown: Perfect Exalted Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
   "source": "RuneHelper tests/data/en/truth/2560/test04.png.txt",
   "image": "external/runehelper/2560/test04.png",
   "region": null,
@@ -7,12 +7,24 @@
     {
       "rewardText": "1x Perfect Exalted Orb",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "oath"
+        }
       ]
     },
     {

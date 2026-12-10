@@ -43,14 +43,18 @@ export function truthFromTextRows(rows: TextRow[], table: CombinationTable): Gro
     const bare = stripKind(name);
     let pool = table.combinations.filter((c) => key(c.name) === key(bare));
     // A few table names carry the count themselves ("5x Random Currency").
+    let countedInName = false;
     if (pool.length === 0) {
       pool = table.combinations.filter((c) => key(c.name) === key(`${qty}x ${bare}`));
+      countedInName = pool.length > 0;
     }
     // Quantity only narrows where the table keys on it. A name whose entries
     // are all quantity 0 ("Sovereign Alloy") ignores it; one that has
     // quantities ("Regal Orb": 0, 2, 3) needs an exact entry, and a missing one
     // (qty 1) is a table gap, not something to round to a neighbour.
-    if (pool.some((c) => (c.quantity ?? 0) > 0)) {
+    // A counted name ("5x Random Currency") already carries its quantity; the field is 1 there, which
+    // would otherwise reject every count but 1.
+    if (!countedInName && pool.some((c) => (c.quantity ?? 0) > 0)) {
       pool = pool.filter((c) => c.quantity === qty);
     }
     if (pool.length === 0) throw new Error(`unknown: ${name} (qty ${qty})`.replace(/ \(qty \d+\)$/, (m) => (table.combinations.some((c) => key(c.name) === key(bare)) ? m : "")));

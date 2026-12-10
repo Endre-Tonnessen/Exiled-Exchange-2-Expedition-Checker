@@ -1,0 +1,387 @@
+{
+ "schema": 1,
+ "image": "external/exile-appraiser/runeshape-runes-en-03.png",
+ "width": 700,
+ "height": 769,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "r-\u0007e4",
+   "words": [
+    {
+     "text": "r-\u0007e4",
+     "x": 74,
+     "y": 15,
+     "width": 29,
+     "height": 23
+    }
+   ]
+  },
+  {
+   "text": "IX Thrud's Might",
+   "words": [
+    {
+     "text": "IX",
+     "x": 465,
+     "y": 76,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Thrud's",
+     "x": 493,
+     "y": 72,
+     "width": 84,
+     "height": 20
+    },
+    {
+     "text": "Might",
+     "x": 588,
+     "y": 72,
+     "width": 65,
+     "height": 26
+    }
+   ]
+  },
+  {
+   "text": "Perfect Orb Of Transmutation",
+   "words": [
+    {
+     "text": "Perfect",
+     "x": 321,
+     "y": 130,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 406,
+     "y": 130,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "Of",
+     "x": 455,
+     "y": 130,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Transmutation",
+     "x": 484,
+     "y": 131,
+     "width": 167,
+     "height": 19
+    }
+   ]
+  },
+  {
+   "text": "Perfect Orb of Augmentation",
+   "words": [
+    {
+     "text": "Perfect",
+     "x": 329,
+     "y": 193,
+     "width": 75,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 414,
+     "y": 193,
+     "width": 39,
+     "height": 20
+    },
+    {
+     "text": "of",
+     "x": 463,
+     "y": 193,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Augmentation",
+     "x": 492,
+     "y": 194,
+     "width": 159,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "IX Masterwork Rune",
+   "words": [
+    {
+     "text": "IX",
+     "x": 422,
+     "y": 260,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Masterwork",
+     "x": 452,
+     "y": 256,
+     "width": 136,
+     "height": 20
+    },
+    {
+     "text": "Rune",
+     "x": 598,
+     "y": 258,
+     "width": 54,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of Confrontation",
+   "words": [
+    {
+     "text": "IX",
+     "x": 370,
+     "y": 323,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 400,
+     "y": 321,
+     "width": 55,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 464,
+     "y": 319,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Confrontation",
+     "x": 494,
+     "y": 319,
+     "width": 157,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of Reach",
+   "words": [
+    {
+     "text": "IX",
+     "x": 463,
+     "y": 386,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 493,
+     "y": 384,
+     "width": 55,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 557,
+     "y": 382,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Reach",
+     "x": 588,
+     "y": 382,
+     "width": 63,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of Consistency",
+   "words": [
+    {
+     "text": "IX",
+     "x": 395,
+     "y": 449,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 425,
+     "y": 447,
+     "width": 54,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 489,
+     "y": 445,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Consistency",
+     "x": 519,
+     "y": 446,
+     "width": 133,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of the Blossom",
+   "words": [
+    {
+     "text": "IX",
+     "x": 393,
+     "y": 512,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 423,
+     "y": 510,
+     "width": 55,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 487,
+     "y": 508,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "the",
+     "x": 517,
+     "y": 508,
+     "width": 35,
+     "height": 20
+    },
+    {
+     "text": "Blossom",
+     "x": 563,
+     "y": 508,
+     "width": 90,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of the Prism",
+   "words": [
+    {
+     "text": "IX",
+     "x": 421,
+     "y": 575,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 451,
+     "y": 573,
+     "width": 55,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 514,
+     "y": 571,
+     "width": 24,
+     "height": 20
+    },
+    {
+     "text": "the",
+     "x": 545,
+     "y": 571,
+     "width": 35,
+     "height": 20
+    },
+    {
+     "text": "Prism",
+     "x": 591,
+     "y": 572,
+     "width": 61,
+     "height": 19
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of Foundations",
+   "words": [
+    {
+     "text": "IX",
+     "x": 390,
+     "y": 638,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 420,
+     "y": 636,
+     "width": 55,
+     "height": 18
+    },
+    {
+     "text": "of",
+     "x": 484,
+     "y": 634,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Foundations",
+     "x": 515,
+     "y": 634,
+     "width": 137,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Rune of Accumulation",
+   "words": [
+    {
+     "text": "IX",
+     "x": 373,
+     "y": 701,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Rune",
+     "x": 403,
+     "y": 699,
+     "width": 54,
+     "height": 17
+    },
+    {
+     "text": "of",
+     "x": 467,
+     "y": 697,
+     "width": 23,
+     "height": 20
+    },
+    {
+     "text": "Accumulation",
+     "x": 496,
+     "y": 697,
+     "width": 155,
+     "height": 19
+    }
+   ]
+  }
+ ]
+}

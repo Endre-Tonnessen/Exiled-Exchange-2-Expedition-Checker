@@ -154,8 +154,10 @@ byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row)
 text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
 graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
 truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
-cannot resolve (a "1x" row of a name the table keys by quantity; a skill that exists at
-two levels) have empty cells, one per icon counted by eye, and no `runeId`. With these in
+cannot resolve (a skill that exists at two levels; "Skill Level 20: ...") have empty cells,
+one per icon counted by eye, and no `runeId`. The "1x" rows were in that group until PR #53
+fixed the table to quantity 1; they were re-derived on 2026-12-10 (51 rows without recipe
+cells in the RH and EA files, 18 after) and the rune-suite totals did not change. With these in
 the suite: rows 264/315, cell counts 193/315, tier 85/87, cage 135/144. Only rows and cell
 counts are graded for them (no cage or tier truth), and the new 28 score rows 219/256 and
 cell counts 159/256: by width 1280 68/66 and 27/66, 1920 80/83 and 72/83, 2560 44/69 and
@@ -175,3 +177,34 @@ everything in the suite: rows 274/351, cell counts 199/351, tier 85/87, cage 135
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.
+
+## OCR snapshots
+
+`ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
+(49 files, `external/` ones included), so a test can replay the OCR step without Windows or the
+game. Over the 49 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
+`ocr-baseline.json`) matches 313 of 351 truth rows, exact quantity on 311, 38 missed, 46
+phantom lines, 0 truth rows unparsable. This scores parsing only: production also resolves
+names to prices, which can rescue near-misses, so 313/351 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
+baseline records scores, not answers. Regenerate from the repo root, on Windows only:
+`node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
+(`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
+`ok:false`.
+
+Schema (`schema: 1`): `image`, `width`, `height`, `recordedUtc`, `windowsBuild`, `engineLanguage`,
+`bridgeSha256` (SHA-256 of the .ps1 with CRLF normalised to LF, so it matches the committed blob), and `lines[]` with `text` and `words[]` (`text`, `x`, `y`, `width`,
+`height`). Field names follow exile-appraiser's snapshot schema where they overlap (`schema`,
+`lines[].words[]`; MIT, see `images/external/exile-appraiser/NOTICE.md`). The snapshots under `ocr/external/` are
+our OCR output derived from third-party images; the `NOTICE.md` in the matching
+`images/external/*/` folder covers them.
+
+- `lines` are the bridge's raw output: `normalizeQuantityPrefix` is not applied, so a replay runs
+  the repair itself and a change to it shows up. Misreads such as `IX` or `lx` for `1x` are
+  therefore expected.
+- `engineLanguage` is what the engine reported. The engine takes the Windows user-profile
+  language and the DevVM has only en-GB, so these were recorded with "English (United Kingdom)"
+  rather than en-US; the script accepts any English. Re-record on an en-US machine before
+  trusting dictionary-dependent differences.
+- The bridge does not escape control characters: `external/exile-appraiser/runeshape-runes-en-03.png`
+  returns raw BEL (0x07) inside strings. The recorder escapes them to `\u0007`, so they sit in
+  the snapshot as real characters once parsed.

@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Chaos Orb: unknown: Chaos Orb (qty 1); 1x Gemcutter's Prism: unknown: Gemcutter's Prism (qty 1); 1x Glassblower's Bauble: unknown: Glassblower's Bauble (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
   "source": "RuneHelper tests/data/en/truth/3840/test02.png.txt",
   "image": "external/runehelper/3840/test02.png",
   "region": null,
@@ -21,9 +21,15 @@
     {
       "rewardText": "1x Chaos Orb",
       "cells": [
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "bloodletting"
+        }
       ]
     },
     {
@@ -101,15 +107,23 @@
     {
       "rewardText": "1x Gemcutter's Prism",
       "cells": [
-        {},
-        {}
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "celestial"
+        }
       ]
     },
     {
       "rewardText": "1x Glassblower's Bauble",
       "cells": [
-        {},
-        {}
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "celestial"
+        }
       ]
     },
     {

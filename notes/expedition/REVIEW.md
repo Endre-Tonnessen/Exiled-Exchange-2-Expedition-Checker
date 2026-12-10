@@ -200,6 +200,9 @@ Order: 1 → 2 → 3/4 → then 5-9 by what the corpus shows. 10 last.
 
 ## Not verified
 
+(Settled 2026-12-10, see HARVEST.md: our recipe table matches RuneHelper's on all 322 entries and
+exile-appraiser's 29 names; RuneHelper's source is poe2db too, so that is not independent.)
+
 The `exact` flag being unread; the Mat leak; Constrained Language Mode; whether
 Stone/Storm actually mis-resolves; every latency figure from the other tools (none
 claim one except EA). exile-appraiser has no prior-art note yet (it contains a

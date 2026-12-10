@@ -1,0 +1,210 @@
+{
+ "schema": 1,
+ "image": "external/runeshape-price-checker/1440p-1.png",
+ "width": 663,
+ "height": 715,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "3x Greater Regal Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 415,
+     "y": 67,
+     "width": 23,
+     "height": 17
+    },
+    {
+     "text": "Greater",
+     "x": 447,
+     "y": 65,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Regal",
+     "x": 539,
+     "y": 63,
+     "width": 56,
+     "height": 26
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 63,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 407,
+     "y": 175,
+     "width": 23,
+     "height": 17
+    },
+    {
+     "text": "Greater",
+     "x": 439,
+     "y": 173,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Chaos",
+     "x": 530,
+     "y": 171,
+     "width": 66,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 171,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Exalted Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 395,
+     "y": 283,
+     "width": 23,
+     "height": 17
+    },
+    {
+     "text": "Greater",
+     "x": 427,
+     "y": 281,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Exalted",
+     "x": 519,
+     "y": 279,
+     "width": 79,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 607,
+     "y": 279,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Greater Chaos Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 410,
+     "y": 341,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Greater",
+     "x": 439,
+     "y": 339,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Chaos",
+     "x": 530,
+     "y": 337,
+     "width": 66,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 337,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Greater Exalted Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 397,
+     "y": 404,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Greater",
+     "x": 426,
+     "y": 402,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Exalted",
+     "x": 518,
+     "y": 400,
+     "width": 79,
+     "height": 20
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 400,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  },
+  {
+   "text": "IX Greater Regal Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 418,
+     "y": 467,
+     "width": 20,
+     "height": 15
+    },
+    {
+     "text": "Greater",
+     "x": 447,
+     "y": 465,
+     "width": 82,
+     "height": 18
+    },
+    {
+     "text": "Regal",
+     "x": 539,
+     "y": 463,
+     "width": 56,
+     "height": 26
+    },
+    {
+     "text": "Orb",
+     "x": 606,
+     "y": 463,
+     "width": 39,
+     "height": 20
+    }
+   ]
+  }
+ ]
+}

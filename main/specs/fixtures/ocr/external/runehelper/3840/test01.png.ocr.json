@@ -1,0 +1,368 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/3840/test01.png",
+ "width": 991,
+ "height": 1077,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Orb of Chance",
+   "words": [
+    {
+     "text": "lx",
+     "x": 702,
+     "y": 39,
+     "width": 27,
+     "height": 21
+    },
+    {
+     "text": "Orb",
+     "x": 742,
+     "y": 33,
+     "width": 54,
+     "height": 27
+    },
+    {
+     "text": "of",
+     "x": 810,
+     "y": 33,
+     "width": 31,
+     "height": 27
+    },
+    {
+     "text": "Chance",
+     "x": 852,
+     "y": 33,
+     "width": 109,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Orb of Transmutation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 454,
+     "y": 132,
+     "width": 31,
+     "height": 24
+    },
+    {
+     "text": "Greater",
+     "x": 498,
+     "y": 129,
+     "width": 115,
+     "height": 24
+    },
+    {
+     "text": "Orb",
+     "x": 626,
+     "y": 126,
+     "width": 53,
+     "height": 27
+    },
+    {
+     "text": "of",
+     "x": 694,
+     "y": 126,
+     "width": 31,
+     "height": 27
+    },
+    {
+     "text": "Transmutation",
+     "x": 734,
+     "y": 128,
+     "width": 226,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Orb of Augmentation",
+   "words": [
+    {
+     "text": "3x",
+     "x": 462,
+     "y": 225,
+     "width": 31,
+     "height": 24
+    },
+    {
+     "text": "Greater",
+     "x": 506,
+     "y": 222,
+     "width": 115,
+     "height": 24
+    },
+    {
+     "text": "Orb",
+     "x": 634,
+     "y": 219,
+     "width": 53,
+     "height": 27
+    },
+    {
+     "text": "of",
+     "x": 702,
+     "y": 219,
+     "width": 31,
+     "height": 27
+    },
+    {
+     "text": "Augmentation",
+     "x": 742,
+     "y": 221,
+     "width": 218,
+     "height": 34
+    }
+   ]
+  },
+  {
+   "text": "5x Random Currency",
+   "words": [
+    {
+     "text": "5x",
+     "x": 640,
+     "y": 319,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Random",
+     "x": 684,
+     "y": 312,
+     "width": 123,
+     "height": 27
+    },
+    {
+     "text": "Currency",
+     "x": 823,
+     "y": 315,
+     "width": 140,
+     "height": 34
+    }
+   ]
+  },
+  {
+   "text": "lx Divine Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 757,
+     "y": 411,
+     "width": 27,
+     "height": 21
+    },
+    {
+     "text": "Divine",
+     "x": 798,
+     "y": 407,
+     "width": 95,
+     "height": 26
+    },
+    {
+     "text": "Orb",
+     "x": 908,
+     "y": 405,
+     "width": 53,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Chaos Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 635,
+     "y": 504,
+     "width": 27,
+     "height": 21
+    },
+    {
+     "text": "Greater",
+     "x": 675,
+     "y": 501,
+     "width": 115,
+     "height": 24
+    },
+    {
+     "text": "Chaos",
+     "x": 803,
+     "y": 498,
+     "width": 90,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 907,
+     "y": 498,
+     "width": 53,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Exalted Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 617,
+     "y": 596,
+     "width": 27,
+     "height": 21
+    },
+    {
+     "text": "Greater",
+     "x": 657,
+     "y": 593,
+     "width": 115,
+     "height": 24
+    },
+    {
+     "text": "Exalted",
+     "x": 786,
+     "y": 590,
+     "width": 108,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 908,
+     "y": 590,
+     "width": 54,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Regal Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 644,
+     "y": 689,
+     "width": 27,
+     "height": 21
+    },
+    {
+     "text": "Greater",
+     "x": 684,
+     "y": 686,
+     "width": 115,
+     "height": 24
+    },
+    {
+     "text": "Regal",
+     "x": 813,
+     "y": 683,
+     "width": 79,
+     "height": 36
+    },
+    {
+     "text": "Orb",
+     "x": 907,
+     "y": 683,
+     "width": 53,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Jeweller's Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 578,
+     "y": 782,
+     "width": 27,
+     "height": 21
+    },
+    {
+     "text": "Greater",
+     "x": 618,
+     "y": 779,
+     "width": 115,
+     "height": 24
+    },
+    {
+     "text": "Jeweller's",
+     "x": 744,
+     "y": 776,
+     "width": 150,
+     "height": 33
+    },
+    {
+     "text": "Orb",
+     "x": 908,
+     "y": 776,
+     "width": 54,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "2x Chaos Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 761,
+     "y": 875,
+     "width": 30,
+     "height": 21
+    },
+    {
+     "text": "Chaos",
+     "x": 804,
+     "y": 869,
+     "width": 90,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 908,
+     "y": 869,
+     "width": 53,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "3x Orb of Alchemy",
+   "words": [
+    {
+     "text": "3x",
+     "x": 675,
+     "y": 968,
+     "width": 31,
+     "height": 24
+    },
+    {
+     "text": "Orb",
+     "x": 719,
+     "y": 962,
+     "width": 54,
+     "height": 27
+    },
+    {
+     "text": "of",
+     "x": 787,
+     "y": 962,
+     "width": 31,
+     "height": 27
+    },
+    {
+     "text": "Alchemy",
+     "x": 827,
+     "y": 962,
+     "width": 135,
+     "height": 37
+    }
+   ]
+  }
+ ]
+}

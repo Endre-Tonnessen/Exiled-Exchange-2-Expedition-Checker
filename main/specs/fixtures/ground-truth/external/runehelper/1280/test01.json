@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Greater Orb of Augmentation: unknown: Greater Orb of Augmentation (qty 1); 1x Chaos Orb: unknown: Chaos Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
   "source": "RuneHelper tests/data/en/truth/1280/test01.png.txt",
   "image": "external/runehelper/1280/test01.png",
   "region": null,
@@ -7,9 +7,15 @@
     {
       "rewardText": "1x Greater Orb of Augmentation",
       "cells": [
-        {},
-        {},
-        {}
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "tempest"
+        }
       ]
     },
     {
@@ -85,9 +91,15 @@
     {
       "rewardText": "1x Chaos Orb",
       "cells": [
-        {},
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "bloodletting"
+        }
       ]
     },
     {
