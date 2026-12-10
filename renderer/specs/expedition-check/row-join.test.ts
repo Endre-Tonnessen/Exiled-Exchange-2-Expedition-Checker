@@ -54,12 +54,14 @@ describe("joinRows", () => {
   });
 
   it("the loser of a contested strip gets null, not a second-choice strip", () => {
-    const s = [strip(0, 0.5), strip(0.5, 0.5)];
-    // both centres (0.25, 0.3125) sit in strip 0; row 1 is nearer none... row 0 wins
+    // Overlapping strips. Both centres are inside strip A, so they contest it;
+    // row 1's centre (0.375) is ALSO inside the unclaimed strip B, yet it must
+    // not fall back to B: each row only considers its first containing strip.
+    const s = [strip(0, 0.5), strip(0.25, 0.5)]; // A 0..0.5, B 0.25..0.75
     const r = joinRows(
       [
-        { y: 0.1875, height: 0.125 }, // centre 0.25 = strip centre
-        { y: 0.25, height: 0.125 }, // centre 0.3125
+        { y: 0.1875, height: 0.125 }, // centre 0.25 = A's centre, wins A
+        { y: 0.3125, height: 0.125 }, // centre 0.375, in A and B
       ],
       s,
     );
