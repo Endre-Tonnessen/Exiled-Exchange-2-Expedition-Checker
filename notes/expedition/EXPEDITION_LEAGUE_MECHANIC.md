@@ -153,8 +153,8 @@ This is the min-max layer the user is scoping tooling for.
 *(Cross-checked two ways: general community description of a blue/purple/gold
 color-coding — e.g. the user's own description and multiple guides — corroborated
 against a **third-party open-source tool's shipped game-data file** (its rune catalog), which lists all 34 Ezomyte Runeshapes
-(audit 2026-12-10: our recipe table uses 33 of them; the 34th, Bait, appears only in the
-Krillson's Bay Key recipe, one of the 8 recipes the table lacks) with their actual in-game tooltip effect text, `rare` flag, and confirmed tier for the
+(our recipe table uses all 34; the 34th, Bait, appears only in the Krillson's Bay Key
+recipe, added 2026-12-10) with their actual in-game tooltip effect text, `rare` flag, and confirmed tier for the
 subset the tool's author has verified in-game. That file is static reference data — a
 plain list of a public video game's rune names/effects/colors, the kind of thing any
 price-checking or wiki tool needs — not executable code; reading it for its game-data

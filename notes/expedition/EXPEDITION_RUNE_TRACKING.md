@@ -149,7 +149,7 @@ lookup" sections):
 | How | Reduce the icon to a 64-bit "shape fingerprint"; compare new crops by bit-difference (Hamming distance) against a saved library | Slide a clean reference icon image across the candidate region and score pixel-correlation (`TM_CCOEFF_NORMED`) — the exact technique already proven in production for icon recognition (`HeistGemFinder.ts`, Heist gems) | Normalize the row's existing reward text, look it up in a static `(name → rune order)` table, read off the rune at the gilded index |
 | Covers | Every row (needs a labeled library) | Every row (needs a reference/template library) | Only rows with a named (non-currency) reward |
 | New OCR/capture needed | No | No | No — reuses the existing reward-text field |
-| Reference data needed | Yes — sprite library, build your own (see below) | Yes — same library | Yes — a combinations table; a real poe2db.tw one is now available (314 entries as shipped; poe2db has 322, see `renderer/public/data/expedition/README.md`) (see below) |
+| Reference data needed | Yes — sprite library, build your own (see below) | Yes — same library | Yes — a combinations table; a real poe2db.tw one is now available (all 322 recipes, refreshed by script; see `renderer/public/data/expedition/README.md`) (see below) |
 | Already built here | Yes — `own/ocr-playground`'s "Rune fingerprint" tab | Yes — `own/ocr-playground`'s original "Template match" tab is content-agnostic; works for this today | Yes — `own/ocr-playground`'s "Combination table lookup" tab |
 
 **Testing infrastructure, 2026-09-13:** `own/ocr-playground` now has a structured test

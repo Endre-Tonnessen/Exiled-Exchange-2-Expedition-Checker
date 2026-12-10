@@ -226,24 +226,8 @@ describe("lookupCombination - against the real shipped table", () => {
     expect(r.rune).toBe("arcane");
   });
 
-  it("only ever references rune ids the catalog actually has", () => {
-    const known = new Set([
-      "adaptive", "arcane", "bait", "bloodletting", "bond", "celestial", "cold",
-      "cyclonic", "death", "earth", "electrocuting", "fire", "life", "lightning",
-      "momentum", "moon", "oath", "opulent", "power", "prismatic", "protective",
-      "rage", "rebirth", "sky", "soul", "stone", "tempest", "tidal", "time",
-      "toxic", "vision", "volcanic", "ward", "wisdom",
-    ]);
-    const unknown = new Set<string>();
-    for (const c of realTable.combinations) {
-      for (const r of c.runes) if (!known.has(r)) unknown.add(r);
-    }
-    expect([...unknown]).toEqual([]);
-  });
-
-  it("ships real coverage, not a placeholder", () => {
-    expect(realTable.combinations.length).toBeGreaterThanOrEqual(200);
-  });
+  // Rune ids and table size are checked in rune-combinations-data.test.ts,
+  // against the same rules the refresh script enforces.
 });
 
 describe("runeVerdict", () => {
