@@ -25,6 +25,15 @@ const imagesDir = join(mainDir, "specs", "fixtures", "images");
 const outDir = join(mainDir, "specs", "fixtures", "ocr");
 const bridge = join(mainDir, "src", "vision", "windows-ocr-recognize.ps1");
 const IMAGE_EXT = /\.(png|bmp)$/i;
+// Full path, as in WindowsOcr.ts: a bare name is looked up in the current
+// directory first.
+const POWERSHELL = join(
+  process.env.SystemRoot ?? "C:\\Windows",
+  "System32",
+  "WindowsPowerShell",
+  "v1.0",
+  "powershell.exe",
+);
 
 function walk(dir) {
   const found = [];
@@ -38,7 +47,7 @@ function walk(dir) {
 
 async function windowsBuild() {
   // CurrentBuild.UBR, e.g. 26300.1234; read from the registry, not the environment.
-  const { stdout } = await execFileAsync("powershell.exe", [
+  const { stdout } = await execFileAsync(POWERSHELL, [
     "-NoProfile",
     "-Command",
     "$k = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'; \"$($k.CurrentBuild).$($k.UBR)\"",
@@ -50,7 +59,7 @@ async function recognize(imagePath) {
   let stdout;
   try {
     ({ stdout } = await execFileAsync(
-      "powershell.exe",
+      POWERSHELL,
       ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", bridge, imagePath],
       { maxBuffer: 10 * 1024 * 1024, timeout: 15_000 },
     ));
