@@ -141,6 +141,9 @@ constrains no code, but records what the mechanic actually rewards.
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
 
+`notes/EXTERNAL_RESOURCES.md` lists the outside data, binaries and tools that need
+updating over time (poe2db, OpenCV, poe.ninja, upstream, ...) and where each procedure is.
+
 ### 1. Price check — works, and must keep working
 
 OCRs the reward column and shows a live price per row. **This is the hard
