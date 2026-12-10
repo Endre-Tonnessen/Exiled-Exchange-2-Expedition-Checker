@@ -13,7 +13,9 @@ export function createEngines(deps: { initCv: (cvDir: string) => Promise<void> }
     },
     /**
      * A failure stays memoised on purpose: retrying a broken load on every
-     * detection would burn the worker for the same result.
+     * detection would burn the worker for the same result. That includes a
+     * timeout: 30 s is generous for a ~130 ms load, so a timeout means broken,
+     * not slow, and it needs a restart.
      */
     async ensureCv(): Promise<void> {
       cvPromise ??= deps.initCv(cvDir);

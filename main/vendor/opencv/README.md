@@ -2,8 +2,8 @@
 
 OpenCV's official `opencv.js` (WASM inlined), committed so the pixel code and its
 tests don't depend on anything the user or the app has to fetch. Used by Expedition
-rune detection (`main/src/vision/expedition-runes/`, on the vision worker) and by
-upstream's Heist gem finder; more features will use it.
+rune detection (`main/src/vision/expedition-runes/`, on the vision worker); more
+features will use it.
 
 ## History
 
@@ -14,6 +14,10 @@ upstream's Heist gem finder; more features will use it.
   download code exists (checked 2026-12-10).
 - Since 2026-12-10 the app ships this file itself and Heist gem OCR (the only user
   of `cv-ocr.zip`, with Tesseract) is removed.
+- Owner decision 2026-12-10: commit OpenCV's official build, because we will use it
+  heavily. Official and verifiable beats the APT zip; no npm package, since the only
+  repack (`@techstark/opencv-js`) has a single unverified maintainer. PoE1/Heist
+  compatibility is irrelevant to us.
 
 ## How it ships
 
@@ -23,11 +27,6 @@ per mode (`main/src/vision/opencv-path.ts`): packaged `<resources>/opencv`; unpa
 (`npm run dev`, or `electron .` on a `--prod` bundle) `main/vendor/opencv`. The app
 ignores `EE2_CV_BIN_DIR`; only the tests read it. Loading is lazy, on the worker's
 first rune detection.
-- Owner decision 2026-12-10: commit OpenCV's official build, because we will use it
-  heavily. Official and verifiable beats the APT zip; no npm package, since the only
-  repack (`@techstark/opencv-js`) has a single unverified maintainer. PoE1/Heist
-  compatibility is irrelevant to us.
-
 ## Provenance
 
 | | |

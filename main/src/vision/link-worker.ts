@@ -30,7 +30,7 @@ const WorkerBody = {
       return {
         elapsed: 0,
         rows: [],
-        diagnostic: `OpenCV could not be loaded: ${e instanceof Error ? e.message : String(e)}`,
+        diagnostic: `OpenCV could not be loaded: ${(e instanceof Error ? e.message : String(e)).split("\n")[0]}`,
       };
     }
     return detectExpeditionRunes(screenshot, rect);

@@ -173,7 +173,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 
 ## Facts that are easy to get wrong
 
-- **Screenshots are BGRA**, not RGBA (see `HeistGemFinder.ts`). Swap them and
+- **Screenshots are BGRA**, not RGBA (see the CHANNEL ORDER comment in
+  `main/src/vision/expedition-runes/rune-vision.ts`). Swap them and
   red/blue trade places, so every gold gilded frame reads as blue. Hue bands are
   on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`.
 - **Only gilded runes propagate**, and **a row can have several.** Published

@@ -38,7 +38,13 @@ export async function loadOpenCv(
     };
     try {
       const cv = requireFn(path.join(dir, "opencv.js"));
+      const arm = () => {
+        timer = setTimeout(() => {
+          fail(new Error(`OpenCV timed out after ${timeoutMs} ms`));
+        }, timeoutMs);
+      };
       if (cv instanceof Promise) {
+        arm();
         cv.then(done, fail);
         return;
       }
@@ -51,9 +57,7 @@ export async function loadOpenCv(
         ready();
       } else {
         cv.onRuntimeInitialized = ready;
-        timer = setTimeout(() => {
-          fail(new Error(`OpenCV timed out after ${timeoutMs} ms`));
-        }, timeoutMs);
+        arm();
       }
     } catch (e) {
       fail(e);
