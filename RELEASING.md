@@ -231,6 +231,7 @@ sorts above `tonna.3` and would not be offered a downgrade.
    Tick the Debug tab's hotkey logging box to also get a line per scan with the row
    and cell counts and the detection time.
 
+## Syncing upstream before a release
 
 See `LOCAL_DIVERGENCE.md` → Syncing. In short:
 1. Fetch the `upstream` remote and merge an upstream **release tag**
@@ -250,7 +251,7 @@ See `LOCAL_DIVERGENCE.md` → Syncing. In short:
 - **OpenCV ships in the build** (`resources\opencv`, vendored from
   `main/vendor/opencv`) and loads lazily on the first rune scan. Nothing is
   downloaded. Whether it loads in the packaged app is still unconfirmed in game:
-  see the next section.
+  see "Checking OpenCV in a packaged build (R7)" above.
 - **Settings don't carry over from upstream automatically.** Copy
   `%APPDATA%\exiled-exchange-2\apt-data\config.json` across before the first start
   if you want them.
