@@ -55,10 +55,16 @@ export function runeLabel(rune: ResolvedRune): string {
 
 export function runeTitle(rune: ResolvedRune): string {
   const name = rune.runeId ?? "unidentified rune";
-  const cage = rune.carriesForward ? " - GILDED, propagates to later encounters" : "";
-  if (!rune.runeId) {
-    return `${name}${cage}\nThis row's reward text matches several recipes, so the rune at this position can't be pinned down.`;
-  }
+  // null is "vision did not read this slot", which must not pass for "plain": the look
+  // stays exactly the same as a plain slot (no new marker on a busy panel), only the
+  // tooltip says the gilding is unknown.
+  const cage = rune.carriesForward
+    ? " - GILDED, propagates to later encounters"
+    : rune.carriesForward === null
+      ? " - gilding not read"
+      : "";
+  // No "text matches several recipes" branch: an ambiguous row resolves to no runes at all
+  // (resolveRowRunes returns []), so a rune without an id never reaches the display.
   if (rune.rating === "unrated") {
     return `${name} (unrated)${cage}\nNo rating recorded - see data/expedition/rune-ratings.json, which is meant to be edited.`;
   }

@@ -57,6 +57,12 @@ describe("null gilding never claims to propagate", () => {
     expect(runesToShow(unknown, "all")).toEqual(unknown);
   });
 
+  it("titles say the gilding was not read (marker and list share runeTitle, so both modes)", () => {
+    for (const r of unknown) expect(runeTitle(r)).toContain("gilding not read");
+    expect(runeTitle(rune(0, "a", "trap", false))).not.toContain("gilding not read");
+    expect(runeTitle(rune(0, "a", "trap", true))).not.toContain("gilding not read");
+  });
+
   it("a gilded slot still says so", () => {
     expect(runeTitle(rune(0, "a", "trap", true))).toContain("GILDED");
   });
