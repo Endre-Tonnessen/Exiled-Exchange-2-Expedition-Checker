@@ -100,6 +100,7 @@ import { keepOneCopy } from "../overlay/keep-one-copy";
 import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsing";
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
+import { joinRows } from "./row-join";
 import {
   loadCombinationTable,
   loadRuneRatings,
@@ -663,8 +664,12 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
     getFlatPriceEntries(EXPEDITION_PRICE_CATEGORIES),
   );
   const out: DisplayRow[] = [];
+  // Off means off: with trackRunes unset the join is not even computed.
+  const strips = props.config.trackRunes
+    ? joinRows(sourceRows, runeRows.value)
+    : [];
 
-  for (const raw of sourceRows) {
+  for (const [i, raw] of sourceRows.entries()) {
     const parsed = parseLine(raw.text);
     if (!parsed) continue;
 
@@ -680,7 +685,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
         priceText = formatPrice(resolved.entry.primaryValue, parsed.quantity);
       }
     }
-    const runes = runesForTextRow(raw);
+    const runes = runesForTextRow(raw, strips[i] ?? null);
     out.push({
       quantity: parsed.quantity,
       displayName: parsed.name,
@@ -698,28 +703,18 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
   return out;
 }
 
-// Pairs an OCR text line with the detected rune row it belongs to.
-//
-// The two layers never talk to each other in main, so they are joined here, by
-// vertical position - both report y/height as fractions of the SAME captured
-// region, which is what makes this possible without either side knowing about
-// the other. A text line belongs to the rune row whose band contains its
-// centre; anything that matches nothing simply gets no runes, which is the
-// correct outcome when only one layer produced a result for that row.
+// Which text line belongs to which rune row is decided by joinRows (row-join.ts),
+// over ALL text lines at once because a strip may go to only one of them.
 //
 // Identity is then resolved from the row's RAW text (not the price-matching
 // `parsed.name`, which has been stripped for a different purpose) against the
 // recipe table - see rune-identity.ts.
-function runesForTextRow(raw: RawRow): ResolvedRune[] {
+function runesForTextRow(raw: RawRow, strip: RuneRow | null): ResolvedRune[] {
   if (!props.config.trackRunes) return [];
   const table = comboTable.value;
   if (!table) return []; // data still loading
-  const centre = raw.y + raw.height / 2;
-  const match = runeRows.value.find(
-    (r) => centre >= r.y && centre <= r.y + r.height && r.cells.length > 0,
-  );
-  if (!match) return [];
-  return resolveRowRunes(table, runeRatings.value, raw.text, match.cells);
+  if (!strip) return [];
+  return resolveRowRunes(table, runeRatings.value, raw.text, strip.cells);
 }
 
 // Ranks by total value among this poll's own resolved rows - relative, not an
