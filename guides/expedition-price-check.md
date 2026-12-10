@@ -1,7 +1,7 @@
 # Expedition price check
 
-Prices every reward row of the Expedition "Runeshape Combinations" panel with a live
-poe.ninja price, on a hotkey. An experimental layer names each row's runes and flags the
+Prices every reward row of the Expedition "Runeshape Combinations" panel with a
+poe.ninja-based price (served through the upstream app's price mirror), on a hotkey. An experimental layer names each row's runes and flags the
 good and dangerous ones. [Back to the README](../README.md#expedition-price-check)
 
 ## Setup
