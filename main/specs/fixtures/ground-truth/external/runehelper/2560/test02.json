@@ -1,0 +1,122 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Orb of Annulment: unknown: Orb of Annulment (qty 1); 1x Perfect Chaos Orb: unknown: Perfect Chaos Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "source": "RuneHelper tests/data/en/truth/2560/test02.png.txt",
+  "image": "external/runehelper/2560/test02.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Thaumaturgic Flux (Level 20)",
+      "cells": [
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "oath"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Orb of Annulment",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "2x Orb of Chance",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Chaos Orb",
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "3x Divine Orb",
+      "cells": [
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Void Flux",
+      "cells": [
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "death"
+        }
+      ]
+    }
+  ]
+}

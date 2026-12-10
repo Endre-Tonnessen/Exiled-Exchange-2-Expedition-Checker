@@ -1,0 +1,144 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Greater Orb of Augmentation: unknown: Greater Orb of Augmentation (qty 1); 1x Chaos Orb: unknown: Chaos Orb (qty 1)): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "source": "RuneHelper tests/data/en/truth/1280/test01.png.txt",
+  "image": "external/runehelper/1280/test01.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Greater Orb of Augmentation",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "6x Blacksmith's Whetstone",
+      "cells": [
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "6x Arcanist's Etcher",
+      "cells": [
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "volcanic"
+        }
+      ]
+    },
+    {
+      "rewardText": "6x Armourer's Scrap",
+      "cells": [
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "cold"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Lesser Jeweller's Orb",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "cyclonic"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Regal Orb",
+      "cells": [
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Chaos Orb",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "2x Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Artificer's Orb",
+      "cells": [
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "4x Blacksmith's Whetstone",
+      "cells": [
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "adaptive"
+        }
+      ]
+    },
+    {
+      "rewardText": "4x Arcanist's Etcher",
+      "cells": [
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "adaptive"
+        }
+      ]
+    }
+  ]
+}

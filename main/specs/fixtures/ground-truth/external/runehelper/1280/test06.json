@@ -1,0 +1,198 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/1280/test06.png.txt",
+  "image": "external/runehelper/1280/test06.png",
+  "region": null,
+  "rows": [
+    {
+      "rewardText": "1x Rare Unique Item",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "protective"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "bond"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Ring",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "wisdom"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Belt",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "wisdom"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Amulet",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "wisdom"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Jewellery",
+      "cells": [
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "cyclonic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Wand",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "momentum"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Two Hand Mace",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Talisman",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Staff",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "momentum"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Spear",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "momentum"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Unique Shield",
+      "cells": [
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "protective"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    }
+  ]
+}

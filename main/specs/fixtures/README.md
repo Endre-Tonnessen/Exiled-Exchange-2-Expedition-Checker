@@ -147,6 +147,20 @@ The 11 original captures are unchanged; the shortfall is all in the new ones,
 which is the point of importing them. `tools/verify-png-decode.ps1` is the
 one-off that checks `decodePng` against `System.Drawing` for a new PNG import.
 
+`images/external/runehelper/` holds 28 English captures from RuneHelper (MIT; `NOTICE.md`
+there), widths 1280 (7), 1920 (9), 2560 (8) and 3840 (4), imported 2026-12-10 as
+byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row), so
+`tools/truth-from-recipes.ts` derives the truth in `ground-truth/external/runehelper/`: row
+text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
+graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
+truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
+cannot resolve (a "1x" row of a name the table keys by quantity; a skill that exists at
+two levels) have empty cells, one per icon counted by eye, and no `runeId`. With these in
+the suite: rows 264/315, cell counts 193/315, tier 85/87, cage 135/144. Only rows and cell
+counts are graded for them (no cage or tier truth), and the new 28 score rows 219/256 and
+cell counts 159/256: by width 1280 68/66 and 27/66, 1920 80/83 and 72/83, 2560 44/69 and
+38/69, 3840 27/38 and 22/38 (detected/truth; "7/6" means more rows found than truth has).
+
 `own/ocr-playground/fixtures/PANEL_GEOMETRY_NOTES.md` is worth reading before tuning
 any threshold — it records the measurements *and* the confident wrong diagnoses
 this work has already made once.
