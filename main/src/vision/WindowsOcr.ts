@@ -6,6 +6,7 @@ import * as path from "path";
 import * as crypto from "crypto";
 import { cropImageFraction, FractionRect, ImageData } from "./utils";
 import { normalizeQuantityPrefix } from "./ocr-text-repair";
+import { escapeControlChars } from "./ocr-json";
 
 export interface ExpeditionOcrLine {
   text: string;
@@ -51,8 +52,8 @@ interface WindowsOcrResponse {
 // safely separate from icon-glyph noise - and produced zero garbage text from the
 // icon glyphs themselves, at a few ms per call with no preprocessing whatsoever.
 //
-// No worker thread involved (unlike HeistGemFinder, which still uses one for the
-// OpenCV.js/Tesseract.js WASM engine): spawning a subprocess is already
+// No worker thread involved (unlike rune detection, which runs OpenCV.js on the
+// vision worker): spawning a subprocess is already
 // asynchronous/non-blocking, so there's no heavy synchronous computation here to
 // keep off Electron's main thread.
 //
@@ -98,8 +99,8 @@ export async function ocrExpeditionPanel(
   const start = performance.now();
   const cropped = cropImageFraction(screenshot, rect);
 
-  // Native screenshots are BGRA (see HeistGemFinder/the old ExpeditionOcr.ts for
-  // the same assumption) - nativeImage.createFromBitmap expects exactly that on
+  // Native screenshots are BGRA (the old ExpeditionOcr.ts made the same
+  // assumption) - nativeImage.createFromBitmap expects exactly that on
   // little-endian systems, so no channel reordering is needed.
   const image = nativeImage.createFromBitmap(Buffer.from(cropped.data), {
     width: cropped.width,
@@ -113,7 +114,7 @@ export async function ocrExpeditionPanel(
   try {
     await fs.writeFile(imagePath, pngBuffer);
     const stdout = await runPowerShell(imagePath);
-    const result: WindowsOcrResponse = JSON.parse(stdout);
+    const result: WindowsOcrResponse = JSON.parse(escapeControlChars(stdout));
     if (!result.ok) {
       throw new Error(result.error ?? "Unknown error from Windows OCR bridge");
     }
