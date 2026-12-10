@@ -47,8 +47,13 @@ export interface RuneReplayScore {
   joined: number;
   /** Joined rows whose strip has the truth's cell count. */
   countRight: number;
-  /** Gradable matched rows (truth has rune ids) where every predicted runeId equals truth. */
+  /** Gradable matched rows (truth has rune ids) where every predicted runeId equals truth.
+   * REDEFINED in Task 5: before it counted joined rows only (182); now every matched row,
+   * strip or not (name-first). Compare across tasks with runesRightJoined. */
   runesRight: number;
+  /** runesRight restricted to rows that got a strip. The like-for-like successor of
+   * the pre-Task-5 runesRight (strip-first, joined rows only): 182 then is not 294 now. */
+  runesRightJoined: number;
   /** Truth slots with a defined carriesForward, across matched rows, joined or not. */
   gildGraded: number;
   /** Of those, slots whose predicted carriesForward equals truth (missing counts as wrong). */
@@ -76,6 +81,7 @@ const EMPTY: RuneReplayDetail = {
   joined: 0,
   countRight: 0,
   runesRight: 0,
+  runesRightJoined: 0,
   gildGraded: 0,
   gildRight: 0,
   phantomStrips: 0,
@@ -165,7 +171,10 @@ export function scoreFixture(
     const predicted = resolveRowRunes(table, null, rows[li].text, strip);
     if (gradable) {
       s.runesGraded++;
-      if (sameRunes(predicted.map((r) => r.runeId), truthIds)) s.runesRight++;
+      if (sameRunes(predicted.map((r) => r.runeId), truthIds)) {
+        s.runesRight++;
+        if (strip) s.runesRightJoined++;
+      }
     }
     cells.forEach((c, i) => {
       if (typeof c.carriesForward !== "boolean") return;
@@ -218,7 +227,7 @@ function compare(
 const fmt = (s: RuneReplayDetail) =>
   `truthRows ${s.truthRows}; joined ${s.joined}/${s.matched} matched; ` +
   `countRight ${s.countRight}/${s.joined} joined; ` +
-  `runesRight ${s.runesRight}/${s.runesGraded} gradable; ` +
+  `runesRight ${s.runesRight}/${s.runesGraded} gradable (joined only ${s.runesRightJoined}); ` +
   `gildRight ${s.gildRight}/${s.gildGraded}; phantomStrips ${s.phantomStrips}; ` +
   `textUnique ${s.textUnique}/${s.matched} matched ` +
   `(wrong ${s.textWrong}/${s.textGraded} gradable)`;

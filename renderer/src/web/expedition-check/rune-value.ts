@@ -119,7 +119,6 @@ export interface ResolvedRune {
   tier: "none" | "gold" | "purple" | "blue";
 }
 
-
 /** What resolveRowRunes needs of a detected strip: its cells' gilding and frame. */
 export interface RowStrip {
   cells: Array<{ carriesForward: boolean; tier: ResolvedRune["tier"] }>;

@@ -46,25 +46,31 @@ export function joinEligibleRows<T extends RuneBand>(
 }
 
 /**
- * How far from a text row a strip may still belong to it, in text heights: up to
- * 3.0 above its top and 2.0 below its bottom. A rune strip is drawn above its
- * reward text and its band does not always contain the text's centre at the
- * other resolutions (the replay's RH 2560/3840 groups), so a strict
- * centre-inside rule left those rows unjoined. The bound keeps a strip from
- * being claimed by a row several rows away.
+ * How far above a text row a band may end and still be claimed as its own, in
+ * text heights (text top minus band bottom). Measured over the replay fixtures
+ * (Task 5 fix round 1; text rows whose band is above them, 170 rows):
+ *   - own band, gap: -2.1 .. -1.2 for 166 rows (band overlaps the text row; most
+ *     are caught by the containing-centre rule), and 0.4, 0.5, 0.7, 0.8 for the
+ *     other four;
+ *   - the PREVIOUS row's band seen from the next row, gap (163 rows): min 0.27,
+ *     p10 0.96, median 1.25, p90 3.75, max 4.38.
+ * The two ranges overlap, so no distance separates them cleanly. A row that
+ * claims the previous row's band (when that row's text was missed by OCR or
+ * rejected by parseLine) would show that row's gilding as its own, so the cap
+ * sits below the smallest previous-row gap: 0.25. The four own bands beyond it
+ * (0.4 to 0.8) stay unjoined, which costs four joined rows (RH 1920 and 3840);
+ * their names still show, only the gilding is lost.
  */
-const ZONE_ABOVE = 3.0;
-const ZONE_BELOW = 2.0;
+const MAX_GAP_ABOVE = 0.25;
 
 /**
  * One entry per text row: its strip, or null. A strip goes to at most one row.
  *
- * A strip is a candidate for a row when it has cells and overlaps the search zone
- * (ZONE_ABOVE / ZONE_BELOW). Of the candidates: a band whose edges (inclusive)
- * contain the text row's centre wins, the first one as before; otherwise the
- * nearest band whose centre lies above the text's centre. A band below is never
- * taken unless it contains the centre: strips sit above their text, so one below
- * belongs to the next row.
+ * Only strips with cells are candidates. The band whose edges (inclusive) contain
+ * the text row's centre wins, the first one if several. Otherwise the nearest
+ * band whose centre lies above the text's centre and whose bottom edge is at most
+ * MAX_GAP_ABOVE text heights above the text's top. A band below the centre is
+ * never taken: strips sit above their text, so one below belongs to the next row.
  *
  * At-most-once: if two text rows pick the same strip (e.g. one reward line
  * wrapped onto two OCR lines), the strip goes to the row whose centre is nearest
@@ -84,19 +90,16 @@ export function joinRows<T extends RuneBand>(
 
   text.forEach((t, ti) => {
     const centre = t.y + t.height / 2;
-    const zoneTop = t.y - ZONE_ABOVE * t.height;
-    const zoneBottom = t.y + t.height + ZONE_BELOW * t.height;
-    const inZone = (s: T) =>
-      s.cells.length > 0 && s.y <= zoneBottom && s.y + s.height >= zoneTop;
 
     let si = strips.findIndex(
-      (s) => inZone(s) && centre >= s.y && centre <= s.y + s.height,
+      (s) => s.cells.length > 0 && centre >= s.y && centre <= s.y + s.height,
     );
     if (si < 0) {
-      // Nearest band above; the first of equals.
+      // Nearest band above, close enough to be this row's own; the first of equals.
       let best = Infinity;
       strips.forEach((s, k) => {
-        if (!inZone(s) || stripCentre(k) >= centre) return;
+        if (s.cells.length === 0 || stripCentre(k) >= centre) return;
+        if (t.y - (s.y + s.height) > MAX_GAP_ABOVE * t.height) return;
         const d = centre - stripCentre(k);
         if (d < best) {
           best = d;
