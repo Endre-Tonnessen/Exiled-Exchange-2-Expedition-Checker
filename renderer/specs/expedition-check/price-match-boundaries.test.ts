@@ -82,17 +82,22 @@ describe("resolvePrice fuzzy thresholds", () => {
     expect(r?.exact).toBe(true);
   });
 
-  it("skips fuzzy matching below 6 characters", () => {
+  // The FUZZY_MIN_LENGTH gate (6) is unobservable at the 0.84 threshold: a 1-edit
+  // match needs at least 7 characters to pass (1 - 1/7 = 0.857), so any lookup the
+  // gate would stop is rejected on score anyway. These pin the score outcome only.
+  it("rejects 1 edit in 5 characters (0.80) on score", () => {
     const small = buildPriceIndex([entry("abcde")]);
-    // 1 edit in 5 = 0.8 would be rejected on score alone, so this only pins the
-    // outcome; the gate itself is FUZZY_MIN_LENGTH in price-match.ts.
     expect(resolvePrice("abcdz", small)).toBeNull();
   });
 
-  it("reaches the fuzzy stage at 6 characters, where one edit scores 0.833 and is rejected", () => {
+  it("rejects 1 edit in 6 characters (0.833) on score", () => {
     const six = buildPriceIndex([entry("abcdef")]);
-    // 1 edit in 6 = 0.833 < 0.84: rejected. Pinned so the short end stays strict.
     expect(resolvePrice("abcdez", six)).toBeNull();
+  });
+
+  it("accepts 1 edit in 7 characters (0.857), the shortest fuzzy match that can pass", () => {
+    const seven = buildPriceIndex([entry("abcdefg")]);
+    expect(resolvePrice("abcdefz", seven)?.matchedKey).toBe("abcdefg");
   });
 
   it("only looks at keys within 3 characters of the lookup's length", () => {
@@ -136,7 +141,7 @@ describe("resolvePrice prefix stage", () => {
     expect(forward?.matchedKey).toBe(backward?.matchedKey);
   });
 
-  it("prefers an exact key over a longer key that shares it as a prefix", () => {
+  it("returns the top-level exact hit even when a longer key shares it as a prefix", () => {
     const idx = buildPriceIndex([entry("Regal Orb Fragment Stack"), entry("Regal Orb Fragment")]);
     expect(resolvePrice("regal orb fragment", idx)?.matchedKey).toBe("regal orb fragment");
   });
@@ -168,12 +173,14 @@ describe("resolvePrice digit fold", () => {
     expect(r?.exact).toBe(false);
   });
 
-  it("runs the prefix stage on the folded form, from 10 characters", () => {
-    const r = resolvePrice("bl00dlust", idx); // 9 chars: under the prefix floor
-    // 9 chars folds to "bloodlust"; no prefix stage (9 < 10); fuzzy then finds the rune key?
-    // length gap is 5, so it must be null. Pinned: short folded prefixes do not resolve.
-    expect(r).toBeNull();
-    const longer = resolvePrice("bl00dlust ru", idx); // 12 chars -> "bloodlust ru"
-    expect(longer?.matchedKey).toBe("bloodlust rune");
+  it("a 9-character folded lookup is under the prefix floor and resolves to nothing", () => {
+    // "bl00dlust" folds to "bloodlust" (9 chars): no prefix stage, and the length gap
+    // to "bloodlust rune" (5) rules out fuzzy.
+    expect(resolvePrice("bl00dlust", idx)).toBeNull();
+  });
+
+  it("runs the prefix stage on the folded form once it reaches 10 characters", () => {
+    // "bl00dlust ru" folds to "bloodlust ru" (12 chars), a prefix of "bloodlust rune".
+    expect(resolvePrice("bl00dlust ru", idx)?.matchedKey).toBe("bloodlust rune");
   });
 });
