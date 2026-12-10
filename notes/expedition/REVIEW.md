@@ -198,6 +198,35 @@ Order: 1 → 2 → 3/4 → then 5-9 by what the corpus shows. 10 last.
 3. Resident PowerShell (option 5) or in-process OCR (a native module, a new dependency)?
 4. Which gate for C7: EA's change diff, RS's panel test, or both measured first?
 
+## Status and decisions (2026-12-10, later)
+
+Plan: [notes/plans/2026-12-10-expedition-refactor.md](../plans/2026-12-10-expedition-refactor.md).
+
+**Tests, checked against the specs:**
+
+| Status | Tests |
+|---|---|
+| Done | #5 (parse corpus), #17 (OCR snapshots + replay) |
+| Partial | #2 (`resolvePrice` typo cases only), #6 (via the parse corpus), #13 (`ocr-json.ts`) |
+| Open, in the plan | #1, #3, #4, #7, #8, #9, #11 |
+| Open | #10, #12, #14-16, #18 |
+
+**Options:**
+- Done: 2.
+- Re-ranked: 9 (name-first) moves to the front. The reward text alone fixes the rune list for 273/313 OCR-read rows and 326/351 truth rows, with 0 wrong (measured over the 49 fixtures).
+- In the plan: 1 (partly), 3 (rune side only), 8, 9; 10 is replaced by the panel locator.
+- Deferred: 4-7.
+
+**Decisions:**
+
+| # | Answer |
+|---|---|
+| 1 | Scoring first, then name-first |
+| 2 | No new captures unless nothing else works |
+| 3 | Deferred; resident PowerShell when picked up |
+| 4 | Deferred, measure first |
+| New: capture region | Keep the user region; vision finds the panel inside it |
+
 ## Not verified
 
 (Settled 2026-12-10, see HARVEST.md: our recipe table matches RuneHelper's on all 322 entries and

@@ -832,6 +832,17 @@ comparison, the tests to add and the ranked options, and ends with four owner de
 [notes/expedition/HARVEST.md](notes/expedition/HARVEST.md) ranks what the `external/` tools
 offer it: fixtures with ground truth, test machinery, data, code.
 
+**Planned 2026-12-10:** [notes/plans/2026-12-10-expedition-refactor.md](notes/plans/2026-12-10-expedition-refactor.md)
+has the order:
+1. Honest scoring.
+2. Name-first runes: the text picks the recipe; vision only reads gilding per slot.
+3. Slots from the recipe count.
+4. Reference-height scaling.
+5. A panel locator inside the user region.
+
+The owner's decisions are recorded in REVIEW.md. Deferred here: request ids, resident
+PowerShell, the gate, row stability, and the price-side B5 fix.
+
 **Watch:** the price check must keep working identically while this happens
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.
