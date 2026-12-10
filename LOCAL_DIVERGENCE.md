@@ -311,6 +311,24 @@ code rather than in generated data, costs nothing at merge time.
 - **Careful:** on a conflict in `Widget.vue`, re-add the handler on upstream's widget
   box; it must stay off in Move mode and for `move-handles="none"`.
 
+### 13. Windows OCR script is packed and unpacked from the asar
+
+- **Files:** `main/electron-builder.yml` (the `dist` filter gains
+  `windows-ocr-recognize.ps1`; a new `asarUnpack` key). Row 9's "stays untouched"
+  no longer holds for this file.
+- **Why it exists:** the Expedition price check runs the script with
+  `powershell.exe -File`, which can't read inside `app.asar`, and upstream's config
+  packed only `main.js` and `vision.js`. See the commit message and
+  `resolveOcrScriptPath` in `main/src/vision/WindowsOcr.ts`.
+- **Drop it when:** never, while the price check shells out to that script.
+- **Careful:** the `asarUnpack` pattern needs the `**/` prefix; the bare file name
+  matched nothing in a `--dir` build. If upstream adds its own `asarUnpack` list or changes the `dist`
+  filter, keep both sets of entries. `extends` concatenates arrays, so row 9's
+  fork file is unaffected. After a merge, build with `electron-builder --dir` and
+  check `resources/app.asar.unpacked/windows-ocr-recognize.ps1` exists.
+- **Status:** unit-tested path mapping; unpacked file checked in a `--dir` build.
+  Not tried in an installed build or in game.
+
 ## When a conflict hits
 
 1. Find the row above for the file.
