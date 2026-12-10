@@ -175,7 +175,10 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - **Only gilded runes propagate**, and **a row can have several.** Published
   guides say one per Remnant and are wrong — `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md`
   records the correction. Never store "the caged rune" as a single value; an
-  earlier version did and silently dropped the rest.
+  earlier version did and silently dropped the rest. The owner has seen it in
+  play: every gilded rune in a row propagates to all later remnants in the
+  chain. No fixture shows two gilded cells in one row yet; add a capture when
+  seen.
 - **Gilding detection is unreliable in practice** — the principal known
   weakness, and the obvious next thing to improve.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the

@@ -64,7 +64,7 @@ through the rest of an Expedition chain, seeded from community write-ups
 because this repo's owner is not an expert in the mechanic — which is the whole
 reason the feature exists.
 
-Six runes are rated; every other rune is deliberately absent and displays as
+Ten runes are rated; every other rune is deliberately absent and displays as
 **unrated** rather than defaulting to neutral. A wrong rating here is worse
 than no rating, because it would tell you to take a trap.
 
@@ -78,8 +78,10 @@ code has changed yet. Each entry carries a `why`, a `source`, and an honest
 and which came from search summaries behind a 403, is in
 `own/ocr-playground/rune-value/SOURCE.md`.
 
-Expect ratings to shift between patches — the `oath` entry already notes a
-signalled rework. Re-check after a major update.
+Expect ratings to shift between patches. The `oath` entry is disputed: game text only
+says a monster summons allies, and "immortal waves, no loot" is unconfirmed. It is
+recorded as dangerous but potentially high loot value (owner decision 2026-12-10), rated
+`neutral` because the schema has no value for that. Re-check after a major update.
 
 ### Editing it
 

@@ -50,7 +50,9 @@ succession mechanic this project cares about is entirely about **Ezomyte Runesha
 - Exploring a zone (campaign or Atlas) turns up **Ezomyte Remnants** — stone/rock
   structures with a number of empty rune slots. Slot count ranges **2–10**; higher
   counts are rarer and unlock rarer/longer crafting recipes. Higher-tier maps and
-  ocean/Grand Expedition zones are where 8–10 slot remnants show up.
+  ocean/Grand Expedition zones are where 8–10 slot remnants show up. *(Community
+  numbers, unverified: the 2-10 range matches our recipe table, but where 8-10 slots
+  show up has no source, audit M-35.)*
 - Filling a Remnant's slots with Runeshapes and detonating it (i) crafts/grants the
   item that recipe produces, and (ii) spawns monster waves empowered by the runes you
   used, which you must clear to actually collect the reward. **One Runeshape used =
@@ -102,6 +104,11 @@ This is the min-max layer the user is scoping tooling for.
   real reward panels shows otherwise. Treat "one gilded rune per row" as **false** —
   any tooling must handle a set, not a single slot. (The display layer originally
   stored one and silently dropped the rest; see `EXPEDITION_RUNE_PORT_PLAN.md`.)
+  **Confirmed by the owner from play (2026-12-10):** a row can have several gilded
+  runes, and every gilded one propagates to all later remnants in the explosion chain.
+  This is first-hand observation and outranks guides that say one per remnant. No
+  committed fixture shows a two-gilded row yet (all 11 ground-truth rows have 0 or 1
+  caged cell; audit row R-6), so add a capture to `ground-truth/` when one is seen.
 - Consequence: **picking a reward row is a two-part decision**, not one —
   1. the immediate reward the row grants, and
   2. the modifier that row's gilded rune seeds onto **every remaining encounter in the
@@ -126,12 +133,16 @@ This is the min-max layer the user is scoping tooling for.
   late (or the Remnant skipped) since it then affects fewer subsequent fights, while a
   modifier that increases rewards (rarity/quantity/currency) is best seeded as early
   as possible in the chain so it benefits the most remaining encounters.
-- **Community-documented bad pick:** the **Oath Rune** ("may spawn a monster that
-  summons allies") is called out specifically as a trap gilded pick — propagating it
-  seeds an effectively-immortal, loot-less add-summoner into every subsequent
-  encounter in the chain, not just one fight. Per the timesaver.gg guide, GGG has
-  signalled a nerf to this is coming; treat "Oath is bad" as current-patch community
-  consensus rather than a permanent design fact.
+- **Disputed pick: dangerous, but potentially high loot value** (owner decision
+  2026-12-10, audit rows M-47 and R-17). The **Oath Rune** ("may spawn a monster that
+  summons allies") adds monster waves to every subsequent encounter in the chain once
+  gilded, not just one fight. Game text (poe2db) states only that a monster summons
+  allies. That the summoned waves are immortal until cleared and drop no loot (the
+  timesaver.gg guide, echoed elsewhere) is **unconfirmed**; a community thread reports
+  the opposite, that the extra waves act like a large pack-size buff, alongside a bug
+  that can leave monsters unkillable. The same guide says a nerf or rework is coming;
+  no patch note was found. Treat both "Oath is bad" and "Oath is strong" as community
+  opinion; the rating file records it as `neutral` with the danger stated in its `why`.
 - Strategic framing from expcarry.com's guide, paraphrased: **prioritise gilded runes
   that pay back the propagation slot** — rarity, quantity, extra currency/artifact
   drops — **over ones that only add filler difficulty** (unkillable adds, pure
@@ -169,7 +180,7 @@ omitted here):
 |---|---|---|
 | Gold | Opulent | Increased Monster Rarity |
 | Purple | Bond | Rare Monsters may transfer a Mod on death |
-| Purple | Oath | May spawn a Monster that summons Allies *(community-flagged bad pick, §4)* |
+| Purple | Oath | May spawn a Monster that summons Allies *(disputed: dangerous, potentially high loot value, §4)* |
 | Purple | Time | Slain Monsters may respawn as a higher Rarity |
 | Blue | Rage | Periodically Enrage |
 | Blue | Sky | Conjures Elemental Tornados |

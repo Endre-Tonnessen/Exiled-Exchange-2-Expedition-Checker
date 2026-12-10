@@ -98,8 +98,9 @@ produced.
 ### 2. Rune Identity Resolution
 **Intent.** Knowing *a* cell is gilded isn't enough on its own — value varies
 meaningfully by which specific rune it is (see the mechanic doc's tier table:
-`Opulent` alone is worth prioritising (the same rune doesn't stack), `Oath` is a trap
-pick despite also being gilded).
+`Opulent` alone is worth prioritising (the same rune doesn't stack), `Oath` is disputed:
+dangerous but potentially high loot value, rated `neutral`; game text only says it
+summons allies and "immortal waves, no loot" is unconfirmed, see the mechanic doc §4).
 
 **Scope.** Resolve each gilded cell to a specific rune, drawn from the 33 runes
 that appear in `rune-combinations.json` (the game has 34; Bait is only in a recipe
