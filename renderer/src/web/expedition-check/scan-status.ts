@@ -34,10 +34,14 @@ export function emptyReason(lineCount: number): EmptyReason {
 // so matching on it ties the zero to the rows on screen: a zero-row reply from
 // an earlier poll or a closed panel can't colour a newer panel, and the rune
 // reply may arrive before or after the text one.
+// Zero rows with another diagnostic ("Capture region is too small", "OpenCV
+// could not be loaded") has a different cause, and blaming the region width
+// would mislead. This matches the "No reward rows found" prefix of the string
+// in RuneDetector.ts, so change one and check the other.
 export function showTooWideHint(o: {
   trackRunes: boolean;
   pricedRows: number;
-  runeReply: { pressTime: number; rows: number } | null;
+  runeReply: { pressTime: number; rows: number; diagnostic?: string } | null;
   pricedPressTime: number | null;
 }): boolean {
   return (
@@ -46,7 +50,9 @@ export function showTooWideHint(o: {
     o.runeReply !== null &&
     o.pricedPressTime !== null &&
     o.runeReply.pressTime === o.pricedPressTime &&
-    o.runeReply.rows === 0
+    o.runeReply.rows === 0 &&
+    (o.runeReply.diagnostic === undefined ||
+      o.runeReply.diagnostic.startsWith("No reward rows found"))
   );
 }
 

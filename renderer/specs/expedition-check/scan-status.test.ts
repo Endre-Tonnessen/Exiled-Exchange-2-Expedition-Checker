@@ -56,6 +56,55 @@ describe("showTooWideHint", () => {
   it("stays hidden while the priced rows have no press yet (null)", () => {
     expect(showTooWideHint({ ...base, pricedPressTime: null })).toBe(false);
   });
+
+  it("stays hidden when the region was too small to analyse", () => {
+    expect(
+      showTooWideHint({
+        ...base,
+        runeReply: {
+          pressTime: 5,
+          rows: 0,
+          diagnostic: "Capture region is too small to analyse.",
+        },
+      }),
+    ).toBe(false);
+  });
+
+  it("stays hidden when OpenCV could not be loaded", () => {
+    expect(
+      showTooWideHint({
+        ...base,
+        runeReply: {
+          pressTime: 5,
+          rows: 0,
+          diagnostic: "OpenCV could not be loaded: missing dll",
+        },
+      }),
+    ).toBe(false);
+  });
+
+  it("shows for the detector's no-rows diagnostic", () => {
+    expect(
+      showTooWideHint({
+        ...base,
+        runeReply: {
+          pressTime: 5,
+          rows: 0,
+          diagnostic:
+            "No reward rows found in a 400x600px region. If the Combinations panel is open, the calibrated region probably does not line up with it.",
+        },
+      }),
+    ).toBe(true);
+  });
+
+  it("shows when the reply carries no diagnostic", () => {
+    expect(
+      showTooWideHint({
+        ...base,
+        runeReply: { pressTime: 5, rows: 0, diagnostic: undefined },
+      }),
+    ).toBe(true);
+  });
 });
 
 describe("nextOcrStatus", () => {
