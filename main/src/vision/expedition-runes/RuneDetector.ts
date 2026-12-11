@@ -90,6 +90,8 @@ export function detectExpeditionRunes(screenshot: ImageData, rect: FractionRect)
       return {
         elapsed: performance.now() - start,
         rows: [],
+        // The "No reward rows found" prefix is matched by showTooWideHint in
+        // renderer/src/web/expedition-check/scan-status.ts: change both together.
         diagnostic:
           `No reward rows found in a ${cropped.width}x${cropped.height}px region. ` +
           `If the Combinations panel is open, the calibrated region probably does not line up with it.`,

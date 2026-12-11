@@ -21,7 +21,8 @@ good and dangerous ones. [Back to the README](../README.md#expedition-price-chec
 
    Rune detection reads the glyphs: a box around the text alone still prices every row
    but finds no runes. A box much wider than the reward list drops back to prices only
-   the same way.
+   the same way. These tips, and a line showing the last OCR result, also sit above
+   the region fields in the settings panel.
 
    ![Calibrate region, set hotkey, save](../docs/reference-images/ExpeditionSetupStep3.png)
 

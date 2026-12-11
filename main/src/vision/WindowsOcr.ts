@@ -22,6 +22,8 @@ export interface ExpeditionOcrLine {
 export interface ExpeditionOcrResult {
   elapsed: number;
   lines: ExpeditionOcrLine[];
+  /** Display name of the OCR engine's language, as the bridge reports it. */
+  engineLanguage?: string;
 }
 
 interface WindowsOcrWord {
@@ -40,6 +42,7 @@ interface WindowsOcrLine {
 interface WindowsOcrResponse {
   ok: boolean;
   error?: string;
+  engineLanguage?: string;
   lines?: WindowsOcrLine[];
 }
 
@@ -149,7 +152,14 @@ export async function ocrExpeditionPanel(
       })
       .filter((line) => line.text.length > 0);
 
-    return { elapsed: performance.now() - start, lines };
+    return {
+      elapsed: performance.now() - start,
+      lines,
+      engineLanguage:
+        typeof result.engineLanguage === "string"
+          ? result.engineLanguage
+          : undefined,
+    };
   } finally {
     fs.unlink(imagePath).catch(() => {});
   }

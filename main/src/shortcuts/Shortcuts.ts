@@ -8,6 +8,7 @@ import {
 import { typeInChat, stashSearch } from "./text-box";
 import { WidgetAreaTracker } from "../windowing/WidgetAreaTracker";
 import { HostClipboard } from "./HostClipboard";
+import { ocrErrorMessage } from "./ocr-error";
 import { OcrWorker } from "../vision/link-main";
 import type { ShortcutAction } from "../../../ipc/types";
 import type { Logger } from "../RemoteLogger";
@@ -358,6 +359,11 @@ export class Shortcuts {
       this.logger.write(
         `error [Shortcuts] expedition OCR requires Windows (platform: ${process.platform}).`,
       );
+      this.replyOcrError(
+        target,
+        pressTime,
+        new Error(`OCR requires Windows (platform: ${process.platform})`),
+      );
       return;
     }
 
@@ -403,17 +409,36 @@ export class Shortcuts {
               // renderer position each price next to its actual row in the game
               // panel instead of in a separate stacked list.
               rows: result.lines,
+              engineLanguage: result.engineLanguage,
             },
           });
         })
         .catch((e) => {
           this.logger.write(`error [Shortcuts] expedition OCR failed: ${e}`);
+          this.replyOcrError(target, pressTime, e);
         });
     } catch (e) {
       this.logger.write(
         `error [Shortcuts] expedition OCR screenshot failed: ${e}`,
       );
+      this.replyOcrError(target, pressTime, e);
     }
+  }
+
+  // A failed scan still gets its one answer (FINDINGS W8): without it the widget
+  // stayed silent when e.g. the Windows OCR language pack was missing.
+  private replyOcrError(target: string, pressTime: number, e: unknown) {
+    this.server.sendEventTo("last-active", {
+      name: "MAIN->CLIENT::ocr-text",
+      payload: {
+        target,
+        pressTime,
+        ocrTime: 0,
+        paragraphs: [],
+        rows: [],
+        error: ocrErrorMessage(e),
+      },
+    });
   }
 
   // Rune detection for one capture. Separate method, separate worker call,

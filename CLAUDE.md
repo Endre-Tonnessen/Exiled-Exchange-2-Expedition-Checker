@@ -213,7 +213,7 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   which skips the left 30% (0.7x the width; `PANEL_LEFT_SEARCH_TO` in `panel-detector.ts`). The panel's frame is found inside
   the region only when a dark or bright surround sits right of it (a busy one still
   misses), so an over-wide calibration can still yield zero rune rows while prices keep
-  resolving — a confusing failure worth suspecting early. There is no resolution
+  resolving — a confusing failure worth suspecting early (the widget now shows a hint). There is no resolution
   scaling: it was tried and removed (rows found 270 to 195, FINDINGS R33).
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
   being bundled, meant to stay editable in an installed build. **It does not**

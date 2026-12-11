@@ -16,6 +16,16 @@
            click-through play, which is what keeps the two cases apart.
            showScanAck is the third case: a hotkey scan that found nothing says
            so briefly, so a keypress is never silently ignored. -->
+      <!-- A broken check outranks every other state, and shows during
+           click-through play too: the player must see that prices are not coming
+           (W8, e.g. a missing OCR language pack). It clears on the next good scan. -->
+      <div
+        v-else-if="ocrStatus?.error"
+        class="widget-default-style p-3 text-gray-100 text-sm"
+        style="max-width: 28rem; white-space: normal; overflow-wrap: anywhere"
+      >
+        {{ t(":ocr_failed", [ocrStatus.error]) }}
+      </div>
       <template v-else-if="panelOpen || showScanAck || overlayActive">
         <!-- Two different empty states, because they answer different
              questions. With the panel open, "nothing recognized" is a result
@@ -37,7 +47,13 @@
           v-else-if="rows.length === 0"
           class="widget-default-style p-3 text-gray-100 text-lg text-gray-500"
         >
-          {{ t(":no_data") }}
+          {{
+            t(
+              emptyReason(lastEmptyLineCount) === "no-text"
+                ? ":no_text"
+                : ":no_reward_rows",
+            )
+          }}
         </div>
         <!-- Sized to the same on-screen height as the capture region (regionHeightVh)
              so each row's `top: Y%` lands next to its actual row in the game panel,
@@ -55,6 +71,22 @@
               :price-class="priceColorClass(row)"
             />
           </div>
+        </div>
+        <!-- Outside the positioned block on purpose: rows there are placed by
+             their Y% and a line inside would collide with them. -->
+        <div
+          v-if="
+            rows.length > 0 &&
+            showTooWideHint({
+              trackRunes: config.trackRunes === true,
+              pricedRows: rows.filter((r) => r.priceText !== '?').length,
+              runeReply,
+              pricedPressTime,
+            })
+          "
+          class="widget-default-style px-3 py-1 text-xs text-gray-500"
+        >
+          {{ t(":runes_none") }}
         </div>
       </template>
       <div
@@ -101,6 +133,12 @@ import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsi
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
 import { joinEligibleRows } from "./row-join";
+import {
+  emptyReason,
+  nextOcrStatus,
+  ocrStatus,
+  showTooWideHint,
+} from "./scan-status";
 import {
   loadCombinationTable,
   loadRuneRatings,
@@ -286,6 +324,18 @@ interface RuneRow {
 }
 
 const runeRows = shallowRef<RuneRow[]>([]);
+// Last rune reply (with its press) and the press of the text reply that set
+// rawRows; the "region too wide" hint needs them equal. Display only: never
+// requests detection.
+const runeReply = shallowRef<{
+  pressTime: number;
+  rows: number;
+  diagnostic?: string;
+} | null>(null);
+const pricedPressTime = shallowRef<number | null>(null);
+// OCR line count of the last non-confirming hotkey reply, to tell "no text"
+// from "text but no reward rows".
+const lastEmptyLineCount = shallowRef(0);
 const comboTable = shallowRef<CombinationTable | null>(null);
 const runeRatings = shallowRef<RuneRatingsFile | null>(null);
 
@@ -311,7 +361,10 @@ watch(
     // Clear stale rune results the moment the layer is switched off, so the
     // display cannot keep showing hints derived from a scan that is no longer
     // running.
-    else runeRows.value = [];
+    else {
+      runeRows.value = [];
+      runeReply.value = null;
+    }
   },
   { immediate: true },
 );
@@ -487,10 +540,10 @@ let emptyPollCount = 0;
 let pollSentAt = 0;
 
 // Long enough that it never trips on a merely slow scan, short enough that a
-// stall is invisible in play. It exists because a reply can be lost outright:
-// main logs a screenshot or OCR failure and returns without replying. Without
-// this the guard would latch and polling would stop for good - a far worse
-// failure than the occasional overlap it is there to prevent.
+// stall is invisible in play. Main now replies with `error` on every failure,
+// so this is only a guard for a reply that never comes (a crashed or hung
+// main). Without it the guard would latch and polling would stop for good - a
+// far worse failure than the occasional overlap it is there to prevent.
 const POLL_TIMEOUT_MS = 5000;
 
 function pollInFlight(): boolean {
@@ -592,6 +645,8 @@ function closePanel() {
   // pricing path, so without this a closed panel's last detection would sit
   // here waiting to be joined onto whatever text the NEXT panel produces.
   runeRows.value = [];
+  runeReply.value = null;
+  pricedPressTime.value = null;
   // In hotkey mode this is what stops the timer again: it only ran to notice
   // this moment. In continuous mode shouldWatch() keeps it running.
   syncWatching(false);
@@ -807,6 +862,15 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   const fromPoll = pollSentAt !== 0;
   pollSentAt = 0;
 
+  // Kept for the widget's error state and the settings panel. A skipped reply
+  // leaves it alone (nextOcrStatus); a real reply replaces it.
+  ocrStatus.value = nextOcrStatus(ocrStatus.value, e, Date.now());
+
+  // A failed scan is not evidence the panel closed: leave panelOpen, rawRows and
+  // emptyPollCount alone. Polling carries on (pollSentAt is already cleared), so
+  // a persistent failure repeats the same message rather than flickering.
+  if (e.error) return;
+
   // Main answered without looking (the game wasn't in the foreground). That is
   // NOT evidence the panel closed, so nothing here may change state - in
   // particular this must not count toward emptyPollCount. Opening the
@@ -830,6 +894,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
     const wasOpen = panelOpen.value;
     panelOpen.value = true;
     rawRows.value = newRows;
+    pricedPressTime.value = e.pressTime;
     // Real results supersede the acknowledgement immediately.
     showScanAck.value = false;
     // In hotkey mode the timer isn't running yet - this reply is what starts
@@ -855,7 +920,12 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   // Panel already closed and still nothing there. Silence is right for a poll
   // (that's most of a play session), but a hotkey press the user just made
   // deserves an answer.
-  if (!fromPoll) flashScanAck();
+  if (!fromPoll) {
+    // Count of OCR lines, not parsed rows: zero lines and "text but no reward
+    // rows" need different advice (R32).
+    lastEmptyLineCount.value = newRows.length;
+    flashScanAck();
+  }
 });
 
 Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
@@ -864,6 +934,13 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   // the display - the request that produced it was already in flight.
   if (!props.config.trackRunes) return;
   runeRows.value = e.rows;
+  // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
+  // rows" (0) differ: only the latter can mean the region is too wide.
+  runeReply.value = {
+    pressTime: e.pressTime,
+    rows: e.rows.length,
+    diagnostic: e.diagnostic,
+  };
 });
 
 // Rebuilt from getFlatPriceEntries()'s current snapshot each time rawRows changes,
