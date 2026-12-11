@@ -111,6 +111,7 @@ import {
 } from "./rune-value";
 import ExpeditionRow from "./ExpeditionRow.vue";
 import { rowHighlights, markerText } from "./rune-display";
+import { followRegion, regionKey } from "./region-follow";
 
 // Only the categories that can actually appear as Runeshape Combinations costs -
 // matches a prior tool's curated list, avoiding false fuzzy matches
@@ -142,9 +143,10 @@ const { t } = useI18nNs("expedition_check");
 const { getFlatPriceEntries, queuePricesFetch, autoCurrency } = usePoeninja();
 
 // Sits just right of the capture region, top edge aligned with it - re-applied
-// whenever the region is (re)calibrated, so the results panel follows it. A manual
+// whenever the region's VALUES change (a recalibration), so the results panel
+// follows it. A config reload that leaves the values equal does not count. A manual
 // drag afterward (via this widget's own move handles) simply overwrites `anchor`
-// again and stands until the next region change.
+// again and stands until the next real region change.
 function positionRightOfRegion(region: {
   x: number;
   y: number;
@@ -246,12 +248,10 @@ if (freshlyCreated) {
   });
 }
 
-watch(
-  () => props.config.region,
-  (region) => {
-    if (region) positionRightOfRegion(region);
-  },
-);
+// By value, not identity: every config-changed broadcast hands this widget a
+// new but equal region object, which used to snap a dragged widget back (see
+// region-follow.ts).
+followRegion(() => props.config.region, positionRightOfRegion);
 
 interface RawRow {
   text: string;
@@ -570,7 +570,10 @@ function scheduleRestart() {
 
 watch(
   [
-    () => props.config.region,
+    // By value: an equal region from a config broadcast would otherwise restart
+    // the timer and fire an immediate scan (syncWatching(true)) in continuous
+    // mode, or while a panel is open.
+    () => regionKey(props.config.region),
     () => props.config.pollIntervalMs,
     () => props.config.continuousScan,
   ],
