@@ -40,9 +40,7 @@
     "prettier": "3.4.2",
     "typescript": "5.9.x",
     "vitest": "^4.1.11",
-    "ws": "^8.16.0"
-  },
-  "optionalDependencies": {
+    "ws": "^8.16.0",
     "@typescript-eslint/eslint-plugin": "^5.0.0",
     "@typescript-eslint/parser": "^5.0.0",
     "eslint": "^8.21.0",
