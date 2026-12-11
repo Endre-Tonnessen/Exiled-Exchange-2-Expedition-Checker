@@ -289,6 +289,7 @@
     "scan_key": "Scan Runeshape panel",
     "no_region": "No capture region set yet - open settings to configure",
     "no_data": "No reward rows recognized yet",
+    "ocr_failed": "OCR failed: {0}",
     "idle_watching": "Watching for the Runeshape Combinations panel",
     "idle_hotkey": "Press {0} with the Runeshape Combinations panel open",
     "region_notice": "Drag the green box (shown over the game while this is open) to position it, or enter exact fractions of the game window below. Click Save when done.",

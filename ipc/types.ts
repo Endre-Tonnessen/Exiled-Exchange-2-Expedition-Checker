@@ -250,6 +250,16 @@ type IpcOcrText = Event<
      * exact: every request gets exactly one answer.
      */
     skipped?: boolean;
+    /**
+     * Why the scan failed (OCR bridge error, screenshot failure, non-Windows).
+     * A failed press used to produce no reply at all, so the widget stayed
+     * silent and a missing Windows OCR language pack (FINDINGS W8) was
+     * invisible. Sent with empty `paragraphs`/`rows`; also keeps "every request
+     * gets exactly one answer".
+     */
+    error?: string;
+    /** Language of the Windows OCR engine that read the image (success only). */
+    engineLanguage?: string;
   }
 >;
 
