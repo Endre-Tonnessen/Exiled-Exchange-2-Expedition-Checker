@@ -113,7 +113,7 @@ Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test
 | W5 | CLAUDE.md and `docs/ocr-guide.md` give the wrong user-data folder for fork builds (the fork uses its own app-name folder) | fixed (PR #58): CLAUDE.md no longer names an apt-data folder; `docs/ocr-guide.md` has the fork note |
 | W6 | The `cv.ts` comment about esbuild is wrong | fixed (PR #58, `main/specs/support/cv.ts` comment corrected) |
 | W7 | `LOCAL_DIVERGENCE.md` doesn't record the last merged upstream tag | fixed (2026-12-11): `v0.16.3`, recorded under "Syncing" with the command that finds it (`git tag --merged HEAD 'upstream/*'`); no later upstream tag exists |
-| W8 | The Windows OCR language-pack requirement is documented nowhere | fixed (PR #80: an OCR failure now shows in the widget; the settings panel shows the last OCR result). Not verified in game: no machine without the pack was tried, only unit tests |
+| W8 | The Windows OCR language-pack requirement is documented nowhere | fixed (PR #80: an OCR failure now shows in the widget; the setup-tips PR: the settings panel shows the last OCR result). Not verified in game: no machine without the pack was tried, only unit tests |
 | W9 | HARVEST.md: "293 of ours" mixed entries and names (231 names), the PA URL lacked `https://`, "GGPK 4.5.5.2" had no source | fixed (5c1779f7, 7434afa5) |
 | W10 | HARVEST.md cites the branch `fix/ocr-control-chars`, which goes stale once merged | fixed (HARVEST.md now cites PR #56) |
 
