@@ -146,6 +146,8 @@ out — read it before proposing work, and add to it rather than re-deriving.
 
 `notes/EXTERNAL_RESOURCES.md` lists the outside data, binaries and tools that need
 updating over time (poe2db, OpenCV, poe.ninja, upstream, ...) and where each procedure is.
+`notes/DEPENDENCIES.md` records every npm package: why it's there, whether it ships, and
+which advisories apply. Read it before adding, removing or bumping one.
 
 ### 1. Price check — works, and must keep working
 
