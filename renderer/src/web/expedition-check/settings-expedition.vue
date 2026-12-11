@@ -124,8 +124,13 @@
        settings dialog's own layout. Bound to `configWidget.region` (the settings
        clone), the same object "Save" commits - so dragging and Save can never race
        each other the way they would if this wrote to the live widget directly. -->
+  <!-- Only while the overlay is active. Escape deactivates the overlay, but
+       this settings window is "invisible-on-blur": OverlayWindow.vue hides it
+       with v-show and leaves it mounted, and this Teleport sits outside that
+       element - so the green box stayed over the game after leaving edit mode. -->
   <Teleport to="body">
     <div
+      v-if="overlayActive"
       class="fixed cursor-move"
       style="z-index: 9999; border: 2px solid #22c55e"
       :style="regionPreviewStyle"
@@ -155,7 +160,8 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, inject, ref } from "vue";
+import type { WidgetManager } from "../overlay/interfaces";
 import { useI18nNs } from "@/web/i18n";
 import {
   configProp,
@@ -172,6 +178,10 @@ import type { ResolvedRune } from "./rune-value";
 import type { ExpeditionRowData } from "./rune-display";
 
 const props = defineProps(configProp<ExpeditionWidget>());
+
+const wm = inject<WidgetManager>("wm")!;
+// Same alias as WidgetExpedition.vue: top-level binding so the template unwraps it.
+const overlayActive = wm.active;
 const { t } = useI18nNs("expedition_check");
 
 // Every widget instance gets a real region at creation time (see WidgetExpedition.vue's
