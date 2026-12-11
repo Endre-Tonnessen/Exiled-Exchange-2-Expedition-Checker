@@ -241,9 +241,13 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
 - **Branches:** work collects on a feature branch (`feat/…`, fixes and features
-  together); smaller branches PR into it. When it's ready, **one release PR goes
-  into `main`**, merged with a **merge commit, not squash**
-  (`gh pr merge --merge`) so the per-commit reasoning survives. `main` changes
+  together); smaller branches PR into it and are **squash-merged**
+  (`gh pr merge --squash`), one commit per PR with its reasoning in the message.
+  When it's ready, **one release PR goes into `main`**, merged with a **merge
+  commit, not squash** (`gh pr merge --merge`), so each feature commit survives.
+  Every turn taken along the way is not wanted in history (owner, 2026-12-11):
+  before a release PR, condense the feature branch to about one commit per
+  feature, on a new branch, with the final tree checked identical. `main` changes
   only through release PRs; `.github/workflows/ci.yml` checks them. Upstream
   syncs (`sync/<tag>`) merge into the current feature branch.
 - **`git … main` is ambiguous here** because of the `main/` package folder:
