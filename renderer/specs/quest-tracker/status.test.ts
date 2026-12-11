@@ -212,7 +212,6 @@ describe("idempotent in any batching", () => {
       status: "following",
       lines: lines.slice(0, 10),
     });
-    let sent = 0;
     // Batches of 7 whose `from` overlaps the previous batch by 3.
     for (let from = 7, n = 0; from < lines.length; from += 4, n++) {
       const msg = {

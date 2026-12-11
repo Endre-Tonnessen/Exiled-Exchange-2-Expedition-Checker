@@ -1,0 +1,12 @@
+{
+  // Plain .mjs tooling under scripts/ is type-checked through JSDoc (checkJs);
+  // the main tsconfig covers only the .ts sources.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["scripts/**/*.mjs"]
+}

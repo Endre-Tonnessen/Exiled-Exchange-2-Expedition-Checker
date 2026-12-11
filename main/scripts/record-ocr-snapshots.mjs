@@ -35,7 +35,9 @@ const POWERSHELL = join(
   "powershell.exe",
 );
 
+/** @param {string} dir @returns {string[]} */
 function walk(dir) {
+  /** @type {string[]} */
   const found = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
@@ -55,6 +57,7 @@ async function windowsBuild() {
   return stdout.trim();
 }
 
+/** @param {string} imagePath */
 async function recognize(imagePath) {
   let stdout;
   try {
@@ -65,7 +68,7 @@ async function recognize(imagePath) {
     ));
   } catch (err) {
     // The bridge exits 1 on failure but still prints {ok:false,error} to stdout.
-    stdout = err.stdout;
+    stdout = /** @type {{ stdout?: string }} */ (err).stdout;
     if (!stdout || !stdout.trim()) throw err;
   }
   // PowerShell 5.1 ConvertTo-Json does not escape C0 control characters: on
@@ -74,8 +77,9 @@ async function recognize(imagePath) {
   // as they are, which only appear between tokens) so the snapshot preserves the
   // character the engine returned. Production's bare JSON.parse is fixed separately.
   stdout = stdout.replace(
+    // eslint-disable-next-line no-control-regex -- matching control characters is the point
     /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,
-    (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
+    (/** @type {string} */ c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"),
   );
   return JSON.parse(stdout);
 }

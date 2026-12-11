@@ -34,7 +34,7 @@ export function buildPriceIndex(entries: FlatPriceEntry[]): PriceIndex {
 export interface ResolvedPrice {
   entry: FlatPriceEntry;
   matchedKey: string;
-  /** true for an exact/digit-folded/prefix match, or a high-confidence (>=0.92) fuzzy one */
+  /** true for an exact/digit-folded/unambiguous-prefix match, or a high-confidence (>=0.92) fuzzy one */
   exact: boolean;
 }
 
@@ -63,17 +63,20 @@ export function resolvePrice(
   }
 
   if (lookup.length >= PREFIX_MIN_LENGTH) {
-    let bestKey: string | null = null;
+    // R31: a prefix counts only when exactly one key has it. A truncated read
+    // that several keys share ("farrul s rune") used to take the shortest key
+    // with exact:true, a confident price for a possibly different item. The
+    // widget shows any non-null result as a price, so the ambiguous case must
+    // return nothing here and fall through to fuzzy (which may also find nothing).
+    let prefixKey: string | null = null;
+    let matches = 0;
     for (const key of index.byName.keys()) {
-      if (
-        key.startsWith(lookup) &&
-        (bestKey === null || key.length < bestKey.length)
-      ) {
-        bestKey = key;
-      }
+      if (!key.startsWith(lookup)) continue;
+      if (++matches > 1) break;
+      prefixKey = key;
     }
-    if (bestKey !== null) {
-      return { entry: index.byName.get(bestKey)!, matchedKey: bestKey, exact: true };
+    if (matches === 1 && prefixKey !== null) {
+      return { entry: index.byName.get(prefixKey)!, matchedKey: prefixKey, exact: true };
     }
   }
 
@@ -97,6 +100,9 @@ function bestFuzzyMatch(
 ): { key: string; score: number } | null {
   let bestKey: string | null = null;
   let bestScore = FUZZY_THRESHOLD;
+  // A tie between different keys is ambiguous (R31 follow-up): insertion order
+  // would otherwise decide which price the widget shows.
+  let tied = false;
 
   for (let len = Math.max(0, name.length - 3); len <= name.length + 3; len++) {
     const bucket = index.keysByLength.get(len);
@@ -107,9 +113,12 @@ function bestFuzzyMatch(
       if (score > bestScore) {
         bestScore = score;
         bestKey = key;
+        tied = false;
+      } else if (score === bestScore && bestKey !== null) {
+        tied = true;
       }
     }
   }
 
-  return bestKey !== null ? { key: bestKey, score: bestScore } : null;
+  return bestKey !== null && !tied ? { key: bestKey, score: bestScore } : null;
 }
