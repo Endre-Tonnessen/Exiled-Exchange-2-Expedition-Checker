@@ -15,14 +15,16 @@ good and dangerous ones. [Back to the README](../README.md#expedition-price-chec
    ![Edit the widget](../docs/reference-images/ExpeditionSetupStep2.png)
 
 3. Drag the green box over the reward list, confirm the hotkey (`Shift + M` by default),
-   and **Save**. The box must cover **both the rune glyph column and the reward text
-   beside it**. The default region doesn't match every resolution and UI scale, so this
-   step is required.
+   and **Save**. Draw the box loosely around the panel's reward column, glyphs and text
+   both; extra room is fine. The default region doesn't match every resolution and UI
+   scale, so this step is required.
 
-   Rune detection reads the glyphs: a box around the text alone still prices every row
-   but finds no runes. A box much wider than the reward list drops back to prices only
-   the same way. These tips, and a line showing the last OCR result, also sit above
-   the region fields in the settings panel.
+   Prices and rune names come from the text alone. Which runes are gilded comes from
+   the glyphs, and rune detection finds them only when it can see the panel's edge:
+   keep plain, dark or bright background to the right of the panel inside the box. A
+   box that is much too wide, or busy scenery there, still prices and names every row
+   but can't tell which runes are gilded. These tips, and a line showing the last OCR
+   result, also sit above the region fields in the settings panel.
 
    ![Calibrate region, set hotkey, save](../docs/reference-images/ExpeditionSetupStep3.png)
 
@@ -56,26 +58,36 @@ In the widget's settings panel (**Edit**, per step 2).
 | Dimmed | Rated notable but not detected as gilded, so it affects the single pick only. |
 | Gold underline | A gilded rune, in the two-line display mode. |
 
-The ratings are editable in
+The ratings live in
 [`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json). Ten runes are
-rated from community opinion; the rest report as *unrated*.
+rated from community opinion; the rest report as *unrated*. An installed build packs the
+file inside the app, so changing a rating needs a rebuild.
 
 ## Limitations
 
 - **Windows only.** It depends on `Windows.Media.Ocr`.
-- **English clients only.** Reward text is matched against an English recipe table; other
-  locales show `?` for runes. Border and gilding detection are unaffected.
-- **Gilding detection is unreliable.** Gilded cells, which carry modifiers to later
-  Remnant encounters, are often missed. Classification is by hue, so HDR and f.lux may
-  degrade it.
-- **`?` marks a rune that wasn't read.** Rows with no detected cells show no runes;
-  prices still resolve.
+- **English clients only.** Runes are named by matching the reward text against an
+  English recipe table, so other locales show no runes.
+- **Gilding detection is the weak part.** Gilded cells, which carry modifiers to later
+  Remnant encounters, are sometimes missed (about 4 in 5 found on the test captures).
+  Classification is by hue, so HDR and f.lux may degrade it. When unsure it gives no
+  answer rather than a guess.
+- **Ambiguous text gives no answer.** A row whose text fits two recipes (an L0/L20 skill
+  pair, say) shows no runes unless the detected cell count tells them apart. Likewise a
+  truncated or misread name that fits more than one item gets no price rather than a
+  guess.
+
+When a scan finds nothing, the widget says why: no text in the region, text but no
+reward rows, prices but no rune rows (usually a box that's too wide), or the OCR error.
+A widget you drag stays where you put it.
 
 ## Design notes
 
 | Doc | Contents |
 | --- | --- |
+| [EXPEDITION_LEAGUE_MECHANIC.md](../notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md) | How the mechanic works, including what published guides get wrong about gilded runes. |
 | [EXPEDITION_CHECK.md](../notes/expedition/EXPEDITION_CHECK.md) | Architecture of the price check, the layout problem, and constraints on future work. |
 | [EXPEDITION_OCR_PERFORMANCE.md](../notes/expedition/EXPEDITION_OCR_PERFORMANCE.md) | Where the ~300 ms per scan goes, what has been tried, and the ranked options. |
 | [EXPEDITION_RUNE_TRACKING.md](../notes/expedition/EXPEDITION_RUNE_TRACKING.md) | Scoping for the rune layer, and the features not yet built. |
 | [EXPEDITION_STRATEGY.md](../notes/expedition/EXPEDITION_STRATEGY.md) | How to actually run Expeditions: measured findings on tablets, node mods and runes. |
+| [FINDINGS.md](../notes/expedition/FINDINGS.md) | Open bugs and risks. |

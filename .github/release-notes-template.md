@@ -43,4 +43,4 @@ A matching checksum proves the file is the one that was built. It doesn't prove 
 - **Unsigned.** Windows SmartScreen will warn on first run: **More info → Run anyway**.
 - **Installs beside upstream.** It has its own name, install folder and settings (`%APPDATA%\tonna-exiled-exchange-2`). It never touches an upstream install. **Don't run both at once**, because they register the same hotkeys and overlay.
 - **Settings start fresh.** To carry over upstream's settings, copy `%APPDATA%\exiled-exchange-2\apt-data\config.json` to the same place under `%APPDATA%\tonna-exiled-exchange-2\` before the first start.
-- **First run** downloads the OpenCV runtime into `%APPDATA%\tonna-exiled-exchange-2`.
+- **Nothing to download on first run.** The OpenCV runtime ships with the app and loads on the first rune scan.

@@ -318,7 +318,7 @@
     "rune_display_notice": "Only gilded runes propagate, so they get the loud marker; a notable rune elsewhere in the row is shown dimmed. The two-line modes are more informative but can overlap on a panel with many choices.",
     "rune_preview": "Preview (sample data):",
     "rune_preview_legend": "Row 1: a gilded great rune. Row 2: a gilded trap, alongside a second gilded rune - a row can have more than one. Row 3: a great rune that is NOT gilded, so it won't propagate and is dimmed.",
-    "rune_ratings_notice": "Ratings are opinion, not game data, and most runes are deliberately unrated. Edit data/expedition/rune-ratings.json to change them."
+    "rune_ratings_notice": "Ratings are opinion, not game data, and most runes are deliberately unrated. They live in data/expedition/rune-ratings.json, which an installed build packs inside the app, so changing them needs a rebuild."
   },
   "quest_tracker": {
     "name": "Quest tracker",
