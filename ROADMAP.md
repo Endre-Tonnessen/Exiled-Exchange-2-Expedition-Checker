@@ -956,10 +956,10 @@ supply-chain risk on every bump.
 not where the size is: all bundled package code is under 2 MB. Of 379 MB unpacked,
 ~285 MB is the Electron runtime, 46 MB Chromium's UI translations, 36 MB `app.asar`
 (of which ~25 MB game data in 9 languages and a 5.4 MB source map), 11 MB OpenCV.
-Done in `electron-builder.fork.yml` (no upstream file): Chromium translations en-US
-only (−45 MB unpacked). Kept on purpose (owner): game data for all languages; the
-source map (a `beforePack` hook dropped it, but the extra machinery wasn't worth
-5.4 MB, and keeping it matches upstream);
+Tried and reverted (owner): Chromium translations en-US only (−45 MB unpacked) and
+dropping the source map (−5.4 MB, needed a `beforePack` hook); neither was worth a
+fork-only packaging difference, since Electron dominates the size either way. Kept on
+purpose (owner): game data for all languages;
 `electron-devtools-installer` (~115 KB of `main.js`, dev-only but not worth editing
 upstream's `main.ts`). No package replacements for now (owner): they touch upstream
 files.

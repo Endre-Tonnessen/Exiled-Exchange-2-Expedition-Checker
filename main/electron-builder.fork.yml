@@ -56,11 +56,6 @@ extraResources:
     to: opencv
     filter: ["opencv.js", "LICENSE", "README.md"]
 
-# Size trims (2026-12-11, owner): Chromium's own UI translations (locales\*.pak,
-# 46 MB for 55 languages) only translate Chromium's built-in texts, such as a
-# context menu; the app's language and game data don't use them.
-electronLanguages: ["en-US"]
-
 nsis:
   shortcutName: Tønna Exiled Exchange 2
   uninstallDisplayName: Tønna Exiled Exchange 2
