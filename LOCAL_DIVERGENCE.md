@@ -378,7 +378,9 @@ code rather than in generated data, costs nothing at merge time.
 - **Also (same kind of hazard):** `renderer/package.json` drops two unused test
   packages, `vitest-mock-extended` and `@vitest/coverage-v8` (no imports; nothing runs
   `--coverage`). On an upstream conflict keep them out unless upstream starts using
-  them. Drop when upstream removes them itself.
+  them. Drop when upstream removes them itself. Its four eslint entries also moved
+  from `optionalDependencies` to `devDependencies`, as in `main`; that doesn't change
+  the app (Vite bundles only imports) but keeps `npm audit --omit=dev` honest.
 
 ## When a conflict hits
 

@@ -49,9 +49,7 @@
     "vite": "^5.0.0",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.1.11",
-    "vue-tsc": "^2.0.0"
-  },
-  "optionalDependencies": {
+    "vue-tsc": "^2.0.0",
     "@vue/eslint-config-standard-with-typescript": "^9.2.0",
     "@vue/eslint-config-typescript": "^14.7.0",
     "eslint": "^9.39.4",

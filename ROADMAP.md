@@ -952,6 +952,17 @@ supply-chain risk on every bump.
    clearly simpler.
 4. Re-run the full suites, a `--dir` build and a start of the packaged app after each.
 
+**Size, measured 2026-12-11** (owner's goal: a smaller shipped app). npm packages are
+not where the size is: all bundled package code is under 2 MB. Of 379 MB unpacked,
+~285 MB is the Electron runtime, 46 MB Chromium's UI translations, 36 MB `app.asar`
+(of which ~25 MB game data in 9 languages and a 5.4 MB source map), 11 MB OpenCV.
+Done in `electron-builder.fork.yml` (no upstream file): Chromium translations en-US
+only, source maps dropped by a `beforePack` hook. Result: 329 MB unpacked, portable exe
+110.3 → 98.5 MB. Kept on purpose (owner): game data for all languages;
+`electron-devtools-installer` (~115 KB of `main.js`, dev-only but not worth editing
+upstream's `main.ts`). No package replacements for now (owner): they touch upstream
+files.
+
 **Not worth it:** swapping large frameworks (Vue, Tailwind, Electron) or the native
 hook modules; the overlay needs them.
 
