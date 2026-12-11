@@ -920,37 +920,32 @@ Owner's request (2026-12-10): check whether every package is actually needed, an
 what isn't. Each package is code that runs on the owner's PC or in the build, and a
 supply-chain risk on every bump.
 
-**Where things stand (measured 2026-12-10):**
+**Audited 2026-12-11: `notes/DEPENDENCIES.md`** holds the per-package record (why,
+ships or not, how far behind, advisories and when they would apply). Outcome:
 
-- `main`: 2 runtime dependencies (`electron-overlay-window`, `uiohook-napi`), 16 dev
-  dependencies, 632 packages in the lockfile. Only 363 carry `"dev": true`, so
-  electron-builder packs ~250 dev packages (eslint and friends, ~59 MB) into every
-  `app.asar` (FINDINGS R25, security review 2026-12-10). They are never loaded:
-  `main.js` and `vision.js` are esbuild bundles. Cause: the lockfile was written by an
-  older npm (the same reason `npm ci` needs `--legacy-peer-deps`, see CLAUDE.md).
-- `renderer`: 18 runtime dependencies, 17 dev, 489 packages in the lockfile. Everything
-  is bundled by Vite into `renderer/dist`, so only code actually imported ships; unused
-  packages cost install time and supply-chain surface, not app size.
-
-**Steps, cheapest first:**
-
-1. Fix the packing of `main`: regenerate `main/package-lock.json` with the current npm
-   (pinned versions unchanged, then `npm ci` + tests + a `--dir` build), or exclude
-   `node_modules/**` in `electron-builder.fork.yml` and include only the two native
-   modules and their runtime deps (`node-gyp-build`, ...). Check: the asar shrinks, and
-   the packaged app still starts (the `node-gyp-build` crash on 2026-12-10 shows what a
-   missing runtime dep looks like).
-2. Find unused packages: grep each `dependencies`/`devDependencies` entry for imports,
-   config or script use; candidates to check first in `renderer`: `animate.css`,
-   `dot-prop`, `object-hash`, `sockette`, `neverthrow`, `@sindresorhus/fnv1a`. Removing
-   an upstream dependency is a local divergence (`LOCAL_DIVERGENCE.md`) and a merge
-   hazard on every upstream `package.json` change, so weigh each one.
-3. Replace small single-use packages with a few lines of our own code where it is
-   clearly simpler.
-4. Re-run the full suites, a `--dir` build and a start of the packaged app after each.
+1. **Done.** eslint no longer ships: upstream listed it under `optionalDependencies`,
+   which npm treats as production (not, as first thought, an old lockfile). `app.asar`
+   59.4 → 37.4 MB, 253 → 4 packages, `npm audit --omit=dev` in main 18 → 0 (FINDINGS
+   R25, LOCAL_DIVERGENCE row 15). The renderer's eslint moved the same way (audit
+   honesty only; Vite bundles imports).
+2. **Done.** Unused: `vitest-mock-extended`, `@vitest/coverage-v8` removed. Everything
+   else is used.
+3. **Not now (owner):** replacing single-use packages (`dot-prop`, `object-hash`,
+   `animate.css`, `fast-deep-equal`, `sockette`) edits upstream files.
+4. **Size:** packages aren't the size (all under 2 MB of a 379 MB app; Electron is
+   ~290 MB). Tried and reverted (owner): Chromium translations en-US only (−45 MB) and
+   dropping the source map (−5.4 MB); neither was worth a fork-only packaging
+   difference. Kept: game data for all languages, `electron-devtools-installer`.
+5. **Next: bump Electron** (40 → 45; 40 most likely gets no security fixes since
+   2026-06-30). The weightiest security item and the riskiest change: check
+   `electron-overlay-window` (5.x needs Electron ≥ 35), `uiohook-napi`, the vision
+   worker and the packaged build, then a play test. Its own plan and branch.
+6. **Watch:** Vue 3.2.37 and vue-i18n 10 carry advisories that don't apply to how the
+   app uses them (DEPENDENCIES.md lists the conditions); bump with upstream.
 
 **Not worth it:** swapping large frameworks (Vue, Tailwind, Electron) or the native
-hook modules; the overlay needs them.
+hook modules; the overlay needs them. A smaller runtime (Tauri/WebView2) would rewrite
+upstream's whole host side.
 
 ## Adding to this file
 
