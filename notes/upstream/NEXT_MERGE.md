@@ -1,53 +1,74 @@
-# Next upstream merge: what's waiting
+# Next upstream merge: v0.16.4
 
-Survey of upstream's `dev` branch against `v0.16.3` (the last tag merged in), made
-**2026-12-09** at upstream `dev` = `ee8fda0b`. Read with the ledger in
-[LOCAL_DIVERGENCE.md](../../LOCAL_DIVERGENCE.md#syncing); this note only adds what
-upstream has changed since.
+Upstream's release PR [Kvan7/Exiled-Exchange-2#1096](https://github.com/Kvan7/Exiled-Exchange-2/pull/1096)
+(`dev` → `master`, titled v0.16.4) was open on **2026-12-11**. This note is a trial merge of
+upstream `dev` at **`42a2b79f`** ("version bump") into `feat/0.16.3-tonna.3` at `aaf2c2b7`.
+Read with [the ledger's sync procedure](../../LOCAL_DIVERGENCE.md#syncing). Delete this note
+in the merge commit.
 
-**This is a snapshot, not the merge.** The fork merges release tags, and none newer than
-`v0.16.3` existed on 2026-12-09. Whoever does the merge (person or agent) **must re-check
-upstream for further changes first**: list `git log --oneline v0.16.3..upstream/<tag>`
-and compare it with the commits below, then re-check every ledger row against the tag
-actually being merged. Delete this note once the merge is done.
+**Before merging:** wait for the `v0.16.4` tag, then check `git rev-parse upstream/v0.16.4^{commit}`
+against `42a2b79f`. If it differs, list `git log --oneline 42a2b79f..upstream/v0.16.4` and
+re-check the rows below against those commits.
 
-A read-only clone of upstream `dev` is in `external/Kvan7-Exiled-Exchange-2` (no
-agent-instruction files in it on 2026-12-09). Never push to upstream: the `upstream`
-remote has a push URL.
+## What upstream changed (43 commits, 193 files)
 
-## What upstream changed (33 commits, 169 files)
+| Kind | Notable |
+| --- | --- |
+| Parser and price-check fixes | Crit chance in hundredths, Mask of the Sanguimancer, charm basetype, impossible socket counts, corrupted 5-mod tablets, socket-bound and saved augments, twice corrupted, pseudo movement speed, Russian "Unknown item", Verisium Remnant tablet mod |
+| Stat matching v2 | `STAT_BY_MATCH_STR_V2` replaces `STAT_BY_MATCH_STR` inside `findAndResolveTranslation` |
+| Features | Open in FilterBlade hotkey `499035b3`; online filter and `defaultCurrency` settings (config version 35 → 36); removable socketables; toggleable rarity chip on exact search; trap category; new shield types; item copy without Alt `133d9fc8` |
+| Data and i18n | Data update; `item-drop.db.json` replaces `item-drop.jsonc`; Thai |
+| Build | Index files built by a Vite plugin; `electron-overlay-window` 4.0.2 → 5.0.1; `electron` ^40.10.6; `patch-package` as `postinstall`; Tailwind class reformat over ~14 UI files |
 
-| Kind | Commits | Notable |
-| --- | --- | --- |
-| Parser and price-check fixes | ~13 | Mask of the Sanguimancer `d95f53e1`; crit chance in hundredths `1631ee20`; charm basetype `9cca3261`; impossible socket counts `87540ae2`, `f415a716`; corrupted 5-mod tablets `14591e3d`; socket-bound and saved augments `be294a96`, `88dfc8c0`; Verisium Remnant tablet `b1021021`; pseudo movement speed `03e56ac7`; twice-corrupted `e131141f` |
-| Stat matching v2 | 3 | `0a8fe61b`, `1167bd73`, `785b82c5` (`STAT_BY_MATCH_STR_V2`, `resolveHelpers`) |
-| Features and UI | ~7 | Rarity chip toggleable on exact search `0b6b65cb`; removable saved augments `62d1cea5`; online filter and `defaultCurrency` settings, replacing `rememberCurrency` `420f2a60`; tailwind class reformat over ~14 UI files `4532bf4a` |
-| Game data and i18n | ~4 | Data update `2e86db4d`; `item-drop.db.json` replaces `item-drop.jsonc` `ee8fda0b`, `561bea3b`; Thai `a45979b8`; `app_i18n.json` in 10 languages |
-| Build, CI, dependencies | ~4 | Force X11 on Linux `7bb7ba86`: `electron-overlay-window` 4.0.2 → 5.0.1, adds `patch-package` as a `postinstall`; index files created automatically `ca7a05a0`, `854eb554` |
+## Conflicts (7, all mechanical)
+
+| File | Resolution |
+| --- | --- |
+| `.github/workflows/main.yml`, `test.yml` | Modify/delete: `git rm` (row 8). No new workflow files. |
+| `README.md` | Keep ours; upstream only bumped the download badge. |
+| `main/package.json` | Scripts only: keep ours, add upstream's `postinstall`. |
+| `renderer/package.json` | Scripts only: keep ours (`make-index-files`, `readme-images`, `specs` in lint), take upstream's `"check-types": "vue-tsc --noemit"`. |
+| `main/package-lock.json` | Regenerate with `npm install --legacy-peer-deps` (row 3b). |
+| `renderer/src/web/settings/about.vue` | Upstream's reordered classes, our title (row 10). |
+
+## The trap: row 1 merges clean, its tests break
+
+`stat-translations.ts` merges without conflict, and the fork's `+#` retry still works on top
+of v2. But three fork tests in `renderer/specs/Parser/stat-translation.test.ts` still mock
+`data.STAT_BY_MATCH_STR`, which upstream's merged `vi.mock` no longer stubs. They fail with
+`mockImplementation is not a function`. Fix in the merge commit:
+
+- `vi.mocked(data.STAT_BY_MATCH_STR)` → `vi.mocked(data.STAT_BY_MATCH_STR_V2)` (4 places).
+- V2 returns the stat itself: `return SIGNED_TABLET_STAT;` / `return PHYS_DAMAGE_STAT;`
+  instead of `{ stat, matcher }`.
+
+With that, the file passes 15/15.
 
 ## Per ledger row
 
-| Row | Upstream touched it? | Expect |
-| --- | --- | --- |
-| 1. Signed-placeholder stat matching | Yes, heavily (`stat-translations.ts` +171/−10, matching v2) | **A real conflict; not fixed upstream** (`stats.ndjson` still has 14 `"+#` strings, `dataParser` untouched). Re-apply both retry halves on top of v2. |
-| 2. Magic tablets narrowed to magic-only | Yes (`0b6b65cb`) | **Probably fixed upstream:** the tablet carve-out is gone and the rarity chip is interactive, the row's drop condition. Confirm it narrows a magic tablet to magic, then drop the row. |
-| 3. Expedition hooks | Yes (`Shortcuts.ts`, `Config.ts`, `widgets.ts`, `SettingsWindow.vue`, `build/script.mjs`) | Re-add the fork's registrations on upstream's versions. |
-| 3b. `main` test runner, `package.json`, lockfile | Yes | Lockfile conflict. **Install scripts:** our `.npmrc` turns them off, so upstream's new `patch-package` postinstall won't run; check whether `main` needs the patches on Windows. Re-check that `electron-overlay-window` 5.0.1 still ships a win32-x64 prebuild (CLAUDE.md, install scripts). |
-| 4, 11. `app_i18n.json` | Yes (`en`: +9/−5) | Keep the fork's `expedition_check` and `quest_tracker` blocks, take the rest. |
-| 6. client-log test | No | **Still broken upstream on Windows.** Keep the row. |
-| 8. Deleted workflows | Yes (`main.yml`, `test.yml`) | Modify/delete conflicts: keep them deleted. |
-| 9. `electron-builder.yml` | Yes (Linux-only additions) | Build once and check `app-update.yml`, as the row says. |
-| 10. About page | Tailwind reformat only | Take upstream's file, re-apply the fork's four lines. |
-| 5, 7, 12 | No | Nothing. |
+| Row | Verdict |
+| --- | --- |
+| 1. Signed placeholders | **Keep.** Upstream `en/stats.ndjson` still has 14 `+#` strings. Upstream added the Verisium Remnant mod unsigned, so the row's "absent from bundled data" example is out of date; the trade-fallback half stays for other mods. |
+| 2. Magic tablets | **Keep.** The earlier survey guessed upstream fixed it; it didn't. A magic tablet still gets `rarity: nonunique` (`CONSUMABLE_CRAFTABLE_ITEM` excludes tablets), and toggling that chip sends `nonunique` either way. |
+| 3, 11. Hooks | Merged clean; typecheck passes. |
+| 3b, 15. `package.json`, lockfile | See Conflicts. eslint stays in `devDependencies`. |
+| 4, 11. `app_i18n.json` | Merged clean. |
+| 6. client-log test | Upstream didn't touch it. Keep. |
+| 8. Workflows | See Conflicts. |
+| 9, 13. `electron-builder.yml` | Unchanged upstream since the last survey; still run the `--dir` build checks. |
+| 10. About page | See Conflicts. |
+| Config | No collision: the fork never bumped `configVersion`. |
 
-## Use the fork's tests to judge upstream's code
+## Dependencies (need the owner's OK)
 
-For rows that upstream may have fixed, take upstream's version first and run the fork's
-test **before** re-applying the fork's change. A pass means the row can go.
+- `electron-overlay-window@5.0.1`: published 2026-11-24, ships `prebuilds/win32-x64`, so
+  install scripts stay off. Re-check the CLAUDE.md install-scripts note.
+- `patch-package@8.0.1`: no install scripts. Its only patch (`main/build/app-builder-lib+26.18.0.patch`)
+  is for Linux AppImage; with `ignore-scripts=true` it never runs, which is fine on Windows.
+- Run `npm audit signatures` after install, as usual.
 
-| Row | Test | Covers |
-| --- | --- | --- |
-| 1 | `renderer/specs/Parser/stat-translation.test.ts` (14 cases) | The bundled-data half. The trade-fallback half has never been run in the app. |
-| 2 | **none yet** | Write one before the merge: a magic tablet's price check can produce a magic-only query. Assert the behaviour (the query's rarity), not the fork's chip key, so it also judges upstream's chip. |
-| 6 | `renderer/specs/web/client-log.test.ts` | Is the fix itself; on Windows, upstream's unmodified test fails. |
-| 12 | `renderer/specs/overlay/background-drag.test.ts` | The drag. |
+## Trial result
+
+`main`: `check-types` clean, tests pass (1 skipped: the local-only real-log test).
+Renderer: `vue-tsc` clean; tests pass after the row-1 mock fix. Run with the pre-merge
+`node_modules`, so the dependency bumps were not tested. Not run in the app or in game.
