@@ -327,7 +327,11 @@ const runeRows = shallowRef<RuneRow[]>([]);
 // Last rune reply (with its press) and the press of the text reply that set
 // rawRows; the "region too wide" hint needs them equal. Display only: never
 // requests detection.
-const runeReply = shallowRef<{ pressTime: number; rows: number } | null>(null);
+const runeReply = shallowRef<{
+  pressTime: number;
+  rows: number;
+  diagnostic?: string;
+} | null>(null);
 const pricedPressTime = shallowRef<number | null>(null);
 // OCR line count of the last non-confirming hotkey reply, to tell "no text"
 // from "text but no reward rows".
@@ -932,7 +936,11 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   runeRows.value = e.rows;
   // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
   // rows" (0) differ: only the latter can mean the region is too wide.
-  runeReply.value = { pressTime: e.pressTime, rows: e.rows.length };
+  runeReply.value = {
+    pressTime: e.pressTime,
+    rows: e.rows.length,
+    diagnostic: e.diagnostic,
+  };
 });
 
 // Rebuilt from getFlatPriceEntries()'s current snapshot each time rawRows changes,
