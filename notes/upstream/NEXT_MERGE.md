@@ -59,6 +59,40 @@ With that, the file passes 15/15.
 | 10. About page | See Conflicts. |
 | Config | No collision: the fork never bumped `configVersion`. |
 
+## Security audit (required before the merge PR is merged)
+
+The owner wants both upstream's code and the packages it brings in audited. Upstream is
+trusted for features, not blindly for code: a compromised maintainer account or dependency
+would reach this app through the merge.
+
+**Code:** review `git diff upstream/v0.16.3 upstream/v0.16.4`, excluding pure data
+(`renderer/public/data/**`) and images. Look for:
+
+- New network endpoints or URLs (`fetch`, `net.request`, WebSocket, `shell.openExternal`);
+  the FilterBlade action `499035b3` adds one, so confirm where it sends item text.
+- Process and file access: `child_process`, `exec`, `spawn`, `fs` writes, `eval`,
+  `new Function`, dynamic `import()` of non-literal paths.
+- Changes to IPC (`ipc/`), the preload script, `webPreferences`, the local server
+  (`main/src/server.ts`), the updater and `electron-builder.yml`.
+- Build-time code: `main/build/script.mjs`, the new Vite plugin
+  `renderer/src/assets/vite-plugin-make-indexes.ts`, `make-index-files.mjs`, and the
+  `patch-package` patch (it edits `node_modules` at install).
+- Minified, encoded or oversized strings in source or in the `.ndjson`/`.json` data.
+- `.github/**` (workflows and templates; ours stay deleted) and any agent-instruction files.
+
+**Packages:** for every entry that changes in either `package-lock.json` (not just the
+direct bumps), run the checks in the user CLAUDE.md "Project dependencies" section:
+
+1. Exact name and `npm view <pkg>@<ver> scripts` (install scripts).
+2. Age ≥ 7 days: `npm view <pkg> time --json`.
+3. After install: `npm audit signatures`, `npm audit` and `npm audit --omit=dev`
+   (row 15's baseline: 0 production advisories).
+4. Maintainer changes on the direct bumps (`npm view <pkg> maintainers`).
+
+List the changed entries with
+`git diff upstream/v0.16.3 upstream/v0.16.4 -- '*/package-lock.json' | grep '"node_modules/'`.
+Record the results in `notes/DEPENDENCIES.md`.
+
 ## Dependencies (need the owner's OK)
 
 - `electron-overlay-window@5.0.1`: published 2026-11-24, ships `prebuilds/win32-x64`, so
