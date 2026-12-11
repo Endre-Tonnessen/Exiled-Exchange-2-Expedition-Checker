@@ -145,8 +145,8 @@ RuneshapePriceChecker (MIT; licence, file map and decode cross-check in its
 in `ground-truth/external/runeshape-price-checker/`: row text, icon counts and
 gilded cells where RS's C# tests state them (`1080p-1`, `1440p-2`, `1440p-6`),
 otherwise read from the image with `carriesForward` and `tier` omitted
-(`1440p-1`, `-3`, `-4`). `runeId`s come from our recipe table; two 1x rows are
-ambiguous there and carry none (see each file's `notes`). Measured on import,
+(`1440p-1`, `-3`, `-4`). `runeId`s come from our recipe table; the two 1x rows once
+ambiguous there were filled on 2026-12-11 after the owner checked the icons (see each file's `notes`). Measured on import,
 with these in the suite: rows 45/59, cell counts 34/59, tier 85/87, cage 135/144.
 The 11 original captures are unchanged; the shortfall is all in the new ones,
 which is the point of importing them. `tools/verify-png-decode.ps1` is the
@@ -159,7 +159,7 @@ byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row)
 text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
 graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
 truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
-cannot resolve (a skill that exists at two levels; "Skill Level 20: ...") have empty cells,
+cannot resolve (a plain "Skill: X" that exists at two levels; "Skill Level N:" rows resolve by their level since 2026-12-11) have empty cells,
 one per icon counted by eye, and no `runeId`. The "1x" rows were in that group until PR #53
 fixed the table to quantity 1; they were re-derived on 2026-12-10 (51 rows without recipe
 cells in the RH and EA files, 18 after) and the rune-suite totals did not change. With these in
