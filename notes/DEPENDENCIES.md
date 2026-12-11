@@ -30,7 +30,7 @@ copy of that folder (107.8 MB).
 
 | Package | Version | Why | Note |
 |---|---|---|---|
-| `electron-overlay-window` | 4.0.2 → 5.0.1 **major** | attaches the overlay to the game window | native; 5.x needs Electron ≥ 35, so it doesn't block an Electron bump |
+| `electron-overlay-window` | 5.0.1 (from 4.0.2 in the v0.16.5 sync) | attaches the overlay to the game window | native; 5.x changed only Linux/XWayland code, `windows.c` is identical; needs Electron ≥ 35 |
 | `uiohook-napi` | 1.5.4 → 1.5.5 | global keyboard and mouse hook | native; one dev crash, not reproduced |
 | `node-gyp-build`, `throttle-debounce` | | runtime deps of the two above | |
 | `electron-updater` | 6.8.3 → 6.8.11 | self-update from the fork's GitHub releases | bundled; 126 KB of `main.js`, the largest part |
@@ -39,7 +39,7 @@ copy of that folder (107.8 MB).
 | `ini` | 6.0.0 → 7.0.0 **major** | reads the game's config file | bundled |
 | `electron-devtools-installer` | 4.0.0 | Vue DevTools in dev mode | bundled but dead in a packaged build (~115 KB with its zip libraries); kept (owner): removing it means editing upstream's `main.ts` |
 
-**Electron itself** (`electron` 40.10.2 → 45.6.1, **5 majors**) is the weightiest item.
+**Electron itself** (`electron` 40.10.6 since the v0.16.5 sync; latest 45.6.1, **5 majors**) is the weightiest item.
 Electron supports only the latest three majors; 40 came out 2026-01-16 and most likely
 stopped getting Chromium security fixes when 43 came out (2026-06-30). The UI loads only
 its own files, which limits the exposure, but main and the renderer talk to the trade
@@ -52,7 +52,30 @@ site and upstream's price API. Planned as its own step (ROADMAP §19 step 5), no
 toolchain (`eslint`, `@typescript-eslint/*` 5 → 8, `eslint-config-standard-with-typescript`,
 `eslint-plugin-import`, `-n`, `-promise`, `eslint-config-prettier`). The eslint toolchain
 was in `optionalDependencies` upstream and shipped in every `app.asar` (253 packages,
-22 MB) until this audit (FINDINGS R25, LOCAL_DIVERGENCE row 15).
+22 MB) until this audit (FINDINGS R25, LOCAL_DIVERGENCE row 15). `patch-package`
+(upstream's `postinstall`, patching electron-builder's Linux AppImage launcher) never runs
+here: install scripts are off, and the patch is Linux-only.
+
+## Upstream v0.16.5 sync (2026-12-11)
+
+Every lockfile entry that changed between `upstream/v0.16.3` and `upstream/v0.16.5` was
+checked before installing. All versions were at least 7 days old; the youngest were both
+`undici` versions, at exactly 7 days. Only `electron` and `electron-overlay-window` declare
+install scripts; the allowlist stays `electron` alone. Publishers are unchanged on the
+direct bumps.
+
+- **main:** `electron` 40.10.2 → 40.10.6, `electron-overlay-window` 4.0.2 → 5.0.1 (JS and
+  C diffed; the Windows prebuild has the same size and DLL imports), electron-builder
+  26.8.1 → 26.18.0 with its tree (dev only; `7zip-bin` and `app-builder-bin` gone, so
+  the `winCodeSign` download is no longer needed), `patch-package` 8.0.1 added, and
+  `@electron/get` 5 bringing `undici` 7 and `env-paths` 3.
+- **renderer:** `prettier` 3.4.2 → 3.10.1, `prettier-plugin-tailwindcss` 0.8.1 added (both dev).
+- The fork's own entries (vitest's tree, the eslint move) kept their pinned versions: the
+  lockfile was regenerated from upstream's plus ours, and every resulting change is on the
+  list above.
+- After `npm ci`: `npm audit signatures` all verified (main 611 packages, renderer 372);
+  `npm audit --omit=dev` unchanged (main 0, renderer 8). The full audit: main 33 (all dev
+  tooling), renderer 29 (8 of them the shipped ones below).
 
 ## renderer: ships (bundled by Vite)
 

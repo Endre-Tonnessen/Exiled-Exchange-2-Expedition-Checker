@@ -155,13 +155,8 @@ npx --no -- electron-builder --win --x64 --config electron-builder.fork.yml \
 Output lands in `main/dist/` (gitignored). electron-builder downloads Electron and
 its NSIS tools on first use.
 
-Two traps when building as a standard (non-admin) Windows user, both met in the
-DevVM:
-- **`winCodeSign` won't unpack.** Its archive contains macOS symlinks, and creating
-  symlinks needs admin or Developer Mode. Packaging then fails with "Cannot create
-  symbolic link". Unpack it into the cache once yourself, skipping `darwin`:
-  `node_modules/7zip-bin/win/x64/7za.exe x <downloaded .7z> -o"%LOCALAPPDATA%\electron-builder\Cache\winCodeSign\winCodeSign-2.6.0" -xr!darwin`.
-  GitHub runners are admin, so CI is unaffected.
+A trap met in the DevVM (the older one, `winCodeSign` failing to unpack without admin,
+is gone since electron-builder 26.18 in the v0.16.5 sync; a non-admin build passed):
 - **The built app exits at once, silently, with code 0** if `ELECTRON_RUN_AS_NODE=1`
   is set, which VS Code sets for the terminals and tools it starts. Electron then
   runs as plain Node. Start it with the variable removed

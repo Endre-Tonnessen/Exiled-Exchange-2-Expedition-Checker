@@ -17,7 +17,8 @@ Upstream comes in **one release tag at a time**, through a PR. There is no
 upstream mirror branch on GitHub (the old `master` mirror was deleted on
 2026-12-08): a pushed mirror ran upstream's workflows in this repo.
 
-**Last merged upstream tag: `v0.16.3`** (as `upstream/v0.16.3`; checked 2026-12-11).
+**Last merged upstream tag: `v0.16.5`** (as `upstream/v0.16.5`, which includes v0.16.4;
+merged 2026-12-11).
 Found with `git tag --merged HEAD 'upstream/*' | sort -V | tail -1` (the highest
 tag that is an ancestor of the branch; `git merge-base --is-ancestor` agrees).
 Update this line in the same commit as each sync merge.
@@ -35,16 +36,16 @@ Upstream's tags land as `upstream/vX.Y.Z`, so they never mix with the fork's own
 `v…-tonna.N` tags or get pushed with `git push --tags`. `gh repo set-default`
 stops `gh` from picking upstream once that remote exists.
 
-**Before the next merge, read [notes/upstream/NEXT_MERGE.md](notes/upstream/NEXT_MERGE.md)**
-if it exists: a survey of what upstream changed since the last merged tag, per ledger
+**Before the next merge, read `notes/upstream/NEXT_MERGE.md`** if it exists (it is
+deleted in each sync's merge): a survey of what upstream changed since the last merged tag, per ledger
 row, and which fork tests show whether upstream fixed a row itself.
 
 Then, when upstream publishes a release:
 
 ```sh
 git fetch upstream
-git switch -c sync/v0.16.4 <current feature branch>
-git merge upstream/v0.16.4                     # resolve with the ledger below
+git switch -c sync/vX.Y.Z <current feature branch>
+git merge upstream/vX.Y.Z                      # resolve with the ledger below
 git diff --name-status HEAD^1 HEAD -- .github/workflows
 gh pr create --base <current feature branch>
 ```
@@ -93,7 +94,11 @@ code rather than in generated data, costs nothing at merge time.
 - **Careful:** this has two halves that can expire separately. Fixed data kills
   the need for the bundled-data retry; it does *not* kill the need for the
   trade-fallback retry, because GGG's own trade texts keep the `+` and a mod
-  missing from `stats.ndjson` can only come from there.
+  missing from `stats.ndjson` can only come from there. (The test's example,
+  Verisium Remnant, is in the bundled data since upstream v0.16.4, unsigned; the
+  test still exercises the mechanism with it mocked out.) Upstream's v2 lookup
+  (`STAT_BY_MATCH_STR_V2`, v0.16.4) left the retry working; the fork's tests mock it.
+  At v0.16.5, `en/stats.ndjson` still has 14 `+#` strings.
 - **Status:** unit-tested and confirmed against real bundled data for the first
   mod. The trade-fallback half has not been run in the app against the live
   endpoint.
@@ -155,10 +160,12 @@ code rather than in generated data, costs nothing at merge time.
 - **Careful:** the `package.json` change is purely additive (`vitest` in
   `devDependencies`, `"test": "vitest"` in `scripts`). On a conflict, re-add those
   two lines on top of upstream's version rather than taking either side whole. The
-  lockfile will conflict on any upstream dependency change; regenerate it with
-  `npm install --legacy-peer-deps` rather than merging it by hand (plain
-  `npm install` fails on this tree with an `edgesOut` error from npm's own
-  `overrides` handling).
+  lockfile will conflict on any upstream dependency change; regenerate it rather than
+  merging it by hand. Start from upstream's lockfile plus the entries only ours has
+  (else npm re-resolves vitest's tree to newer, unaudited versions), then
+  `npm install --package-lock-only --legacy-peer-deps` (plain `npm install` fails on
+  this tree with an `edgesOut` error from npm's own `overrides` handling). Done that
+  way in the v0.16.5 sync; the seeding is a few lines of node over `packages`.
 - **Status:** 31 tests pass; `tsc --noEmit` covers the specs and is clean.
 
 ### 4. `expedition_check` strings in `app_i18n.json`
@@ -272,7 +279,9 @@ code rather than in generated data, costs nothing at merge time.
 - **Drop it when:** never.
 - **Careful:** it can't conflict, but it silently depends on upstream's config.
   `extends` **concatenates arrays**, so if upstream adds a list-valued key the fork
-  also overrides, both survive. After any upstream change to
+  also overrides, both survive. Upstream v0.16.4 added `toolsets` and an
+  `artifactBuildCompleted` hook (`build/apprun-patch.test.mjs`, AppImage-only, a no-op
+  on Windows); the fork identity checks still passed after that merge. After any upstream change to
   `main/electron-builder.yml` (or an electron-builder bump), build once and check
   `resources/app-update.yml` names only this repo (`RELEASING.md` "Checking a
   build").

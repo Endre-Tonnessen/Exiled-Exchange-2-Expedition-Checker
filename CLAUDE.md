@@ -93,7 +93,8 @@ downloads the Electron binary, which nothing else provides. The other packages
 with install scripts don't need them on Windows: `electron-overlay-window` and
 `uiohook-napi` ship `win32-x64` prebuilds that `node-gyp-build` loads at
 runtime; esbuild, vue-demi and unrs-resolver work without theirs; fsevents is
-macOS-only (checked 2026-12-08). Re-check when either native package is bumped.
+macOS-only (checked 2026-12-08; `electron-overlay-window` 5.0.1 re-checked 2026-12-11).
+Re-check when either native package is bumped.
 `main` needs `--legacy-peer-deps` because its lockfile, written by an older npm,
 lacks electron-builder's optional Windows-installer peers; npm 11 refuses `ci`
 otherwise. Always `npx --no -- <tool> <args>`: a bare `npx` with nothing
