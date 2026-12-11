@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Skill Level 20: Detonate Living: unknown: Skill Level 20: Detonate Living; 1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange): those rows have empty cells, one per icon counted by eye from the image, and no runeId. Row 1 (Skill Level 20: Detonate Living, 5 icons) runeIds: recipe table level 20, resolved by the level in the text; cell count matches the image (owner-confirmed 2026-12-11).",
   "source": "RuneHelper tests/data/en/truth/1920/test04.png.txt",
   "image": "external/runehelper/1920/test04.png",
   "region": null,
@@ -8,11 +8,21 @@
     {
       "rewardText": "1x Skill Level 20: Detonate Living",
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "life"
+        }
       ]
     },
     {

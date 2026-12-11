@@ -898,6 +898,14 @@ and claims no repo file records. Re-measure each, or turn it into a test.
 - R-25: "identity from the recipe table beats pixel matching, 37/52 vs 3/52" lives only in
   `own/ocr-playground/` (gitignored). Rerun as a test over the committed fixtures, or soften.
 
+**Later: owner confirms the 17 `Skill: X` truth rows (FINDINGS B3).** The text carries no
+level, so the truth can't pick the level-0 or level-20 recipe; the rune count on the image
+does (e.g. Detonate Living: 3 runes at L0, 5 at L20). Same method as B11/B12 on 2026-12-11:
+list each row with its image link, both candidate recipes and their rune counts; the owner
+counts the icons; fill the truth with a source note and re-run the rune replay. Rows: RH
+1920 `test04` (6), RH 1280 `test04` (7), EA `runeshape-gems-en-06` (4). About 10 minutes of
+the owner's time; no code needed beyond the fills.
+
 ---
 
 ## 19. Trim the dependencies — less code is safer code

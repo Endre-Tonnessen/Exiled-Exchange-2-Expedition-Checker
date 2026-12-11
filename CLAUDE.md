@@ -205,7 +205,7 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   accepted answer: correctness over coverage.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
-  sprite assets ship. Names no longer depend on vision (replay 294/296 gradable
+  sprite assets ship. Names no longer depend on vision (replay 299/300 gradable
   rows named; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
   `rune-replay-baseline.json`).
 - **A row is only detected when its height is 8–40% of the panel's _width_.** When
