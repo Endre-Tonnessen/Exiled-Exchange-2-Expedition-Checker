@@ -1,0 +1,90 @@
+{
+ "schema": 1,
+ "image": "More_complex_test_1/full_uncropped_3rows.bmp",
+ "width": 465,
+ "height": 513,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "3x Divine Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 344,
+     "y": 53,
+     "width": 16,
+     "height": 12
+    },
+    {
+     "text": "Divine",
+     "x": 366,
+     "y": 51,
+     "width": 48,
+     "height": 13
+    },
+    {
+     "text": "Orb",
+     "x": 420,
+     "y": 50,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  },
+  {
+   "text": "2x Divine Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 344,
+     "y": 93,
+     "width": 16,
+     "height": 10
+    },
+    {
+     "text": "Divine",
+     "x": 366,
+     "y": 91,
+     "width": 48,
+     "height": 13
+    },
+    {
+     "text": "Orb",
+     "x": 420,
+     "y": 90,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  },
+  {
+   "text": "IX Divine Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 346,
+     "y": 137,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Divine",
+     "x": 366,
+     "y": 135,
+     "width": 48,
+     "height": 13
+    },
+    {
+     "text": "Orb",
+     "x": 420,
+     "y": 134,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  }
+ ]
+}

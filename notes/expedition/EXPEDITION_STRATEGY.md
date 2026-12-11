@@ -13,6 +13,11 @@ implementation — but the two rules at the bottom are candidates for tooling.
 All statistics below were **recomputed from the workbook's raw rows**, not taken from its
 summary cells — several of those don't reconcile (see *Data quality* at the end).
 
+**League-specific content below is tagged "0.5.5 / Forbidden Rites (ended 2026-12-11)"** (owner
+decision 2026-12-10, audit row M-28: the doc is kept, but those parts describe a league that
+is over). The 0.5.5 release date and the Forbidden Rites end date are not in a primary source
+(the end date is inferred).
+
 **Patch context: everything in the source material predates 0.5.5 (released 2026-09-04).**
 0.5.5 moved Runes of Aldur into the core game and added a dedicated Expedition Tablet with
 explicit density modifiers. That directly contradicts the source's headline conclusion about
@@ -20,13 +25,15 @@ tablets. Sections are tagged accordingly.
 
 ### Which strategy applies to you
 
+*(0.5.5 / Forbidden Rites (ended 2026-12-11): this whole section is league-specific.)*
+
 **Aldur's Saga is not removed from the game — it is league-locked.** It still drops in the
 Runes of Aldur league, which continues to run alongside Forbidden Rites. It **cannot be
 obtained in Standard or Forbidden Rites**.
 
 | If you are playing | Use | Aldur's Saga |
 | --- | --- | --- |
-| **Forbidden Rites** (current event, 2026-09-04 → 2026-12-11) | **Strategy B** | Unobtainable |
+| **Forbidden Rites** (0.5.5 event, 2026-09-04 → 2026-12-11, ended) | **Strategy B** | Unobtainable |
 | **Standard** | **Strategy B** | Unobtainable |
 | **Runes of Aldur** (still running) | Strategy A | Obtainable |
 
@@ -40,7 +47,7 @@ Confidence tags used throughout:
 
 | Tag | Meaning |
 | --- | --- |
-| **[measured]** | Recomputed here with a test statistic. Trust it. |
+| **[measured]** | Recomputed here with a test statistic. Trust it. **Owner decision 2026-12-10: every number from CraftyXII's sheet or the thread is a "community number, unverified" and is labelled so where it appears (audit rows M-43 to M-46, M-35, M-20, M-24). We kept them; nobody has reproduced them from the game.** |
 | **[claimed]** | CraftyXII's conclusion, data-backed but not statistically tested. |
 | **[anecdote]** | Thread commenters. Single-player experience, no sample size. |
 | **[superseded]** | 0.5.5 changed the mechanic. Needs re-testing. |
@@ -49,8 +56,8 @@ Confidence tags used throughout:
 
 ## The one thing that matters most
 
-**[measured]** Aldur's Saga node modifiers dominate every other variable in the dataset.
-Pooled across the two largest loot tabs:
+**[measured] (community numbers, unverified: one sheet, M-44)** Aldur's Saga node modifiers
+dominate every other variable in the dataset. Pooled across the two largest loot tabs:
 
 | Node mod | Meaning | n | Div/map | Chaos/map |
 | --- | --- | --- | --- | --- |
@@ -75,7 +82,7 @@ The ranking above should still apply. Re-verify the bucket ordering if you can.
 
 ---
 
-## Strategy A — Aldur's Saga (Runes of Aldur league only)
+## Strategy A — Aldur's Saga (Runes of Aldur league only; 0.5.5 / Forbidden Rites (ended 2026-12-11) era)
 
 > **Not available in Forbidden Rites or Standard.** If that's where you're playing, skip to
 > Strategy B — but read this section anyway, because B inherits almost all of it.
@@ -83,8 +90,8 @@ The ranking above should still apply. Re-verify the bucket ordering if you can.
 The high-investment route the source material was built around.
 
 ### Node selection
-1. **Only burn a saga on a node with 4+ Grand Expedition rumors.** **[claimed]** — "huge profit
-   ~95% of the time" at 4+. This is the top profit lever after node mods.
+1. **Only burn a saga on a node with 4+ Grand Expedition rumors.** **[claimed]** *(community
+   numbers, unverified; the Gnejs site says 4-5+, M-24)* — "huge profit ~95% of the time" at 4+. This is the top profit lever after node mods.
 2. Boss-rush across opened areas to find one. **[anecdote]** Several people report 15–20
    logbooks without seeing a 4-rumor node. Expect to hunt.
 3. Prefer `All +5` or better. Deprioritize `1x +N`.
@@ -92,7 +99,8 @@ The high-investment route the source material was built around.
 ### Map setup
 4. **T16 waystone.** **[claimed]** Monster level is the biggest loot driver; T16 raises it.
    T16 was also used as the control because its affixes are easier to reproduce exactly.
-5. **Stack waystone %, but stop around 100–120%.** **[measured]** Remnants with 6+ runes:
+5. **Stack waystone %, but stop around 100–120%.** **[measured]** *(community numbers,
+   unverified: one sheet, M-45)* Remnants with 6+ runes:
 
    | Waystone % | Share of remnants at 6+ runes |
    | --- | --- |
@@ -116,24 +124,34 @@ The high-investment route the source material was built around.
    survives; Wisdom locked first kills a later Opulent. Verified repeatedly on stream.
    Exceptions: no Opulent in the chain at all, or the Wisdom remnant holds an Aldur's Saga.
    ⚠️ A hotfix landed during the thread's lifetime. Verify in game.
-8. **Rune priority:** Opulent, Bond, Death, Time, Power. **[anecdote]** Multiple people call
-   Bond the best; CraftyXII didn't push back.
-9. **Oath:** genuinely strong — adds several monster waves, effectively a large pack-size buff.
+8. **Rune priority:** Opulent first; after that an **unordered "good" group** (Bond, Power,
+   Time, Death, Rebirth), not a strict order (owner decision 2026-12-10, audit row R-18). The
+   thread's order was Opulent, Bond, Death, Time, Power **[anecdote]** (multiple people call
+   Bond the best; CraftyXII didn't push back). The Gnejs site orders the group differently
+   (Bond, Power, Time, Death, Rebirth), and RuneshapePriceChecker's weights differently again
+   (power, rebirth, death, bond, ...), which is where our old `_suggestedLadder` came from.
+   Only "Opulent first" is agreed by all.
+9. **Oath:** dangerous, but potentially high loot value (owner decision 2026-12-10, M-47 and
+   R-17; sources disagree). Game text only says a monster summons allies. The thread says it
+   is genuinely strong — adds several monster waves, effectively a large pack-size buff.
    **[anecdote]** One commenter's divine rate jumped when they resumed taking it. But it causes
    the unkillable-monster bug on most builds. Take it only if you overkill hard enough not to
-   notice. Workaround: carry a Deadbell + warcry.
+   notice. Workaround: carry a Deadbell + warcry. Other guides say "immortal waves, no loot";
+   that is unconfirmed.
 10. **Reroll rule:** reroll a remnant unless it has a rune you want for your chain, it's 7+
     sockets, or it holds raw Divine.
 11. **Chain length is where jackpots live.** **[anecdote]** All the HH/Mageblood reports come
     from long chains ending in 7+ rune remnants with unique-belt recipes.
 
 ### Expectations
-- ~4 maps per saga, often 5–6. You will eventually have to buy them.
-- **[measured]** Aldur's Legacy: 1 in 147 logged maps (~0.5–1%).
+- ~4 maps per saga, often 5–6. You will eventually have to buy them. *(community numbers,
+  unverified, M-46)*
+- **[measured]** *(community numbers, unverified, M-46)* Aldur's Legacy: 1 in 147 logged maps
+  (~0.5–1%).
 
 ---
 
-## Strategy B — Logbook Grand Expeditions (Forbidden Rites / Standard) ← **default**
+## Strategy B — Logbook Grand Expeditions (0.5.5 / Forbidden Rites (ended 2026-12-11), Standard) ← **default**
 
 **This is the route if you're on Forbidden Rites or Standard.** Aldur's Saga can't be obtained
 there, but the saga-style node modifiers still generate naturally on Grand Expeditions opened
@@ -163,14 +181,14 @@ expeditions-per-hour rather than value-per-expedition.
 Use this when you want boons/uniques from the recipe pool. It is explicitly *not* the
 currency-farming route.
 
-Related **[anecdote, Runes of Aldur only]**: Fallen Stars + Visions of Paradise yields 2
-Aldur's Sagas. Fallen Stars
-has 8 runes and you only need 7 for the saga; Aldur's Saga excludes the Oath Rune where Perfect
+Related **[anecdote, Runes of Aldur only; community numbers, unverified, M-43]**: Fallen Stars +
+Visions of Paradise yields 2 Aldur's Sagas. Fallen Stars
+has 8 runes (the Gnejs site says Runestone 8-10) and you only need 7 for the saga; Aldur's Saga excludes the Oath Rune where Perfect
 Flux includes it, which makes Aldur's the safer pick unless you specifically need Perfect Flux.
 
 ---
 
-## Strategy D — Core Expedition in maps (new in 0.5.5)
+## Strategy D — Core Expedition in maps (new in 0.5.5; 0.5.5 / Forbidden Rites (ended 2026-12-11))
 
 **[superseded / untested]** Entirely new surface. Nothing in the source material covers it.
 
@@ -179,8 +197,10 @@ What 0.5.5 added:
   available from Act 4 onward.
 - **Expedition Tablets** in Standard and Forbidden Rites. Multiple tablets stack to alter
   Expedition content on maps, and can spawn **two Expeditions in one area**.
-- **Using 4 tablets adds an additional Verisium Remnant and +35% increased Kalguuran Expedition
-  density.**
+- **Tablet count is stepwise** (patch notes, per number of tablets; corrected in the
+  2026-12-10 audit, the old text had it as one bonus at 4): 1 adds a Kalguuran Expedition;
+  2 add an additional Verisium Remnant and 35% increased Kalguuran Expedition density; 3 add
+  another Kalguuran Expedition; 4 add another Verisium Remnant and another 35% density.
 - New tablet modifiers: increased Expedition Explosive AoE; increased Quantity of Logbooks from
   Runic Monsters; Expeditions contain Additional Bosses encased in ice; Expeditions contain
   Additional Verisium Sentries.
@@ -189,7 +209,7 @@ This is the part of the old advice that is most clearly dead — see below.
 
 ---
 
-## Tablet buying guide (post-0.5.5)
+## Tablet buying guide (post-0.5.5; 0.5.5 / Forbidden Rites (ended 2026-12-11))
 
 Derived from the poe2db Expedition Tablet modifier pool, filtered through the measured
 findings above. **[inferred]** — this is reasoning applied to a mod list, not a tested result.
@@ -204,9 +224,10 @@ rarity of items, monster rarity, rare monsters, pack size, magic monsters, gold,
 > expedition farming.** This is the mechanical reason behind CraftyXII's observation that a blue
 > performed the same as a 50div rare — he found the effect without knowing the cause.
 
-**2. Run four tablets.** 0.5.5 gives a breakpoint at four: **+1 Verisium Remnant and +35%
-increased Kalguuran Expedition density**, regardless of what is on them. Four cheap tablets beat
-two expensive ones.
+**2. Run two or four tablets.** 0.5.5 gives the Verisium Remnant and the +35% increased
+Kalguuran Expedition density at **two** tablets and repeats both at **four**, regardless of
+what is on them. It is not a single breakpoint at four. Whether four cheap tablets beat two
+expensive ones is untested.
 
 ### Buy — adds remnants or runes
 
@@ -274,14 +295,14 @@ reinforces buying cheap over chasing a named mod. The meaning of those columns w
 
 ---
 
-## What 0.5.5 invalidated
+## What 0.5.5 invalidated (0.5.5 / Forbidden Rites (ended 2026-12-11))
 
 ### "Tablets do almost nothing" — no longer safe to assume
 
 CraftyXII's headline was that tablets and their modifiers have near-zero effect on monster
 spawns or currency inside Grand Expeditions. 0.5.5 shipped a **dedicated Expedition Tablet**
 whose modifiers are stated in mechanical terms: an extra Verisium Remnant and +35% expedition
-density at 4 tablets. That is a direct, quantified effect on the exact things he measured.
+density at 2 tablets, repeated at 4. That is a direct, quantified effect on the exact things he measured.
 
 **Treat the "buy the cheapest irradiated tablet" advice as expired for the new tablet type.**
 The finding may well still hold for *generic* map tablets — his result was that rarity,
@@ -304,8 +325,8 @@ change counts rather than monster loot rolls.
 
 ## What is *not* affected by the patch
 
-**[measured]** These are properties of remnant/rune generation, and 0.5.5 shipped no balance
-changes:
+**[measured]** *(community numbers, unverified: one sheet, M-45)* These are properties of
+remnant/rune generation, and 0.5.5 shipped no balance changes:
 
 - **Innate map mods have no effect on rune counts.** 0 vs 1-and-3 innate mods, same area level
   and 0% waystone: χ² = 5.97, df = 6, **p = 0.43**.

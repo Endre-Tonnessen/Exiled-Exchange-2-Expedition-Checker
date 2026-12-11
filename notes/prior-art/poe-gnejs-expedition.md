@@ -1,6 +1,6 @@
 # Gnejs PoE Tools: Expedition pages
 https://poe.gnejs.app/poe2/expedition · snapshot 2026-12-08 (`external/poe-gnejs-expedition/`, gitignored; `SNAPSHOT.md` there lists every URL)
-License: none stated → knowledge only, in our own words; no text or images copied
+License: none stated on the site. Owner decision 2026-12-10: the site's data is free to use however we like. Keep a source note with anything taken.
 Stack: a website (server-rendered Next.js), not a code repo
 
 Six pages: basics, logbook planner, rumours, sagas, rune proliferation, liquid verisium.
@@ -18,8 +18,9 @@ A community guide plus a rumour-tracking planner. Its value for us is the 20-rum
 (name, island, mod, rating, with notes), the way rumours behave (per area, at most three
 shown, re-rolled), the Saga rules and the Liquid Verisium rules. Comparing it with our
 docs found real errors on our side: the rumour count and categories, two swapped rumour
-labels, and how rumours relate to logbooks. It also carries one probable error that our
-staged data shares.
+labels, and how rumours relate to logbooks. It also carries one error that our staged data
+shares: the "Somethin' fishy" / "Bleak and awful" pairing, which game text shows is swapped
+(item 2). The claim-by-claim check is in `notes/expedition/AUDIT.md`.
 
 ## What the site teaches
 
@@ -45,11 +46,11 @@ GE = Grand Expedition.
 | Nothing to drink | Stagnant Basin | Oil | A | |
 | Endless Cliffs | Craggy Peninsula | Rarity / Rogue Exiles | A | |
 | Sulphite! | Scorched Cay | Increased Rarity | A | |
-| Something Fishy | Bleached Shoals | Gold | B+ | probable name swap, see list item 2 |
+| Something Fishy | Bleached Shoals | Gold | B+ | name swap confirmed by game text: "Somethin' fishy" is Barren Atoll, see list item 2 |
 | Warm but risky | Grazed Prairie | Azmeri Spirits | D | fewer explosives |
 | It's dry at least | Sloughed Gully | Monster effectiveness | D | layout can strand monsters out of reach |
 | Wild Roaming Free | Lush Island | Exp / Beyond / Hoards | B | |
-| Bleak and Awful | Barren Atoll | Strongbox | D | enemy bug said fixed in 0.5.4b; probable name swap |
+| Bleak and Awful | Barren Atoll | Strongbox | D | enemy bug said fixed in 0.5.4b; name swap confirmed by game text: "Bleak and awful" is Bleached Shoals |
 | Fallen Stars | Moor (unique) | Runestone 8–10 | S+ | Visions of Paradise can replay it |
 | Reflective Waters | Lake of Kalandra (unique) | Ring bases | A | |
 | Almost Paradise | Untainted Paradise (unique) | Exp | C | |
@@ -64,13 +65,15 @@ GE = Grand Expedition.
 ### Sagas
 - **Boss Sagas** (Olroth, Uhtred, Medved, Vorana) are activated before a logbook and force
   that boss onto an island. They can be stacked. Since 0.5.4b they should replace regular
-  islands before GEs, but stacking many in a GE-rich area can still lose GEs.
+  islands before GEs, but stacking many in a GE-rich area can still lose GEs. *(community
+  numbers, unverified: single source, audit M-20.)*
 - **Aldur's Saga** adds one modifier to each GE in the area. The possible modifiers:
   - all remnants at least 5, 6, 7 (rare) or 8 (very rare) runes;
   - one remnant at least 7, 8 (rare) or 9 (very rare);
   - remnants lucky (the rune roll happens twice and the better is kept).
 
-  It's a gamble worth using on areas with 4–5+ GEs; otherwise sell it.
+  It's a gamble worth using on areas with 4–5+ GEs; otherwise sell it. *(community
+  numbers, unverified, audit M-24.)*
 - **Visions of Paradise** replays a GE but clears its special mods, so it's mostly
   useless. Fallen Stars is the exception.
 - Ours: partly in `EXPEDITION_STRATEGY.md`, which has measured profits the site lacks.
@@ -113,7 +116,9 @@ playground repo).
 **Status (2026-12-08):** the high-confidence items are corrected in this repo's docs:
 3, 5 and 6 (docs only), 9, 10, 11, 16 and 18. The staged data for 5 and 6 is not yet
 corrected. Everything else is open. The process for the open items is in
-`notes/plans/session-prompts.md`.
+`notes/plans/session-prompts.md`. The 2026-12-10 audit re-checked these claims against
+ranked sources: see `notes/expedition/AUDIT.md` (items 1 and 2 are confirmed there, rows
+M-9 and M-10).
 
 1. **Warm but risky / Wild Roaming Free labels swapped** in the staged data. It has "It's
    Warm" (alias Warm but risky) on Lush Island and "Wild, Roaming Free" on Grazed Prairie.
@@ -122,12 +127,14 @@ corrected. Everything else is open. The process for the open items is in
    poe2pricer's game-text table both pair Warm but risky with Grazed Prairie.
    - Class: conflict, leaning our error; medium-high confidence.
    - Fix: swap the labels, drop the alias, fix the three mentions, confirm in game.
-2. **Something Fishy / Bleak and Awful.** The site and our staged data agree, but
-   poe2pricer's game-text table and its author's play say the names are swapped:
-   Something Fishy is Barren Atoll (strongboxes), and Bleak and Awful is Bleached Shoals
-   (gold). The mod, rating and notes belong to the island.
-   - Class: conflict, needs owner; medium confidence.
-   - Fix: swap names, not islands; verify in game.
+2. **Somethin' fishy / Bleak and awful.** The site and our staged data agree, but
+   poe2db's rumour page and poe2pricer's game-text table (game files) say the names are
+   swapped, and poe2pricer's author saw Barren Atoll in play (strongboxes, no gold):
+   "Somethin' fishy" is Barren Atoll (strongboxes), and "Bleak and awful" is Bleached
+   Shoals (gold). The mod, rating and notes belong to the island. The site and the staged
+   data share one origin, so they count as one source (ledger row M-10).
+   - Class: conflict, resolved by game text; high confidence.
+   - Fix: swap names, not islands. An in-game look at Barren Atoll is optional.
 3. **ROADMAP §14 wording** treated the site's pairing as a confirmation.
    - Class: our error; high confidence.
    - Fixed in the same change as this note.
@@ -147,10 +154,15 @@ corrected. Everything else is open. The process for the open items is in
    order the runes differently from the site's list.
    - Class: opinion, needs owner; medium confidence.
    - Fix: consider rating Bond, Power, Time, Death and Rebirth as good, citing the site.
+   - **Decided (owner 2026-12-10):** all five rated good, citing the site's top list;
+     Opulent first, the rest an unordered group.
 8. **Oath** is "trap" in `rune-ratings.json` and the mechanic doc §4, but "genuinely
    strong" in `EXPEDITION_STRATEGY.md:121`. The site's top six omits it.
    - Class: our internal contradiction; medium confidence.
    - Fix: the owner decides, and both docs say the same.
+   - **Decided (owner 2026-12-10):** disputed; recorded everywhere as dangerous but
+     potentially high loot value, rated neutral. Game text only says a monster summons
+     allies; "immortal waves, no loot" is unconfirmed.
 9. **"Each logbook carries up to three rumours"** (`EXPEDITION_LEAGUE_MECHANIC.md:277`).
    - Class: our error; high confidence.
    - Fix: rumours belong to the area, at most three shown, redrawn as described above.

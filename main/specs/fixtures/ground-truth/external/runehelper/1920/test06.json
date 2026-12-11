@@ -1,0 +1,223 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/1920/test06.png.txt",
+  "image": "external/runehelper/1920/test06.png",
+  "region": null,
+  "screenHeight": 1080,
+  "rows": [
+    {
+      "rewardText": "1x Farrul's Rune of the Hunt",
+      "cells": [
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "rage"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Saqawal's Rune of Erosion",
+      "cells": [
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "toxic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Craiceann's Rune of Warding",
+      "cells": [
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "ward"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Masterwork Rune",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Warding Rune of Hollowing",
+      "cells": [
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "arcane"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Warding Rune of Bodyguards",
+      "cells": [
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "protective"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Warding Rune of Equinox",
+      "cells": [
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "protective"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Warding Rune of Obsession",
+      "cells": [
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "fire"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Warding Rune of Armature",
+      "cells": [
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "stone"
+        },
+        {
+          "runeId": "vision"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Ancient Rune of Witchcraft",
+      "cells": [
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "opulent"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Ancient Rune of Decay",
+      "cells": [
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "opulent"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # RuneshapePriceChecker (now "RuneTracker")
 https://github.com/guybnd/RuneshapePriceChecker · analysed at 70498f4 (2026-12-08)
-License: none (no LICENSE file) → ideas only, no code copied
+License: MIT (`LICENSE` at the analysed commit; corrected 2026-12-10, this line used to say none). Reuse needs the notice kept and the owner's yes. `rune-combinations.json` is already in the repo as a copy of their file, see `renderer/public/data/expedition/README.md`
 Stack: C# / .NET, WPF dashboard, WinForms layered-window overlays, Windows OCR with Tesseract fallback, pure-C# pixel analysis (no OpenCV), native Sentry crash reporter, Inno Setup installer
 
 Scope: only the headline features were read (entry points and core logic), split
@@ -105,8 +105,10 @@ mechanic doc sets — is built there and not here.
 - How we do it today / what we lack: nothing built; ROADMAP §5 plans this, blocked on the
   OCR-readability spike. Together with PoeAncientsPriceHelper's reader this is a second
   data point: Windows OCR garbles the font but closed-set nearest-match still works.
-  Their note that "Warm but risky" is the printed form of "It's Warm" is worth checking
-  against our staged rumour data.
+  Their note that "Warm but risky" is the printed form of "It's Warm" is right, with one
+  catch found in the 2026-12-10 audit: our staged data puts it on the wrong island. Game
+  text (poe2db, poe2pricer) has "Warm but risky" on Grazed Prairie (Azmeri Spirits) and
+  "Wild roaming free" on Lush Isle; the staged data has them the other way round.
 - Proposed verdict: cross-ref ROADMAP §5 — evidence for the spike, plus the `?` fallback
   and hover-to-read ideas. Don't copy their tier data.
 - Owner's verdict:

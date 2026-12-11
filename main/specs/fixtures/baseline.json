@@ -1,66 +1,392 @@
 {
   "Basic_test_1/row_4cells_1x_greater_jewellers_orb.json": {
     "rowsDetected": 0,
+    "rowsFound": 0,
+    "rowsPhantom": 0,
     "cellCountExact": 0,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "Basic_test_1/row_4cells_2x_chaos_orb.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 3,
     "cageCorrect": 4
   },
   "Basic_test_1/rows_cropped_2rows.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 3,
     "cageCorrect": 4
   },
+  "external/exile-appraiser/runeshape-currency-en-05.json": {
+    "rowsDetected": 3,
+    "rowsFound": 3,
+    "rowsPhantom": 0,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/exile-appraiser/runeshape-gems-en-06.json": {
+    "rowsDetected": 2,
+    "rowsFound": 2,
+    "rowsPhantom": 0,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/exile-appraiser/runeshape-runes-en-03.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/exile-appraiser/runeshape-uniques-en-04.json": {
+    "rowsDetected": 0,
+    "rowsFound": 0,
+    "rowsPhantom": 0,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test00.json": {
+    "rowsDetected": 10,
+    "rowsFound": 10,
+    "rowsPhantom": 0,
+    "cellCountExact": 7,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test01.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 4,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test02.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test03.json": {
+    "rowsDetected": 7,
+    "rowsFound": 6,
+    "rowsPhantom": 1,
+    "cellCountExact": 2,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test04.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 2,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test05.json": {
+    "rowsDetected": 7,
+    "rowsFound": 6,
+    "rowsPhantom": 1,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1280/test06.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 6,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test00.json": {
+    "rowsDetected": 10,
+    "rowsFound": 10,
+    "rowsPhantom": 0,
+    "cellCountExact": 8,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test01.json": {
+    "rowsDetected": 10,
+    "rowsFound": 10,
+    "rowsPhantom": 0,
+    "cellCountExact": 9,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test02.json": {
+    "rowsDetected": 6,
+    "rowsFound": 6,
+    "rowsPhantom": 0,
+    "cellCountExact": 6,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test03.json": {
+    "rowsDetected": 4,
+    "rowsFound": 4,
+    "rowsPhantom": 0,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test04.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 11,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test05.json": {
+    "rowsDetected": 6,
+    "rowsFound": 6,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test06.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 11,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test07.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 10,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/1920/test08.json": {
+    "rowsDetected": 11,
+    "rowsFound": 11,
+    "rowsPhantom": 0,
+    "cellCountExact": 11,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test00.json": {
+    "rowsDetected": 3,
+    "rowsFound": 3,
+    "rowsPhantom": 0,
+    "cellCountExact": 3,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test01.json": {
+    "rowsDetected": 7,
+    "rowsFound": 7,
+    "rowsPhantom": 0,
+    "cellCountExact": 7,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test02.json": {
+    "rowsDetected": 7,
+    "rowsFound": 6,
+    "rowsPhantom": 1,
+    "cellCountExact": 6,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test03.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test04.json": {
+    "rowsDetected": 7,
+    "rowsFound": 6,
+    "rowsPhantom": 1,
+    "cellCountExact": 6,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test05.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test06.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/2560/test07.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/3840/test00.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/3840/test01.json": {
+    "rowsDetected": 2,
+    "rowsFound": 2,
+    "rowsPhantom": 0,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/3840/test02.json": {
+    "rowsDetected": 10,
+    "rowsFound": 10,
+    "rowsPhantom": 0,
+    "cellCountExact": 9,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runehelper/3840/test03.json": {
+    "rowsDetected": 10,
+    "rowsFound": 10,
+    "rowsPhantom": 0,
+    "cellCountExact": 8,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1080p-1.json": {
+    "rowsDetected": 3,
+    "rowsFound": 3,
+    "rowsPhantom": 0,
+    "cellCountExact": 0,
+    "tierCorrect": 0,
+    "cageCorrect": 13
+  },
+  "external/runeshape-price-checker/1440p-1.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 4,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1440p-2.json": {
+    "rowsDetected": 4,
+    "rowsFound": 4,
+    "rowsPhantom": 0,
+    "cellCountExact": 1,
+    "tierCorrect": 0,
+    "cageCorrect": 6
+  },
+  "external/runeshape-price-checker/1440p-3.json": {
+    "rowsDetected": 4,
+    "rowsFound": 4,
+    "rowsPhantom": 0,
+    "cellCountExact": 3,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1440p-4.json": {
+    "rowsDetected": 6,
+    "rowsFound": 6,
+    "rowsPhantom": 0,
+    "cellCountExact": 4,
+    "tierCorrect": 0,
+    "cageCorrect": 0
+  },
+  "external/runeshape-price-checker/1440p-6.json": {
+    "rowsDetected": 6,
+    "rowsFound": 6,
+    "rowsPhantom": 0,
+    "cellCountExact": 5,
+    "tierCorrect": 0,
+    "cageCorrect": 29
+  },
   "full_live_images/full_uncropped_5rows.json": {
     "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
     "cellCountExact": 5,
     "tierCorrect": 25,
     "cageCorrect": 25
   },
   "More_complex_test_1/full_uncropped_3rows.json": {
     "rowsDetected": 3,
+    "rowsFound": 3,
+    "rowsPhantom": 0,
     "cellCountExact": 3,
     "tierCorrect": 15,
     "cageCorrect": 15
   },
   "More_complex_test_1/row_4cells_1x_divine_orb.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 4,
     "cageCorrect": 4
   },
   "More_complex_test_1/row_5cells_2x_divine_orb.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 5,
     "cageCorrect": 5
   },
   "More_complex_test_1/row_6cells_3x_divine_orb.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 6,
     "cageCorrect": 6
   },
   "opulent_rune_example/full_uncropped_2rows.json": {
     "rowsDetected": 2,
+    "rowsFound": 2,
+    "rowsPhantom": 0,
     "cellCountExact": 2,
     "tierCorrect": 12,
     "cageCorrect": 12
   },
   "opulent_rune_example/row_6cells_1x_perfect_chaos_orb.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 6,
     "cageCorrect": 6
   },
   "opulent_rune_example/row_6cells_1x_perfect_exalted_orb.json": {
     "rowsDetected": 1,
+    "rowsFound": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 6,
     "cageCorrect": 6

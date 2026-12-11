@@ -6,6 +6,8 @@
 // Read notes/quest-tracker/SOURCES.md before updating.
 import type { QuestDataFile } from "@/web/quest-tracker/data/types";
 
+// The data files are arbitrary JSON under validation, so `any` is the honest type.
+/* eslint-disable @typescript-eslint/no-explicit-any */
 type Obj = Record<string, any>;
 
 const SOURCE_KEYS = ["origin", "date", "game_version", "read_before_editing"];

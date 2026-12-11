@@ -1,0 +1,229 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "source": "RuneHelper tests/data/en/truth/1920/test07.png.txt",
+  "image": "external/runehelper/1920/test07.png",
+  "region": null,
+  "screenHeight": 1080,
+  "rows": [
+    {
+      "rewardText": "1x The Greatwolf's Rune of Claws",
+      "cells": [
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "toxic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Thane Leld's Rune of Spring",
+      "cells": [
+        {
+          "runeId": "lightning"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "electrocuting"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Lady Hestra's Rune of Winter",
+      "cells": [
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Thane Myrk's Rune of Summer",
+      "cells": [
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "death"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Fenumus' Rune of Draining",
+      "cells": [
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "arcane"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Fenumus' Rune of Spinning",
+      "cells": [
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "protective"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Craiceann's Rune of Recovery",
+      "cells": [
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "rage"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Farrul's Rune of the Hunt",
+      "cells": [
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "rage"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Saqawal's Rune of Erosion",
+      "cells": [
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "toxic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Craiceann's Rune of Warding",
+      "cells": [
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "cold"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "ward"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Masterwork Rune",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "wisdom"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    }
+  ]
+}

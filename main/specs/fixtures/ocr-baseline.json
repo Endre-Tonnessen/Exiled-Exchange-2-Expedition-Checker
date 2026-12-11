@@ -1,0 +1,394 @@
+{
+  "Basic_test_1/row_4cells_1x_greater_jewellers_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 1,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "Basic_test_1/row_4cells_2x_chaos_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 1,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "Basic_test_1/rows_cropped_2rows.json": {
+    "truthRows": 2,
+    "matched": 2,
+    "exactQty": 2,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/exile-appraiser/runeshape-currency-en-05.json": {
+    "truthRows": 10,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 0,
+    "phantom": 2,
+    "truthUnparsed": 0
+  },
+  "external/exile-appraiser/runeshape-gems-en-06.json": {
+    "truthRows": 5,
+    "matched": 5,
+    "exactQty": 5,
+    "missed": 0,
+    "phantom": 4,
+    "truthUnparsed": 0
+  },
+  "external/exile-appraiser/runeshape-runes-en-03.json": {
+    "truthRows": 10,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 0,
+    "phantom": 1,
+    "truthUnparsed": 0
+  },
+  "external/exile-appraiser/runeshape-uniques-en-04.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 2,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test00.json": {
+    "truthRows": 10,
+    "matched": 7,
+    "exactQty": 7,
+    "missed": 3,
+    "phantom": 3,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test01.json": {
+    "truthRows": 11,
+    "matched": 5,
+    "exactQty": 4,
+    "missed": 6,
+    "phantom": 5,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test02.json": {
+    "truthRows": 11,
+    "matched": 4,
+    "exactQty": 4,
+    "missed": 7,
+    "phantom": 7,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test03.json": {
+    "truthRows": 6,
+    "matched": 2,
+    "exactQty": 2,
+    "missed": 4,
+    "phantom": 4,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test04.json": {
+    "truthRows": 11,
+    "matched": 8,
+    "exactQty": 8,
+    "missed": 3,
+    "phantom": 3,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test05.json": {
+    "truthRows": 6,
+    "matched": 3,
+    "exactQty": 3,
+    "missed": 3,
+    "phantom": 3,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1280/test06.json": {
+    "truthRows": 11,
+    "matched": 8,
+    "exactQty": 8,
+    "missed": 3,
+    "phantom": 3,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test00.json": {
+    "truthRows": 10,
+    "matched": 9,
+    "exactQty": 9,
+    "missed": 1,
+    "phantom": 1,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test01.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test02.json": {
+    "truthRows": 6,
+    "matched": 5,
+    "exactQty": 5,
+    "missed": 1,
+    "phantom": 1,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test03.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test04.json": {
+    "truthRows": 11,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 1,
+    "phantom": 1,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test05.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test06.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test07.json": {
+    "truthRows": 11,
+    "matched": 8,
+    "exactQty": 8,
+    "missed": 3,
+    "phantom": 3,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/1920/test08.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test00.json": {
+    "truthRows": 10,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test01.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test02.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test03.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test04.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test05.json": {
+    "truthRows": 11,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 1,
+    "phantom": 1,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test06.json": {
+    "truthRows": 8,
+    "matched": 8,
+    "exactQty": 8,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/2560/test07.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/3840/test00.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/3840/test01.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/3840/test02.json": {
+    "truthRows": 11,
+    "matched": 11,
+    "exactQty": 11,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runehelper/3840/test03.json": {
+    "truthRows": 10,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runeshape-price-checker/1080p-1.json": {
+    "truthRows": 4,
+    "matched": 4,
+    "exactQty": 4,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runeshape-price-checker/1440p-1.json": {
+    "truthRows": 6,
+    "matched": 6,
+    "exactQty": 6,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runeshape-price-checker/1440p-2.json": {
+    "truthRows": 5,
+    "matched": 4,
+    "exactQty": 4,
+    "missed": 1,
+    "phantom": 1,
+    "truthUnparsed": 0
+  },
+  "external/runeshape-price-checker/1440p-3.json": {
+    "truthRows": 10,
+    "matched": 10,
+    "exactQty": 10,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runeshape-price-checker/1440p-4.json": {
+    "truthRows": 8,
+    "matched": 8,
+    "exactQty": 8,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "external/runeshape-price-checker/1440p-6.json": {
+    "truthRows": 7,
+    "matched": 7,
+    "exactQty": 7,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "full_live_images/full_uncropped_5rows.json": {
+    "truthRows": 5,
+    "matched": 5,
+    "exactQty": 5,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "More_complex_test_1/full_uncropped_3rows.json": {
+    "truthRows": 3,
+    "matched": 3,
+    "exactQty": 3,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "More_complex_test_1/row_4cells_1x_divine_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 1,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "More_complex_test_1/row_5cells_2x_divine_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 0,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "More_complex_test_1/row_6cells_3x_divine_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 1,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "opulent_rune_example/full_uncropped_2rows.json": {
+    "truthRows": 2,
+    "matched": 2,
+    "exactQty": 2,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "opulent_rune_example/row_6cells_1x_perfect_chaos_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 1,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "opulent_rune_example/row_6cells_1x_perfect_exalted_orb.json": {
+    "truthRows": 1,
+    "matched": 1,
+    "exactQty": 1,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  }
+}

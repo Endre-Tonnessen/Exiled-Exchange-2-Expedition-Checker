@@ -1,0 +1,196 @@
+{
+  "notes": "RS 1440p capture, eight rows of 8,8,6,6,6,5,5,5 icons (top row clipped by the capture edge). RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded).",
+  "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/4 Raw.png (no RS truth beyond the file; 5 Raw.png is byte-identical and was skipped)",
+  "image": "external/runeshape-price-checker/1440p-4.png",
+  "region": null,
+  "screenHeight": 1440,
+  "rows": [
+    {
+      "rewardText": "3x Perfect Orb of Transmutation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "tempest"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "cold"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Perfect Orb of Augmentation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "vision"
+        },
+        {
+          "runeId": "bloodletting"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Sovereign Alloy",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "toxic"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "oath"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "earth"
+        },
+        {
+          "runeId": "power"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "oath"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Orb of Transmutation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Orb of Augmentation",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "time"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "death"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    }
+  ]
+}

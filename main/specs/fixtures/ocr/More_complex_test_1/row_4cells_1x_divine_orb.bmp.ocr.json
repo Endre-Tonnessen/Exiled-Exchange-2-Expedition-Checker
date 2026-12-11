@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "image": "More_complex_test_1/row_4cells_1x_divine_orb.bmp",
+ "width": 468,
+ "height": 51,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "IX Divine Orb",
+   "words": [
+    {
+     "text": "IX",
+     "x": 352,
+     "y": 22,
+     "width": 14,
+     "height": 10
+    },
+    {
+     "text": "Divine",
+     "x": 372,
+     "y": 20,
+     "width": 48,
+     "height": 13
+    },
+    {
+     "text": "Orb",
+     "x": 426,
+     "y": 19,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  }
+ ]
+}

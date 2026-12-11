@@ -1,0 +1,152 @@
+{
+  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Row 9 (1x Regal Orb) runeIds adaptive, moon: the table's only quantity-1 recipe; owner-checked 2026-12-11 that the 1st icon matches every row's 1st (adaptive) and the 2nd matches rows 3-4's 2nd (moon).",
+  "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/3 Raw.png (no RS truth beyond the file)",
+  "image": "external/runeshape-price-checker/1440p-3.png",
+  "region": null,
+  "screenHeight": 1440,
+  "rows": [
+    {
+      "rewardText": "1x Swift Alloy",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "fire"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Orb of Alchemy",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "electrocuting"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "soul"
+        },
+        {
+          "runeId": "cyclonic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Orb of Alchemy",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Chaos Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "tidal"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Runic Alloy",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Regal Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "moon"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Exalted Orb",
+      "cells": [
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "protective"
+        }
+      ]
+    }
+  ]
+}

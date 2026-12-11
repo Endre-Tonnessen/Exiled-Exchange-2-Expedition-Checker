@@ -32,9 +32,12 @@ to open it should eventually become a reason to open this app instead.
 ## Where things stand today
 
 ```
-cd main && npx vitest run          # 31 tests
-cd renderer && npx vitest run      # 584 tests, 2 skipped, all passing (2026-09-17)
+cd main && npx vitest run
+cd renderer && npx vitest run
 ```
+
+All tests pass; the rune-detection suite skips without the OpenCV WASM. (Counts are
+left out on purpose: they aged within days, see the audit ledger rows I-49 to I-52.)
 
 Rune detection accuracy, graded over 11 real captures (19 rows, 95 cells):
 
@@ -176,6 +179,8 @@ BGRA-vs-HSV channel-order hazard `rune-vision.ts`'s header warns about at the
 same time. Left alone deliberately: 3.6 ms against OCR's ~300 ms is not worth
 a refactor of the one function this feature's correctness lives in.
 
+**Speed up the OCR press (owner, 2026-12-11)** — later; measure first.
+
 ---
 
 ## 5. Island Rumours — a second mechanic, same pipeline shape
@@ -186,7 +191,7 @@ section is only about whether and how to build something on top of it.
 
 **What to build:** read the rumour list and mark each line with its value tier,
 in place. The game gives no indication which lines are good, and the spread is
-enormous — "Fallen Stars" → Runestones is top-tier, "Wild, Roaming Free" → Azmeri
+enormous — "Fallen Stars" → Runestones is top-tier, "Warm but risky" → Azmeri
 Spirits is bottom.
 
 **The list isn't fixed** (corrected 2026-12-08): rumours belong to the area, at most
@@ -245,7 +250,7 @@ existing bridge answers it:
   stays user-editable without touching the catalog.
 - **Matching** → reuse the *algorithm* in `price-match.ts`, not the prices. Its
   exact → digit-folded → prefix → fuzzy ladder is generic string resolution, and
-  it should work **better** here: 19–30 entries is a far smaller closed vocabulary
+  it should work **better** here: 20 entries is a far smaller closed vocabulary
   than the price index, so the thresholds can be much looser before collisions
   become possible. `buildPriceIndex` keys by normalised name; a rumour index keys
   by name *and* every alias, which is the same shape.
@@ -288,7 +293,7 @@ evidence is below.
 
 | What | Kind | Fails how | Refreshes how | Risk |
 | --- | --- | --- | --- | --- |
-| `rune-combinations.json` (314 recipes) | poe2db scrape | **Silently wrong rune names.** Identity resolution is entirely this file | **No tooling exists** — see below | **Highest** |
+| `rune-combinations.json` (322 recipes, all of poe2db's) | poe2db data, scraped by our own script | **Silently wrong rune names.** Identity resolution is entirely this file | `renderer/scripts/update-rune-combinations.mjs`, guarded by a data test — see below | **Highest** |
 | `rune-ratings.json` (6 runes) | Hand-compiled opinion | Recommends a trap, or misses one | Hand-edited; no date stamp | High |
 | `PANEL_GEOMETRY_DEFAULTS`, `DEFAULT_TIER_THRESHOLDS` | Pixel calibration | Rows/cells/cages misdetected after any UI restyle, or a new *frame* colour | Hand-tuned against captures | Medium — **but now has a tripwire** (§2) |
 | `parsing.ts` literals — `"runeshape"`, `skill\|spirit\|support`, gem level regex | UI text | Panel-open detection and gem pricing stop working | Hand-edited | Medium; also breaks under localisation |
@@ -296,17 +301,15 @@ evidence is below.
 | Prices | Live trade API | Self-correcting | Automatic | **Lowest** |
 | `items.ndjson`, `stats.ndjson`, `remnants.json` | Upstream `dataParser`, GGG-derived | Upstream's problem | **Free, on merging upstream** | Lowest |
 
-### The single biggest hole: there is no way to refresh the recipe table
+### The recipe table now refreshes from poe2db (done 2026-12-10)
 
-`rune-combinations.json` carries `"source": "https://poe2db.tw/Runeshape_Combinations"`
-and `"fetchedUtc": "2026-09-14T03:34:15Z"`. Good provenance — but the script that
-produced it (`update-rune-combinations.ps1`) lives in the read-only sibling project
-and was **deliberately not copied**. Neither this repo nor the playground can
-re-scrape.
-
-So today, refreshing the single highest-risk file means writing a scraper from
-scratch. **Writing that script is the highest-value item in this section**, and it is
-worth doing before it is needed rather than during a patch scramble.
+Until 2026-12-10 the table was a copy of RuneshapePriceChecker's file, 8 recipes short
+of poe2db's 322 (audit R-1), and nothing here could re-scrape it.
+`renderer/scripts/update-rune-combinations.mjs` now fetches poe2db, prints what changed
+and refuses to write a table that fails the checks in
+`renderer/specs/expedition-check/rune-combinations-data.test.ts`. How and when to run it:
+`renderer/public/data/expedition/README.md`. Still single-source: the upstream
+cross-check (item 2 below) would give it a second one.
 
 ### Evidence the drift is already here
 
@@ -351,8 +354,7 @@ file from the other without checking in game first.**
 
 In value order:
 
-1. **Write the re-scrape script** and keep it in this repo. Without it the
-   highest-risk file is unmaintainable.
+1. ~~**Write the re-scrape script**~~ — done 2026-12-10, see above.
 2. **Turn the upstream comparison into a standing test.** Cross-check
    `rune-combinations.json` against `remnants.json` and fail on new disagreements.
    That converts a one-off investigation into a tripwire that fires the next time
@@ -363,8 +365,8 @@ In value order:
    was taken from. `rune-combinations.json` does two of three; `rune-ratings.json`
    does none.
 5. **Write down a refresh procedure per file** in
-   `renderer/public/data/expedition/README.md` — that README already says "re-scrape
-   after a major patch" without saying how.
+   `renderer/public/data/expedition/README.md` — done for the recipe table; the
+   ratings are hand-edited opinion and have none.
 6. **Re-check ratings after balance patches.** The `oath` entry already notes a
    signalled rework.
 
@@ -705,8 +707,10 @@ names it the definitive reference for how Expedition works as a mechanic, from h
    headless-browser or scraping tool to do it (DevVM rule). Plain HTTP fetches of the
    pages come first.
 2. Record the snapshot date and the site's terms. No licence is stated, as the
-   poe2pricer note found for its rumour ratings, so take knowledge only, in our own
-   words, and copy no text or images.
+   poe2pricer note found for its rumour ratings. **Owner decision 2026-12-10: the
+   site's data is free to use however we like**, so the first version of this plan
+   ("take knowledge only, copy no text or images") no longer applies. Keep a source
+   note with anything taken, as for poe2db.
 3. Write the knowledge base under `notes/` from it. Check
    `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md` against it point by point.
 
@@ -714,17 +718,22 @@ names it the definitive reference for how Expedition works as a mechanic, from h
 `SNAPSHOT.md` listing the URLs and dates. It has six server-rendered pages: basics,
 logbook planner, rumours, sagas, rune proliferation and liquid verisium. That's about
 9 KB of text in all, with a plain-text copy beside each page. No licence or terms are
-stated. Rune ratings and rumour ratings are credited to community sheets. **It's a
+stated on the site (the folder also holds an MIT `LICENSE` with no named holder; see
+audit row X-3, likely an artefact of the snapshot session). Rune ratings and rumour ratings are credited to community sheets. **It's a
 short player guide, not a deep mechanic reference.** It holds the rumour table (20
 rumours with map, mod and rating), a top-six rune list, and one-paragraph
 explanations. So it is a cross-check for our mechanic doc, not a replacement.
 
 **Cross-check done 2026-12-08:**
 [notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md)
-lists 18 inconsistencies, our errors first, and none is corrected yet. The site and our
-staged rumour data both carry the "Something Fishy" / "Bleak and Awful" pairing that
-poe2pricer's game-text table calls swapped. Both may descend from the same sheet, so
-agreement between them proves nothing. Settle it in game.
+lists 18 inconsistencies, our errors first. Items 3, 5, 6, 9, 10, 11, 16 and 18 are
+corrected; the rest are open. The claim-by-claim result is in the audit ledger,
+[notes/expedition/AUDIT.md](notes/expedition/AUDIT.md) (2026-12-10). The site and our
+staged rumour data both carry the "Something Fishy" / "Bleak and Awful" pairing, which
+poe2db and poe2pricer's game-text table show is swapped: "Somethin' fishy" is Barren
+Atoll and "Bleak and awful" is Bleached Shoals (ledger rows M-9, M-10). The two sources
+descend from one sheet, so their agreement counted once. An optional look at Barren
+Atoll in game would add a first-hand check.
 
 **Watch:** the mechanic doc holds corrections measured in play that published guides
 got wrong (several gilded runes per row). Where the site and an observed fact
@@ -797,7 +806,151 @@ hold today's text.
 **Open:** where it shows (settings panel, first open, a help button), and whether the
 guide then shrinks to a link.
 
+**Decision (2026-12-11):** Expedition gets static tips and a last-OCR-result line in its
+settings panel (this release's setup-tips change). A walkthrough or help button is
+deferred until the static tips prove too little.
+
 ---
+
+## 18. Expedition OCR and row recognition: refactor, improve, test
+
+**What:** refactor and improve the Expedition OCR pipeline and what surrounds it
+(capture, row recognition, text repair, price matching, rune vision), with far more
+unit tests.
+
+**Why:** be sure of the implementation without much manual testing in game (owner,
+2026-12-10). The owner also believes our approach is dated next to other tools. The
+docs audit (`notes/expedition/AUDIT.md`) found the installed build missing the OCR
+script entirely: something tests should have caught.
+
+**Where it lives:** branch `feat/expedition-refactor`, the branch for all large
+Expedition work.
+
+**How to start:** scope first, no implementation. Compare our pipeline with how the
+`external/` tools do it: OCR engine, finding the panel, splitting rows, keeping a row's
+reading stable. Use PoeAncientsPriceHelper, RuneshapePriceChecker, RuneHelper,
+exile-appraiser and poe2pricer, and fold in CANDIDATES C1, C4 and C7 plus §4's options.
+Their tests and fixtures may show what is worth testing. Then rank the options and pick
+with the owner.
+
+**Scoped 2026-12-10:** [notes/expedition/REVIEW.md](notes/expedition/REVIEW.md) has the
+comparison, the tests to add and the ranked options, and ends with four owner decisions.
+[notes/expedition/HARVEST.md](notes/expedition/HARVEST.md) ranks what the `external/` tools
+offer it: fixtures with ground truth, test machinery, data, code.
+
+**Planned 2026-12-10:** [notes/plans/2026-12-10-expedition-refactor.md](notes/plans/2026-12-10-expedition-refactor.md)
+has the order:
+1. Honest scoring.
+2. Name-first runes: the text picks the recipe; vision only reads gilding per slot.
+3. Slots from the recipe count.
+4. Reference-height scaling (built, measured worse, then removed).
+5. A panel locator inside the user region.
+
+The owner's decisions are recorded in REVIEW.md. Deferred here: request ids, resident
+PowerShell, the gate, row stability, and the price-side B5 fix.
+
+**Done (branch `feat/expedition-refactor`, 2026-12-10).** Measured numbers are in
+`main/specs/fixtures/README.md`; rows fixed are marked in `notes/expedition/FINDINGS.md`.
+1. Honest scoring: rows 270/351 + 4 phantom (was 274); a rune replay over the 49 fixtures
+   (`rune-replay-baseline.json`), with text-only identity as its reference.
+2. Name-first runes: `resolveRecipe` picks the recipe from the text (textUnique 292/313, 0 wrong);
+   the join is by vertical position (`row-join.ts`); gradable rows named 294/296 (was 182).
+3. Slots from the recipe count: gold-profile gilding, gildRight 127 -> 133/165; a strip whose cell
+   count differs is cut only when its width fits N cell pitches, otherwise `null`.
+4. Panel locator inside the user region: on, guarded. Reference-height scaling: built, then **removed** (it
+   cut rows found 270 -> 195; the numbers are in the fixtures README).
+5. Tier 1 tests #1-#4 and #7-#9, and Tier 2 #11, of REVIEW.md.
+
+**Follow-ups from the execution** (one line each; the evidence is in FINDINGS R32-R37):
+- Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling (re-add it; the code is gone).
+- Locator: a busy surround still misses the right edge (3 of 5); its guard constant (100) comes from synthetic noise only.
+- Gilding thresholds were fit and scored on the same corpus; false positives on RH are unmeasured.
+- Count-mismatch slot cutting has no real-data check (no gradable gilded slot among the 15 rows).
+- The 0.25 nearest-above cap rests on 4 rows.
+- Own and EA fixtures have no `screenHeight` (owner to supply); the field is unused until scaling is revisited.
+- Price-side B5 (a shared normaliser) and the two price-match behaviours R30/R31 belong together.
+
+**After this plan, not scheduled:**
+- REVIEW options 4-7: request ids, resident PowerShell, the gate, row stability.
+- The B5 price-side fix (shared normaliser, option 3), guarded by the OCR replay floor.
+- RH 1280 OCR phantoms (G6; exile-appraiser's vertical-text retry is a lead).
+- Two-band rows beyond what the Task 5 search zone catches (no tool solves it).
+- New captures, only if the release PR's "Not verified" list can't be answered otherwise: ultrawide, a hovered row, two gilded runes in our own capture.
+
+**Watch:** the price check must keep working identically while this happens
+(CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
+discovery.
+
+**From the docs audit** (`notes/expedition/AUDIT.md`, owner decision 2026-12-10): numbers
+and claims no repo file records. Re-measure each, or turn it into a test.
+
+- I-3: done. Native screenshots are BGRA; `channel-order.test.ts` (Task 8) pins the byte
+  order with a synthetic buffer, and CLAUDE.md cites it. The fixtures are 24-bit BMPs, so
+  they never proved it.
+- I-6: done. Re-measured 2026-12-10 and recorded in `main/specs/fixtures/README.md`: about 5.7 ms
+  on a 472x520 capture with the profile and locator (they add 0.4 and 0.5 ms), 21 ms on the largest.
+- I-7: a single scan costs about 300 ms wall, about 18 ms of it the OCR engine (five runs).
+  Measured once, not recorded; re-time with the `elapsedMs` the bridge prints and keep the log.
+- I-24: Windows OCR misreads only 1 and 0, only in the leading quantity token. Back
+  "every capture" with a list of captures, or a test over the fixtures.
+- I-38: poe2scout API facts (no CORS headers, `/api/leagues` 400, 24 h averages) have no
+  captured output. Re-check and date-stamp before building on them.
+- I-59: gilding detection under HDR and f.lux is untested. Capture under each and add a
+  fixture or drop the warning.
+- I-64: the dHash and gold-pixel numbers in the tracking doc come from a third-party tool
+  with no recorded source. Re-derive from `external/` or label them unverified.
+- I-73: the performance doc says the rune layer's cost was never measured; I-6 is now
+  recorded, so update it to cite the figure.
+- R-25: "identity from the recipe table beats pixel matching, 37/52 vs 3/52" lives only in
+  `own/ocr-playground/` (gitignored). Rerun as a test over the committed fixtures, or soften.
+
+**Later: owner confirms the 17 `Skill: X` truth rows (FINDINGS B3).** The text carries no
+level, so the truth can't pick the level-0 or level-20 recipe; the rune count on the image
+does (e.g. Detonate Living: 3 runes at L0, 5 at L20). Same method as B11/B12 on 2026-12-11:
+list each row with its image link, both candidate recipes and their rune counts; the owner
+counts the icons; fill the truth with a source note and re-run the rune replay. Rows: RH
+1920 `test04` (6), RH 1280 `test04` (7), EA `runeshape-gems-en-06` (4). About 10 minutes of
+the owner's time; no code needed beyond the fills.
+
+---
+
+## 19. Trim the dependencies — less code is safer code
+
+Owner's request (2026-12-10): check whether every package is actually needed, and drop
+what isn't. Each package is code that runs on the owner's PC or in the build, and a
+supply-chain risk on every bump.
+
+**Where things stand (measured 2026-12-10):**
+
+- `main`: 2 runtime dependencies (`electron-overlay-window`, `uiohook-napi`), 16 dev
+  dependencies, 632 packages in the lockfile. Only 363 carry `"dev": true`, so
+  electron-builder packs ~250 dev packages (eslint and friends, ~59 MB) into every
+  `app.asar` (FINDINGS R25, security review 2026-12-10). They are never loaded:
+  `main.js` and `vision.js` are esbuild bundles. Cause: the lockfile was written by an
+  older npm (the same reason `npm ci` needs `--legacy-peer-deps`, see CLAUDE.md).
+- `renderer`: 18 runtime dependencies, 17 dev, 489 packages in the lockfile. Everything
+  is bundled by Vite into `renderer/dist`, so only code actually imported ships; unused
+  packages cost install time and supply-chain surface, not app size.
+
+**Steps, cheapest first:**
+
+1. Fix the packing of `main`: regenerate `main/package-lock.json` with the current npm
+   (pinned versions unchanged, then `npm ci` + tests + a `--dir` build), or exclude
+   `node_modules/**` in `electron-builder.fork.yml` and include only the two native
+   modules and their runtime deps (`node-gyp-build`, ...). Check: the asar shrinks, and
+   the packaged app still starts (the `node-gyp-build` crash on 2026-12-10 shows what a
+   missing runtime dep looks like).
+2. Find unused packages: grep each `dependencies`/`devDependencies` entry for imports,
+   config or script use; candidates to check first in `renderer`: `animate.css`,
+   `dot-prop`, `object-hash`, `sockette`, `neverthrow`, `@sindresorhus/fnv1a`. Removing
+   an upstream dependency is a local divergence (`LOCAL_DIVERGENCE.md`) and a merge
+   hazard on every upstream `package.json` change, so weigh each one.
+3. Replace small single-use packages with a few lines of our own code where it is
+   clearly simpler.
+4. Re-run the full suites, a `--dir` build and a start of the packaged app after each.
+
+**Not worth it:** swapping large frameworks (Vue, Tailwind, Electron) or the native
+hook modules; the overlay needs them.
 
 ## Adding to this file
 

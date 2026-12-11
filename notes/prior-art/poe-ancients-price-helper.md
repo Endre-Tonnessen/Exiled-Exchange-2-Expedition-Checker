@@ -1,6 +1,6 @@
 # PoeAncientsPriceHelper
 https://github.com/pedro-quiterio/PoeAncientsPriceHelper · analysed at acbff64 (2026-12-08)
-License: none (no LICENSE file; the README only credits MIT dependencies) → ideas only, no code copied
+License: MIT, Steve Jungman, on the owner's word (2026-12-10). Upstream has no LICENSE; the untracked one in the clone was created locally. See README.md.
 Stack: C# / .NET 10, WPF settings + WinForms click-through overlay, in-process Windows.Media.Ocr, Windows Graphics Capture with GDI fallback, poe.ninja, SharpHook, Velopack
 
 Scope: only the headline features were read (entry points and core logic), not the

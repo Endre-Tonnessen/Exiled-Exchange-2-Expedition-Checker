@@ -1,0 +1,333 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/1920/test04.png",
+ "width": 509,
+ "height": 554,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "Skill Level 20: Detonate Living",
+   "words": [
+    {
+     "text": "Skill",
+     "x": 248,
+     "y": 16,
+     "width": 33,
+     "height": 13
+    },
+    {
+     "text": "Level",
+     "x": 290,
+     "y": 16,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "20:",
+     "x": 335,
+     "y": 18,
+     "width": 21,
+     "height": 11
+    },
+    {
+     "text": "Detonate",
+     "x": 365,
+     "y": 17,
+     "width": 71,
+     "height": 12
+    },
+    {
+     "text": "Living",
+     "x": 445,
+     "y": 17,
+     "width": 47,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Uncut Skill Gem (Level 19)",
+   "words": [
+    {
+     "text": "IX",
+     "x": 259,
+     "y": 67,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Uncut",
+     "x": 281,
+     "y": 65,
+     "width": 48,
+     "height": 12
+    },
+    {
+     "text": "Skill",
+     "x": 337,
+     "y": 64,
+     "width": 33,
+     "height": 13
+    },
+    {
+     "text": "Gem",
+     "x": 378,
+     "y": 65,
+     "width": 34,
+     "height": 12
+    },
+    {
+     "text": "(Level",
+     "x": 420,
+     "y": 64,
+     "width": 44,
+     "height": 17
+    },
+    {
+     "text": "19)",
+     "x": 472,
+     "y": 65,
+     "width": 20,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "IX Uncut Spirit Gem (Level 19)",
+   "words": [
+    {
+     "text": "IX",
+     "x": 248,
+     "y": 114,
+     "width": 13,
+     "height": 10
+    },
+    {
+     "text": "Uncut",
+     "x": 270,
+     "y": 112,
+     "width": 48,
+     "height": 12
+    },
+    {
+     "text": "Spirit",
+     "x": 326,
+     "y": 112,
+     "width": 45,
+     "height": 16
+    },
+    {
+     "text": "Gem",
+     "x": 379,
+     "y": 112,
+     "width": 34,
+     "height": 12
+    },
+    {
+     "text": "(Level",
+     "x": 421,
+     "y": 111,
+     "width": 44,
+     "height": 17
+    },
+    {
+     "text": "19)",
+     "x": 473,
+     "y": 112,
+     "width": 20,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "Support: Healing Runes",
+   "words": [
+    {
+     "text": "Support:",
+     "x": 298,
+     "y": 159,
+     "width": 69,
+     "height": 16
+    },
+    {
+     "text": "Healing",
+     "x": 375,
+     "y": 158,
+     "width": 63,
+     "height": 17
+    },
+    {
+     "text": "Runes",
+     "x": 446,
+     "y": 159,
+     "width": 47,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "Skill: Skyfall",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 395,
+     "y": 205,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "Skyfall",
+     "x": 440,
+     "y": 205,
+     "width": 52,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "Skill: Triskelion Cascade",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 296,
+     "y": 253,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "Triskelion",
+     "x": 340,
+     "y": 253,
+     "width": 82,
+     "height": 13
+    },
+    {
+     "text": "Cascade",
+     "x": 430,
+     "y": 253,
+     "width": 63,
+     "height": 13
+    }
+   ]
+  },
+  {
+   "text": "Skill: Refutation",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 362,
+     "y": 300,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "Refutation",
+     "x": 408,
+     "y": 300,
+     "width": 83,
+     "height": 13
+    }
+   ]
+  },
+  {
+   "text": "Skill: Runic Reprieve",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 323,
+     "y": 347,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "Runic",
+     "x": 368,
+     "y": 348,
+     "width": 46,
+     "height": 12
+    },
+    {
+     "text": "Reprieve",
+     "x": 422,
+     "y": 348,
+     "width": 70,
+     "height": 16
+    }
+   ]
+  },
+  {
+   "text": "Skill: Leylin�s",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 383,
+     "y": 394,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "Leylin�s",
+     "x": 429,
+     "y": 393,
+     "width": 63,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "Skill: Animus Exchange",
+   "words": [
+    {
+     "text": "Skill:",
+     "x": 304,
+     "y": 442,
+     "width": 37,
+     "height": 13
+    },
+    {
+     "text": "Animus",
+     "x": 348,
+     "y": 443,
+     "width": 62,
+     "height": 12
+    },
+    {
+     "text": "Exchange",
+     "x": 419,
+     "y": 442,
+     "width": 74,
+     "height": 17
+    }
+   ]
+  },
+  {
+   "text": "2x Gemcutter's Prism",
+   "words": [
+    {
+     "text": "2x",
+     "x": 318,
+     "y": 492,
+     "width": 15,
+     "height": 10
+    },
+    {
+     "text": "Gemcutter's",
+     "x": 341,
+     "y": 489,
+     "width": 97,
+     "height": 13
+    },
+    {
+     "text": "Prism",
+     "x": 447,
+     "y": 490,
+     "width": 45,
+     "height": 12
+    }
+   ]
+  }
+ ]
+}

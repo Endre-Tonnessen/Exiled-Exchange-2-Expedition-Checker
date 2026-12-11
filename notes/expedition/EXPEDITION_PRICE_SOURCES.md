@@ -6,10 +6,13 @@ feature's overall architecture; this document only covers the one addition.
 
 ## Why
 
-Expedition Price Check currently prices everything through poe.ninja
+Expedition Price Check currently prices everything from poe.ninja data, fetched through
+upstream's mirror `api.exiledexchange2.dev` via `Host.proxy()`
 (`renderer/src/web/background/Prices.ts`'s `getFlatPriceEntries()`, already used
-app-wide, not specific to this feature). poe.ninja's numbers are the *latest
-listed* price - can be momentarily skewed by one absurdly high/low listing.
+app-wide, not specific to this feature). Audit I-34 (2026-12-10) corrected this section:
+it said poe.ninja's numbers are the *latest listed* price and can be skewed by one
+absurd listing. Nothing in the repo says whether the mirror's numbers are latest or
+averaged, so that claim is unsourced and dropped.
 
 A comparable standalone tool for this exact panel supports both poe.ninja and
 [poe2scout](https://poe2scout.com) (24-hour averaged prices, more stable) as a
@@ -21,8 +24,9 @@ The obvious concern: can the renderer even reach poe2scout's API at all?
 
 Checked directly (`curl` with an `Origin` header) - **poe2scout's API
 (`api.poe2scout.com`) sends no CORS headers**. A direct `fetch()` from the
-renderer would be blocked by the browser, exactly like it would be for
-poe.ninja's own API directly (which is *why* `Host.proxy()` exists at all).
+renderer would be blocked by the browser. `Host.proxy()` exists to get around that
+kind of block (the app reaches poe.ninja data through upstream's mirror, not
+poe.ninja's API; `poe.ninja` is in `PROXY_HOSTS` only for item links).
 
 `Host.proxy()` is backed by `main/src/proxy.ts`'s `HttpProxy` class, which only
 forwards requests whose host appears in its hardcoded `PROXY_HOSTS` allowlist -

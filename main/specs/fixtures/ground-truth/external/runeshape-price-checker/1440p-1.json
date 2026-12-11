@@ -1,0 +1,129 @@
+{
+  "notes": "RS 1440p capture, six rows of 6,6,6,4,4,4 icons. RS has no ground truth for it (it is only used in a row-overlap check). Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded).",
+  "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/1 Raw.png (no RS truth beyond the file)",
+  "image": "external/runeshape-price-checker/1440p-1.png",
+  "region": null,
+  "screenHeight": 1440,
+  "rows": [
+    {
+      "rewardText": "3x Greater Regal Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "momentum"
+        },
+        {
+          "runeId": "moon"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Chaos Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "ward"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "volcanic"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "time"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Exalted Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "opulent"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Greater Chaos Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "rage"
+        },
+        {
+          "runeId": "volcanic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Greater Exalted Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "arcane"
+        },
+        {
+          "runeId": "bond"
+        },
+        {
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Greater Regal Orb",
+      "cells": [
+        {
+          "runeId": "oath"
+        },
+        {
+          "runeId": "cyclonic"
+        },
+        {
+          "runeId": "life"
+        },
+        {
+          "runeId": "moon"
+        }
+      ]
+    }
+  ]
+}
