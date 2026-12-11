@@ -145,8 +145,8 @@ RuneshapePriceChecker (MIT; licence, file map and decode cross-check in its
 in `ground-truth/external/runeshape-price-checker/`: row text, icon counts and
 gilded cells where RS's C# tests state them (`1080p-1`, `1440p-2`, `1440p-6`),
 otherwise read from the image with `carriesForward` and `tier` omitted
-(`1440p-1`, `-3`, `-4`). `runeId`s come from our recipe table; two 1x rows are
-ambiguous there and carry none (see each file's `notes`). Measured on import,
+(`1440p-1`, `-3`, `-4`). `runeId`s come from our recipe table; the two 1x rows once
+ambiguous there were filled on 2026-12-11 after the owner checked the icons (see each file's `notes`). Measured on import,
 with these in the suite: rows 45/59, cell counts 34/59, tier 85/87, cage 135/144.
 The 11 original captures are unchanged; the shortfall is all in the new ones,
 which is the point of importing them. `tools/verify-png-decode.ps1` is the
@@ -159,7 +159,7 @@ byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row)
 text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
 graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
 truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
-cannot resolve (a skill that exists at two levels; "Skill Level 20: ...") have empty cells,
+cannot resolve (a plain "Skill: X" that exists at two levels; "Skill Level N:" rows resolve by their level since 2026-12-11) have empty cells,
 one per icon counted by eye, and no `runeId`. The "1x" rows were in that group until PR #53
 fixed the table to quantity 1; they were re-derived on 2026-12-10 (51 rows without recipe
 cells in the RH and EA files, 18 after) and the rune-suite totals did not change. With these in
@@ -345,7 +345,11 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Final numbers (after Task 7; these equal `rune-replay-baseline.json`), TOTAL: truthRows 351; matched
+Current TOTAL (2026-12-11, after the shared row splitter and the B11/B12 truth fills; `rune-replay-baseline.json`
+is authoritative): truthRows 351; matched 314; joined 207; countRight 190; runesRight 299/300 (`runesRightJoined`
+199); gildRight 138/170; textUnique 294 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 10.
+
+Final numbers after Task 7 (the per-group figures below are from then), TOTAL: truthRows 351; matched
 313; joined 206/313; countRight 189/206; runesRight 294/296 (`runesRightJoined` 195); gildRight 133/165;
 phantomStrips 10; textUnique 292/313 (textWrong 0/289). Per group:
 

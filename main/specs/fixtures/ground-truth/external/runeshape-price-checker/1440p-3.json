@@ -1,5 +1,5 @@
 {
-  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Unresolved: row 8 (1x Regal Orb) has no runeId. Our table lists that name twice with the same cell count (quantity 0 and 2), and lookupCombination cannot tell which a 1x row means (ambiguous), so the cells carry no runeId rather than a guess.",
+  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Row 9 (1x Regal Orb) runeIds adaptive, moon: the table's only quantity-1 recipe; owner-checked 2026-12-11 that the 1st icon matches every row's 1st (adaptive) and the 2nd matches rows 3-4's 2nd (moon).",
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/3 Raw.png (no RS truth beyond the file)",
   "image": "external/runeshape-price-checker/1440p-3.png",
   "region": null,
@@ -129,8 +129,12 @@
     {
       "rewardText": "1x Regal Orb",
       "cells": [
-        {},
-        {}
+        {
+          "runeId": "adaptive"
+        },
+        {
+          "runeId": "moon"
+        }
       ]
     },
     {

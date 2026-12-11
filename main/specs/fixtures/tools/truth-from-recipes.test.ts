@@ -56,6 +56,18 @@ describe("truthFromTextRows", () => {
     expect(() => truthFromTextRows([{ qty: 1, name: "Skyfall" }], table)).toThrow("ambiguous: Skyfall");
   });
 
+  it("picks the level from a 'Skill Level N: Name' row", () => {
+    const l20 = truthFromTextRows([{ qty: 1, name: "Skill Level 20: Skyfall" }], table);
+    expect(l20[0].rewardText).toBe("1x Skill Level 20: Skyfall");
+    expect(l20[0].cells.map((c) => c.runeId)).toEqual(["tempest", "celestial", "wisdom"]);
+    const l0 = truthFromTextRows([{ qty: 1, name: "Skill Level 0: Skyfall" }], table);
+    expect(l0[0].cells).toHaveLength(2);
+  });
+
+  it("throws unknown for a level the table lacks", () => {
+    expect(() => truthFromTextRows([{ qty: 1, name: "Skill Level 7: Skyfall" }], table)).toThrow("unknown:");
+  });
+
   it("drops RuneHelper's Skill:/Support: prefix and finds a counted name", () => {
     expect(truthFromTextRows([{ qty: 1, name: "Support: Healing Runes" }], table)[0].cells).toEqual([
       { runeId: "ward" },

@@ -40,8 +40,12 @@ function stripKind(name: string): string {
 
 export function truthFromTextRows(rows: TextRow[], table: CombinationTable): GroundTruthRow[] {
   return rows.map(({ qty, name }) => {
-    const bare = stripKind(name);
-    let pool = table.combinations.filter((c) => key(c.name) === key(bare));
+    // "Skill Level 20: Detonate Living" names the level, which picks between the
+    // table's L0 and L20 entries. (Plain "Skill: X" carries none and stays ambiguous.)
+    const lvl = name.match(/^skill level (\d+):\s*(.*)$/i);
+    const level = lvl ? Number(lvl[1]) : null;
+    const bare = lvl ? lvl[2] : stripKind(name);
+    let pool = table.combinations.filter((c) => key(c.name) === key(bare) && (level === null || c.level === level));
     // A few table names carry the count themselves ("5x Random Currency").
     let countedInName = false;
     if (pool.length === 0) {
