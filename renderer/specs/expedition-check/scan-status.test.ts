@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   emptyReason,
   nextOcrStatus,
+  ocrStatusLine,
   showTooWideHint,
   type OcrStatus,
 } from "@/web/expedition-check/scan-status";
@@ -94,5 +95,29 @@ describe("nextOcrStatus", () => {
       error: undefined,
       at: 8,
     });
+  });
+});
+
+describe("ocrStatusLine", () => {
+  it("no scan yet is unknown", () => {
+    expect(ocrStatusLine(null)).toEqual({ key: "ocr_status_unknown" });
+  });
+
+  it("an error wins over a known language", () => {
+    expect(ocrStatusLine({ error: "x", language: "English", at: 1 })).toEqual({
+      key: "ocr_status_failed",
+      arg: "x",
+    });
+  });
+
+  it("a language without an error is ok", () => {
+    expect(ocrStatusLine({ language: "English", at: 1 })).toEqual({
+      key: "ocr_status_ok",
+      arg: "English",
+    });
+  });
+
+  it("a success that named no language is unknown", () => {
+    expect(ocrStatusLine({ at: 1 })).toEqual({ key: "ocr_status_unknown" });
   });
 });

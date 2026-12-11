@@ -4,6 +4,18 @@
 
     <div class="flex flex-col gap-1">
       <div class="text-gray-500 text-xs">{{ t(":region_notice") }}</div>
+      <ul class="text-gray-500 text-xs list-disc pl-4">
+        <li>{{ t(":setup_tip_1") }}</li>
+        <li>{{ t(":setup_tip_2") }}</li>
+        <li>{{ t(":setup_tip_3") }}</li>
+      </ul>
+      <div
+        class="text-xs"
+        :class="statusLine.key === 'ocr_status_failed' ? 'text-red-400' : 'text-gray-500'"
+        style="overflow-wrap: anywhere"
+      >
+        {{ t(":" + statusLine.key, statusLine.arg === undefined ? [] : [statusLine.arg]) }}
+      </div>
       <div class="grid grid-cols-4 gap-2">
         <label class="flex flex-col text-xs text-gray-500">
           x
@@ -171,6 +183,7 @@ import {
 } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
 import { DEFAULT_REGION } from "./region";
+import { ocrStatus, ocrStatusLine } from "./scan-status";
 
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
 import UiCheckbox from "../ui/UiCheckbox.vue";
@@ -200,6 +213,7 @@ watch(overlayActive, (active) => {
 });
 onBeforeUnmount(() => settingsHider.restore());
 const { t } = useI18nNs("expedition_check");
+const statusLine = computed(() => ocrStatusLine(ocrStatus.value));
 
 // Every widget instance gets a real region at creation time (see WidgetExpedition.vue's
 // "uninitialized" init), so this should never actually be null here - the fallback is

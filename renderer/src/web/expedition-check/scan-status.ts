@@ -65,3 +65,16 @@ export function nextOcrStatus(
     at: now,
   };
 }
+
+// What the settings panel says about OCR. Error wins over language: a broken
+// check must not read as healthy because an earlier scan named a language.
+// A success with no language (engine didn't report one) says nothing useful,
+// so it shows the same "not run yet" prompt rather than an empty "OCR: ".
+export function ocrStatusLine(s: OcrStatus | null): {
+  key: "ocr_status_ok" | "ocr_status_failed" | "ocr_status_unknown";
+  arg?: string;
+} {
+  if (s?.error) return { key: "ocr_status_failed", arg: s.error };
+  if (s?.language) return { key: "ocr_status_ok", arg: s.language };
+  return { key: "ocr_status_unknown" };
+}

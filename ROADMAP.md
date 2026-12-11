@@ -179,6 +179,8 @@ BGRA-vs-HSV channel-order hazard `rune-vision.ts`'s header warns about at the
 same time. Left alone deliberately: 3.6 ms against OCR's ~300 ms is not worth
 a refactor of the one function this feature's correctness lives in.
 
+**Speed up the OCR press (owner, 2026-12-11)** — later; measure first.
+
 ---
 
 ## 5. Island Rumours — a second mechanic, same pipeline shape
@@ -803,6 +805,10 @@ hold today's text.
 
 **Open:** where it shows (settings panel, first open, a help button), and whether the
 guide then shrinks to a link.
+
+**Decision (2026-12-11):** Expedition gets static tips and a last-OCR-result line in its
+settings panel (this release's setup-tips change). A walkthrough or help button is
+deferred until the static tips prove too little.
 
 ---
 
