@@ -934,7 +934,10 @@ supply-chain risk on every bump.
 
 **Steps, cheapest first:**
 
-1. Fix the packing of `main`: regenerate `main/package-lock.json` with the current npm
+1. **Done 2026-12-11.** The cause was upstream listing eslint under
+   `optionalDependencies`, which npm treats as production; moving it to
+   `devDependencies` shrank the asar 59.4 → 37.4 MB, 253 → 4 packages (FINDINGS R25,
+   LOCAL_DIVERGENCE row 15). The original plan follows. Fix the packing of `main`: regenerate `main/package-lock.json` with the current npm
    (pinned versions unchanged, then `npm ci` + tests + a `--dir` build), or exclude
    `node_modules/**` in `electron-builder.fork.yml` and include only the two native
    modules and their runtime deps (`node-gyp-build`, ...). Check: the asar shrinks, and
