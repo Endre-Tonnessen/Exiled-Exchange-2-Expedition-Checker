@@ -47,16 +47,16 @@
 - Produces: `IpcOcrText` payload gains `error?: string` and `engineLanguage?: string`.
 - Produces: `export function ocrErrorMessage(e: unknown): string` in `ocr-error.ts`.
 
-- [ ] **Step 1: Write the failing tests** in `main/specs/shortcuts/ocr-error.test.ts`:
+- [x] **Step 1: Write the failing tests** in `main/specs/shortcuts/ocr-error.test.ts`:
   - `ocrErrorMessage(new Error("No OCR engine available ... Optical character recognition."))` returns the message without an `Error: ` prefix, unchanged otherwise.
   - `ocrErrorMessage("plain string")` → `"plain string"`; `ocrErrorMessage(undefined)` → `"Unknown OCR error"`.
   - Whitespace and newlines collapse to single spaces; a 2000-char message is cut to at most 300 chars ending in `…`.
-- [ ] **Step 2: Run** `cd main && npx --no -- vitest run specs/shortcuts/ocr-error.test.ts` — expect FAIL (module not found).
-- [ ] **Step 3: Implement** `ocrErrorMessage` (limit 300 chars, named constant with a why-comment).
-- [ ] **Step 4: Run** the test — expect PASS.
-- [ ] **Step 5: Wire it.** Add the two optional fields to `IpcOcrText` with a comment (why: a failed press used to produce no reply, so the widget stayed silent and a missing OCR language pack — FINDINGS W8 — was invisible; also keeps "every request gets exactly one answer"). `ocrExpeditionPanel` returns `engineLanguage` (string, may be undefined). In `runOcrAndReply`, every failure path (non-win32, screenshot throw, OCR reject) still logs as now AND sends `MAIN->CLIENT::ocr-text` with `{ target, pressTime, ocrTime: 0, paragraphs: [], rows: [], error: ocrErrorMessage(e) }`; the success reply adds `engineLanguage`. Do not touch the rune call or the timing.
-- [ ] **Step 6: Verify** `cd main && npx --no -- tsc --noEmit && npx --no -- vitest run && npm run lint` and `cd renderer && npx --no -- vue-tsc --noEmit` — all pass.
-- [ ] **Step 7: Commit** `ocr-error.ts`, its test, `ipc/types.ts`, `WindowsOcr.ts`, `Shortcuts.ts`. Message explains why (W8; exactly-one-answer).
+- [x] **Step 2: Run** `cd main && npx --no -- vitest run specs/shortcuts/ocr-error.test.ts` — expect FAIL (module not found).
+- [x] **Step 3: Implement** `ocrErrorMessage` (limit 300 chars, named constant with a why-comment).
+- [x] **Step 4: Run** the test — expect PASS.
+- [x] **Step 5: Wire it.** Add the two optional fields to `IpcOcrText` with a comment (why: a failed press used to produce no reply, so the widget stayed silent and a missing OCR language pack — FINDINGS W8 — was invisible; also keeps "every request gets exactly one answer"). `ocrExpeditionPanel` returns `engineLanguage` (string, may be undefined). In `runOcrAndReply`, every failure path (non-win32, screenshot throw, OCR reject) still logs as now AND sends `MAIN->CLIENT::ocr-text` with `{ target, pressTime, ocrTime: 0, paragraphs: [], rows: [], error: ocrErrorMessage(e) }`; the success reply adds `engineLanguage`. Do not touch the rune call or the timing.
+- [x] **Step 6: Verify** `cd main && npx --no -- tsc --noEmit && npx --no -- vitest run && npm run lint` and `cd renderer && npx --no -- vue-tsc --noEmit` — all pass.
+- [x] **Step 7: Commit** `ocr-error.ts`, its test, `ipc/types.ts`, `WindowsOcr.ts`, `Shortcuts.ts`. Message explains why (W8; exactly-one-answer).
 
 ### Task 2: The widget shows an OCR error; the last status is kept for settings
 
@@ -78,17 +78,17 @@
   ```
   `nextOcrStatus` is pure; the widget does `ocrStatus.value = nextOcrStatus(ocrStatus.value, e, Date.now())`.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - skipped reply → returns `prev` unchanged (same object), including when `prev` has an error.
   - error reply → `{ error, language: prev?.language, at: now }` (language survives so settings can still name it).
   - success reply with language → `{ language, error: undefined, at: now }` (clears a previous error).
   - success reply without language → keeps `prev.language`, clears error.
-- [ ] **Step 2: Run** `cd renderer && npx --no -- vitest run specs/expedition-check/scan-status.test.ts` — expect FAIL.
-- [ ] **Step 3: Implement** `nextOcrStatus` and `ocrStatus`.
-- [ ] **Step 4: Run** — expect PASS.
-- [ ] **Step 5: Wire the widget.** In the ocr-text handler, after the `fromPoll`/`pollSentAt` lines and before `if (e.skipped) return;`, update `ocrStatus`. Then, if `e.error`: do not touch `panelOpen`/`rawRows`/`emptyPollCount` (an error is not evidence the panel closed) and return. In the template, an error state ranks above the others while `ocrStatus.value?.error` is set: render it whenever the region is set (also during click-through play — the player must see that the check is broken, and it clears on the next good scan), as `t(":ocr_failed", [error])` in the same `widget-default-style p-3` box, text wrapping allowed, max width ~28rem.
-- [ ] **Step 6: Verify** renderer `vue-tsc --noEmit`, `vitest run`, `npm run lint` — pass.
-- [ ] **Step 7: Commit.**
+- [x] **Step 2: Run** `cd renderer && npx --no -- vitest run specs/expedition-check/scan-status.test.ts` — expect FAIL.
+- [x] **Step 3: Implement** `nextOcrStatus` and `ocrStatus`.
+- [x] **Step 4: Run** — expect PASS.
+- [x] **Step 5: Wire the widget.** In the ocr-text handler, after the `fromPoll`/`pollSentAt` lines and before `if (e.skipped) return;`, update `ocrStatus`. Then, if `e.error`: do not touch `panelOpen`/`rawRows`/`emptyPollCount` (an error is not evidence the panel closed) and return. In the template, an error state ranks above the others while `ocrStatus.value?.error` is set: render it whenever the region is set (also during click-through play — the player must see that the check is broken, and it clears on the next good scan), as `t(":ocr_failed", [error])` in the same `widget-default-style p-3` box, text wrapping allowed, max width ~28rem.
+- [x] **Step 6: Verify** renderer `vue-tsc --noEmit`, `vitest run`, `npm run lint` — pass.
+- [x] **Step 7: Commit.**
 
 Group 1 ends: push, PR into `feat/expedition-refactor`, review, merge `--merge`.
 
@@ -114,10 +114,10 @@ Group 1 ends: push, PR into `feat/expedition-refactor`, review, merge `--merge`.
   ```
   `runeReplyRows` is `null` until a rune reply arrives for the current panel.
 
-- [ ] **Step 1: Failing tests:** `emptyReason(0) === "no-text"`, `emptyReason(3) === "no-reward-rows"`; `showTooWideHint` true only for `{ trackRunes: true, pricedRows: 2, runeReplyRows: 0 }`; false for trackRunes false, for `runeReplyRows: null`, for `pricedRows: 0`, for `runeReplyRows: 1`.
-- [ ] **Step 2: Run** — FAIL. **Step 3: Implement.** **Step 4: Run** — PASS.
-- [ ] **Step 5: Wire.** Keep the OCR line count of the last non-confirming hotkey reply (`lastEmptyLineCount`, set where `flashScanAck()` is called) and render `t(emptyReason(...) === "no-text" ? ":no_text" : ":no_reward_rows")` in place of `:no_data`. Add a `runeReplyRows` ref: set to `e.rows.length` in the runes handler (after its existing guards), reset to `null` in `closePanel` and when `trackRunes` turns off. Under the positioned rows, when `showTooWideHint(...)` with `pricedRows = rows.value.filter(r => r.priceText !== "?").length`, render `t(":runes_none")` as a small `text-xs text-gray-500` line below the rows block (not inside the absolute-positioned area). Display only; no detection is requested.
-- [ ] **Step 6: Verify** renderer typecheck, tests, lint. **Step 7: Commit.**
+- [x] **Step 1: Failing tests:** `emptyReason(0) === "no-text"`, `emptyReason(3) === "no-reward-rows"`; `showTooWideHint` true only for `{ trackRunes: true, pricedRows: 2, runeReplyRows: 0 }`; false for trackRunes false, for `runeReplyRows: null`, for `pricedRows: 0`, for `runeReplyRows: 1`.
+- [x] **Step 2: Run** — FAIL. **Step 3: Implement.** **Step 4: Run** — PASS.
+- [x] **Step 5: Wire.** Keep the OCR line count of the last non-confirming hotkey reply (`lastEmptyLineCount`, set where `flashScanAck()` is called) and render `t(emptyReason(...) === "no-text" ? ":no_text" : ":no_reward_rows")` in place of `:no_data`. Add a `runeReplyRows` ref: set to `e.rows.length` in the runes handler (after its existing guards), reset to `null` in `closePanel` and when `trackRunes` turns off. Under the positioned rows, when `showTooWideHint(...)` with `pricedRows = rows.value.filter(r => r.priceText !== "?").length`, render `t(":runes_none")` as a small `text-xs text-gray-500` line below the rows block (not inside the absolute-positioned area). Display only; no detection is requested.
+- [x] **Step 6: Verify** renderer typecheck, tests, lint. **Step 7: Commit.**
 
 Group 2 ends: PR, review, merge `--merge`.
 
@@ -140,18 +140,18 @@ Group 2 ends: PR, review, merge `--merge`.
 - Consumes: `ocrStatus` (Task 2).
 - Produces: `export function ocrStatusLine(s: OcrStatus | null): { key: "ocr_status_ok" | "ocr_status_failed" | "ocr_status_unknown"; arg?: string }`.
 
-- [ ] **Step 1: Failing tests** for `ocrStatusLine`: null → unknown; `{ error: "x" }` → failed/"x" (error wins over language); `{ language: "English" }` → ok/"English"; `{}` (success without a language) → unknown.
-- [ ] **Step 2: Run** — FAIL. **Step 3: Implement.** **Step 4: Run** — PASS.
-- [ ] **Step 5: Render** the three tips as a short list (`text-xs text-gray-500`) and the status line below them (red-ish class on failure, matching existing settings styling). Update `guides/expedition-price-check.md` step 3 to mention the tips now live in settings; keep the guide's text otherwise.
-- [ ] **Step 6: Verify** renderer typecheck, tests, lint. **Step 7: Commit.**
+- [x] **Step 1: Failing tests** for `ocrStatusLine`: null → unknown; `{ error: "x" }` → failed/"x" (error wins over language); `{ language: "English" }` → ok/"English"; `{}` (success without a language) → unknown.
+- [x] **Step 2: Run** — FAIL. **Step 3: Implement.** **Step 4: Run** — PASS.
+- [x] **Step 5: Render** the three tips as a short list (`text-xs text-gray-500`) and the status line below them (red-ish class on failure, matching existing settings styling). Update `guides/expedition-price-check.md` step 3 to mention the tips now live in settings; keep the guide's text otherwise.
+- [x] **Step 6: Verify** renderer typecheck, tests, lint. **Step 7: Commit.**
 
 ### Task 5: Docs
 
 **Files:** `notes/expedition/FINDINGS.md`, `ROADMAP.md`, `CLAUDE.md` (only if a statement there becomes wrong).
 
-- [ ] **Step 1:** FINDINGS: B13, B14 → "fixed (PR #75); verified in game by the owner 2026-12-11". W8 → fixed (PR numbers), with "not verified in game: no machine without the pack was tried". R32 → add that the settings tip and the zero-rune-rows hint now point the player at it; still open. R7 unchanged.
-- [ ] **Step 2:** ROADMAP §4: add "Speed up the OCR press (owner, 2026-12-11) — later; measure first". §17: record the decision — static tips in Expedition settings (this plan); walkthrough/help button deferred until the static tips prove too little.
-- [ ] **Step 3: Commit** docs-only (one line plus the reasoning for §17).
+- [x] **Step 1:** FINDINGS: B13, B14 → "fixed (PR #75); verified in game by the owner 2026-12-11". W8 → fixed (PR numbers), with "not verified in game: no machine without the pack was tried". R32 → add that the settings tip and the zero-rune-rows hint now point the player at it; still open. R7 unchanged.
+- [x] **Step 2:** ROADMAP §4: add "Speed up the OCR press (owner, 2026-12-11) — later; measure first". §17: record the decision — static tips in Expedition settings (this plan); walkthrough/help button deferred until the static tips prove too little.
+- [x] **Step 3: Commit** docs-only (one line plus the reasoning for §17).
 
 Group 3 ends: PR, review, merge `--merge`.
 
@@ -159,6 +159,6 @@ Group 3 ends: PR, review, merge `--merge`.
 
 ## After the groups
 
-- [ ] Portable test build into `W:\outbox` per RELEASING.md "Checking OpenCV in a packaged build": renderer build, `cd main && node build/script.mjs --prod` (bundle into `main/dist` first; don't delete `main/dist` before packaging), then the portable target. Name it `…-setuphelp`.
+- [x] Portable test build into `W:\outbox` per RELEASING.md "Checking OpenCV in a packaged build": renderer build, `cd main && node build/script.mjs --prod` (bundle into `main/dist` first; don't delete `main/dist` before packaging), then the portable target. Name it `…-setuphelp`.
 - [x] **Commit history of the Expedition refactor (owner, 2026-12-11).** Done: owner agreed to rewrite; `feat/expedition-refactor-condensed` holds 11 feature commits with a tree identical to `feat/expedition-refactor` at e85f18d9, which stays for now. Sub-PRs squash-merge from now on (CLAUDE.md, Branches). `feat/expedition-refactor` is 135 commits ahead of `main --` (37 first-parent). That is noise: a developer wants to see which commits added whole features. Before the RC PR, propose how to group new functionality into fewer commits, e.g. one commit per feature with the reasoning kept in its message, or squash-merging sub-PRs from now on. Two conflicts the owner must decide: it means rewriting pushed history, which needs the owner's OK; and CLAUDE.md asks for release PRs as merge commits "so the per-commit reasoning survives". Bring a proposal and wait for the owner's go; don't rewrite anything yet.
-- [ ] Tell the owner what to try in game: a scan with the region over empty ground (no-text message), with the region too wide and runes on (hint), the settings tips and OCR line. Say what was not verified (missing-language-pack message: only by unit test).
+- [x] Tell the owner what to try in game: a scan with the region over empty ground (no-text message), with the region too wide and runes on (hint), the settings tips and OCR line. Say what was not verified (missing-language-pack message: only by unit test).

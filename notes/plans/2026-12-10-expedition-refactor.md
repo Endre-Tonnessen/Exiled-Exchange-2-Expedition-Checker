@@ -119,16 +119,16 @@ By resolution, rune rows found:
 **Interfaces:**
 - Produces: vision snapshot schema `{ schema: 1, image, width, height, region, result: RuneDetectionResult }` (`RuneDetectionResult` from `main/src/vision/expedition-runes/RuneDetector.ts`, without `elapsed`). Task 3 reads it.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
   - `it("counts extra detected rows as phantoms, not hits")`: grade a fake truth of 6 rows against 7 detected and expect `rowsFound === 6` and `rowsPhantom === 1`.
   - `it("vision snapshots match the current detector")`: for each fixture, `detectExpeditionRunes` output (minus `elapsed`) deep-equals its `.vision.json`.
-- [ ] **Step 2: Run** `cd main && npx --no -- vitest run specs/vision/expedition-runes`. Expect FAIL: no `rowsFound`, no snapshots.
-- [ ] **Step 3: Implement.**
+- [x] **Step 2: Run** `cd main && npx --no -- vitest run specs/vision/expedition-runes`. Expect FAIL: no `rowsFound`, no snapshots.
+- [x] **Step 3: Implement.**
   - Add `rowsFound = min(detected, expected)` and `rowsPhantom = max(0, detected - expected)` to `Scorecard`. The totals line prints `rows 270/351 (+4 phantom)` style.
   - Keep `rowsDetected` in the baseline for continuity.
   - In update mode, write the snapshots. A comment in `grade` says rows still pair by index, and that the end-to-end score is Task 3's.
-- [ ] **Step 4: Re-record** with `UPDATE_RUNE_BASELINE=1`. Then run the suite. Expect PASS, with TOTAL rows found ≤ 274 and phantoms = 4.
-- [ ] **Step 5:** Update the README's accuracy line, and FINDINGS R3 → fixed. Commit.
+- [x] **Step 4: Re-record** with `UPDATE_RUNE_BASELINE=1`. Then run the suite. Expect PASS, with TOTAL rows found ≤ 274 and phantoms = 4.
+- [x] **Step 5:** Update the README's accuracy line, and FINDINGS R3 → fixed. Commit.
 
 ### Task 2: Extract the row join (REVIEW Tier 2 #11)
 
@@ -142,7 +142,7 @@ By resolution, rune rows found:
   - `export interface RuneBand { y: number; height: number; cells: unknown[] }`
   - `export function joinRows<T extends RuneBand>(text: TextBand[], strips: T[]): (T | null)[]`. One entry per text row; a strip goes to at most one row.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `centre inside a band joins`
   - `centre exactly on the band edge joins`
   - `centre between bands gets null`
@@ -150,10 +150,10 @@ By resolution, rune rows found:
   - `two text rows never claim the same strip`
 
   Each test asserts the returned array.
-- [ ] **Step 2: Run** `cd renderer && npx --no -- vitest run specs/expedition-check/row-join.test.ts`. Expect FAIL.
-- [ ] **Step 3: Implement** today's rule (the centre must fall inside the band) plus the at-most-once rule. Behaviour is otherwise unchanged; Task 5 widens it.
-- [ ] **Step 4:** Run the full renderer verify. Expect PASS; the OCR replay floor is unchanged.
-- [ ] **Step 5:** Commit.
+- [x] **Step 2: Run** `cd renderer && npx --no -- vitest run specs/expedition-check/row-join.test.ts`. Expect FAIL.
+- [x] **Step 3: Implement** today's rule (the centre must fall inside the band) plus the at-most-once rule. Behaviour is otherwise unchanged; Task 5 widens it.
+- [x] **Step 4:** Run the full renderer verify. Expect PASS; the OCR replay floor is unchanged.
+- [x] **Step 5:** Commit.
 
 ### Task 3: End-to-end rune replay score (REVIEW Tier 1 #4)
 
@@ -165,15 +165,15 @@ By resolution, rune rows found:
 - Consumes: Task 1's vision snapshots, Task 2's `joinRows`, `resolveRowRunes` (`rune-value.ts`).
 - Produces: `export interface RuneReplayScore { truthRows: number; joined: number; countRight: number; runesRight: number; gildGraded: number; gildRight: number; phantomStrips: number; textUnique: number }`. Tasks 4-7 add their numbers to this one score.
 
-- [ ] **Step 1: Write the test.** For every fixture with both snapshots, map each matched truth row to its OCR line box. Convert that box to region fractions: the OCR words are pixels of the same image, and `region: null` means the whole image. Then join with `joinRows` and score the **current vision-first path**:
+- [x] **Step 1: Write the test.** For every fixture with both snapshots, map each matched truth row to its OCR line box. Convert that box to region fractions: the OCR words are pixels of the same image, and `region: null` means the whole image. Then join with `joinRows` and score the **current vision-first path**:
   - `runesRight`: every runeId equals truth.
   - `gildRight`: per slot, where truth has `carriesForward`.
   - `textUnique`: from the text-only resolution, the throwaway's logic made permanent.
 
   It prints a per-group table (own, EA, RH per width, RS) and fails only below the floor, like the other suites.
-- [ ] **Step 2: Record** with `UPDATE_RUNE_REPLAY_BASELINE=1`. Expect `textUnique` 273 over 313 OCR-matched rows. If it differs, stop and report: the throwaway's number is the cross-check.
-- [ ] **Step 3:** Run the renderer verify. Expect PASS; `ocr-replay` is still 313/351.
-- [ ] **Step 4:** Add the README section "Rune replay": what each column means and today's numbers. Commit.
+- [x] **Step 2: Record** with `UPDATE_RUNE_REPLAY_BASELINE=1`. Expect `textUnique` 273 over 313 OCR-matched rows. If it differs, stop and report: the throwaway's number is the cross-check.
+- [x] **Step 3:** Run the renderer verify. Expect PASS; `ocr-replay` is still 313/351.
+- [x] **Step 4:** Add the README section "Rune replay": what each column means and today's numbers. Commit.
 
 ### Task 4: Resolve the recipe from text, without the cell count
 
@@ -192,7 +192,7 @@ By resolution, rune rows found:
 
   `lookupCombination` stays exported and unchanged until Task 5 removes its last caller.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `"lx Chaos Orb" and "'x Chaos Orb" read quantity 1` (rune side only; `parseLine` untouched)
   - `"Uncut Skill Gem (Level 19)" resolves to the level-19 entry, not 18 or 20`
   - `fuzzy matching refuses names whose digits differ` (EA's rule)
@@ -200,14 +200,14 @@ By resolution, rune rows found:
   - `countHint never overrides a unique text answer`
   - `every one of the 322 recipe names resolves to itself` (Tier 1 #3, round trip)
   - `no recipe name resolves to a different recipe through one edit` (Stone/Storm)
-- [ ] **Step 2: Run.** Expect FAIL.
-- [ ] **Step 3: Implement.**
+- [x] **Step 2: Run.** Expect FAIL.
+- [x] **Step 3: Implement.**
   - Widen the garbled-quantity branch of `normalizeComboRowText` to read a lone digit lookalike before `x` as 1 (`l`, `I`, `|`, `'`). Keep it narrow; the existing "never mistakes a real name" test still holds.
   - Compare levels as `normalizeComboRowText(c.name).level ?? c.level`.
   - Add the digit-equality guard to the fuzzy step.
   - Apply `countHint` only to split candidates whose `runes.length` differs.
-- [ ] **Step 4:** Run the renderer suite. Then re-record the rune replay. Expect `textUnique` to rise from 273, with 0 wrong. Record the measured number in the commit message.
-- [ ] **Step 5:** Update FINDINGS B5 (rune side fixed; price side open) and B3/B11 where they're resolved. Commit.
+- [x] **Step 4:** Run the renderer suite. Then re-record the rune replay. Expect `textUnique` to rise from 273, with 0 wrong. Record the measured number in the commit message.
+- [x] **Step 5:** Update FINDINGS B5 (rune side fixed; price side open) and B3/B11 where they're resolved. Commit.
 
 ### Task 5: Name-first rows in the widget
 
@@ -222,7 +222,7 @@ By resolution, rune rows found:
   - `ResolvedRune.carriesForward` becomes `boolean | null`, where `null` means vision didn't confirm.
   - `joinRows` gains a search zone: from 3.0 text heights above the text row to 2.0 below (RS). Inside it, the containing band wins, then the nearest band above.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - `a resolved name with no strip shows its runes with carriesForward null`
   - `a strip whose cell count equals the recipe's carries gilding per slot`
   - `a strip whose cell count differs gives names with null gilding (no shifted slots)`
@@ -231,10 +231,10 @@ By resolution, rune rows found:
   - `joinRows claims a band above the text inside the zone`
   - `with trackRunes off, runesForTextRow returns [] and nothing is resolved`
   - `rune-display`: trap beats great; unrated is silent; `null` gilding never shows a "propagates" marker (both modes)
-- [ ] **Step 2: Run.** Expect FAIL.
-- [ ] **Step 3: Implement.** Update `ExpeditionRow.vue` and the settings preview only as far as the type change needs. A `null` cell renders like a plain one. Move `rune-replay.test.ts` to the new `resolveRowRunes` signature.
-- [ ] **Step 4:** Re-record the rune replay. Expect `runesRight` to rise to about `textUnique`, and `joined` to rise on RH 2560/3840. Gilding must not drop.
-- [ ] **Step 5:** Commit. This is the first point worth an in-game check, because names now show without vision: put it in the PR's "Not verified".
+- [x] **Step 2: Run.** Expect FAIL.
+- [x] **Step 3: Implement.** Update `ExpeditionRow.vue` and the settings preview only as far as the type change needs. A `null` cell renders like a plain one. Move `rune-replay.test.ts` to the new `resolveRowRunes` signature.
+- [x] **Step 4:** Re-record the rune replay. Expect `runesRight` to rise to about `textUnique`, and `joined` to rise on RH 2560/3840. Gilding must not drop.
+- [x] **Step 5:** Commit. This is the first point worth an in-game check, because names now show without vision: put it in the PR's "Not verified".
 
 ### Task 6: Vision reports a gold profile; slots come from the recipe
 
@@ -248,16 +248,16 @@ By resolution, rune rows found:
   - `RuneRowResult.strip?: { x: number; width: number; goldProfile: number[] }`. The fractions are of the region. `goldProfile` holds the per-column share of gold-band pixels on the band's top and bottom border rows, with a fixed 96 bins across `width`.
   - `export function slotsForStrip(strip: { x: number; width: number; height: number; goldProfile: number[] }, count: number, regionAspect: number): { gilded: boolean | null }[] | null`. It returns `null` when the pitch per slot is outside 0.6-1.5× the band height (RH).
 
-- [ ] **Step 1: Write the failing tests.** Synthetic profiles:
+- [x] **Step 1: Write the failing tests.** Synthetic profiles:
   - `N equal slots, two gold peaks → slots 1 and 5 gilded` (D4)
   - `a weak peak in the ambiguous band → null for that slot` (RS 0.09-0.15)
   - `pitch out of range → null`
 
   Plus a replay assertion: RS 1440p-6 gilding is no worse than Task 5's.
-- [ ] **Step 2: Run.** Expect FAIL.
-- [ ] **Step 3: Implement.** Choose the slot gold threshold by measuring on the 175 truth cells with `carriesForward`, using the RS/P2P numbers above as starting hypotheses. Comment the chosen value with the measurement.
-- [ ] **Step 4:** Re-record the vision snapshots (Task 1) and the rune replay. Re-measure the detector cost (I-6: median of 20 runs on `full_live_images`) and record it in the README.
-- [ ] **Step 5:** Commit with the before/after table per group.
+- [x] **Step 2: Run.** Expect FAIL.
+- [x] **Step 3: Implement.** Choose the slot gold threshold by measuring on the 175 truth cells with `carriesForward`, using the RS/P2P numbers above as starting hypotheses. Comment the chosen value with the measurement.
+- [x] **Step 4:** Re-record the vision snapshots (Task 1) and the rune replay. Re-measure the detector cost (I-6: median of 20 runs on `full_live_images`) and record it in the README.
+- [x] **Step 5:** Commit with the before/after table per group.
 
 ### Task 7: Scale to a reference height, and find the panel inside the region
 
@@ -274,25 +274,25 @@ By resolution, rune rows found:
   - `detectExpeditionRunes(screenshot, rect, opts?: { referenceHeight?: number })`. The crop is scaled by `1440 / screenshot.height` before detection, and only for vision.
   - A panel locator inside the region: the right frame edge, as in RH `PanelPreparation.cpp:36`.
 
-- [ ] **Step 1: Write the failing tests.** Generate loose-crop variants of five well-scoring fixtures in the test, after RH `TestScenes.h`: pad with dark, bright and noisy surround, fixed seed. Each must score within 1 row of its unpadded score. Then the replay groups RH 1280 and RS 1080p must not drop.
-- [ ] **Step 2: Run.** Expect FAIL on the padded variants.
-- [ ] **Step 3: Implement.** Fixtures without `screenHeight` run unscaled.
-- [ ] **Step 4:** Re-record. Report per group, and the detector cost after scaling.
-- [ ] **Step 5:** Update the CLAUDE.md fact "a row is only detected when its height is 8-40% of the region's width" if the locator changes it. Commit.
+- [x] **Step 1: Write the failing tests.** Generate loose-crop variants of five well-scoring fixtures in the test, after RH `TestScenes.h`: pad with dark, bright and noisy surround, fixed seed. Each must score within 1 row of its unpadded score. Then the replay groups RH 1280 and RS 1080p must not drop.
+- [x] **Step 2: Run.** Expect FAIL on the padded variants.
+- [x] **Step 3: Implement.** Fixtures without `screenHeight` run unscaled.
+- [x] **Step 4:** Re-record. Report per group, and the detector cost after scaling.
+- [x] **Step 5:** Update the CLAUDE.md fact "a row is only detected when its height is 8-40% of the region's width" if the locator changes it. Commit.
 
 ### Task 8: Remaining Tier 1 tests
 
 Independent of Tasks 1-7; can run in parallel with any of them.
 
-- [ ] `buildPriceIndex` and `resolvePrice` boundaries (Tier 1 #2): 0.84 rejected, 0.92 "exact", prefix ≥10, shortest-key choice. Tests only. If one exposes a bug, log it in FINDINGS and do not fix it here (price path).
-- [ ] `electron-builder` packing (#7): `asarUnpack` contains the `.ps1` glob; `extraResources` carries `vendor/opencv`.
-- [ ] Ratings integrity (#8): every rated id is a rune in the recipe table; every rating value is valid.
-- [ ] BGRA order (#9, audit I-3): a synthetic gold BGRA buffer classifies gold, and the byte-swapped buffer doesn't. Uses the vendored OpenCV.
-- [ ] Commit; tick the items in REVIEW.md.
+- [x] `buildPriceIndex` and `resolvePrice` boundaries (Tier 1 #2): 0.84 rejected, 0.92 "exact", prefix ≥10, shortest-key choice. Tests only. If one exposes a bug, log it in FINDINGS and do not fix it here (price path).
+- [x] `electron-builder` packing (#7): `asarUnpack` contains the `.ps1` glob; `extraResources` carries `vendor/opencv`.
+- [x] Ratings integrity (#8): every rated id is a rune in the recipe table; every rating value is valid.
+- [x] BGRA order (#9, audit I-3): a synthetic gold BGRA buffer classifies gold, and the byte-swapped buffer doesn't. Uses the vendored OpenCV.
+- [x] Commit; tick the items in REVIEW.md.
 
 ### Task 9: Close out
 
-- [ ] Run the final verify for both packages. Update REVIEW.md's status columns, ROADMAP §18, FINDINGS, and `main/specs/fixtures/README.md` with the measured numbers.
+- [x] Run the final verify for both packages. Update REVIEW.md's status columns, ROADMAP §18, FINDINGS, and `main/specs/fixtures/README.md` with the measured numbers.
 - [ ] Release-PR "Not verified" list:
   - names shown without vision, in game
   - gilding at 4K, 1440p and 2560×1080 in game
