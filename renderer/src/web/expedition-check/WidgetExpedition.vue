@@ -47,7 +47,13 @@
           v-else-if="rows.length === 0"
           class="widget-default-style p-3 text-gray-100 text-lg text-gray-500"
         >
-          {{ t(":no_data") }}
+          {{
+            t(
+              emptyReason(lastEmptyLineCount) === "no-text"
+                ? ":no_text"
+                : ":no_reward_rows",
+            )
+          }}
         </div>
         <!-- Sized to the same on-screen height as the capture region (regionHeightVh)
              so each row's `top: Y%` lands next to its actual row in the game panel,
@@ -65,6 +71,21 @@
               :price-class="priceColorClass(row)"
             />
           </div>
+        </div>
+        <!-- Outside the positioned block on purpose: rows there are placed by
+             their Y% and a line inside would collide with them. -->
+        <div
+          v-if="
+            rows.length > 0 &&
+            showTooWideHint({
+              trackRunes: config.trackRunes === true,
+              pricedRows: rows.filter((r) => r.priceText !== '?').length,
+              runeReplyRows,
+            })
+          "
+          class="widget-default-style px-3 py-1 text-xs text-gray-500"
+        >
+          {{ t(":runes_none") }}
         </div>
       </template>
       <div
@@ -111,7 +132,12 @@ import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsi
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
 import { joinEligibleRows } from "./row-join";
-import { nextOcrStatus, ocrStatus } from "./scan-status";
+import {
+  emptyReason,
+  nextOcrStatus,
+  ocrStatus,
+  showTooWideHint,
+} from "./scan-status";
 import {
   loadCombinationTable,
   loadRuneRatings,
@@ -297,6 +323,13 @@ interface RuneRow {
 }
 
 const runeRows = shallowRef<RuneRow[]>([]);
+// Row count of the last rune reply for the current panel; null until one
+// arrives. Display only: it feeds the "region too wide" hint and never requests
+// detection.
+const runeReplyRows = shallowRef<number | null>(null);
+// OCR line count of the last non-confirming hotkey reply, to tell "no text"
+// from "text but no reward rows".
+const lastEmptyLineCount = shallowRef(0);
 const comboTable = shallowRef<CombinationTable | null>(null);
 const runeRatings = shallowRef<RuneRatingsFile | null>(null);
 
@@ -322,7 +355,10 @@ watch(
     // Clear stale rune results the moment the layer is switched off, so the
     // display cannot keep showing hints derived from a scan that is no longer
     // running.
-    else runeRows.value = [];
+    else {
+      runeRows.value = [];
+      runeReplyRows.value = null;
+    }
   },
   { immediate: true },
 );
@@ -603,6 +639,7 @@ function closePanel() {
   // pricing path, so without this a closed panel's last detection would sit
   // here waiting to be joined onto whatever text the NEXT panel produces.
   runeRows.value = [];
+  runeReplyRows.value = null;
   // In hotkey mode this is what stops the timer again: it only ran to notice
   // this moment. In continuous mode shouldWatch() keeps it running.
   syncWatching(false);
@@ -875,7 +912,12 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   // Panel already closed and still nothing there. Silence is right for a poll
   // (that's most of a play session), but a hotkey press the user just made
   // deserves an answer.
-  if (!fromPoll) flashScanAck();
+  if (!fromPoll) {
+    // Count of OCR lines, not parsed rows: zero lines and "text but no reward
+    // rows" need different advice (R32).
+    lastEmptyLineCount.value = newRows.length;
+    flashScanAck();
+  }
 });
 
 Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
@@ -884,6 +926,9 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   // the display - the request that produced it was already in flight.
   if (!props.config.trackRunes) return;
   runeRows.value = e.rows;
+  // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
+  // rows" (0) differ: only the latter can mean the region is too wide.
+  runeReplyRows.value = e.rows.length;
 });
 
 // Rebuilt from getFlatPriceEntries()'s current snapshot each time rawRows changes,
