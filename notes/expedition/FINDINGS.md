@@ -24,6 +24,8 @@ Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test
 | B10 | Upstream `link-worker` `_changeLangPromise` rethrows its failure on every later call | opencv plan findings | fixed (PR #58) (`changeLanguage` removed) |
 | B11 | `truth-from-recipes.ts` doesn't parse `Skill Level N: Name` rows although the table has e.g. Detonate Living at level 20, resolvable via `level` | Task 8 finding 1; high | open |
 | B12 | RS truth rows 1440p-2 and 1440p-3 still carry two ambiguous "1x" rows with no runeId; the cause may have been B1, outside Task 8's RH/EA scope | Task 8 finding 3; medium | open: re-derive |
+| B13 | A dragged Expedition widget snapped back beside the capture region after every overlay toggle: the blur-save is broadcast back (`config-changed`) and replaces the config object, and the region watcher fired on identity. The scan-restart watcher did the same, firing an OCR scan per broadcast in continuous mode | Owner play test 2026-12-11; traced in code | fixed (PR #75, `region-follow.ts`, compares values); not yet re-checked in game |
+| B14 | The green capture-region box stayed over the game after Escape: Escape only makes the settings window invisible (`invisible-on-blur`, v-show), and the box is teleported outside it | Owner play test 2026-12-11 | fixed (PR #75: shown only while the overlay is active; settings also hides while the box is dragged, owner's request); not yet re-checked in game |
 
 ## Risks
 
