@@ -345,7 +345,11 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Final numbers (after Task 7; these equal `rune-replay-baseline.json`), TOTAL: truthRows 351; matched
+Current TOTAL (2026-12-11, after the shared row splitter and the B11/B12 truth fills; `rune-replay-baseline.json`
+is authoritative): truthRows 351; matched 314; joined 207; countRight 190; runesRight 299/300 (`runesRightJoined`
+199); gildRight 138/170; textUnique 294 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 10.
+
+Final numbers after Task 7 (the per-group figures below are from then), TOTAL: truthRows 351; matched
 313; joined 206/313; countRight 189/206; runesRight 294/296 (`runesRightJoined` 195); gildRight 133/165;
 phantomStrips 10; textUnique 292/313 (textWrong 0/289). Per group:
 
