@@ -16,6 +16,40 @@ export const ocrStatus: ShallowRef<OcrStatus | null> = shallowRef(null);
 //   clears an error, or opening settings would hide a broken check;
 // - an error keeps the last known language so settings can still name it;
 // - the next real success clears the error.
+export type EmptyReason = "no-text" | "no-reward-rows";
+
+// Why a hotkey scan produced no rows: zero OCR lines means the region shows
+// nothing readable (wrong place, blank capture); any lines mean text was read
+// but none of it parsed as a reward row. Each points at a different fix, which
+// one shared message could not (R32).
+export function emptyReason(lineCount: number): EmptyReason {
+  return lineCount === 0 ? "no-text" : "no-reward-rows";
+}
+
+// The over-wide-region hint. Prices resolving while the rune detector returns
+// zero rows is the signature of a region too wide for the locator to find the
+// panel's frame. `runeReplyRows` is null until a rune reply arrives for the
+// current panel, so a slow or failed detection never shows a false hint.
+// Both replies of one press carry the same pressTime (main sends it on both),
+// so matching on it ties the zero to the rows on screen: a zero-row reply from
+// an earlier poll or a closed panel can't colour a newer panel, and the rune
+// reply may arrive before or after the text one.
+export function showTooWideHint(o: {
+  trackRunes: boolean;
+  pricedRows: number;
+  runeReply: { pressTime: number; rows: number } | null;
+  pricedPressTime: number | null;
+}): boolean {
+  return (
+    o.trackRunes &&
+    o.pricedRows > 0 &&
+    o.runeReply !== null &&
+    o.pricedPressTime !== null &&
+    o.runeReply.pressTime === o.pricedPressTime &&
+    o.runeReply.rows === 0
+  );
+}
+
 export function nextOcrStatus(
   prev: OcrStatus | null,
   reply: { skipped?: boolean; error?: string; engineLanguage?: string },

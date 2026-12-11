@@ -1,8 +1,61 @@
 import { describe, it, expect } from "vitest";
 import {
+  emptyReason,
   nextOcrStatus,
+  showTooWideHint,
   type OcrStatus,
 } from "@/web/expedition-check/scan-status";
+
+describe("emptyReason", () => {
+  it("no OCR lines at all is no-text", () => {
+    expect(emptyReason(0)).toBe("no-text");
+  });
+
+  it("text without reward rows is no-reward-rows", () => {
+    expect(emptyReason(3)).toBe("no-reward-rows");
+  });
+});
+
+describe("showTooWideHint", () => {
+  const base = {
+    trackRunes: true,
+    pricedRows: 2,
+    runeReply: { pressTime: 5, rows: 0 },
+    pricedPressTime: 5 as number | null,
+  };
+
+  it("shows only when runes are on, prices exist and the same press' rune reply had zero rows", () => {
+    expect(showTooWideHint(base)).toBe(true);
+  });
+
+  it("stays hidden when rune tracking is off", () => {
+    expect(showTooWideHint({ ...base, trackRunes: false })).toBe(false);
+  });
+
+  it("stays hidden until a rune reply arrived (null)", () => {
+    expect(showTooWideHint({ ...base, runeReply: null })).toBe(false);
+  });
+
+  it("stays hidden with no priced rows", () => {
+    expect(showTooWideHint({ ...base, pricedRows: 0 })).toBe(false);
+  });
+
+  it("stays hidden when the detector found rows", () => {
+    expect(
+      showTooWideHint({ ...base, runeReply: { pressTime: 5, rows: 1 } }),
+    ).toBe(false);
+  });
+
+  it("stays hidden when the rune reply belongs to another press", () => {
+    expect(
+      showTooWideHint({ ...base, runeReply: { pressTime: 4, rows: 0 } }),
+    ).toBe(false);
+  });
+
+  it("stays hidden while the priced rows have no press yet (null)", () => {
+    expect(showTooWideHint({ ...base, pricedPressTime: null })).toBe(false);
+  });
+});
 
 describe("nextOcrStatus", () => {
   it("returns prev untouched for a skipped reply, even when prev has an error", () => {
