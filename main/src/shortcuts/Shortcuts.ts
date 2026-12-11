@@ -215,18 +215,14 @@ export class Shortcuts {
     );
 
     const expeditionActions = this.actions.filter(
-      (a) =>
-        a.action.type === "ocr-text" && a.action.target === "expedition-price",
+      (a) => a.action.type === "ocr-text" && a.action.target === "expedition-price",
     );
     this.logger.write(
       `debug [Shortcuts] updateActions: ${this.actions.length} action(s) registered; expedition-price: ${
         expeditionActions.length === 0
           ? "none"
           : expeditionActions
-              .map(
-                (a) =>
-                  `"${a.shortcut}" region=${JSON.stringify((a.action as { region?: unknown }).region)}`,
-              )
+              .map((a) => `"${a.shortcut}" region=${JSON.stringify((a.action as { region?: unknown }).region)}`)
               .join(", ")
       }`,
     );
@@ -498,9 +494,7 @@ export class Shortcuts {
         });
       })
       .catch((e) => {
-        this.logger.write(
-          `error [Shortcuts] expedition rune detection failed: ${e}`,
-        );
+        this.logger.write(`error [Shortcuts] expedition rune detection failed: ${e}`);
       });
   }
 }

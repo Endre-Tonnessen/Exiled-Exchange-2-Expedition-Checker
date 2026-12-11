@@ -69,10 +69,7 @@ interface WindowsOcrResponse {
 // Only a whole path segment named "app.asar" is replaced: a folder such as
 // "my-app.asar-stuff" must stay as it is.
 export function resolveOcrScriptPath(dir: string): string {
-  const unpacked = dir.replace(
-    /([\\/])app\.asar(?=[\\/]|$)/,
-    "$1app.asar.unpacked",
-  );
+  const unpacked = dir.replace(/([\\/])app\.asar(?=[\\/]|$)/, "$1app.asar.unpacked");
   return path.join(unpacked, "windows-ocr-recognize.ps1");
 }
 
@@ -94,14 +91,7 @@ async function runPowerShell(imagePath: string): Promise<string> {
   return await new Promise((resolve, reject) => {
     execFile(
       POWERSHELL_PATH,
-      [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        SCRIPT_PATH,
-        imagePath,
-      ],
+      ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", SCRIPT_PATH, imagePath],
       // A hung subprocess must not be able to wedge future OCR calls for the rest
       // of the session - this runs unattended for as long as the app is open,
       // unlike the playground's short-lived dev server.

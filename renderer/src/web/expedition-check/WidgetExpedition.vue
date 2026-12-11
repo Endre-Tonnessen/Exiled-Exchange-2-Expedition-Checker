@@ -498,10 +498,10 @@ let emptyPollCount = 0;
 let pollSentAt = 0;
 
 // Long enough that it never trips on a merely slow scan, short enough that a
-// stall is invisible in play. It exists because a reply can be lost outright:
-// main logs a screenshot or OCR failure and returns without replying. Without
-// this the guard would latch and polling would stop for good - a far worse
-// failure than the occasional overlap it is there to prevent.
+// stall is invisible in play. Main now replies with `error` on every failure,
+// so this is only a guard for a reply that never comes (a crashed or hung
+// main). Without it the guard would latch and polling would stop for good - a
+// far worse failure than the occasional overlap it is there to prevent.
 const POLL_TIMEOUT_MS = 5000;
 
 function pollInFlight(): boolean {
