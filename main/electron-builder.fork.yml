@@ -11,8 +11,8 @@
 #   and the install folder; with upstream's name the NSIS installer would also
 #   close a running upstream by process name.
 # - productName is ASCII on purpose. The OCR spawns powershell.exe on a script
-#   inside the install folder and OpenCV loads from %APPDATA%, so "ø" stays out
-#   of every path; it appears only in names Windows displays.
+#   inside the install folder and OpenCV loads from resources\opencv, so "ø" stays
+#   out of every path; it appears only in names Windows displays.
 # - publish: without it electron-builder takes owner/repo from package.json's
 #   `repository` (Kvan7) before the git remote, and the installed app's updater
 #   would install upstream's release over the fork. It must be an object, not a
@@ -43,6 +43,18 @@ publish:
   provider: github
   owner: Endre-Tonnessen
   repo: Exiled-Exchange-2-Expedition-Checker
+
+# OpenCV ships as a real file beside the asar (resources\opencv), not inside it:
+# OpenCV's Node path reads fs/__filename, and the vision worker should not depend
+# on asar support. LICENSE rides along for the Apache-2.0 notice. Lives here, not
+# in upstream's electron-builder.yml, to keep that file untouched (LOCAL_DIVERGENCE
+# row 9); the cost is that upstream's own `npm run package` ships no OpenCV, and
+# rune detection then returns a diagnostic instead of rows. Path rules:
+# src/vision/opencv-path.ts.
+extraResources:
+  - from: vendor/opencv
+    to: opencv
+    filter: ["opencv.js", "LICENSE", "README.md"]
 
 nsis:
   shortcutName: Tønna Exiled Exchange 2

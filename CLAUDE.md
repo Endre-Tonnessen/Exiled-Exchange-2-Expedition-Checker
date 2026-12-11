@@ -45,6 +45,8 @@ skill (`.claude/skills/analyze-prior-art/`), which writes to `notes/prior-art/`.
 
 - **Allowed:** `Read`, `Grep`, `Glob`, `git clone` (into `external/` only), and
   `git log` / `show` / `diff` / `fetch` / `pull --ff-only`.
+- **`external/PoeAncientsPriceHelper` is frozen at its clone:** never fetch, pull or
+  browse its upstream, which may be malicious (owner, 2026-12-10).
 - **Never** build, run, install or execute anything there: no `dotnet`, no npm
   or other package manager, no scripts, no built binaries.
 - **After a fetch or pull, review the AI-agent instruction surface first** —
@@ -80,6 +82,7 @@ cd renderer && npm run lint
 
 # main
 cd main && npx --no -- tsc --noEmit        # typecheck (covers specs/ too)
+cd main && npm run check-types             # the above plus scripts/*.mjs (checkJs); CI runs only the first
 cd main && npx --no -- vitest run          # tests
 cd main && node build/script.mjs --prod    # bundle (incl. the vision worker)
 cd main && npm run lint
@@ -118,14 +121,14 @@ the overlay over the game window — still doesn't happen there. Owner-confirmed
 start from a VS Code terminal (`ELECTRON_RUN_AS_NODE`, see `RELEASING.md`); use
 Explorer or the Start menu.
 
-**Test baseline (2026-12-08, on `feature/expedition-check`, now `main`):** renderer 583
-passed, 2 skipped, **1 failing — `specs/Parser/augment.test.ts` "BFS > should
-not infinite loop2"**, not yet investigated or checked against upstream. (This
-file used to name a `client-log.test.ts` failure; that test passes now.) main:
-17 passed, 15 skipped — the rune-detection suite skips unless the OpenCV WASM
-the app downloads into `%APPDATA%\exiled-exchange-2\apt-data\cv-ocr` exists
-(or `EE2_CV_BIN_DIR` points at it). In the DevVM `C:` resets every start, so
-run the app once per session before trusting a rune-accuracy number.
+**Test baseline:** all tests pass; the rune-detection suite uses the vendored
+official OpenCV in `main/vendor/opencv/` (README there), so it no longer skips
+(`EE2_CV_BIN_DIR` overrides). Counts are left out on purpose: the earlier
+baseline (one failing `augment.test.ts` test) and its counts were stale within days
+(audit rows I-49 to I-52). A failing test is now news. The app loads that same
+vendored OpenCV (`main/src/vision/opencv-path.ts`: `resources/opencv` when packaged,
+`main/vendor/opencv` in dev), lazily on the first rune detection. There is no manual
+`cv-ocr.zip` step: Heist gem OCR, its only user, is removed in this fork.
 
 ## The Expedition features
 
@@ -135,9 +138,16 @@ Two separate features sharing one screenshot. All Expedition docs live in
 `EXPEDITION_RUNE_PORT_PLAN.md` (what was built and what wasn't). Alongside them,
 `EXPEDITION_STRATEGY.md` is player-facing game knowledge rather than a spec — it
 constrains no code, but records what the mechanic actually rewards.
+`REVIEW.md` (design review, test status), `FINDINGS.md` (open bugs and risks) and
+`main/specs/fixtures/README.md` (measured scores, replay numbers) hold the measurements.
 
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
+
+`notes/EXTERNAL_RESOURCES.md` lists the outside data, binaries and tools that need
+updating over time (poe2db, OpenCV, poe.ninja, upstream, ...) and where each procedure is.
+`notes/DEPENDENCIES.md` records every npm package: why it's there, whether it ships, and
+which advisories apply. Read it before adding, removing or bumping one.
 
 ### 1. Price check — works, and must keep working
 
@@ -146,7 +156,7 @@ constraint on all rune work:** it currently works 100% and must behave
 identically — same timing, same accuracy — whether rune tracking is on, off, or
 broken. Windows-only (`Windows.Media.Ocr` via a PowerShell bridge).
 
-Path: `Shortcuts.ts` → `PoeWindow.screenshot()` → `WindowsOcr.ts` (main thread,
+Path: `Shortcuts.ts` → `GameWindow.screenshot()` → `WindowsOcr.ts` (main thread,
 subprocess) → `MAIN->CLIENT::ocr-text`. Only **text** crosses to the renderer.
 
 ### 2. Succession runes — experimental, off by default
@@ -155,13 +165,21 @@ Names each row's runes and flags which are worth propagating. Split across the
 process boundary on purpose:
 
 - **Vision** (`main/src/vision/expedition-runes/`) runs on the **worker thread**
-  where OpenCV already lives. Takes pixels, returns geometry + border
-  classification. Knows nothing about text, recipes or prices.
-- **Identity** (`renderer/src/web/expedition-check/rune-identity.ts`) needs the
-  OCR text the renderer already has, and no pixels.
+  where OpenCV already lives. Takes pixels, finds the panel's frame inside a
+  loose region (the locator), returns geometry, border classification and a
+  per-strip gold profile. Knows nothing about text, recipes or prices.
+- **Identity** (`renderer/src/web/expedition-check/rune-identity.ts`) is
+  name-first: `resolveRecipe` picks the recipe from the OCR text alone, no
+  pixels. Ambiguous text (an L0/L20 skill pair) gives no runes unless the
+  strip's cell count separates the candidates.
 
-They are joined in the renderer **by vertical position**, both reporting
-fractions of the same captured region. So neither waits on the other: detection
+They are joined in the renderer **by vertical position** (`row-join.ts`), both
+reporting fractions of the same captured region. Each `parseLine`-eligible text
+row gets at most one strip: the one containing its centre, else the nearest
+band above within 0.25 text heights. The strip supplies only the count hint and
+per-slot gilding; a strip whose cell count differs from the recipe is cut into
+N slots only if its width fits N of its own cell pitches, else gilding is
+`null`. So neither waits on the other: detection
 runs on the worker while OCR runs in its subprocess, from one shared screenshot
 (so they can't describe different frames). Separate IPC event
 (`MAIN->CLIENT::expedition-runes`), separate settings toggle.
@@ -171,23 +189,39 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 
 ## Facts that are easy to get wrong
 
-- **Screenshots are BGRA**, not RGBA (see `HeistGemFinder.ts`). Swap them and
+- **Screenshots are BGRA**, not RGBA (see the CHANNEL ORDER comment in
+  `main/src/vision/expedition-runes/rune-vision.ts`). Swap them and
   red/blue trade places, so every gold gilded frame reads as blue. Hue bands are
-  on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`.
+  on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`. Pinned by
+  `main/specs/vision/expedition-runes/channel-order.test.ts`.
 - **Only gilded runes propagate**, and **a row can have several.** Published
   guides say one per Remnant and are wrong — `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md`
   records the correction. Never store "the caged rune" as a single value; an
-  earlier version did and silently dropped the rest.
-- **Gilding detection is unreliable in practice** — the principal known
-  weakness, and the obvious next thing to improve.
+  earlier version did and silently dropped the rest. The owner has seen it in
+  play: every gilded rune in a row propagates to all later remnants in the
+  chain. RuneShape 1440p-6 has rows with several gilded cells (pinned by
+  `rune-replay.test.ts`); no OWN capture does yet, so add one when seen.
+- **Gilding detection is the weakest part:** replay 133/165 slots (RS 51/75).
+  The thresholds were fit and scored on the same corpus, and false positives on
+  RH/EA are unmeasured (`notes/expedition/FINDINGS.md` R34, R35). `null` is an
+  accepted answer: correctness over coverage.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
-  sprite assets ship.
-- **A row is only detected when its height is 8–40% of the capture region's
-  _width_.** An over-wide calibration yields zero rune rows while prices keep
-  resolving — a confusing failure worth suspecting early.
+  sprite assets ship. Names no longer depend on vision (replay 299/300 gradable
+  rows named; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
+  `rune-replay-baseline.json`).
+- **A row is only detected when its height is 8–40% of the panel's _width_.** When
+  the locator finds the right edge but not the left, the "width" is the scanned width,
+  which skips the left 30% (0.7x the width; `PANEL_LEFT_SEARCH_TO` in `panel-detector.ts`). The panel's frame is found inside
+  the region only when a dark or bright surround sits right of it (a busy one still
+  misses), so an over-wide calibration can still yield zero rune rows while prices keep
+  resolving — a confusing failure worth suspecting early (the widget now shows a hint). There is no resolution
+  scaling: it was tried and removed (rows found 270 to 195, FINDINGS R33).
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
-  being bundled **so it stays editable in an installed build**. It's opinion;
+  being bundled, meant to stay editable in an installed build. **It does not**
+  (audit I-41): `renderer/dist` is packed inside `app.asar`
+  (`main/electron-builder.yml`), so an installed build has no loose file to edit.
+  An override in the user data folder is on the ROADMAP §18 list. It's opinion;
   most runes are deliberately `unrated`.
 - `ExpeditionRow.vue` is rendered by both the widget and the settings preview,
   so the preview can't drift. Presentation rules live in `rune-display.ts`,
@@ -209,9 +243,13 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
 - **Branches:** work collects on a feature branch (`feat/…`, fixes and features
-  together); smaller branches PR into it. When it's ready, **one release PR goes
-  into `main`**, merged with a **merge commit, not squash**
-  (`gh pr merge --merge`) so the per-commit reasoning survives. `main` changes
+  together); smaller branches PR into it and are **squash-merged**
+  (`gh pr merge --squash`), one commit per PR with its reasoning in the message.
+  When it's ready, **one release PR goes into `main`**, merged with a **merge
+  commit, not squash** (`gh pr merge --merge`), so each feature commit survives.
+  Every turn taken along the way is not wanted in history (owner, 2026-12-11):
+  before a release PR, condense the feature branch to about one commit per
+  feature, on a new branch, with the final tree checked identical. `main` changes
   only through release PRs; `.github/workflows/ci.yml` checks them. Upstream
   syncs (`sync/<tag>`) merge into the current feature branch.
 - **`git … main` is ambiguous here** because of the `main/` package folder:

@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "image": "More_complex_test_1/row_5cells_2x_divine_orb.bmp",
+ "width": 465,
+ "height": 46,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "x Divine Orb",
+   "words": [
+    {
+     "text": "x",
+     "x": 355,
+     "y": 21,
+     "width": 8,
+     "height": 9
+    },
+    {
+     "text": "Divine",
+     "x": 369,
+     "y": 18,
+     "width": 48,
+     "height": 13
+    },
+    {
+     "text": "Orb",
+     "x": 423,
+     "y": 17,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  }
+ ]
+}

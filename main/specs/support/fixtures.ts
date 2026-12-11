@@ -1,16 +1,19 @@
 // Loading fixture captures and their ground truth.
 //
-// Fixtures are 24-bit BMP, not PNG, for one reason: `@wokwi/bmp-ts` is already a
+// Fixtures are 24-bit BMP or PNG. BMP because `@wokwi/bmp-ts` is already a
 // dependency of this package (HeistGemFinder decodes heist-lock.bmp with it), so
-// the suite needs no image-decoding dependency of its own. They were converted
-// from ocr-playground's PNGs and verified pixel-identical on 200 random pixels
-// per image at conversion time.
+// the suite needs no image-decoding dependency of its own; the first fixtures were
+// converted from ocr-playground's PNGs and verified pixel-identical on 200 random
+// pixels per image. PNG (decoded by ./png.ts on node:zlib, still no dependency) is
+// for third-party captures, which are kept byte-identical: converting them to BMP
+// would nearly double their size.
 
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import Bmp from "@wokwi/bmp-ts";
 import type { ImageData } from "../../src/vision/utils";
+import { decodePng } from "./png";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURES_DIR = path.join(HERE, "..", "fixtures");
@@ -29,7 +32,13 @@ export const GROUND_TRUTH_DIR = path.join(FIXTURES_DIR, "ground-truth");
  */
 export function loadFixtureImage(relPath: string): ImageData {
   const buf = fs.readFileSync(path.join(IMAGES_DIR, relPath));
-  const decoded = Bmp.decode(buf, { toRGBA: true });
+  const decoded =
+    path.extname(relPath).toLowerCase() === ".png"
+      ? (() => {
+          const p = decodePng(buf);
+          return { width: p.width, height: p.height, data: p.rgba };
+        })()
+      : Bmp.decode(buf, { toRGBA: true });
   const rgba = decoded.data;
   const bgra = new Uint8Array(rgba.length);
   for (let i = 0; i < rgba.length; i += 4) {
@@ -49,7 +58,8 @@ export type GroundTruthTier = "none" | "gold" | "purple" | "blue";
 export interface GroundTruthCell {
   /** Omitted when the cell's border colour was never dictated - then it is not graded. */
   tier?: GroundTruthTier;
-  carriesForward: boolean;
+  /** Omitted when the cage was never dictated - then it is not graded (same rule as `tier`). */
+  carriesForward?: boolean;
   /** Not graded by the detector suite (identity is resolved in the renderer, from text). */
   runeId?: string;
 }
@@ -67,6 +77,12 @@ export interface GroundTruth {
   /** Path under specs/fixtures/images. */
   image: string;
   region: { x: number; y: number; width: number; height: number } | null;
+  /**
+   * Height in px of the game screen the capture was taken at, where known (RuneHelper: from
+   * the folder width at 16:9; RuneShape: from the file name). Most fixtures are crops, so
+   * the image's own height says nothing about it. Unset: the detector runs unscaled.
+   */
+  screenHeight?: number;
   rows: GroundTruthRow[];
 }
 

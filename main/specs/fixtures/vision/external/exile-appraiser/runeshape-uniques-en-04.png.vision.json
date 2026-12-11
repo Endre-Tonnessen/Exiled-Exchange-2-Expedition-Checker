@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "image": "external/exile-appraiser/runeshape-uniques-en-04.png",
+  "width": 755,
+  "height": 991,
+  "region": {
+    "x": 0,
+    "y": 0,
+    "width": 1,
+    "height": 1
+  },
+  "result": {
+    "rows": [],
+    "diagnostic": "No reward rows found in a 755x991px region. If the Combinations panel is open, the calibrated region probably does not line up with it."
+  }
+}

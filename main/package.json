@@ -6,9 +6,9 @@
     "dev": "node build/script.mjs",
     "build": "tsc --noEmit && node build/script.mjs --prod",
     "package": "electron-builder build",
-    "lint": "eslint src",
-    "fix": "eslint src --fix",
-    "check-types": "tsc --noemit",
+    "lint": "eslint --ext .ts,.mjs src scripts",
+    "fix": "eslint --ext .ts,.mjs src scripts --fix",
+    "check-types": "tsc --noemit && tsc --noemit -p tsconfig.scripts.json",
     "format": "prettier . --write ",
     "test": "vitest"
   },
@@ -40,9 +40,7 @@
     "prettier": "3.4.2",
     "typescript": "5.9.x",
     "vitest": "^4.1.11",
-    "ws": "^8.16.0"
-  },
-  "optionalDependencies": {
+    "ws": "^8.16.0",
     "@typescript-eslint/eslint-plugin": "^5.0.0",
     "@typescript-eslint/parser": "^5.0.0",
     "eslint": "^8.21.0",

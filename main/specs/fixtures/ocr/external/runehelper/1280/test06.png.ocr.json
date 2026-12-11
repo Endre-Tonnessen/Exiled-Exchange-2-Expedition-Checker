@@ -1,0 +1,242 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/1280/test06.png",
+ "width": 339,
+ "height": 365,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "Rare Unique Itenn",
+   "words": [
+    {
+     "text": "Rare",
+     "x": 234,
+     "y": 12,
+     "width": 23,
+     "height": 8
+    },
+    {
+     "text": "Unique",
+     "x": 263,
+     "y": 12,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Itenn",
+     "x": 306,
+     "y": 12,
+     "width": 23,
+     "height": 8
+    }
+   ]
+  },
+  {
+   "text": "Unique Ring",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 265,
+     "y": 43,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Ring",
+     "x": 308,
+     "y": 43,
+     "width": 22,
+     "height": 11
+    }
+   ]
+  },
+  {
+   "text": "Unique Belt",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 266,
+     "y": 75,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Belt",
+     "x": 309,
+     "y": 74,
+     "width": 20,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "Unique Annulet",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 248,
+     "y": 106,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Annulet",
+     "x": 290,
+     "y": 105,
+     "width": 39,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "Unique Jewellery",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 237,
+     "y": 138,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Jewellery",
+     "x": 279,
+     "y": 137,
+     "width": 51,
+     "height": 12
+    }
+   ]
+  },
+  {
+   "text": "Unique Wand",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 257,
+     "y": 169,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Wand",
+     "x": 299,
+     "y": 168,
+     "width": 31,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "Unique Two Hand Mace",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 198,
+     "y": 201,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Two",
+     "x": 240,
+     "y": 201,
+     "width": 23,
+     "height": 8
+    },
+    {
+     "text": "Hand",
+     "x": 269,
+     "y": 200,
+     "width": 27,
+     "height": 9
+    },
+    {
+     "text": "Mace",
+     "x": 302,
+     "y": 201,
+     "width": 27,
+     "height": 8
+    }
+   ]
+  },
+  {
+   "text": "Unique Talisnnan",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 239,
+     "y": 232,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Talisnnan",
+     "x": 281,
+     "y": 231,
+     "width": 48,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "Unique Staff",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 264,
+     "y": 264,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Staff",
+     "x": 307,
+     "y": 263,
+     "width": 23,
+     "height": 9
+    }
+   ]
+  },
+  {
+   "text": "Unique Spear",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 257,
+     "y": 295,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Spear",
+     "x": 300,
+     "y": 295,
+     "width": 30,
+     "height": 11
+    }
+   ]
+  },
+  {
+   "text": "Unique Shield",
+   "words": [
+    {
+     "text": "Unique",
+     "x": 255,
+     "y": 327,
+     "width": 37,
+     "height": 10
+    },
+    {
+     "text": "Shield",
+     "x": 298,
+     "y": 326,
+     "width": 32,
+     "height": 9
+    }
+   ]
+  }
+ ]
+}

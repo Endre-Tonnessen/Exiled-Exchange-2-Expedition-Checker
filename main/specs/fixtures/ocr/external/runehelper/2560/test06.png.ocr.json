@@ -1,0 +1,255 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/2560/test06.png",
+ "width": 672,
+ "height": 729,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "IX Uhtred's Saga",
+   "words": [
+    {
+     "text": "IX",
+     "x": 485,
+     "y": 76,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Uhtred's",
+     "x": 513,
+     "y": 72,
+     "width": 88,
+     "height": 18
+    },
+    {
+     "text": "Saga",
+     "x": 610,
+     "y": 74,
+     "width": 47,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "IX Medved's Saga",
+   "words": [
+    {
+     "text": "IX",
+     "x": 478,
+     "y": 184,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Medved's",
+     "x": 507,
+     "y": 180,
+     "width": 95,
+     "height": 18
+    },
+    {
+     "text": "Saga",
+     "x": 611,
+     "y": 182,
+     "width": 47,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Regal Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 442,
+     "y": 292,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Greater",
+     "x": 471,
+     "y": 290,
+     "width": 76,
+     "height": 16
+    },
+    {
+     "text": "Regal",
+     "x": 557,
+     "y": 288,
+     "width": 54,
+     "height": 24
+    },
+    {
+     "text": "Orb",
+     "x": 620,
+     "y": 288,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 435,
+     "y": 400,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Greater",
+     "x": 464,
+     "y": 398,
+     "width": 76,
+     "height": 16
+    },
+    {
+     "text": "Chaos",
+     "x": 549,
+     "y": 396,
+     "width": 61,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 619,
+     "y": 396,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Exalted Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 424,
+     "y": 508,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Greater",
+     "x": 453,
+     "y": 506,
+     "width": 76,
+     "height": 16
+    },
+    {
+     "text": "Exalted",
+     "x": 539,
+     "y": 504,
+     "width": 72,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 619,
+     "y": 504,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "IX Thaumaturgic Flux (Level 19)",
+   "words": [
+    {
+     "text": "IX",
+     "x": 326,
+     "y": 567,
+     "width": 19,
+     "height": 14
+    },
+    {
+     "text": "Thaumaturgic",
+     "x": 352,
+     "y": 563,
+     "width": 150,
+     "height": 24
+    },
+    {
+     "text": "Flux",
+     "x": 511,
+     "y": 563,
+     "width": 41,
+     "height": 19
+    },
+    {
+     "text": "(Level",
+     "x": 561,
+     "y": 563,
+     "width": 59,
+     "height": 24
+    },
+    {
+     "text": "19)",
+     "x": 628,
+     "y": 565,
+     "width": 27,
+     "height": 22
+    }
+   ]
+  },
+  {
+   "text": "2x Divine Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 515,
+     "y": 630,
+     "width": 21,
+     "height": 14
+    },
+    {
+     "text": "Divine",
+     "x": 545,
+     "y": 627,
+     "width": 67,
+     "height": 17
+    },
+    {
+     "text": "Orb",
+     "x": 620,
+     "y": 626,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "3x Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 520,
+     "y": 693,
+     "width": 21,
+     "height": 16
+    },
+    {
+     "text": "Chaos",
+     "x": 549,
+     "y": 689,
+     "width": 61,
+     "height": 18
+    },
+    {
+     "text": "Orb",
+     "x": 619,
+     "y": 689,
+     "width": 37,
+     "height": 18
+    }
+   ]
+  }
+ ]
+}

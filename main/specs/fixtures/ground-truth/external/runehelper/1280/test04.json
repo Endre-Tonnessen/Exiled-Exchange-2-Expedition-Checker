@@ -1,0 +1,130 @@
+{
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange; 1x Skill: Rain of Blades: ambiguous: Skill: Rain of Blades): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "source": "RuneHelper tests/data/en/truth/1280/test04.png.txt",
+  "image": "external/runehelper/1280/test04.png",
+  "region": null,
+  "screenHeight": 720,
+  "rows": [
+    {
+      "rewardText": "1x Support: Healing Runes",
+      "cells": [
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "protective"
+        },
+        {
+          "runeId": "ward"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Skyfall",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Triskelion Cascade",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Refutation",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Runic Reprieve",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Leylines",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Animus Exchange",
+      "cells": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "2x Gemcutter's Prism",
+      "cells": [
+        {
+          "runeId": "prismatic"
+        },
+        {
+          "runeId": "celestial"
+        },
+        {
+          "runeId": "bond"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Skill: Rain of Blades",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "rewardText": "1x Support: Runic Infusion",
+      "cells": [
+        {
+          "runeId": "electrocuting"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Support: Runic Extraction",
+      "cells": [
+        {
+          "runeId": "rebirth"
+        },
+        {
+          "runeId": "sky"
+        },
+        {
+          "runeId": "cyclonic"
+        }
+      ]
+    }
+  ]
+}

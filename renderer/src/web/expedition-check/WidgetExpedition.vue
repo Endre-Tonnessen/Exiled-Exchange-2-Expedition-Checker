@@ -16,6 +16,16 @@
            click-through play, which is what keeps the two cases apart.
            showScanAck is the third case: a hotkey scan that found nothing says
            so briefly, so a keypress is never silently ignored. -->
+      <!-- A broken check outranks every other state, and shows during
+           click-through play too: the player must see that prices are not coming
+           (W8, e.g. a missing OCR language pack). It clears on the next good scan. -->
+      <div
+        v-else-if="ocrStatus?.error"
+        class="widget-default-style p-3 text-gray-100 text-sm"
+        style="max-width: 28rem; white-space: normal; overflow-wrap: anywhere"
+      >
+        {{ t(":ocr_failed", [ocrStatus.error]) }}
+      </div>
       <template v-else-if="panelOpen || showScanAck || overlayActive">
         <!-- Two different empty states, because they answer different
              questions. With the panel open, "nothing recognized" is a result
@@ -37,7 +47,13 @@
           v-else-if="rows.length === 0"
           class="widget-default-style p-3 text-gray-100 text-lg text-gray-500"
         >
-          {{ t(":no_data") }}
+          {{
+            t(
+              emptyReason(lastEmptyLineCount) === "no-text"
+                ? ":no_text"
+                : ":no_reward_rows",
+            )
+          }}
         </div>
         <!-- Sized to the same on-screen height as the capture region (regionHeightVh)
              so each row's `top: Y%` lands next to its actual row in the game panel,
@@ -55,6 +71,22 @@
               :price-class="priceColorClass(row)"
             />
           </div>
+        </div>
+        <!-- Outside the positioned block on purpose: rows there are placed by
+             their Y% and a line inside would collide with them. -->
+        <div
+          v-if="
+            rows.length > 0 &&
+            showTooWideHint({
+              trackRunes: config.trackRunes === true,
+              pricedRows: rows.filter((r) => r.priceText !== '?').length,
+              runeReply,
+              pricedPressTime,
+            })
+          "
+          class="widget-default-style px-3 py-1 text-xs text-gray-500"
+        >
+          {{ t(":runes_none") }}
         </div>
       </template>
       <div
@@ -100,16 +132,24 @@ import { keepOneCopy } from "../overlay/keep-one-copy";
 import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsing";
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
+import { joinEligibleRows } from "./row-join";
+import {
+  emptyReason,
+  nextOcrStatus,
+  ocrStatus,
+  showTooWideHint,
+} from "./scan-status";
 import {
   loadCombinationTable,
   loadRuneRatings,
-  resolveRowRunes,
+  runesForRewardRow,
   type CombinationTable,
   type RuneRatingsFile,
   type ResolvedRune,
 } from "./rune-value";
 import ExpeditionRow from "./ExpeditionRow.vue";
 import { rowHighlights, markerText } from "./rune-display";
+import { followRegion, regionKey } from "./region-follow";
 
 // Only the categories that can actually appear as Runeshape Combinations costs -
 // matches a prior tool's curated list, avoiding false fuzzy matches
@@ -141,9 +181,10 @@ const { t } = useI18nNs("expedition_check");
 const { getFlatPriceEntries, queuePricesFetch, autoCurrency } = usePoeninja();
 
 // Sits just right of the capture region, top edge aligned with it - re-applied
-// whenever the region is (re)calibrated, so the results panel follows it. A manual
+// whenever the region's VALUES change (a recalibration), so the results panel
+// follows it. A config reload that leaves the values equal does not count. A manual
 // drag afterward (via this widget's own move handles) simply overwrites `anchor`
-// again and stands until the next region change.
+// again and stands until the next real region change.
 function positionRightOfRegion(region: {
   x: number;
   y: number;
@@ -245,12 +286,10 @@ if (freshlyCreated) {
   });
 }
 
-watch(
-  () => props.config.region,
-  (region) => {
-    if (region) positionRightOfRegion(region);
-  },
-);
+// By value, not identity: every config-changed broadcast hands this widget a
+// new but equal region object, which used to snap a dragged widget back (see
+// region-follow.ts).
+followRegion(() => props.config.region, positionRightOfRegion);
 
 interface RawRow {
   text: string;
@@ -281,9 +320,22 @@ interface RuneRow {
   y: number;
   height: number;
   cells: RuneCell[];
+  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 const runeRows = shallowRef<RuneRow[]>([]);
+// Last rune reply (with its press) and the press of the text reply that set
+// rawRows; the "region too wide" hint needs them equal. Display only: never
+// requests detection.
+const runeReply = shallowRef<{
+  pressTime: number;
+  rows: number;
+  diagnostic?: string;
+} | null>(null);
+const pricedPressTime = shallowRef<number | null>(null);
+// OCR line count of the last non-confirming hotkey reply, to tell "no text"
+// from "text but no reward rows".
+const lastEmptyLineCount = shallowRef(0);
 const comboTable = shallowRef<CombinationTable | null>(null);
 const runeRatings = shallowRef<RuneRatingsFile | null>(null);
 
@@ -309,7 +361,10 @@ watch(
     // Clear stale rune results the moment the layer is switched off, so the
     // display cannot keep showing hints derived from a scan that is no longer
     // running.
-    else runeRows.value = [];
+    else {
+      runeRows.value = [];
+      runeReply.value = null;
+    }
   },
   { immediate: true },
 );
@@ -485,10 +540,10 @@ let emptyPollCount = 0;
 let pollSentAt = 0;
 
 // Long enough that it never trips on a merely slow scan, short enough that a
-// stall is invisible in play. It exists because a reply can be lost outright:
-// main logs a screenshot or OCR failure and returns without replying. Without
-// this the guard would latch and polling would stop for good - a far worse
-// failure than the occasional overlap it is there to prevent.
+// stall is invisible in play. Main now replies with `error` on every failure,
+// so this is only a guard for a reply that never comes (a crashed or hung
+// main). Without it the guard would latch and polling would stop for good - a
+// far worse failure than the occasional overlap it is there to prevent.
 const POLL_TIMEOUT_MS = 5000;
 
 function pollInFlight(): boolean {
@@ -568,7 +623,10 @@ function scheduleRestart() {
 
 watch(
   [
-    () => props.config.region,
+    // By value: an equal region from a config broadcast would otherwise restart
+    // the timer and fire an immediate scan (syncWatching(true)) in continuous
+    // mode, or while a panel is open.
+    () => regionKey(props.config.region),
     () => props.config.pollIntervalMs,
     () => props.config.continuousScan,
   ],
@@ -587,6 +645,8 @@ function closePanel() {
   // pricing path, so without this a closed panel's last detection would sit
   // here waiting to be joined onto whatever text the NEXT panel produces.
   runeRows.value = [];
+  runeReply.value = null;
+  pricedPressTime.value = null;
   // In hotkey mode this is what stops the timer again: it only ran to notice
   // this moment. In continuous mode shouldWatch() keeps it running.
   syncWatching(false);
@@ -623,8 +683,9 @@ interface DisplayRow {
    * row is never colored regardless of this or the colorCodeValues setting).
    * See buildRows() for how ties are handled. */
   valueTier: "high" | "mid" | "low" | null;
-  /** Every rune in this row, named where possible - empty when the rune layer
-   * is off, or when no detected rune row lined up with this text line.
+  /** Every rune of the recipe the reward text names - empty when the rune layer
+   * is off or the text does not resolve to one recipe. Names do not need a
+   * detected strip; the strip only adds per-slot gilding (null when absent).
    *
    * Gilding is a property of each rune (`carriesForward`), NOT a single "the
    * caged one" field: a row can carry more than one gilded rune. An earlier
@@ -663,9 +724,20 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
     getFlatPriceEntries(EXPEDITION_PRICE_CATEGORIES),
   );
   const out: DisplayRow[] = [];
+  // Off means off: with trackRunes unset the join is not even computed.
+  // Only lines that survive parseLine take part: a rejected line is never shown,
+  // so it must not win a strip from a row that is.
+  const parsedRows = sourceRows.map((r) => parseLine(r.text));
+  const strips = props.config.trackRunes
+    ? joinEligibleRows(
+        sourceRows,
+        runeRows.value,
+        parsedRows.map((p) => p !== null),
+      )
+    : [];
 
-  for (const raw of sourceRows) {
-    const parsed = parseLine(raw.text);
+  for (const [i, raw] of sourceRows.entries()) {
+    const parsed = parsedRows[i];
     if (!parsed) continue;
 
     const gem = resolveGemKey(parsed.name);
@@ -680,7 +752,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
         priceText = formatPrice(resolved.entry.primaryValue, parsed.quantity);
       }
     }
-    const runes = runesForTextRow(raw);
+    const runes = runesForTextRow(raw, strips[i] ?? null);
     out.push({
       quantity: parsed.quantity,
       displayName: parsed.name,
@@ -698,28 +770,33 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
   return out;
 }
 
-// Pairs an OCR text line with the detected rune row it belongs to.
+// Which text line belongs to which rune row is decided by joinRows (row-join.ts),
+// over ALL text lines at once because a strip may go to only one of them.
 //
-// The two layers never talk to each other in main, so they are joined here, by
-// vertical position - both report y/height as fractions of the SAME captured
-// region, which is what makes this possible without either side knowing about
-// the other. A text line belongs to the rune row whose band contains its
-// centre; anything that matches nothing simply gets no runes, which is the
-// correct outcome when only one layer produced a result for that row.
-//
-// Identity is then resolved from the row's RAW text (not the price-matching
-// `parsed.name`, which has been stripped for a different purpose) against the
-// recipe table - see rune-identity.ts.
-function runesForTextRow(raw: RawRow): ResolvedRune[] {
-  if (!props.config.trackRunes) return [];
-  const table = comboTable.value;
-  if (!table) return []; // data still loading
-  const centre = raw.y + raw.height / 2;
-  const match = runeRows.value.find(
-    (r) => centre >= r.y && centre <= r.y + r.height && r.cells.length > 0,
+// Name-first: the recipe is picked from the row's RAW text (not the
+// price-matching `parsed.name`, which has been stripped for a different purpose)
+// against the recipe table - see rune-identity.ts - so names show whenever the
+// text resolves, strip or not. The strip, when joined, only adds its cell count
+// as a tie-break and the per-slot gilding. Off means off: runesForRewardRow
+// returns before touching the table when trackRunes is unset.
+function runesForTextRow(raw: RawRow, strip: RuneRow | null): ResolvedRune[] {
+  return runesForRewardRow(
+    props.config.trackRunes,
+    comboTable.value,
+    runeRatings.value,
+    raw.text,
+    strip,
+    regionAspect(),
   );
-  if (!match) return [];
-  return resolveRowRunes(table, runeRatings.value, raw.text, match.cells);
+}
+
+// Region width over region height, in screen pixels: the overlay spans the game
+// window, so the calibrated fractions scale with window.innerWidth/innerHeight
+// (same basis as regionHeightVh). rune-slots.ts needs it for its pitch check.
+function regionAspect(): number | undefined {
+  const r = props.config.region;
+  if (!r || !r.width || !r.height) return undefined;
+  return (r.width * window.innerWidth) / (r.height * window.innerHeight);
 }
 
 // Ranks by total value among this poll's own resolved rows - relative, not an
@@ -785,6 +862,15 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   const fromPoll = pollSentAt !== 0;
   pollSentAt = 0;
 
+  // Kept for the widget's error state and the settings panel. A skipped reply
+  // leaves it alone (nextOcrStatus); a real reply replaces it.
+  ocrStatus.value = nextOcrStatus(ocrStatus.value, e, Date.now());
+
+  // A failed scan is not evidence the panel closed: leave panelOpen, rawRows and
+  // emptyPollCount alone. Polling carries on (pollSentAt is already cleared), so
+  // a persistent failure repeats the same message rather than flickering.
+  if (e.error) return;
+
   // Main answered without looking (the game wasn't in the foreground). That is
   // NOT evidence the panel closed, so nothing here may change state - in
   // particular this must not count toward emptyPollCount. Opening the
@@ -808,6 +894,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
     const wasOpen = panelOpen.value;
     panelOpen.value = true;
     rawRows.value = newRows;
+    pricedPressTime.value = e.pressTime;
     // Real results supersede the acknowledgement immediately.
     showScanAck.value = false;
     // In hotkey mode the timer isn't running yet - this reply is what starts
@@ -833,7 +920,12 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   // Panel already closed and still nothing there. Silence is right for a poll
   // (that's most of a play session), but a hotkey press the user just made
   // deserves an answer.
-  if (!fromPoll) flashScanAck();
+  if (!fromPoll) {
+    // Count of OCR lines, not parsed rows: zero lines and "text but no reward
+    // rows" need different advice (R32).
+    lastEmptyLineCount.value = newRows.length;
+    flashScanAck();
+  }
 });
 
 Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
@@ -842,6 +934,13 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   // the display - the request that produced it was already in flight.
   if (!props.config.trackRunes) return;
   runeRows.value = e.rows;
+  // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
+  // rows" (0) differ: only the latter can mean the region is too wide.
+  runeReply.value = {
+    pressTime: e.pressTime,
+    rows: e.rows.length,
+    diagnostic: e.diagnostic,
+  };
 });
 
 // Rebuilt from getFlatPriceEntries()'s current snapshot each time rawRows changes,

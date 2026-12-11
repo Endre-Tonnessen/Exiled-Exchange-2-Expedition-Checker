@@ -281,7 +281,9 @@ crates/qt-engine/src/engine.rs`, `data.rs`).
 
 ## 8. Data (`renderer/public/data/quest-tracker/`)
 
-JSON in `public/` so it stays editable in an installed build, like `rune-ratings.json`.
+JSON in `public/`, like `rune-ratings.json`. That was meant to keep it editable in an
+installed build, but `renderer/dist` is packed inside `app.asar`, so it isn't (Expedition
+audit row I-41, 2026-12-10; ROADMAP §18).
 Each file starts with a `_source` block: where it came from, the date, the game version,
 and which doc to read before editing.
 

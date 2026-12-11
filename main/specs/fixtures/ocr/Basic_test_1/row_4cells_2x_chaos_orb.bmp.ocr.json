@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "image": "Basic_test_1/row_4cells_2x_chaos_orb.bmp",
+ "width": 462,
+ "height": 50,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "2x Chaos Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 347,
+     "y": 22,
+     "width": 16,
+     "height": 10
+    },
+    {
+     "text": "Chaos",
+     "x": 369,
+     "y": 19,
+     "width": 46,
+     "height": 14
+    },
+    {
+     "text": "Orb",
+     "x": 420,
+     "y": 19,
+     "width": 28,
+     "height": 14
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "schema": 1,
+ "image": "external/runehelper/3840/test02.png",
+ "width": 1018,
+ "height": 1099,
+ "recordedUtc": "2026-12-10T17:05:20.879Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "9",
+   "words": [
+    {
+     "text": "9",
+     "x": 44,
+     "y": 596,
+     "width": 48,
+     "height": 47
+    }
+   ]
+  },
+  {
+   "text": "3x Regal Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 788,
+     "y": 48,
+     "width": 32,
+     "height": 24
+    },
+    {
+     "text": "Regal",
+     "x": 834,
+     "y": 42,
+     "width": 82,
+     "height": 36
+    },
+    {
+     "text": "Orb",
+     "x": 931,
+     "y": 42,
+     "width": 55,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Chaos Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 781,
+     "y": 142,
+     "width": 28,
+     "height": 21
+    },
+    {
+     "text": "Chaos",
+     "x": 822,
+     "y": 136,
+     "width": 94,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 930,
+     "y": 136,
+     "width": 55,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "2x Exalted Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 761,
+     "y": 236,
+     "width": 31,
+     "height": 21
+    },
+    {
+     "text": "Exalted",
+     "x": 806,
+     "y": 230,
+     "width": 112,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 931,
+     "y": 230,
+     "width": 55,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "3x Artificer's Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 718,
+     "y": 330,
+     "width": 32,
+     "height": 24
+    },
+    {
+     "text": "Artificer's",
+     "x": 761,
+     "y": 324,
+     "width": 155,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 930,
+     "y": 324,
+     "width": 55,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "4x Blacksmith's Whetstone",
+   "words": [
+    {
+     "text": "4x",
+     "x": 554,
+     "y": 423,
+     "width": 34,
+     "height": 25
+    },
+    {
+     "text": "Blacksmith's",
+     "x": 602,
+     "y": 418,
+     "width": 198,
+     "height": 27
+    },
+    {
+     "text": "Whetstone",
+     "x": 812,
+     "y": 418,
+     "width": 174,
+     "height": 28
+    }
+   ]
+  },
+  {
+   "text": "4x Arcanist's Etcher",
+   "words": [
+    {
+     "text": "4x",
+     "x": 674,
+     "y": 517,
+     "width": 34,
+     "height": 25
+    },
+    {
+     "text": "Arcanist's",
+     "x": 719,
+     "y": 512,
+     "width": 153,
+     "height": 27
+    },
+    {
+     "text": "Etcher",
+     "x": 887,
+     "y": 512,
+     "width": 101,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "4x Armourer's Scrap",
+   "words": [
+    {
+     "text": "4x",
+     "x": 663,
+     "y": 611,
+     "width": 34,
+     "height": 25
+    },
+    {
+     "text": "Armourer's",
+     "x": 708,
+     "y": 606,
+     "width": 180,
+     "height": 27
+    },
+    {
+     "text": "Scrap",
+     "x": 902,
+     "y": 609,
+     "width": 84,
+     "height": 33
+    }
+   ]
+  },
+  {
+   "text": "2x Regal Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 789,
+     "y": 706,
+     "width": 31,
+     "height": 21
+    },
+    {
+     "text": "Regal",
+     "x": 834,
+     "y": 700,
+     "width": 82,
+     "height": 36
+    },
+    {
+     "text": "Orb",
+     "x": 931,
+     "y": 700,
+     "width": 55,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Gemcutter's Prism",
+   "words": [
+    {
+     "text": "lx",
+     "x": 648,
+     "y": 800,
+     "width": 28,
+     "height": 21
+    },
+    {
+     "text": "Gemcutter's",
+     "x": 689,
+     "y": 794,
+     "width": 193,
+     "height": 27
+    },
+    {
+     "text": "Prism",
+     "x": 897,
+     "y": 796,
+     "width": 87,
+     "height": 25
+    }
+   ]
+  },
+  {
+   "text": "lx Glassblower's Bauble",
+   "words": [
+    {
+     "text": "lx",
+     "x": 613,
+     "y": 894,
+     "width": 28,
+     "height": 21
+    },
+    {
+     "text": "Glassblower's",
+     "x": 654,
+     "y": 888,
+     "width": 214,
+     "height": 28
+    },
+    {
+     "text": "Bauble",
+     "x": 883,
+     "y": 888,
+     "width": 102,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "2x Orb of Transmutation",
+   "words": [
+    {
+     "text": "2x",
+     "x": 593,
+     "y": 988,
+     "width": 31,
+     "height": 21
+    },
+    {
+     "text": "Orb",
+     "x": 637,
+     "y": 982,
+     "width": 55,
+     "height": 27
+    },
+    {
+     "text": "of",
+     "x": 707,
+     "y": 982,
+     "width": 32,
+     "height": 27
+    },
+    {
+     "text": "Transmutation",
+     "x": 749,
+     "y": 984,
+     "width": 236,
+     "height": 25
+    }
+   ]
+  }
+ ]
+}

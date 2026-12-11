@@ -32,13 +32,13 @@ describe("describeEvent", () => {
 describe("summariseDrift", () => {
   it("leaves out zero counts", () => {
     const out = summariseDrift({
-      "0.4": {
+      0.4: {
         unknownCodes: {},
         unmatchedTexts: {},
         unattributedPoints: 0,
         parserFailures: 0,
       },
-      "0.5": {
+      0.5: {
         unknownCodes: { G9_1: 2 },
         unmatchedTexts: { x: 1, y: 1 },
         unattributedPoints: 3,

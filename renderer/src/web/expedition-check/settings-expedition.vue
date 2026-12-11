@@ -4,6 +4,18 @@
 
     <div class="flex flex-col gap-1">
       <div class="text-gray-500 text-xs">{{ t(":region_notice") }}</div>
+      <ul class="text-gray-500 text-xs list-disc pl-4">
+        <li>{{ t(":setup_tip_1") }}</li>
+        <li>{{ t(":setup_tip_2") }}</li>
+        <li>{{ t(":setup_tip_3") }}</li>
+      </ul>
+      <div
+        class="text-xs"
+        :class="statusLine.key === 'ocr_status_failed' ? 'text-red-400' : 'text-gray-500'"
+        style="overflow-wrap: anywhere"
+      >
+        {{ t(":" + statusLine.key, statusLine.arg === undefined ? [] : [statusLine.arg]) }}
+      </div>
       <div class="grid grid-cols-4 gap-2">
         <label class="flex flex-col text-xs text-gray-500">
           x
@@ -124,8 +136,13 @@
        settings dialog's own layout. Bound to `configWidget.region` (the settings
        clone), the same object "Save" commits - so dragging and Save can never race
        each other the way they would if this wrote to the live widget directly. -->
+  <!-- Only while the overlay is active. Escape deactivates the overlay, but
+       this settings window is "invisible-on-blur": OverlayWindow.vue hides it
+       with v-show and leaves it mounted, and this Teleport sits outside that
+       element - so the green box stayed over the game after leaving edit mode. -->
   <Teleport to="body">
     <div
+      v-if="overlayActive"
       class="fixed cursor-move"
       style="z-index: 9999; border: 2px solid #22c55e"
       :style="regionPreviewStyle"
@@ -155,7 +172,9 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
+import { createSettingsHider } from "./settings-hider";
+import type { WidgetManager } from "../overlay/interfaces";
 import { useI18nNs } from "@/web/i18n";
 import {
   configProp,
@@ -164,6 +183,7 @@ import {
 } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
 import { DEFAULT_REGION } from "./region";
+import { ocrStatus, ocrStatusLine } from "./scan-status";
 
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
 import UiCheckbox from "../ui/UiCheckbox.vue";
@@ -172,7 +192,28 @@ import type { ResolvedRune } from "./rune-value";
 import type { ExpeditionRowData } from "./rune-display";
 
 const props = defineProps(configProp<ExpeditionWidget>());
+
+const wm = inject<WidgetManager>("wm")!;
+// Same alias as WidgetExpedition.vue: top-level binding so the template unwraps it.
+const overlayActive = wm.active;
+
+// While a box drag/resize is in progress the settings window is hidden, so the
+// box can be placed over the game without the dialog covering it (the box is
+// z-index 9999, above settings, so it can always be grabbed again). OverlayWindow
+// renders each widget with id `widget-<wmId>`; the settings widget is the one
+// with wmType "settings".
+const settingsHider = createSettingsHider(() => {
+  const settings = wm.widgets.value.find((w) => w.wmType === "settings");
+  return settings ? document.getElementById(`widget-${settings.wmId}`) : null;
+});
+// Restore on every way out, not only mouseup: Escape mid-drag, or this tab being
+// closed, would otherwise leave the settings window invisible for good.
+watch(overlayActive, (active) => {
+  if (!active) settingsHider.restore();
+});
+onBeforeUnmount(() => settingsHider.restore());
 const { t } = useI18nNs("expedition_check");
+const statusLine = computed(() => ocrStatusLine(ocrStatus.value));
 
 // Every widget instance gets a real region at creation time (see WidgetExpedition.vue's
 // "uninitialized" init), so this should never actually be null here - the fallback is
@@ -340,6 +381,7 @@ function startDrag(mode: DragMode, e: MouseEvent) {
   if (!region) return;
   e.preventDefault();
   isDragging.value = true;
+  settingsHider.hide();
 
   const startClientX = e.clientX;
   const startClientY = e.clientY;
@@ -379,6 +421,7 @@ function startDrag(mode: DragMode, e: MouseEvent) {
 
   function onUp() {
     isDragging.value = false;
+    settingsHider.restore();
     document.removeEventListener("mousemove", onMove);
     document.removeEventListener("mouseup", onUp);
   }
