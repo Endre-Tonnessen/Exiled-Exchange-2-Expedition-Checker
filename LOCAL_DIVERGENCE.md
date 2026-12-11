@@ -375,6 +375,10 @@ code rather than in generated data, costs nothing at merge time.
   modules and their runtime deps (4 packages on 2026-12-11).
 - **Status:** asar 59.4 MB / 253 packages → 37.4 MB / 4; `npm audit --omit=dev`
   18 → 0; the unpacked build starts (hook started, UI served). Not run in game.
+- **Also (same kind of hazard):** `renderer/package.json` drops two unused test
+  packages, `vitest-mock-extended` and `@vitest/coverage-v8` (no imports; nothing runs
+  `--coverage`). On an upstream conflict keep them out unless upstream starts using
+  them. Drop when upstream removes them itself.
 
 ## When a conflict hits
 
