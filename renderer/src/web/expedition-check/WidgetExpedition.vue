@@ -16,6 +16,16 @@
            click-through play, which is what keeps the two cases apart.
            showScanAck is the third case: a hotkey scan that found nothing says
            so briefly, so a keypress is never silently ignored. -->
+      <!-- A broken check outranks every other state, and shows during
+           click-through play too: the player must see that prices are not coming
+           (W8, e.g. a missing OCR language pack). It clears on the next good scan. -->
+      <div
+        v-else-if="ocrStatus?.error"
+        class="widget-default-style p-3 text-gray-100 text-sm"
+        style="max-width: 28rem; white-space: normal; overflow-wrap: anywhere"
+      >
+        {{ t(":ocr_failed", [ocrStatus.error]) }}
+      </div>
       <template v-else-if="panelOpen || showScanAck || overlayActive">
         <!-- Two different empty states, because they answer different
              questions. With the panel open, "nothing recognized" is a result
@@ -101,6 +111,7 @@ import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsi
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
 import { joinEligibleRows } from "./row-join";
+import { nextOcrStatus, ocrStatus } from "./scan-status";
 import {
   loadCombinationTable,
   loadRuneRatings,
@@ -806,6 +817,15 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   // altogether, so this errs in the direction that self-corrects.
   const fromPoll = pollSentAt !== 0;
   pollSentAt = 0;
+
+  // Kept for the widget's error state and the settings panel. A skipped reply
+  // leaves it alone (nextOcrStatus); a real reply replaces it.
+  ocrStatus.value = nextOcrStatus(ocrStatus.value, e, Date.now());
+
+  // A failed scan is not evidence the panel closed: leave panelOpen, rawRows and
+  // emptyPollCount alone. Polling carries on (pollSentAt is already cleared), so
+  // a persistent failure repeats the same message rather than flickering.
+  if (e.error) return;
 
   // Main answered without looking (the game wasn't in the foreground). That is
   // NOT evidence the panel closed, so nothing here may change state - in
