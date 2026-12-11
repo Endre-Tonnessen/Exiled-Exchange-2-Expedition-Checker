@@ -61,11 +61,6 @@ extraResources:
 # context menu; the app's language and game data don't use them.
 electronLanguages: ["en-US"]
 
-# The renderer's source map (5.4 MB) only maps minified code back to source for
-# debugging; nothing in the packaged app reads it. Why a hook and not a `files`
-# pattern: see the hook.
-beforePack: ./build/fork-before-pack.cjs
-
 nsis:
   shortcutName: Tønna Exiled Exchange 2
   uninstallDisplayName: Tønna Exiled Exchange 2
