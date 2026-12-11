@@ -113,6 +113,8 @@ export function poeWebApi() {
       return "br.pathofexile.com";
     case "fr":
       return "fr.pathofexile.com";
+    case "th":
+      return "th.pathofexile.com";
   }
 }
 
@@ -144,7 +146,8 @@ export interface Config {
   logKeys: boolean;
   accountName: string;
   stashScroll: boolean;
-  language: "en" | "ru" | "cmn-Hant" | "ko" | "ja" | "de" | "es" | "pt" | "fr";
+  language:
+    "en" | "ru" | "cmn-Hant" | "ko" | "ja" | "de" | "es" | "pt" | "fr" | "th";
   preferredTradeSite: "default" | "www";
   realm: "pc-ggg" | "pc-garena";
   widgets: widget.Widget[];
@@ -152,13 +155,13 @@ export interface Config {
   showAttachNotification: boolean;
   overlayAlwaysClose: boolean;
   enableAlphas: boolean;
-  alphas: Array<"library">;
+  alphas: Array<"library" | "beta-coe">;
   tipsFrequency: TipsFrequency;
   readClientLog: boolean; // default to false, opt-in only
 }
 
 export const defaultConfig = (): Config => ({
-  configVersion: 35,
+  configVersion: 36,
   overlayKey: "Shift + Space",
   overlayBackground: "rgba(129, 139, 149, 0.15)",
   overlayBackgroundClose: true,
@@ -500,8 +503,11 @@ function upgradeConfig(_config: Config): Config {
   const priceCheck = config.widgets.find(
     (w) => w.wmType === "price-check",
   ) as widget.PriceCheckWidget;
-  if (priceCheck.rememberCurrency === undefined) {
-    priceCheck.rememberCurrency = false;
+  if (priceCheck.listingType === undefined) {
+    priceCheck.listingType = "securable";
+  }
+  if (priceCheck.defaultCurrency === undefined) {
+    priceCheck.defaultCurrency = null;
   }
 
   for (const widget of config.widgets) {
@@ -644,10 +650,11 @@ function upgradeConfig(_config: Config): Config {
 
   if (config.configVersion < 31) {
     // NOTE: v0.15.0 || poe0.4.0k
-    const priceCheck = config.widgets.find(
-      (w) => w.wmType === "price-check",
-    ) as widget.PriceCheckWidget;
-    priceCheck.rememberListingType = false;
+    // removed
+    // const priceCheck = config.widgets.find(
+    //   (w) => w.wmType === "price-check",
+    // ) as widget.PriceCheckWidget;
+    // priceCheck.rememberListingType = false;
 
     config.configVersion = 31;
   }
@@ -684,6 +691,16 @@ function upgradeConfig(_config: Config): Config {
     config.hideOverlayOnBlur = false;
 
     config.configVersion = 35;
+  }
+
+  if (config.configVersion < 36) {
+    // NOTE: v0.16.8? || poe1.0.0 (pre-release)
+    const itemCheck = config.widgets.find(
+      (w) => w.wmType === "item-check",
+    ) as ItemCheckWidget;
+    itemCheck.filterBladeKey = null;
+
+    config.configVersion = 36;
   }
   /* eslint-enable */
 
@@ -723,6 +740,12 @@ function getConfigForHost(): HostConfig {
     actions.push({
       shortcut: itemCheck.craftOfExileKey,
       action: { type: "copy-item", target: "open-craft-of-exile" },
+    });
+  }
+  if (itemCheck.filterBladeKey) {
+    actions.push({
+      shortcut: itemCheck.filterBladeKey,
+      action: { type: "copy-item", target: "open-filterblade" },
     });
   }
   if (itemCheck.poedbKey) {

@@ -159,17 +159,6 @@ export class Shortcuts {
     this.logKeys = logKeys;
     this.clipboard.updateOptions(restoreClipboard);
 
-    const copyItemShortcut = mergeTwoHotkeys(
-      "Ctrl + C",
-      this.gameConfig.showModsKey,
-    );
-    if (copyItemShortcut !== "Ctrl + C") {
-      actions.push({
-        shortcut: copyItemShortcut,
-        action: { type: "test-only" },
-      });
-    }
-
     const allShortcuts = new Set([
       "Ctrl + C",
       "Ctrl + V",
@@ -182,7 +171,6 @@ export class Shortcuts {
       "ArrowUp",
       "ArrowRight",
       "ArrowLeft",
-      copyItemShortcut,
     ]);
 
     for (const action of actions) {
@@ -503,6 +491,8 @@ function pressKeysToCopyItemText(
   pressedModKeys: string[] = [],
   showModsKey: string,
 ) {
+  showModsKey = "Ctrl";
+
   let keys = mergeTwoHotkeys("Ctrl + C", showModsKey).split(" + ");
   keys = keys.filter((key) => key !== "C");
   if (process.platform !== "darwin") {
