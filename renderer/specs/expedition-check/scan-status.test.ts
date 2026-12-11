@@ -17,9 +17,14 @@ describe("emptyReason", () => {
 });
 
 describe("showTooWideHint", () => {
-  const base = { trackRunes: true, pricedRows: 2, runeReplyRows: 0 };
+  const base = {
+    trackRunes: true,
+    pricedRows: 2,
+    runeReply: { pressTime: 5, rows: 0 },
+    pricedPressTime: 5 as number | null,
+  };
 
-  it("shows only when runes are on, prices exist and the rune reply had zero rows", () => {
+  it("shows only when runes are on, prices exist and the same press' rune reply had zero rows", () => {
     expect(showTooWideHint(base)).toBe(true);
   });
 
@@ -28,7 +33,7 @@ describe("showTooWideHint", () => {
   });
 
   it("stays hidden until a rune reply arrived (null)", () => {
-    expect(showTooWideHint({ ...base, runeReplyRows: null })).toBe(false);
+    expect(showTooWideHint({ ...base, runeReply: null })).toBe(false);
   });
 
   it("stays hidden with no priced rows", () => {
@@ -36,7 +41,19 @@ describe("showTooWideHint", () => {
   });
 
   it("stays hidden when the detector found rows", () => {
-    expect(showTooWideHint({ ...base, runeReplyRows: 1 })).toBe(false);
+    expect(
+      showTooWideHint({ ...base, runeReply: { pressTime: 5, rows: 1 } }),
+    ).toBe(false);
+  });
+
+  it("stays hidden when the rune reply belongs to another press", () => {
+    expect(
+      showTooWideHint({ ...base, runeReply: { pressTime: 4, rows: 0 } }),
+    ).toBe(false);
+  });
+
+  it("stays hidden while the priced rows have no press yet (null)", () => {
+    expect(showTooWideHint({ ...base, pricedPressTime: null })).toBe(false);
   });
 });
 

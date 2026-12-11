@@ -80,7 +80,8 @@
             showTooWideHint({
               trackRunes: config.trackRunes === true,
               pricedRows: rows.filter((r) => r.priceText !== '?').length,
-              runeReplyRows,
+              runeReply,
+              pricedPressTime,
             })
           "
           class="widget-default-style px-3 py-1 text-xs text-gray-500"
@@ -323,10 +324,11 @@ interface RuneRow {
 }
 
 const runeRows = shallowRef<RuneRow[]>([]);
-// Row count of the last rune reply for the current panel; null until one
-// arrives. Display only: it feeds the "region too wide" hint and never requests
-// detection.
-const runeReplyRows = shallowRef<number | null>(null);
+// Last rune reply (with its press) and the press of the text reply that set
+// rawRows; the "region too wide" hint needs them equal. Display only: never
+// requests detection.
+const runeReply = shallowRef<{ pressTime: number; rows: number } | null>(null);
+const pricedPressTime = shallowRef<number | null>(null);
 // OCR line count of the last non-confirming hotkey reply, to tell "no text"
 // from "text but no reward rows".
 const lastEmptyLineCount = shallowRef(0);
@@ -357,7 +359,7 @@ watch(
     // running.
     else {
       runeRows.value = [];
-      runeReplyRows.value = null;
+      runeReply.value = null;
     }
   },
   { immediate: true },
@@ -639,7 +641,8 @@ function closePanel() {
   // pricing path, so without this a closed panel's last detection would sit
   // here waiting to be joined onto whatever text the NEXT panel produces.
   runeRows.value = [];
-  runeReplyRows.value = null;
+  runeReply.value = null;
+  pricedPressTime.value = null;
   // In hotkey mode this is what stops the timer again: it only ran to notice
   // this moment. In continuous mode shouldWatch() keeps it running.
   syncWatching(false);
@@ -887,6 +890,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
     const wasOpen = panelOpen.value;
     panelOpen.value = true;
     rawRows.value = newRows;
+    pricedPressTime.value = e.pressTime;
     // Real results supersede the acknowledgement immediately.
     showScanAck.value = false;
     // In hotkey mode the timer isn't running yet - this reply is what starts
@@ -928,7 +932,7 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   runeRows.value = e.rows;
   // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
   // rows" (0) differ: only the latter can mean the region is too wide.
-  runeReplyRows.value = e.rows.length;
+  runeReply.value = { pressTime: e.pressTime, rows: e.rows.length };
 });
 
 // Rebuilt from getFlatPriceEntries()'s current snapshot each time rawRows changes,

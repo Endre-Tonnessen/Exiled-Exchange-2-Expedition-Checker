@@ -30,12 +30,24 @@ export function emptyReason(lineCount: number): EmptyReason {
 // zero rows is the signature of a region too wide for the locator to find the
 // panel's frame. `runeReplyRows` is null until a rune reply arrives for the
 // current panel, so a slow or failed detection never shows a false hint.
+// Both replies of one press carry the same pressTime (main sends it on both),
+// so matching on it ties the zero to the rows on screen: a zero-row reply from
+// an earlier poll or a closed panel can't colour a newer panel, and the rune
+// reply may arrive before or after the text one.
 export function showTooWideHint(o: {
   trackRunes: boolean;
   pricedRows: number;
-  runeReplyRows: number | null;
+  runeReply: { pressTime: number; rows: number } | null;
+  pricedPressTime: number | null;
 }): boolean {
-  return o.trackRunes && o.pricedRows > 0 && o.runeReplyRows === 0;
+  return (
+    o.trackRunes &&
+    o.pricedRows > 0 &&
+    o.runeReply !== null &&
+    o.pricedPressTime !== null &&
+    o.runeReply.pressTime === o.pricedPressTime &&
+    o.runeReply.rows === 0
+  );
 }
 
 export function nextOcrStatus(
