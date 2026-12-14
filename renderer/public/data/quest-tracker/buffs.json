@@ -1,9 +1,9 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/rewards.json (Act 1-4 rows) and ExilePact2 Act 1-4 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text.",
-    "date": "2026-12-09",
-    "game_version": "4.5.3",
-    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "origin": "ExileCompass src/lib/data/rewards.json (Act 1-4 rows) and ExilePact2 Act 1-4 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text. Rechecked for game 1.0.0 on 2026-12-14 (RESEARCH_1_0 section 7): poe2db 1.0 snapshot, the owner's 1.0 log (landing zones) and pre-1.0 log (stand-in measurements), ExilePact2 1.0 notes, MrW measured area list. Acts 5-6 added 2026-12-14 (RESEARCH_1_0 section 7b): poe2db Quest \"Quest Choice Passive\" and Act_5/Act_6 tables, the owner's 1.0 log (where each points pair landed), ExilePact2's 1.0 run (G5_town, G6_5), MrW guide notes.",
+    "date": "2026-12-14",
+    "game_version": "1.0.0",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
   },
   "buffs": [
@@ -25,6 +25,14 @@
           "verified": "measured"
         }
       ],
+      "standIns": [
+        {
+          "speaker": "Beira of the Rotten Pack",
+          "text": "",
+          "area": "G1_2",
+          "measured": "8 of 9 pre-1.0 runs got the reward 9 to 939 s after her last line, the 9th used the item later; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        }
+      ],
       "quest": "beira-of-the-rotten-pack",
       "note": "Comes when the dropped item is used, so often after leaving Clearfell. G1_3 is from ExilePact2, not our log."
     },
@@ -42,6 +50,26 @@
         {
           "text": "+30 to Spirit",
           "verified": "measured"
+        }
+      ],
+      "standIns": [
+        {
+          "speaker": "The King in the Mists",
+          "text": "We will meet again",
+          "area": "G1_12",
+          "measured": "7 of 7 pre-1.0 runs got +30 Spirit 8 to 64 s after the last of these lines; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        },
+        {
+          "speaker": "The King in the Mists",
+          "text": "So long as you know me",
+          "area": "G1_12",
+          "measured": "7 of 7 pre-1.0 runs got +30 Spirit 8 to 64 s after the last of these lines; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        },
+        {
+          "speaker": "The King in the Mists",
+          "text": "This is not the end",
+          "area": "G1_12",
+          "measured": "7 of 7 pre-1.0 runs got +30 Spirit 8 to 64 s after the last of these lines; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
         }
       ],
       "quest": "ominous-altars"
@@ -62,7 +90,8 @@
           "verified": "measured"
         }
       ],
-      "quest": "candlemass"
+      "quest": "candlemass",
+      "note": "No stand-in: the Countess speaks at the mandatory Geonor fight, so her line cannot tell whether optional Candlemass died (RESEARCH_1_0 section 6)."
     },
     {
       "id": "points-crowbell",
@@ -208,7 +237,8 @@
           "verified": "measured"
         }
       ],
-      "quest": "sisters-of-garukhan"
+      "quest": "sisters-of-garukhan",
+      "note": "No stand-in: Jamanra's line was followed by the reward in 4 of 10 pre-1.0 runs, 5 never got it (RESEARCH_1_0 section 6)."
     },
     {
       "id": "charm-slot-valley",
@@ -270,7 +300,8 @@
       "act": "act3",
       "areas": [
         "G3_3",
-        "G3_4"
+        "G3_4",
+        "G3_2_1"
       ],
       "source": "Mighty Silverfist",
       "kind": "passive",
@@ -280,14 +311,15 @@
         "amount": 2
       },
       "quest": "mighty-silverfist",
-      "note": "Points lines carry no text; measured only as the area (7 lines in G3_3, 1 in G3_4)."
+      "note": "Points lines carry no text; measured only as the area (7 lines in G3_3, 1 in G3_4). On the 1.0 log a pair landed in G3_2_1, after leaving Jungle Ruins."
     },
     {
       "id": "weapon-set-silverfist",
       "act": "act3",
       "areas": [
         "G3_3",
-        "G3_4"
+        "G3_4",
+        "G3_2_1"
       ],
       "source": "Mighty Silverfist",
       "kind": "weapon-set",
@@ -315,6 +347,14 @@
           "verified": "measured"
         }
       ],
+      "standIns": [
+        {
+          "speaker": "BlackJaw",
+          "text": "",
+          "area": "G3_6_1",
+          "measured": "5 of 5 pre-1.0 runs got the reward 8 to 159 s after his last line; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        }
+      ],
       "quest": "blackjaw-the-remnant",
       "note": "Measured 3x in G3_6_1 and 2x in G3_town (received after teleporting out)."
     },
@@ -332,6 +372,14 @@
         {
           "text": "+30 to Spirit",
           "verified": "measured"
+        }
+      ],
+      "standIns": [
+        {
+          "speaker": "Ignagduk, the Bog Witch",
+          "text": "",
+          "area": "G3_7",
+          "measured": "6 of 6 pre-1.0 runs got the reward within -83 to 161 s of her last line; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
         }
       ],
       "quest": "tribal-vengeance",
@@ -429,11 +477,30 @@
       "note": "Permanent choice at Servi (ExileCompass tip: permanent). Measured once or more in G3_town: stun 4x, mana regen 1x, ailment threshold 1x."
     },
     {
+      "id": "res-lightning-sulphite",
+      "act": "act4",
+      "areas": [
+        "G4_1_1"
+      ],
+      "source": "The Blind Beast (Sulphite Potion)",
+      "kind": "lightning-res",
+      "amount": 10,
+      "texts": [
+        {
+          "text": "+10% to Lightning Resistance",
+          "verified": "source"
+        }
+      ],
+      "quest": "the-blind-beast",
+      "note": "poe2db Sulphite_Potion: \"Right-click to drink it. Grants +10% to Lightning Resistance\". Drinking logs no line on 1.0 and nothing stands in, so it shows unconfirmed once Isle of Kin is visited."
+    },
+    {
       "id": "points-tujen",
       "act": "act4",
       "areas": [
         "G4_2_2",
-        "G4_town"
+        "G4_town",
+        "G4_2_1"
       ],
       "source": "Omniphobia (Dark Mists, Tujen)",
       "kind": "passive",
@@ -443,14 +510,15 @@
         "amount": 2
       },
       "quest": "dark-mists",
-      "note": "Points lines carry no text; measured only by area: 3 lines in G4_town right after leaving G4_2_2, 1 after G4_2_1."
+      "note": "Points lines carry no text; measured only by area: 3 lines in G4_town right after leaving G4_2_2, 1 after G4_2_1 (hence both are listed)."
     },
     {
       "id": "weapon-set-tujen",
       "act": "act4",
       "areas": [
         "G4_2_2",
-        "G4_town"
+        "G4_town",
+        "G4_2_1"
       ],
       "source": "Omniphobia (Dark Mists, Tujen)",
       "kind": "weapon-set",
@@ -512,14 +580,15 @@
         }
       ],
       "quest": "navalis-rest",
-      "note": "Measured 3x in G4_4_1."
+      "note": "Measured 3x in G4_4_1. No stand-in: Hinekora's line there was followed by the reward in 3 of 7 pre-1.0 runs, 3 never got it (RESEARCH_1_0 section 6)."
     },
     {
       "id": "defences-tribal",
       "act": "act4",
       "areas": [
         "G4_11_1a",
-        "G4_town"
+        "G4_town",
+        "G4_11_1b"
       ],
       "source": "Tribal Medicine",
       "kind": "defences",
@@ -531,13 +600,14 @@
         }
       ],
       "quest": "tribal-medicine",
-      "note": "Measured 2x in G4_11_1a."
+      "note": "Measured 2x in G4_11_1a. ExilePact2 reads the reward from Kaimana in G4_11_1a, G4_11_1b or G4_town, so G4_11_1b is listed too."
     },
     {
       "id": "tawhoa-res",
       "act": "act4",
       "areas": [
-        "G4_4_2"
+        "G4_4_2",
+        "G4_4_3"
       ],
       "source": "Tawhoa's Test",
       "kind": "tattoo-choice",
@@ -548,15 +618,24 @@
           "verified": "measured"
         }
       ],
+      "standIns": [
+        {
+          "speaker": "Hinekora",
+          "text": "The cycle of life continues",
+          "area": "G4_4_2",
+          "measured": "6 of 7 pre-1.0 runs got the reward 5 to 133 s after the line, the 7th was a revisit that already had it; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        }
+      ],
       "choiceGroup": "tawhoa-test",
       "quest": "tawhoas-test",
-      "note": "Pick one of two tattoos. Resistance measured (4-6x in G4_4_2)."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Resistance measured (4-6x in G4_4_2)."
     },
     {
       "id": "tawhoa-attribute",
       "act": "act4",
       "areas": [
-        "G4_4_2"
+        "G4_4_2",
+        "G4_4_3"
       ],
       "source": "Tawhoa's Test",
       "kind": "tattoo-choice",
@@ -569,13 +648,14 @@
       ],
       "choiceGroup": "tawhoa-test",
       "quest": "tawhoas-test",
-      "note": "Pick one of two tattoos. Attribute text from ExilePact2, never seen in the owner's log."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Attribute text from ExilePact2, never seen in the owner's log."
     },
     {
       "id": "tasalio-res",
       "act": "act4",
       "areas": [
-        "G4_4_2"
+        "G4_4_2",
+        "G4_4_3"
       ],
       "source": "Tasalio's Test",
       "kind": "tattoo-choice",
@@ -586,15 +666,24 @@
           "verified": "measured"
         }
       ],
+      "standIns": [
+        {
+          "speaker": "Hinekora",
+          "text": "The sea holds many secrets",
+          "area": "G4_4_2",
+          "measured": "6 of 7 pre-1.0 runs got the reward 7 to 28 s after the line, the 7th was a revisit; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        }
+      ],
       "choiceGroup": "tasalio-test",
       "quest": "tasalios-test",
-      "note": "Pick one of two tattoos. Resistance measured (4-6x in G4_4_2)."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Resistance measured (4-6x in G4_4_2)."
     },
     {
       "id": "tasalio-attribute",
       "act": "act4",
       "areas": [
-        "G4_4_2"
+        "G4_4_2",
+        "G4_4_3"
       ],
       "source": "Tasalio's Test",
       "kind": "tattoo-choice",
@@ -607,13 +696,14 @@
       ],
       "choiceGroup": "tasalio-test",
       "quest": "tasalios-test",
-      "note": "Pick one of two tattoos. Attribute text from ExilePact2, never seen in the owner's log."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Attribute text from ExilePact2, never seen in the owner's log."
     },
     {
       "id": "ngamahu-res",
       "act": "act4",
       "areas": [
-        "G4_4_2"
+        "G4_4_2",
+        "G4_4_3"
       ],
       "source": "Ngamahu's Test",
       "kind": "tattoo-choice",
@@ -624,15 +714,24 @@
           "verified": "measured"
         }
       ],
+      "standIns": [
+        {
+          "speaker": "Hinekora",
+          "text": "The warrior emerges",
+          "area": "G4_4_2",
+          "measured": "4 of 5 pre-1.0 runs got the reward 4 to 8 s after the line, the 5th was a revisit; seen on 1.0 (RESEARCH_1_0 section 6, 2026-12-14)"
+        }
+      ],
       "choiceGroup": "ngamahu-test",
       "quest": "ngamahus-test",
-      "note": "Pick one of two tattoos. Resistance measured (4-6x in G4_4_2)."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Resistance measured (4-6x in G4_4_2)."
     },
     {
       "id": "ngamahu-attribute",
       "act": "act4",
       "areas": [
-        "G4_4_2"
+        "G4_4_2",
+        "G4_4_3"
       ],
       "source": "Ngamahu's Test",
       "kind": "tattoo-choice",
@@ -645,7 +744,7 @@
       ],
       "choiceGroup": "ngamahu-test",
       "quest": "ngamahus-test",
-      "note": "Pick one of two tattoos. Attribute text from ExilePact2, never seen in the owner's log."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Attribute text from ExilePact2, never seen in the owner's log."
     },
     {
       "id": "flask-life-prison",
@@ -684,6 +783,184 @@
       "choiceGroup": "prison-flask",
       "quest": "abandoned-prison",
       "note": "Swappable choice (a loss line then the other option); measured in G4_5_1."
+    },
+    {
+      "id": "life-cisterns",
+      "act": "act5",
+      "areas": [
+        "G5_3_1"
+      ],
+      "source": "Mysterious Vial (Restoring the Supply, Waterwheel)",
+      "kind": "life",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "5% increased maximum Life",
+          "verified": "source"
+        }
+      ],
+      "quest": "restoring-the-supply",
+      "note": "poe2db Quest choice-passive table: \"Clear the blockage in the Cisterns\"; the item is handed over by Elwynian in The Hideaway. Drinking logs no line on 1.0 and nothing stands in (no pre-1.0 run exists to measure one), so it shows unconfirmed once The Cisterns is visited."
+    },
+    {
+      "id": "spirit-gemcrust",
+      "act": "act5",
+      "areas": [
+        "G5_8_2"
+      ],
+      "source": "Gemcrust Skull (The Blighted, Blighted Crypt)",
+      "kind": "spirit",
+      "amount": 40,
+      "texts": [
+        {
+          "text": "+40 to Spirit",
+          "verified": "source"
+        }
+      ],
+      "quest": "the-blighted",
+      "note": "poe2db Quest choice-passive table: \"Explore the Blighted Crypt\"; the item text says \"Grants +40 to Maximum Spirit\". Breaking the skull logs no line on 1.0 and nothing stands in, so it shows unconfirmed once the Blighted Crypt is visited."
+    },
+    {
+      "id": "points-thrax",
+      "act": "act5",
+      "areas": [
+        "G5_6",
+        "G5_town"
+      ],
+      "source": "Book of Specialisation (Dear Veronica, Thrax)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "dear-veronica",
+      "note": "Points lines carry no text; measured only by area. The owner never entered G5_6 on the 1.0 log; ExilePact2's 1.0 run got the pair in G5_town after handing in Veronica's book (RESEARCH_1_0 section 5), so both are listed. A town landing is attributed to Thrax (quest turn-in), never to Armando, whose pair was measured on the kill in G5_4 (SOURCES open item)."
+    },
+    {
+      "id": "weapon-set-thrax",
+      "act": "act5",
+      "areas": [
+        "G5_6",
+        "G5_town"
+      ],
+      "source": "Book of Specialisation (Dear Veronica, Thrax)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "dear-veronica",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-armando",
+      "act": "act5",
+      "areas": [
+        "G5_4"
+      ],
+      "source": "Book of Specialisation (Pleasure and Pain, Armando)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "pleasure-and-pain",
+      "note": "Points lines carry no text; measured only by area: the owner's 1.0 log has the pair in G5_4 (RESEARCH_1_0 section 5)."
+    },
+    {
+      "id": "weapon-set-armando",
+      "act": "act5",
+      "areas": [
+        "G5_4"
+      ],
+      "source": "Book of Specialisation (Pleasure and Pain, Armando)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "pleasure-and-pain",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-oriana",
+      "act": "act6",
+      "areas": [
+        "G6_5",
+        "G6_3",
+        "G6_6_1",
+        "G6_town"
+      ],
+      "source": "Oriana, the Fractured (Oriana's Dream)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "the-edge-of-oblivion",
+      "note": "Points lines carry no text; measured only by area. ExilePact2's 1.0 run got the pair in G6_5; the owner's 1.0 log got it in G6_3 after leaving G6_5 (sequence G6_5, G6_6_1, G6_3), so both are listed. Which quest owns this reward is unestablished (ExilePact2: not attributed); the Edge of Oblivion carries it as the quest that visits G6_5. G6_6_1 and G6_town are unmeasured landing zones, listed because the owner's pair arrived late (after G6_6_1); the Beast's pair lands in G_Endgame_Town, so there is no clash."
+    },
+    {
+      "id": "weapon-set-oriana",
+      "act": "act6",
+      "areas": [
+        "G6_5",
+        "G6_3",
+        "G6_6_1",
+        "G6_town"
+      ],
+      "source": "Oriana, the Fractured (Oriana's Dream)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "the-edge-of-oblivion",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-beast",
+      "act": "act6",
+      "areas": [
+        "G6_6_2"
+      ],
+      "source": "The Beast (Nexus of Nightmare)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "landsIn": [
+        "G_Endgame_Town"
+      ],
+      "quest": "the-edge-of-oblivion",
+      "note": "Points lines carry no text; measured only by area. The owner's 1.0 log got the pair in G_Endgame_Town right after the Act 6 story ended, not in G6_6_2, which is not a campaign area, hence landsIn."
+    },
+    {
+      "id": "weapon-set-beast",
+      "act": "act6",
+      "areas": [
+        "G6_6_2"
+      ],
+      "source": "The Beast (Nexus of Nightmare)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "landsIn": [
+        "G_Endgame_Town"
+      ],
+      "quest": "the-edge-of-oblivion",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
     }
   ]
 }

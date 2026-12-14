@@ -197,3 +197,122 @@ as "with reward". Script output, counts only.
 pre-1.0 runs, so no Act 5-6 stand-in can pass this test; their non-points buffs show
 `unconfirmed` once visited. The kept speakers go into `speakers.json` and
 `QUEST_LOG_SPEAKER_MARKERS` exactly as written above (`BlackJaw` with a capital J, as logged).
+
+## 7. Acts 1-4 recheck (game 1.0.0, 2026-12-14)
+
+Sources, in trust order: the owner's 1.0 and pre-1.0 logs (section 5 and 6), poe2db 1.0
+snapshot (`Act_1`-`Act_4`, `Sulphite_Potion`, 2026-12-14), ExilePact2 `e5a0785` (area table,
+1.0 notes), MrW `campaign_test.go` and `guide.json`, ExileCompass (hints only). Verdict is
+what the data files now say against what they said on 4.5.3.
+
+**Areas** (`areas.json`)
+
+| Area | Verdict | Source |
+|---|---|---|
+| Every other G1_-G4_ code (all are in `areas.json`; names equal ExilePact2's) | unchanged | owner's 1.0 log, ExilePact2 |
+| `G2_12_1`, `G2_12_2`, `G4_8a` | unchanged, kept: not entered on the 1.0 log (partial log, not proof of removal); MrW omits all three | owner's 1.0 log, MrW |
+| Interlude codes (`P1_*`-`P3_*`) | none were ever added; none on 1.0 | owner's 1.0 log, MrW `TestInterludesAreGone` |
+
+**Route zones** (`route.json`): the 7 holes were codes the route had no edge for, so the marker
+never moved on entering them.
+
+| Code | Verdict | What was done |
+|---|---|---|
+| `G1_3` Mud Burrow | added | zone `act1_mudburrow` after the Grelwood, optional (The Devourer) |
+| `G1_8` Mausoleum, `G1_9` Tomb | added | zones split out of `act1_cemetery` (objectives `cem_2`-`cem_8` moved, ids kept) with `act1_cemetery_return` for the gate; the owner entered G1_9 first, so that order offers G1_8 as skipped |
+| `G2_3a` Halani Gates | added | zone `act2_halani_early` after the first caravan visit (owner's order), optional; `G2_3` stays the later zone |
+| `G2_13` Trial of the Sekhemas | added | zone `act2_sekhemas` after `G2_3`, optional |
+| `G2_12` Dreadnought | changed | `act2_dreadnought` was keyed `G2_12_1`; 1.0 enters `G2_12` (level 31, poe2db) |
+| `G3_10_Airlock` | added | zone `act3_airlock` before the Trial of Chaos, optional |
+| `act4_isle` objective `ilk_4` | changed | linked to quest `the-blind-beast` and buff `res-lightning-sulphite` |
+
+**Buffs** (`buffs.json`): `areas` lists every zone where the buff is taken plus every landing
+zone measured in section 5; towns stay (the engine ignores them for "visited").
+
+| Buff | Verdict | Areas and stand-in |
+|---|---|---|
+| `spirit-mists` | changed | stand-in: King in the Mists, 3 line prefixes, `G1_12` (section 6) |
+| `res-cold-beira` | changed | stand-in: Beira, any line, `G1_2` |
+| `life-candlemass` | unchanged | no stand-in (section 6); unconfirmed once visited |
+| `points-crowbell`, `weapon-set-crowbell` | unchanged | `G1_11` = measured landing |
+| `points-lute`, `weapon-set-lute` | unchanged | `G1_13_1`, `G1_town` = measured landing |
+| `points-kabala`, `weapon-set-kabala` | unchanged | `G2_4_1` = measured landing |
+| `points-shambrin`, `weapon-set-shambrin` | unchanged | `G2_town` = measured landing |
+| `res-lightning-sisters`, `charm-*-valley` | unchanged | no stand-in; unconfirmed once visited |
+| `points-silverfist`, `weapon-set-silverfist` | changed | + `G3_2_1`: the 1.0 pair landed there after leaving Jungle Ruins |
+| `res-fire-blackjaw` | changed | stand-in: BlackJaw, any line, `G3_6_1` |
+| `spirit-ignagduk` | changed | stand-in: Ignagduk, any line, `G3_7` |
+| `points-heart`, `weapon-set-heart` | unchanged | `G3_16`, `G3_town` = measured landing |
+| `servi-*` | unchanged | `G3_town`; no stand-in |
+| `res-lightning-sulphite` | added | `G4_1_1`, Sulphite Potion (poe2db: "Grants +10% to Lightning Resistance"), no stand-in; `verified: source` |
+| `points-tujen`, `weapon-set-tujen` | changed | + `G4_2_1` (pre-1.0 log: 1 pair came after leaving `G4_2_2` there) |
+| `points-hinekora`, `weapon-set-hinekora` | unchanged | `G4_4_3`, `G4_town` = measured landing |
+| `mana-navali` | unchanged | `G4_4_1`; no stand-in (3 of 7 runs never got it) |
+| `defences-tribal` | changed | + `G4_11_1b` (ExilePact2: Kaimana's reward in `G4_11_1a`, `G4_11_1b` or `G4_town`) |
+| `tawhoa-*`, `tasalio-*`, `ngamahu-*` (Act 4 trials in the Halls of the Dead) | changed | + `G4_4_3` (ExilePact2's step hands in to Navali there; unmeasured, poe2db says nothing about tattoos from Navali, see SOURCES open items); the stand-in sits on each group's `-res` option: Hinekora, `G4_4_2` |
+| `flask-*-prison` | unchanged | `G4_5_1`; no stand-in (not observed on 1.0) |
+
+**Quests** (`quests.json`)
+
+| Quest | Verdict | Source |
+|---|---|---|
+| `siege-of-oriath` (Act 4, Book of Specialisation) | removed | poe2db Act_5 lists "The Siege of Oriath" as an Act 5 quest on 1.0 |
+| `the-blind-beast` | unchanged, note now names the buff | poe2db |
+| the other 67 | unchanged | poe2db quest list |
+
+**Not changed, listed under Open items in `SOURCES.md`:** 11 quests ExilePact2 has and we
+never imported (story quests, no buffs); the order of `G4_11_1a` (Kaimana): the owner's 1.0 log entered it right after
+`G4_3_2` and before `G4_5_1`, the route puts it after the prison and Hinekora zones; `G1_3` for
+Beira (ExilePact2 only); "Lost Catacombs" still has no code.
+
+## 7b. Acts 5-6 (game 1.0.0, 2026-12-14)
+
+Sources, in trust order: the owner's 1.0 log (section 5: codes, levels, first-entry order,
+landing zones), poe2db 1.0 snapshot (`Act_5`, `Act_6`, `Quest`), ExilePact2 `e5a0785` (area
+table, quests, a second 1.0 run), MrW `guide.json` (notes), ExileCompass (hints only, not
+used). Nothing in Acts 5-6 has a pre-1.0 log, so no stand-in could pass the section 6 test.
+
+**Areas** (`areas.json`): 18 `G5_*` and 8 `G6_*` codes, names equal in poe2db, ExilePact2 and
+MrW. Levels are poe2db's and equal the owner's 1.0 log everywhere except two dreams.
+
+| Area | Verdict | Source |
+|---|---|---|
+| `G5_1` to `G5_16`, `G5_town`, `G6_1`, `G6_2`, `G6_5`, `G6_6_1`, `G6_6_2`, `G6_town` | added with level | owner's 1.0 log, poe2db |
+| `G5_6` The Grand Arena | added, level 56 | poe2db; not entered on the owner's log |
+| `G6_3` Doryani's, `G6_4` Tavakai's Dream | added **without a level** | poe2db says 61 for all three dreams, the owner's log shows 62 (G6_4) and 63 (G6_3): nothing settles it, so SOURCES open item |
+| `G_Endgame_Town` | **not** added | not a campaign area; carried by `landsIn` (the validator rejects a campaign code there) |
+
+**Route zones** (`route.json`): 18 Act 5 and 8 Act 6 zones in section 5's first-entry order,
+`G5_6` after Plaza of Patrons (MrW and ExilePact2 order; the owner never entered it). The owner
+entered the optional `G5_8_2` and `G5_4` last; they sit right after `G5_8_1` and `G5_10` instead
+(game order, MrW), so optional zones do not close the act (controller's ruling, review round 1).
+
+**Buffs** (`buffs.json`): ten added, `areas` as the controller's decision listed them.
+
+| Buff | Verdict | Areas and detection |
+|---|---|---|
+| `life-cisterns` 5% increased maximum Life | added | `G5_3_1`; poe2db choice table, `verified: source`; no log line, no stand-in: unconfirmed once visited |
+| `spirit-gemcrust` +40 to Spirit | added | `G5_8_2`; same |
+| `points-thrax`, `weapon-set-thrax` | added | `G5_6`, `G5_town`: ExilePact2's run landed it in town; the owner never entered `G5_6` |
+| `points-armando`, `weapon-set-armando` | added | `G5_4` = measured landing |
+| `points-oriana`, `weapon-set-oriana` | added | `G6_5`, `G6_3`, `G6_6_1`, `G6_town`: the owner's pair came in `G6_3` after `G6_5`, `G6_6_1`; ExilePact2's in `G6_5`; the last two are unmeasured landings (late arrival) |
+| `points-beast`, `weapon-set-beast` | added | `G6_6_2`, `landsIn: ["G_Endgame_Town"]`: measured landing, right after the story ends |
+
+Totals: 12 passive and 12 weapon-set buffs of 2 over Acts 1-6, so 24 each. The real-data test
+`validate-data.test.ts` checks it.
+
+**Quests** (`quests.json`): poe2db's 11 Act 5 and 4 Act 6 quests, steps and zones from
+ExilePact2 reduced to area-entry signals.
+
+| Quest | Verdict | Detection |
+|---|---|---|
+| `pleasure-and-pain` | added | auto: points in `G5_4` (measured on both logs) |
+| `dear-veronica` | added | partial: points in `G5_6` only; a points line in town cannot be told from another reward's (round 1 ruling) |
+| `the-siege-of-oriath` | added | partial: ExilePact2 also marks it done on entering `G6_town`, which marks skipped quests done, so not used |
+| `restoring-the-supply`, `the-blighted` | added | partial: reward lines not in the 1.0 log; ExilePact2's NPC-line done signals are not ours (no speaker is measured on our logs) |
+| `infiltrating-oriath`, `pinned-down`, `a-call-to-arms-act5`, `eternal-servants`, `blood-beneath-the-tombs`, `the-rat-eater` | added | manual, window closes on `G6_town` |
+| `saving-the-sekhema`, `-thaumaturge`, `-chieftain`, `the-edge-of-oblivion` | added | partial: area-entry steps only |
+| `no-rest-for-the-blighted`, `plumbing-the-depths`, `trarthan-gladiator` | **not added** | ExilePact2 has them, poe2db's Act 5 list does not (SOURCES open item) |
+
+**Not changed:** Act 7 (three optional Ritual quests, no buffs) and the Grand Expedition Boons
+stay out of scope (section 2).

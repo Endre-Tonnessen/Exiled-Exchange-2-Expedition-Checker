@@ -111,10 +111,21 @@ describe("quest-tracker data validator", () => {
   it("act 4 counts", async () => {
     const data = await loadQuestDataFromDisk();
     // ExilePact2 lists 24; its The Runeseeker is already in the Act 1 data (poe2db),
-    // so Act 4 holds 23. poe2db adds no other Act 4 quest.
-    expect(data.quests.filter((q) => q.act === "act4")).toHaveLength(23);
+    // so Act 4 held 23. On 1.0 "Siege of Oriath" is an Act 5 quest (poe2db Act_5), so
+    // it left Act 4: 22. poe2db adds no other Act 4 quest.
+    expect(data.quests.filter((q) => q.act === "act4")).toHaveLength(22);
     for (const zone of data.route.find((r) => r.act === "act4")!.zones) {
       expect(data.areas[zone.area]?.act).toBe("act4");
+    }
+  });
+
+  it("the route has an edge for every area the 1.0 log entered in Acts 1-4", async () => {
+    const data = await loadQuestDataFromDisk();
+    const edges = new Set(data.route.flatMap((r) => r.zones.map((z) => z.area)));
+    // The seven codes the route lacked (RESEARCH_1_0 section 7). G2_12_1, G2_12_2
+    // and G4_8a were not entered on that partial log: kept as areas, not proof of removal.
+    for (const code of ["G1_3", "G1_8", "G1_9", "G2_3a", "G2_12", "G2_13", "G3_10_Airlock"]) {
+      expect(edges.has(code), code).toBe(true);
     }
   });
 
@@ -227,6 +238,8 @@ describe("quest-tracker data validator", () => {
     });
   });
 
-  // Needs the 1.0 data (Tasks 6-7): today Acts 1-4 give 16 of each pool.
-  it.todo("real data: passive and weapon-set points each total 24");
+  // 12 grants of 2 + 2 points over Acts 1-6 (RESEARCH_1_0 section 1): 8 in Acts 1-4, 4 in 5-6.
+  it("real data: passive and weapon-set points each total 24", async () => {
+    expect(validatePointTotals(await files())).toEqual([]);
+  });
 });

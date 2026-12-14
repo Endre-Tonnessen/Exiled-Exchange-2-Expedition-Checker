@@ -10,13 +10,29 @@ import type { BuffDef, QuestData } from "@/web/quest-tracker/data/types";
 
 export const WALK_NAME = "Testa";
 
-export function receiveBuff(s: ScenarioLog, b: BuffDef, name = WALK_NAME): void {
+export type WalkEra = "pre-1.0" | "1.0";
+
+/**
+ * What the game logs when a buff is taken. Points lines come in both eras. A text buff
+ * logs its reward line before 1.0 and nothing on 1.0, except that a buff with a
+ * stand-in gets the NPC line the data names (said in its area, so the walk enters it).
+ */
+export function receiveBuff(
+  s: ScenarioLog,
+  b: BuffDef,
+  name = WALK_NAME,
+  era: WalkEra = "pre-1.0",
+): void {
   if (b.points)
     s.points(
       b.points.amount,
       b.points.pool === "passive" ? "Passive" : "Weapon Set Passive",
     );
-  else s.receive(name, b.texts![0].text);
+  else if (era === "pre-1.0") s.receive(name, b.texts![0].text);
+  else if (b.standIns?.length) {
+    const standIn = b.standIns[0];
+    s.enter(standIn.area).npc(standIn.speaker, standIn.text + "…");
+  }
 }
 
 /** A buff's areas minus towns: what a walk must avoid for the buff to be missed. */
@@ -40,7 +56,7 @@ export function walkAct(
   log: ScenarioLog,
   data: QuestData,
   actId: string,
-  opts: { skipBuffs?: string[]; skipAreas?: string[] } = {},
+  opts: { skipBuffs?: string[]; skipAreas?: string[]; era?: WalkEra } = {},
 ): ScenarioLog {
   const skip = new Set(opts.skipBuffs ?? []);
   const skipAreas = new Set(opts.skipAreas ?? []);
@@ -53,7 +69,7 @@ export function walkAct(
     for (const b of buffs) {
       if (b.areas[0] === z.area && !seen.has(b.id) && !skip.has(b.id)) {
         seen.add(b.id);
-        receiveBuff(log, b);
+        receiveBuff(log, b, WALK_NAME, opts.era);
       }
     }
   }

@@ -151,4 +151,27 @@ describe("Act 1 scenarios (real data)", () => {
     );
     expect(idx(e)).toBe(2);
   });
+
+  // 1.0 log (DESIGN_1_0 §5): no reward line for text buffs, so only a points line or a
+  // stand-in line proves a buff; every other buff in a walked zone is unconfirmed.
+  it("a clean 1.0 walk: points and stand-ins collect, the rest is unconfirmed", () => {
+    let s = new ScenarioLog().launch("1.0.0").levelUp(NAME, "Witch", 1);
+    for (const act of data.acts.slice(0, 1))
+      s = walkAct(s, data, act.id, { era: "1.0" });
+    // Entering the next act ends the walk away from every buff zone (a buff is "here"
+    // while the character stands in one of its areas).
+    s.enter(Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0]);
+    const e = replay(s);
+    const actBuffs = data.buffs.filter((b) => b.act === data.acts[0].id);
+    const status = (st: string) =>
+      actBuffs.filter((b) => e.buffStatus(NAME, b.id) === st).map((b) => b.id);
+    expect(status("collected")).toHaveLength(6);
+    expect(status("unconfirmed")).toHaveLength(1);
+    expect(status("collected").length + status("unconfirmed").length).toBe(actBuffs.length);
+    // A points buff is never unconfirmed: its line always comes when it is taken.
+    for (const id of status("unconfirmed")) {
+      expect(actBuffs.find((b) => b.id === id)!.points).toBeUndefined();
+    }
+    expect(e.unassigned(NAME)).toEqual([]);
+  });
 });
