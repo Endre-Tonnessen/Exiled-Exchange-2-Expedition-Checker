@@ -44,12 +44,10 @@ describe("README showcase scenario (real data)", () => {
     expect(states).toContain("ahead");
   });
 
-  // The skipped buff's zone was walked with no reward line, so on 1.0 it is
-  // unconfirmed rather than missed (DESIGN_1_0 §5.1); the UI step decides how it shows.
-  it("the skipped first-act buff is unconfirmed; nothing missed outside the first act", () => {
+  it("missed at least one buff, all of them in the first act", () => {
+    expect(view.compact.missed.length).toBeGreaterThanOrEqual(1);
     const skipped = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
-    const a1 = view.buffActs.find((a) => a.id === data.acts[0].id)!;
-    expect(a1.rows.find((r) => r.id === skipped.id)!.status).toBe("unconfirmed");
+    expect(view.compact.missed.map((m) => m.id)).toContain(skipped.id);
     const actOf = new Map(data.buffs.map((b) => [b.id, b.act]));
     for (const m of view.compact.missed) expect(actOf.get(m.id)).toBe(data.acts[0].id);
   });

@@ -27,6 +27,7 @@ import { matchArea } from "./route";
 import { DriftTracker, type Drift } from "./drift";
 import { computeTotals, versionCheck, type Totals } from "./totals";
 import { classifyUnparsed } from "../log/marker-check";
+import { isEarlyAccess } from "../data/version";
 
 export interface CharacterSnapshot {
   name: string;
@@ -43,6 +44,7 @@ export interface CharacterSnapshot {
   visited: string[];
   furthestAct: number;
   provenGroups: string[];
+  earlyAccess: boolean;
 }
 
 /** Plain, sorted and serialisable; leaves out live-only state (Decision 11). */
@@ -319,6 +321,7 @@ export class QuestEngine {
         visited: [...c.visited].sort(),
         furthestAct: c.furthestAct,
         provenGroups: [...c.provenGroups].sort(),
+        earlyAccess: c.earlyAccess,
       }));
     return {
       characters,
@@ -528,6 +531,9 @@ export class QuestEngine {
     ev: QuestLogEvent,
     live: boolean,
   ): void {
+    // The version in force when the event is applied (held events: when a name
+    // arrives, normally under the same version since a launch is also a boundary).
+    ch.earlyAccess = this.version !== null && isEarlyAccess(this.version);
     switch (ev.kind) {
       case "level":
         ch.cls = ev.cls;

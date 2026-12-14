@@ -39,6 +39,10 @@ export interface CharacterState {
   visited: Set<string>; // every campaign area code entered
   furthestAct: number; // highest actOrder entered, -1 before any; never goes back
   provenGroups: Set<string>; // choice groups a stand-in proved; the pick stays unknown
+  // Log version era of the latest event attributed to this record: on an early-access
+  // (4.x) log a reward line always came when a `texts` buff was taken, so there a
+  // visited buff with no line was missed, not unconfirmed. False with no version line.
+  earlyAccess: boolean;
 }
 
 export function newCharacter(name: string): CharacterState {
@@ -58,5 +62,6 @@ export function newCharacter(name: string): CharacterState {
     visited: new Set(),
     furthestAct: -1,
     provenGroups: new Set(),
+    earlyAccess: false,
   };
 }

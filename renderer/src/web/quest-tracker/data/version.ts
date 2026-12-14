@@ -16,6 +16,11 @@ function era(p: (number | string)[]): number {
   return typeof p[0] === "number" && p[0] >= 4 ? 0 : 1;
 }
 
+/** True for an early-access (pre-1.0, 4.x) client version, by the era rule above. */
+export function isEarlyAccess(v: string): boolean {
+  return era(parts(v)) === 0;
+}
+
 /**
  * Release era above early-access era; within an era, numbers compare
  * numerically, letters lexically, and a missing part sorts first (so a bare

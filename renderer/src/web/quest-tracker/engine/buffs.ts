@@ -225,11 +225,17 @@ export function buffStatus(
   if (ch.area !== null && buff.areas.includes(ch.area)) return "here";
   // Been there, no proof: 1.0 logs no reward line for most buffs, so the log can't
   // tell taken from skipped. A points buff's line always comes when it is taken, so
-  // it skips this rung; so does an option whose group's pick a reward line named.
+  // it skips this rung; so does an option whose group's pick a reward line named, and
+  // a `texts` buff on an early-access log, where the reward line always came.
+  // Towns count only for a buff with no other area: every run passes through them,
+  // and they are listed as landing zones, so counting them would hide sure misses.
+  const nonTown = buff.areas.filter((a) => !index.isTown(a));
+  const proofAreas = nonTown.length > 0 ? nonTown : buff.areas;
   if (
     !buff.points &&
+    !(ch.earlyAccess && buff.texts) &&
     (pick ?? null) === null &&
-    buff.areas.some((a) => ch.visited.has(a))
+    proofAreas.some((a) => ch.visited.has(a))
   )
     return "unconfirmed";
   // The furthest act ever entered, so going back never turns missed into ahead.

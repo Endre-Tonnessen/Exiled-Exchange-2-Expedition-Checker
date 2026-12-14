@@ -9,7 +9,7 @@ import { indexQuestData } from "@/web/quest-tracker/data/index";
 import { buildView } from "@/web/quest-tracker/view/build";
 import type { QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
-import { receiveBuff, walkAct } from "./support/walk";
+import { nonTownAreas, receiveBuff, walkAct } from "./support/walk";
 
 let data: QuestData;
 beforeAll(async () => {
@@ -17,7 +17,9 @@ beforeAll(async () => {
 });
 
 const NAME = "Testa";
-const start = () => new ScenarioLog().launch().levelUp(NAME, "Witch", 1);
+// The default version is early access (4.x era); 1.0 cases pass "1.0.0".
+const start = (version?: string) =>
+  new ScenarioLog().launch(version).levelUp(NAME, "Witch", 1);
 const replay = (s: ScenarioLog) => {
   const e = new QuestEngine(data);
   e.applyLines(s.lines());
@@ -72,18 +74,43 @@ describe("Act 1 scenarios (real data)", () => {
     expect(e.unassigned(NAME)).toEqual([]);
   });
 
-  // The walk enters the buff's zones but logs no reward line: on 1.0 that is
-  // unconfirmed, not missed (DESIGN_1_0 §5.1). Missed needs none of its areas entered.
-  it("a skipped buff in a walked zone is unconfirmed after entering Act 2", () => {
+  // Early-access log: a reward line always came when the buff was taken, so a walked
+  // zone with no line is a sure miss (DESIGN_1_0 §5.1, controller's ruling).
+  it("missed buff after entering Act 2", () => {
     const missed = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
     const area2 = Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
     const s = walkAct(start(), data, data.route[0].act, { skipBuffs: [missed.id] });
     s.enter(area2);
     const e = replay(s);
-    expect(e.buffStatus(NAME, missed.id)).toBe("unconfirmed");
+    expect(e.buffStatus(NAME, missed.id)).toBe("missed");
     for (const b of act1Buffs().filter((x) => x.id !== missed.id)) {
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     }
+  });
+
+  describe("on a 1.0 log", () => {
+    const buff = () => data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
+    const area2 = () => Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
+
+    it("a skipped buff in a walked zone is unconfirmed after entering Act 2", () => {
+      const s = walkAct(start("1.0.0"), data, data.route[0].act, { skipBuffs: [buff().id] });
+      s.enter(area2());
+      expect(replay(s).buffStatus(NAME, buff().id)).toBe("unconfirmed");
+    });
+
+    it("its zone never entered, town visited: missed after entering Act 2", () => {
+      const b = buff();
+      const town = b.areas.find((a) => data.areas[a]?.town)!;
+      expect(town).toBeDefined(); // the buff lists a town as a landing zone
+      const s = walkAct(start("1.0.0"), data, data.route[0].act, {
+        skipBuffs: [b.id],
+        skipAreas: nonTownAreas(data, b),
+      });
+      s.enter(area2());
+      const e = replay(s);
+      expect(e.characters().get(NAME)!.visited.has(town)).toBe(true);
+      expect(e.buffStatus(NAME, b.id)).toBe("missed");
+    });
   });
 
   it("skipped zones move the marker straight ahead", () => {

@@ -34,7 +34,8 @@ describe("totals", () => {
     expect(t.a1.passive).toEqual({ collected: 2, unconfirmed: 0, soFar: 4, campaign: 4 });
     expect(t.all.passive).toEqual(t.a1.passive);
     expect(t.all["cold-res"].collected).toBe(10);
-    expect(t.a2.passive).toEqual({ collected: 0, unconfirmed: 0, soFar: 0, campaign: 0 });  });
+    expect(t.a2.passive).toEqual({ collected: 0, unconfirmed: 0, soFar: 0, campaign: 0 });
+  });
 
   it("choice counts once", () => {
     const none = e.totals("Testa").a1;
