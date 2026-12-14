@@ -1,9 +1,9 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09.",
-    "date": "2026-12-09",
-    "game_version": "4.5.3",
-    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09. Rechecked for 1.0.0: Siege of Oriath (Act 4, interlude Book) removed, it is an Act 5 quest without a Book on 1.0.",
+    "date": "2026-12-14",
+    "game_version": "1.0.0",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
   },
   "quests": [
@@ -4564,7 +4564,7 @@
       "window_closes": [],
       "detection": "partial",
       "source_url": "https://poe2db.tw/us/The_Blind_Beast",
-      "notes": "poe2db's page has no steps table; tick it by hand."
+      "notes": "poe2db's page has no steps table; tick it by hand. The Sulphite Potion's +10% Lightning Resistance is the buff res-lightning-sulphite."
     },
     {
       "id": "shrike-island",
@@ -5842,66 +5842,6 @@
       "detection": "partial",
       "source_url": "https://poe2db.tw/us/Siren_Pearl",
       "notes": "poe2db's page has no steps table; tick it by hand."
-    },
-    {
-      "id": "siege-of-oriath",
-      "name": "Siege of Oriath",
-      "act": "act4",
-      "poe2db_type": "Normal",
-      "giver": "The Hooded One",
-      "zones": [
-        "G4_town"
-      ],
-      "rewards": [
-        {
-          "category": "weapon_set_points",
-          "text": "Book of Specialisation"
-        },
-        {
-          "category": "story",
-          "text": "Story progress"
-        }
-      ],
-      "worth": "yes",
-      "worth_reason": "A permanent gain for the character: Book of Specialisation.",
-      "steps": [
-        {
-          "id": "step-1",
-          "title": "Speak to Hooded One",
-          "text": "Speak to Hooded One in Kingsmarch.",
-          "signals": []
-        },
-        {
-          "id": "step-2",
-          "title": "Take the Reward from Hooded One",
-          "text": "Take the Reward from Hooded One.",
-          "signals": []
-        },
-        {
-          "id": "step-3",
-          "title": "Use the Book of Specialisation",
-          "text": "Use the Book of Specialisation.",
-          "signals": []
-        },
-        {
-          "id": "step-4",
-          "title": "Travel to Oriath",
-          "text": "Speak to Hooded One in Kingsmarch to travel to Oriath.",
-          "signals": []
-        }
-      ],
-      "unlock": [
-        {
-          "kind": "quest",
-          "id": "the-search",
-          "status": "done"
-        }
-      ],
-      "done": [],
-      "window_closes": [],
-      "detection": "manual",
-      "source_url": "https://poe2db.tw/us/Siege_of_Oriath",
-      "notes": "Newer than the owner's log: its reward was not measured; tick it by hand."
     },
     {
       "id": "hostile-takeover",

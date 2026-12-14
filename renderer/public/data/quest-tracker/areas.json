@@ -1,9 +1,9 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-4.",
-    "date": "2026-12-09",
-    "game_version": "4.5.3",
-    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-4. Rechecked for 1.0.0: every G1_-G4_ code the owner's 1.0 log entered is here; G2_12_1, G2_12_2 and G4_8a were not entered on it (partial log, kept).",
+    "date": "2026-12-14",
+    "game_version": "1.0.0",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
   },
   "areas": {

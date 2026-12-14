@@ -58,7 +58,8 @@ Run `git -C external/<clone> log <analysed commit>..HEAD -- <path>` after a
 
 ## What our data files map to
 
-Built in Phases 2 and 4a (Acts 1-4 on real data, game 4.5.3). Format in `DESIGN.md` §8. All live in
+Built in Phases 2 and 4a (Acts 1-4 on real data, game 4.5.3), rechecked for game 1.0.0 on
+2026-12-14 (Task 6; the table is RESEARCH_1_0.md section 7). Format in `DESIGN.md` §8. All live in
 `renderer/public/data/quest-tracker/`.
 
 | File | Fed by |
@@ -77,24 +78,30 @@ Open items in the data:
 - The points buffs (`points-crowbell`, `points-lute`, `weapon-set-lute`) are
   `source`-verified: points lines carry no text, so no measured text exists.
   `weapon-set-lute` shares quest and areas with `points-lute`.
-- **Act 2:** "The Heart of Keth" and "Trial of the Sekhemas" have no area code, so they
-  are not in `route.json`. `G2_3a` shares the name Halani Gates with `G2_3`; the route
-  uses `G2_3`.
+- **Act 2:** "The Heart of Keth" has no area code, so it is not in `route.json`. 1.0
+  recheck: the Trial of the Sekhemas is `G2_13` and the first Halani Gates visit is
+  `G2_3a` (ExilePact2 and the owner's 1.0 log); both are route zones now.
 - **Act 3:** "Infested Barrens → Mystic Refuge (Runeseeker)" is unmapped.
 - **Act 4:** "Kingsmarch - Hideout" has no G4 code. `G4_8a`/`G4_8b` and
   `G4_11_1a`/`G4_11_1b` can't be told apart by name, so both are route edges. The
   real-run order (8b, then Excavation; 11_1b, then Heart of the Tribe) was read off log
   transitions: medium confidence.
 - **Act 4:** the three "+5 to attribute" tattoo texts are `source`-only (never in the log).
-- **Open for Phase 4b: the interlude completion Book of Specialisation** (2 passive + 2
-  weapon-set points; a community guide lists "Complete the Interlude: +2 Weapon Set Skill
-  Points"). In the local log, 2-point pairs are granted in interlude towns 18 times (about
-  6 characters x the 3 in-interlude Books), and a ninth pair arrives in `G4_town` for 5
-  characters, all after finishing the interludes, about a minute after leaving `P3_Town`.
-  Granted on return to Kingsmarch. One older case (2025-10-25, `G4_1_1`, before any
-  interlude in the log) is probably an older patch. Weapon-set points: 16 in Acts 1-4, 8 in
-  the interludes, 24 in all. Until 4b, that pair shows as unassigned in live play after the
-  interludes.
+- **Resolved on 1.0 (2026-12-14): the interlude completion Book.** The interludes and their
+  Book are gone, and so is the "Siege of Oriath" quest the data kept for it (poe2db: an Act 5
+  quest, no Book). Acts 1-4 hold 8 pairs of 2 + 2 points; Acts 5-6 hold the other 4 (Task 7).
+- **Open (1.0 recheck):** ExilePact2 has 11 Acts 1-4 quests we never imported (A Call to
+  Arms in each act, The Restless Dead, Forged in Blood, Prospero's Offer, Taming the
+  Serpents, What Lies Sealed, Leading the Lost, Blood Among the Filth, March of the Kinfolk,
+  The Way of War, Blood Behind Bars). Story quests, no buffs; poe2db lists them. Left out
+  until someone wants them.
+- **Open (1.0 recheck):** the owner's 1.0 log entered `G4_11_1a` before `G4_5_1`; the route
+  puts Ngakanu after the prison and Hinekora zones (order read from 4.x runs, medium
+  confidence). `G2_12_1`, `G2_12_2` and `G4_8a` were not entered on that partial log and
+  stay; the Dreadnought route zone uses the measured `G2_12`.
+- **Open (1.0 recheck):** stand-ins for Candlemass, the Sisters of Garukhan and Navali's Rest
+  were measured and dropped (RESEARCH_1_0 section 6); the Sulphite Potion's text is
+  `source`-verified from poe2db, never seen in a log.
 - poe2db's second Dark Mists entry (Mist-shrouded Tome, 7500 Gold, gem level 13) is not
   added.
 - ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).

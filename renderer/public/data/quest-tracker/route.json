@@ -1,9 +1,9 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json.",
-    "date": "2026-12-09",
-    "game_version": "4.5.3",
-    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json. Rechecked for 1.0.0: seven zones the owner's 1.0 log entered were added or re-keyed (G1_3, G1_8, G1_9, G2_3a, G2_12, G2_13, G3_10_Airlock).",
+    "date": "2026-12-14",
+    "game_version": "1.0.0",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
   },
   "route": [
@@ -122,6 +122,20 @@
           ]
         },
         {
+          "id": "act1_mudburrow",
+          "area": "G1_3",
+          "objectives": [
+            {
+              "id": "mdb_1",
+              "text": "Kill The Devourer",
+              "optional": true,
+              "quests": [
+                "treacherous-ground"
+              ]
+            }
+          ]
+        },
+        {
           "id": "act1_redvale",
           "area": "G1_5",
           "objectives": [
@@ -217,7 +231,13 @@
               "id": "cem_7",
               "text": "Ancient Ruins sarcophagus near the checkpoint",
               "optional": true
-            },
+            }
+          ]
+        },
+        {
+          "id": "act1_mausoleum",
+          "area": "G1_8",
+          "objectives": [
             {
               "id": "cem_2",
               "text": "Mausoleum of the Praetor → kill Draven, loot Key Piece",
@@ -228,7 +248,13 @@
               "text": "Mausoleum hidden cache (Forgotten Riches)",
               "optional": true,
               "notes": "Find the hidden switch to open it"
-            },
+            }
+          ]
+        },
+        {
+          "id": "act1_tomb",
+          "area": "G1_9",
+          "objectives": [
             {
               "id": "cem_4",
               "text": "Tomb of the Consort → kill Asinia, loot Key Piece"
@@ -238,7 +264,13 @@
               "text": "Haunted Treasure secret in the Tomb of the Consort",
               "optional": true,
               "notes": "Kill the rare it summons"
-            },
+            }
+          ]
+        },
+        {
+          "id": "act1_cemetery_return",
+          "area": "G1_7",
+          "objectives": [
             {
               "id": "cem_5",
               "text": "Open the Memorial Gate, kill Lachlann, loot ring"
@@ -545,6 +577,17 @@
           ]
         },
         {
+          "id": "act2_halani_early",
+          "area": "G2_3a",
+          "objectives": [
+            {
+              "id": "hlg_a1",
+              "text": "The Halani Gates, first visit (a second area code for the same name)",
+              "optional": true
+            }
+          ]
+        },
+        {
           "id": "act2_mawdun_q",
           "area": "G2_10_1",
           "objectives": [
@@ -634,6 +677,17 @@
             {
               "id": "hlg_3",
               "text": "Stairs up, search the checkpoint, then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_sekhemas",
+          "area": "G2_13",
+          "objectives": [
+            {
+              "id": "sek_1",
+              "text": "Trial of the Sekhemas: your first ascendancy points",
+              "optional": true
             }
           ]
         },
@@ -983,7 +1037,7 @@
         },
         {
           "id": "act2_dreadnought",
-          "area": "G2_12_1",
+          "area": "G2_12",
           "objectives": [
             {
               "id": "drd_1",
@@ -1237,6 +1291,17 @@
             {
               "id": "chm_5",
               "text": "Enter Jiquani's Machinarium (behind the boss)"
+            }
+          ]
+        },
+        {
+          "id": "act3_airlock",
+          "area": "G3_10_Airlock",
+          "objectives": [
+            {
+              "id": "tch_0",
+              "text": "Enter the Temple of Chaos, the way to the Trial of Chaos",
+              "optional": true
             }
           ]
         },
@@ -1794,7 +1859,13 @@
             {
               "id": "ilk_4",
               "text": "Primal Arena → kill the Blind Beast",
-              "optional": true
+              "optional": true,
+              "quests": [
+                "the-blind-beast"
+              ],
+              "buffs": [
+                "res-lightning-sulphite"
+              ]
             },
             {
               "id": "ilk_5",
