@@ -113,6 +113,23 @@ describe("characterOptions", () => {
   });
 });
 
+describe("strangers in town (RESEARCH_1_0 §5)", () => {
+  it("a lone level-up of another name in town adds no dropdown entry", () => {
+    const e = engineFor((s) =>
+      s
+        .launch()
+        .enter("G1_1")
+        .levelUp("Testa", "Witch", 3)
+        .enter("G1_town")
+        .levelUp("Brannoch", "Monk", 40),
+    );
+    // The engine keeps the record; only the view leaves it out.
+    expect(e.characters().has("Brannoch")).toBe(true);
+    expect(characterOptions(e, input()).map((o) => o.name)).toEqual(["Testa"]);
+    expect(shownCharacter(e, input({ selected: "Brannoch" }))).toBe("Testa");
+  });
+});
+
 describe("buildHeader", () => {
   it("is empty without a name", () => {
     const h = buildHeader(new QuestEngine(miniData()), index, null);

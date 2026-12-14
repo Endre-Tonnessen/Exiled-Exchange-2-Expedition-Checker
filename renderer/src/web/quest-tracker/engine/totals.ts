@@ -9,6 +9,7 @@ import type { BuffStatus } from "./buffs";
 
 export interface Total {
   collected: number;
+  unconfirmed: number; // visited, no proof; never added into collected (DESIGN_1_0 §5.1)
   soFar: number;
   campaign: number;
 }
@@ -24,7 +25,9 @@ function appliesTo(act: ActDef, version: string | null): boolean {
 
 /**
  * `all` is the sum of the act rows. A choice group counts once: by its pick, or by
- * its first option when nothing is picked.
+ * its first option when nothing is picked (so a group a stand-in proved, every option
+ * collected and no pick, counts once too). Unconfirmed is its own sum, apart from
+ * collected.
  */
 export function computeTotals(
   index: QuestIndex,
@@ -35,7 +38,9 @@ export function computeTotals(
 ): Totals {
   const kinds = [...new Set(index.data.buffs.map((b) => b.kind))];
   const empty = (): Record<string, Total> =>
-    Object.fromEntries(kinds.map((k) => [k, { collected: 0, soFar: 0, campaign: 0 }]));
+    Object.fromEntries(
+      kinds.map((k) => [k, { collected: 0, unconfirmed: 0, soFar: 0, campaign: 0 }]),
+    );
   const out: Totals = { all: empty() };
   for (const a of index.data.acts) out[a.id] = empty();
 
@@ -47,27 +52,29 @@ export function computeTotals(
     else groups.set(b.choiceGroup, [...(groups.get(b.choiceGroup) ?? []), b]);
   }
 
-  const rows: { buff: BuffDef; counts: boolean }[] = counted.map((b) => ({
-    buff: b,
-    counts: statusOf(b.id) === "collected",
-  }));
+  const rows: { buff: BuffDef; counts: boolean; unsure: boolean }[] =
+    counted.map((b) => {
+      const st = statusOf(b.id);
+      return { buff: b, counts: st === "collected", unsure: st === "unconfirmed" };
+    });
   for (const [group, options] of groups) {
     const pick = pickOf(group);
     const picked = options.find((o) => o.id === pick);
     const rep = picked ?? options[0];
-    const got = (picked ? [picked] : pick === null ? options : []).some(
-      (o) => statusOf(o.id) === "collected",
-    );
-    rows.push({ buff: rep, counts: got });
+    const judged = picked ? [picked] : pick === null ? options : [];
+    const got = judged.some((o) => statusOf(o.id) === "collected");
+    const unsure = !got && judged.some((o) => statusOf(o.id) === "unconfirmed");
+    rows.push({ buff: rep, counts: got, unsure });
   }
 
-  for (const { buff, counts } of rows) {
+  for (const { buff, counts, unsure } of rows) {
     const act = index.data.acts.find((a) => a.id === buff.act);
     const row = out[buff.act];
     if (!act || !row) continue;
     const order = index.actOrder.get(buff.act);
     for (const target of [row[buff.kind], out.all[buff.kind]]) {
       if (counts) target.collected += buff.amount;
+      if (unsure) target.unconfirmed += buff.amount;
       if (curOrder !== undefined && order !== undefined && order <= curOrder)
         target.soFar += buff.amount;
       if (appliesTo(act, latestVersion)) target.campaign += buff.amount;

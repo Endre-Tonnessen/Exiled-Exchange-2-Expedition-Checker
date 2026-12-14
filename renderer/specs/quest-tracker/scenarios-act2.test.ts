@@ -77,21 +77,23 @@ describe("Act 2 scenarios (real data)", () => {
     }
   });
 
-  it("missed buff after entering Act 3", () => {
+  // The walk enters the buff's zone but logs no reward line: on 1.0 that is
+  // unconfirmed, not missed (DESIGN_1_0 §5.1).
+  it("a skipped buff in a walked zone is unconfirmed after entering Act 3", () => {
     const missed = data.buffs.find((b) => b.kind === "lightning-res" && b.act === ACT2)!;
     const s = walkAct(walkAct(start(), data, ACT1), data, ACT2, {
       skipBuffs: [missed.id],
     });
     s.enter(nextActCode());
     const e = replay(s);
-    expect(e.buffStatus(NAME, missed.id)).toBe("missed");
+    expect(e.buffStatus(NAME, missed.id)).toBe("unconfirmed");
     for (const b of walkedBuffs(data, ACT2).filter((x) => x.id !== missed.id))
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     // Act 1 is untouched by the Act 2 boundary.
     for (const b of walkedBuffs(data, ACT1))
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     const act2 = view(e).buffActs.find((a) => a.id === ACT2)!;
-    expect(act2.missed).toBe(1);
+    expect(act2.missed).toBe(0);
   });
 
   it("a choice option taken, swapped or not, is not missed after Act 2", () => {

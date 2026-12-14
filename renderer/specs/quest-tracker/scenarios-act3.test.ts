@@ -95,12 +95,14 @@ describe("Act 3 scenarios (real data)", () => {
     }
   });
 
-  it("missed buff after entering Act 4", () => {
+  // The walk enters the buff's zones but logs no reward line: on 1.0 that is
+  // unconfirmed, not missed (DESIGN_1_0 §5.1).
+  it("a skipped buff in a walked zone is unconfirmed after entering Act 4", () => {
     const missed = data.buffs.find((b) => b.kind === "fire-res" && b.act === ACT3)!;
     const s = walk123({ skipBuffs: [missed.id] });
     s.enter(nextActCode());
     const e = replay(s);
-    expect(e.buffStatus(NAME, missed.id)).toBe("missed");
+    expect(e.buffStatus(NAME, missed.id)).toBe("unconfirmed");
     for (const b of walkedBuffs(data, ACT3).filter((x) => x.id !== missed.id))
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     // Acts 1 and 2 are untouched by the Act 3 boundary.
@@ -108,7 +110,7 @@ describe("Act 3 scenarios (real data)", () => {
       for (const b of walkedBuffs(data, act))
         expect(e.buffStatus(NAME, b.id)).toBe("collected");
     const act3 = view(e).buffActs.find((a) => a.id === ACT3)!;
-    expect(act3.missed).toBe(1);
+    expect(act3.missed).toBe(0);
   });
 
   it("a return zone moves the marker forward", () => {

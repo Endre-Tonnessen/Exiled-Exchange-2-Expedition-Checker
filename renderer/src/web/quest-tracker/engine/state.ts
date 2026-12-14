@@ -35,6 +35,10 @@ export interface CharacterState {
   unassigned: Unassigned[]; // (Task 5)
   keyCounts: Map<string, number>; // identical reward keys so far (Decision 9)
   routeIndex: number | null; // (Task 6)
+  // 1.0 (DESIGN_1_0 §5.1): codes in areas.json only, so maps and hideouts never count.
+  visited: Set<string>; // every campaign area code entered
+  furthestAct: number; // highest actOrder entered, -1 before any; never goes back
+  provenGroups: Set<string>; // choice groups a stand-in proved; the pick stays unknown
 }
 
 export function newCharacter(name: string): CharacterState {
@@ -51,5 +55,8 @@ export function newCharacter(name: string): CharacterState {
     unassigned: [],
     keyCounts: new Map(),
     routeIndex: null,
+    visited: new Set(),
+    furthestAct: -1,
+    provenGroups: new Set(),
   };
 }

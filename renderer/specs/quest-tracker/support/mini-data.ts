@@ -139,3 +139,60 @@ export function miniData(): QuestData {
     gameVersion: "4.5.3",
   };
 }
+
+/**
+ * miniData plus the 1.0 shapes: a stand-in buff, a choice group proven by a stand-in
+ * on one option, and a points buff that may land outside the campaign. All in a new
+ * act 2 zone, with an act 3 to move past it, so miniData's own counts stay as they are.
+ */
+export function standInData(): QuestData {
+  const d = miniData();
+  d.acts.push({ id: "a3", name: "Act 3", kind: "act" });
+  d.areas.G2_2 = { name: "Zone B", act: "a2" };
+  d.areas.G3_1 = { name: "Zone C", act: "a3" };
+  d.speakers.push("The Old Sage", "Ancestor");
+  const b = (x: Partial<BuffDef> & Pick<BuffDef, "id" | "areas">): BuffDef => ({
+    act: "a2",
+    source: "test",
+    kind: "passive",
+    amount: 0,
+    ...x,
+  });
+  d.buffs.push(
+    b({
+      id: "si-sage",
+      areas: ["G2_1"],
+      kind: "spirit",
+      amount: 20,
+      texts: [{ text: "+20 to Spirit", verified: "source" }],
+      standIns: [
+        { speaker: "The Old Sage", text: "We will meet again", area: "G2_1", measured: "test" },
+      ],
+    }),
+    b({
+      id: "tat-a",
+      areas: ["G2_2"],
+      kind: "dexterity",
+      amount: 4,
+      choiceGroup: "tat",
+      texts: [{ text: "+4 to Dexterity", verified: "source" }],
+      standIns: [{ speaker: "Ancestor", text: "", area: "G2_2", measured: "test" }],
+    }),
+    b({
+      id: "tat-b",
+      areas: ["G2_2"],
+      kind: "dexterity",
+      amount: 4,
+      choiceGroup: "tat",
+      texts: [{ text: "+4% to Dexterity", verified: "source" }],
+    }),
+    b({
+      id: "pts-end",
+      areas: ["G2_town"],
+      amount: 1,
+      points: { pool: "passive", amount: 1 },
+      landsIn: ["G_Endgame_Town"],
+    }),
+  );
+  return d;
+}

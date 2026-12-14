@@ -11,6 +11,7 @@ export const STATUS_ICON: Record<BuffStatus, string> = {
   collected: "✔",
   missed: "✘",
   here: "📍",
+  unconfirmed: "?", // neutral stand-in until the 1.0 UI step (plan Task 8)
   ahead: "○",
 };
 
@@ -18,6 +19,7 @@ export const STATUS_CLASS: Record<BuffStatus, string> = {
   collected: "text-green-400",
   missed: "text-red-400",
   here: "text-yellow-300",
+  unconfirmed: "text-gray-400",
   ahead: "text-gray-400",
 };
 

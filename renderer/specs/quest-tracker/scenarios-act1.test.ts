@@ -72,13 +72,15 @@ describe("Act 1 scenarios (real data)", () => {
     expect(e.unassigned(NAME)).toEqual([]);
   });
 
-  it("missed buff after entering Act 2", () => {
+  // The walk enters the buff's zones but logs no reward line: on 1.0 that is
+  // unconfirmed, not missed (DESIGN_1_0 §5.1). Missed needs none of its areas entered.
+  it("a skipped buff in a walked zone is unconfirmed after entering Act 2", () => {
     const missed = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
     const area2 = Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
     const s = walkAct(start(), data, data.route[0].act, { skipBuffs: [missed.id] });
     s.enter(area2);
     const e = replay(s);
-    expect(e.buffStatus(NAME, missed.id)).toBe("missed");
+    expect(e.buffStatus(NAME, missed.id)).toBe("unconfirmed");
     for (const b of act1Buffs().filter((x) => x.id !== missed.id)) {
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     }

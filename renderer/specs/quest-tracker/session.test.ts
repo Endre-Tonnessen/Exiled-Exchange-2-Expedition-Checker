@@ -216,6 +216,19 @@ describe("QuestTrackerSession", () => {
   });
 });
 
+describe("strangers in town (RESEARCH_1_0 §5)", () => {
+  it("a record with no area event of its own is not saved as known", () => {
+    const t = setup();
+    const lines = base(new ScenarioLog())
+      .enter("G1_town")
+      .levelUp("Brannoch", "Monk", 40)
+      .lines();
+    t.session.handle(t.snapshot(lines));
+    expect(t.session.engine.characters().has("Brannoch")).toBe(true);
+    expect(t.save.mock.calls.at(-1)![0].known).toEqual(["Testa"]);
+  });
+});
+
 describe("createSession", () => {
   const deps = () => ({
     overrides: {},
