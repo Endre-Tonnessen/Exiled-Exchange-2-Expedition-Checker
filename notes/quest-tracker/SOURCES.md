@@ -112,10 +112,11 @@ Open items in the data:
   `trarthan-gladiator` (its 1.0 notes: not established); poe2db's Act 5 list (11 quests) has
   none of them and has `A Call to Arms`, which ExilePact2 lacks. poe2db's list wins; ExilePact2's
   `plumbing-the-depths` has steps near-identical to `restoring-the-supply`'s.
-- **Open (Acts 5-6):** the Act 5 route ends with the two optional dungeons (`G5_4`, `G5_8_2`)
-  because the owner's 1.0 log entered them last; the game puts the Crypt after the Hallowed
-  Tombs and the Den after the Fallen Estates (MrW). Reorder the zones if a second log shows the
-  usual order.
+- **Open (Acts 5-6):** attribution assumption: a passive pair landing in `G5_town` is credited
+  to Thrax (quest turn-in, ExilePact2's run), never to Armando (measured on the kill in `G5_4`
+  only). If Armando's book is used in town the pair would be credited to Thrax. Oriana's buffs
+  also list `G6_6_1` and `G6_town` as unmeasured late landings. `dear-veronica`'s done signal is
+  the points line in `G5_6` only, for the same reason.
 - **Open (Acts 5-6):** `G5_6` (Thrax) was never entered on the owner's log: `points-thrax` rests
   on ExilePact2's single run landing in `G5_town`. The quest owning the Oriana and Beast pairs
   is unestablished (ExilePact2: not attributed); both sit under `the-edge-of-oblivion`.

@@ -284,9 +284,8 @@ MrW. Levels are poe2db's and equal the owner's 1.0 log everywhere except two dre
 
 **Route zones** (`route.json`): 18 Act 5 and 8 Act 6 zones in section 5's first-entry order,
 `G5_6` after Plaza of Patrons (MrW and ExilePact2 order; the owner never entered it). The owner
-entered the two optional dungeons `G5_4` and `G5_8_2` last, so they close the act's list; the
-marker follows the player back and forth inside an act, so the game's own order (the Crypt
-after the Hallowed Tombs) costs only a jump of the marker (SOURCES open item).
+entered the optional `G5_8_2` and `G5_4` last; they sit right after `G5_8_1` and `G5_10` instead
+(game order, MrW), so optional zones do not close the act (controller's ruling, review round 1).
 
 **Buffs** (`buffs.json`): ten added, `areas` as the controller's decision listed them.
 
@@ -296,7 +295,7 @@ after the Hallowed Tombs) costs only a jump of the marker (SOURCES open item).
 | `spirit-gemcrust` +40 to Spirit | added | `G5_8_2`; same |
 | `points-thrax`, `weapon-set-thrax` | added | `G5_6`, `G5_town`: ExilePact2's run landed it in town; the owner never entered `G5_6` |
 | `points-armando`, `weapon-set-armando` | added | `G5_4` = measured landing |
-| `points-oriana`, `weapon-set-oriana` | added | `G6_5`, `G6_3`: the owner's pair came in `G6_3` after `G6_5`, `G6_6_1`; ExilePact2's in `G6_5` |
+| `points-oriana`, `weapon-set-oriana` | added | `G6_5`, `G6_3`, `G6_6_1`, `G6_town`: the owner's pair came in `G6_3` after `G6_5`, `G6_6_1`; ExilePact2's in `G6_5`; the last two are unmeasured landings (late arrival) |
 | `points-beast`, `weapon-set-beast` | added | `G6_6_2`, `landsIn: ["G_Endgame_Town"]`: measured landing, right after the story ends |
 
 Totals: 12 passive and 12 weapon-set buffs of 2 over Acts 1-6, so 24 each. The real-data test
@@ -308,7 +307,7 @@ ExilePact2 reduced to area-entry signals.
 | Quest | Verdict | Detection |
 |---|---|---|
 | `pleasure-and-pain` | added | auto: points in `G5_4` (measured on both logs) |
-| `dear-veronica` | added | partial: points in `G5_town` or `G5_6`; Armando's pair used in town would fire it too |
+| `dear-veronica` | added | partial: points in `G5_6` only; a points line in town cannot be told from another reward's (round 1 ruling) |
 | `the-siege-of-oriath` | added | partial: ExilePact2 also marks it done on entering `G6_town`, which marks skipped quests done, so not used |
 | `restoring-the-supply`, `the-blighted` | added | partial: reward lines not in the 1.0 log; ExilePact2's NPC-line done signals are not ours (no speaker is measured on our logs) |
 | `infiltrating-oriath`, `pinned-down`, `a-call-to-arms-act5`, `eternal-servants`, `blood-beneath-the-tombs`, `the-rat-eater` | added | manual, window closes on `G6_town` |

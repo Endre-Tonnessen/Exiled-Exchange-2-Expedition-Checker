@@ -45,9 +45,7 @@ const pointsAt = (area: string) =>
 
 describe("Act 5 scenarios (real data)", () => {
   it("clean Act 5: the four points buffs collect, life and spirit are unconfirmed", () => {
-    // The route's last zone is the Blighted Crypt (first-entry order of the owner's 1.0
-    // log), so leave it for town before judging the buff that sits there.
-    const e = replay(walkTo5().enter("G5_town"));
+    const e = replay(walkTo5());
     const pts = act5Buffs().filter((b) => b.points);
     expect(pts).toHaveLength(4);
     for (const b of pts) expect(e.buffStatus(NAME, b.id), b.id).toBe("collected");
@@ -65,9 +63,7 @@ describe("Act 5 scenarios (real data)", () => {
     }
     const zones = data.route.find((r) => r.act === ACT5)!.zones;
     expect(zones.map((z) => z.area)).toContain("G5_6");
-    expect(e.characters().get(NAME)?.routeIndex).toBe(
-      replay(walkTo5()).characters().get(NAME)?.routeIndex,
-    );
+    expect(e.characters().get(NAME)?.area).toBe(zones[zones.length - 1].area);
   });
 
   it("a skipped Blighted Crypt is missed after entering Act 6, the Cisterns stay unconfirmed", () => {
@@ -128,5 +124,18 @@ describe("Act 5 scenarios (real data)", () => {
     expect(status("the-siege-of-oriath")).not.toBe("done");
     expect(status("the-blighted")).not.toBe("done");
     expect(status("restoring-the-supply")).not.toBe("done");
+  });
+
+  it("a passive pair in town does not mark Dear Veronica done; one in the arena does", () => {
+    const pair = (code: string) =>
+      start().enter(code).points(2, "Passive").points(2, "Weapon Set Passive");
+    expect(replay(pair("G5_town")).questStatus(NAME, "dear-veronica")).not.toBe("done");
+    expect(replay(pair("G5_6")).questStatus(NAME, "dear-veronica")).toBe("done");
+  });
+
+  it("the optional Crypt and Den sit right after the zones they are entered from", () => {
+    const areas = data.route.find((r) => r.act === ACT5)!.zones.map((z) => z.area);
+    expect(areas.indexOf("G5_8_2")).toBe(areas.indexOf("G5_8_1") + 1);
+    expect(areas.indexOf("G5_4")).toBe(areas.indexOf("G5_10") + 1);
   });
 });

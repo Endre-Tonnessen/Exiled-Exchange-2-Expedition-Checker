@@ -73,6 +73,13 @@ describe("Act 6 scenarios (real data)", () => {
     expect(e.unassigned(NAME)).toEqual([]);
   });
 
+  it("Oriana's pair that lands late in G6_6_1 or the Act 6 town collects", () => {
+    for (const code of ["G6_6_1", "G6_town"]) {
+      const e = replay(grant(start().enter("G6_5").enter(code)));
+      for (const b of pair("G6_5")) expect(e.buffStatus(NAME, b.id), code).toBe("collected");
+    }
+  });
+
   it("the Beast's pair in G_Endgame_Town collects, and only the Beast's", () => {
     const beast = pair("G6_6_2");
     expect(beast[0].landsIn).toEqual(["G_Endgame_Town"]);

@@ -835,7 +835,7 @@
         "amount": 2
       },
       "quest": "dear-veronica",
-      "note": "Points lines carry no text; measured only by area. The owner never entered G5_6 on the 1.0 log; ExilePact2's 1.0 run got the pair in G5_town after handing in Veronica's book (RESEARCH_1_0 section 5), so both are listed."
+      "note": "Points lines carry no text; measured only by area. The owner never entered G5_6 on the 1.0 log; ExilePact2's 1.0 run got the pair in G5_town after handing in Veronica's book (RESEARCH_1_0 section 5), so both are listed. A town landing is attributed to Thrax (quest turn-in), never to Armando, whose pair was measured on the kill in G5_4 (SOURCES open item)."
     },
     {
       "id": "weapon-set-thrax",
@@ -891,7 +891,9 @@
       "act": "act6",
       "areas": [
         "G6_5",
-        "G6_3"
+        "G6_3",
+        "G6_6_1",
+        "G6_town"
       ],
       "source": "Oriana, the Fractured (Oriana's Dream)",
       "kind": "passive",
@@ -901,14 +903,16 @@
         "amount": 2
       },
       "quest": "the-edge-of-oblivion",
-      "note": "Points lines carry no text; measured only by area. ExilePact2's 1.0 run got the pair in G6_5; the owner's 1.0 log got it in G6_3 after leaving G6_5 (sequence G6_5, G6_6_1, G6_3), so both are listed. Which quest owns this reward is unestablished (ExilePact2: not attributed); the Edge of Oblivion carries it as the quest that visits G6_5."
+      "note": "Points lines carry no text; measured only by area. ExilePact2's 1.0 run got the pair in G6_5; the owner's 1.0 log got it in G6_3 after leaving G6_5 (sequence G6_5, G6_6_1, G6_3), so both are listed. Which quest owns this reward is unestablished (ExilePact2: not attributed); the Edge of Oblivion carries it as the quest that visits G6_5. G6_6_1 and G6_town are unmeasured landing zones, listed because the owner's pair arrived late (after G6_6_1); the Beast's pair lands in G_Endgame_Town, so there is no clash."
     },
     {
       "id": "weapon-set-oriana",
       "act": "act6",
       "areas": [
         "G6_5",
-        "G6_3"
+        "G6_3",
+        "G6_6_1",
+        "G6_town"
       ],
       "source": "Oriana, the Fractured (Oriana's Dream)",
       "kind": "weapon-set",

@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json. Rechecked for 1.0.0: seven zones the owner's 1.0 log entered were added or re-keyed (G1_3, G1_8, G1_9, G2_3a, G2_12, G2_13, G3_10_Airlock). Acts 5-6 added 2026-12-14: zones in the first-entry order of the owner's 1.0 log (RESEARCH_1_0 section 5) with The Grand Arena after Plaza of Patrons (MrW and ExilePact2 order, never entered on that log); objective wording from poe2db and the MrW guide notes.",
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json. Rechecked for 1.0.0: seven zones the owner's 1.0 log entered were added or re-keyed (G1_3, G1_8, G1_9, G2_3a, G2_12, G2_13, G3_10_Airlock). Acts 5-6 added 2026-12-14: zones in the first-entry order of the owner's 1.0 log (RESEARCH_1_0 section 5) with The Grand Arena after Plaza of Patrons (MrW and ExilePact2 order, never entered on that log), and the optional Blighted Crypt and Den of Pleasure right after the zones they are entered from (game order; the owner entered them last); objective wording from poe2db and the MrW guide notes.",
     "date": "2026-12-14",
     "game_version": "1.0.0",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
@@ -2321,6 +2321,24 @@
           ]
         },
         {
+          "id": "act5_crypt",
+          "area": "G5_8_2",
+          "objectives": [
+            {
+              "id": "cry_1",
+              "text": "Summon Elwynian, destroy the Heart of the Blight and defeat the Blighted Revulsion: the Gemcrust Skull gives +40 Spirit",
+              "notes": "Breaking the skull logs no line on 1.0, so the buff shows unconfirmed",
+              "optional": true,
+              "quests": [
+                "the-blighted"
+              ],
+              "buffs": [
+                "spirit-gemcrust"
+              ]
+            }
+          ]
+        },
+        {
           "id": "act5_gardens",
           "area": "G5_9",
           "objectives": [
@@ -2344,6 +2362,24 @@
               "optional": true,
               "quests": [
                 "pleasure-and-pain"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act5_den",
+          "area": "G5_4",
+          "objectives": [
+            {
+              "id": "den_1",
+              "text": "Armando, the Showman: pick up the Book of Specialisation and use it",
+              "optional": true,
+              "quests": [
+                "pleasure-and-pain"
+              ],
+              "buffs": [
+                "points-armando",
+                "weapon-set-armando"
               ]
             }
           ]
@@ -2440,42 +2476,6 @@
               "text": "Boss: Lumerius, the Saviour, then on to All That Remains",
               "quests": [
                 "the-siege-of-oriath"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "act5_den",
-          "area": "G5_4",
-          "objectives": [
-            {
-              "id": "den_1",
-              "text": "Armando, the Showman: pick up the Book of Specialisation and use it",
-              "optional": true,
-              "quests": [
-                "pleasure-and-pain"
-              ],
-              "buffs": [
-                "points-armando",
-                "weapon-set-armando"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "act5_crypt",
-          "area": "G5_8_2",
-          "objectives": [
-            {
-              "id": "cry_1",
-              "text": "Summon Elwynian, destroy the Heart of the Blight and defeat the Blighted Revulsion: the Gemcrust Skull gives +40 Spirit",
-              "notes": "Breaking the skull logs no line on 1.0, so the buff shows unconfirmed",
-              "optional": true,
-              "quests": [
-                "the-blighted"
-              ],
-              "buffs": [
-                "spirit-gemcrust"
               ]
             }
           ]

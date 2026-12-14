@@ -7066,11 +7066,6 @@
         {
           "kind": "points",
           "type": "passive",
-          "area": "G5_town"
-        },
-        {
-          "kind": "points",
-          "type": "passive",
           "area": "G5_6"
         }
       ],
@@ -7082,7 +7077,7 @@
       ],
       "detection": "partial",
       "source_url": "https://poe2db.tw/us/Dear_Veronica",
-      "notes": "Done on the passive points line in The Hideaway (ExilePact2's 1.0 run, 3 s after Cedrus's line on Veronica's return) or in the Grand Arena. A points pair of Armando's book used in town would fire it too, hence partial.",
+      "notes": "Done on the passive points line in the Grand Arena. The pair can also land in The Hideaway (ExilePact2's 1.0 run), but a points line in town cannot tell Veronica's pair from another reward's (Armando's book used there, an Act 4 book), so it is not a done signal: partial, tick it by hand otherwise. The Thrax buffs still collect from town.",
       "buffs": [
         "points-thrax",
         "weapon-set-thrax"
