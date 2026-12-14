@@ -179,7 +179,7 @@ describe("versionBanner", () => {
   it("is null without a version line or with an older one", () => {
     expect(versionBanner(engineFor((s) => s.enter("G1_1")))).toBeNull();
     expect(
-      versionBanner(engineFor((s) => s.launch("1.0.0").enter("G1_1"))),
+      versionBanner(engineFor((s) => s.launch("4.5.0").enter("G1_1"))),
     ).toBeNull();
   });
   it("returns both versions when the log is newer", () => {
