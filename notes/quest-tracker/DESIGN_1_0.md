@@ -205,7 +205,12 @@ not guessed (Phase 4a Decision 3's rule).
   list), and "for a complete check, see poe.ninja" as a clickable link to
   `https://poe.ninja`. Links open in the system browser already
   (`main/src/windowing/OverlayWindow.ts`).
-- The same text in the README's quest tracker section when that is written (§15).
+- **README (owner, 2026-12-14):** a short paragraph in the "Campaign quest tracker"
+  section now, not at §15: since 1.0 the log no longer names most rewards; GGG's API
+  would know, but only registered apps may use it and this tool doesn't; so unproven
+  buffs are marked as such; poe.ninja for a complete read. Concise. The guide's
+  "Limitations" (`guides/quest-tracker.md`) gets the same facts, and its stale
+  "Acts 1–4, 4.5.3" line is updated.
 
 ### 5.6 Tests
 
