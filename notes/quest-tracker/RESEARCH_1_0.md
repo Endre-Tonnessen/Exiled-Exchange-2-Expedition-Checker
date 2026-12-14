@@ -316,3 +316,29 @@ ExilePact2 reduced to area-entry signals.
 
 **Not changed:** Act 7 (three optional Ritual quests, no buffs) and the Grand Expedition Boons
 stay out of scope (section 2).
+
+## 8. Replay after the rework (owner's 1.0 log, 2026-12-14)
+
+`real-log.local.test.ts` with `EE2_QT_LOG`, counts only. 0 parser failures, every area code
+known (no drift), 0 unassigned points, data version 1.0.0 = log version. Character #1
+(level 64, Acts 1-6 played), per act collected / unconfirmed / missed (stand-ins fired):
+
+| Act | Collected | Unconfirmed | Missed | Stand-ins |
+|---|---|---|---|---|
+| 1 | 6 | 1 | 0 | 2 |
+| 2 | 4 | 4 | 0 | 0 |
+| 3 | 6 | 3 | 0 | 2 |
+| 4 | 10 | 5 | 0 | 3 |
+| 5 | 2 | 2 | 2 | 0 |
+| 6 | 4 | 0 | 0 | 0 |
+
+Checked against what is known independently:
+- Act 5 missed = the Thrax pair: the Grand Arena (`G5_6`) was never entered on this log.
+- The owner's account page on poe.ninja (official API data) shows one missing quest
+  reward, the Sisters of Garukhan's lightning resistance. The tracker shows it as
+  unconfirmed: its zone was entered, and the log can't tell. That is the documented limit,
+  not a wrong answer. No buff is shown collected that the character didn't get.
+- The Act 5 Blighted Crypt spirit shows unconfirmed although it was taken (the
+  `FRGemSkull3` achievement fired): achievements are per account, so they aren't used.
+
+Character #2 is the stranger in `G5_town` (§5); the widget hides it.
