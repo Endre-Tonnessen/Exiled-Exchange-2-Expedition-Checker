@@ -4,7 +4,8 @@
 import { describe, it, expect } from "vitest";
 import type { QuestDataFile } from "@/web/quest-tracker/data/types";
 import { readQuestFilesFromDisk, loadQuestDataFromDisk } from "./support/disk-data";
-import { validateQuestData } from "./support/validate-data";
+import { validateQuestData, validatePointTotals } from "./support/validate-data";
+import { miniData } from "./support/mini-data";
 
 // Arbitrary JSON, mutated by the tests to provoke each validator error.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -116,4 +117,98 @@ describe("quest-tracker data validator", () => {
       expect(data.areas[zone.area]?.act).toBe("act4");
     }
   });
+
+  describe("stand-ins, areas and point totals (on mini-data copies)", () => {
+    // The mini campaign as the six files. Its point sums and missing twins are not
+    // the real data's, so these tests look for their own error only.
+    function miniFiles(): Files {
+      const d = miniData();
+      const source = {
+        origin: "test",
+        date: "2026-12-14",
+        game_version: "1.0.0",
+        read_before_editing: "notes/quest-tracker/SOURCES.md",
+      };
+      const wrap = (key: string, value: unknown) => ({ _source: source, [key]: value });
+      return {
+        acts: wrap("acts", d.acts),
+        areas: wrap("areas", d.areas),
+        buffs: wrap("buffs", d.buffs),
+        quests: wrap("quests", d.quests),
+        route: wrap("route", d.route),
+        speakers: wrap("speakers", d.speakers),
+      } as Files;
+    }
+    const buffIndex = (f: Files, id: string) =>
+      f.buffs.buffs.findIndex((b: { id: string }) => b.id === id);
+    const standIn = { speaker: "Una", text: "", area: "G1_4", measured: "test" };
+
+    it("rejects a stand-in whose speaker is not listed", () => {
+      const f = miniFiles();
+      const i = buffIndex(f, "cold");
+      f.buffs.buffs[i].standIns = [{ ...standIn, speaker: "Nobody" }];
+      const errors = validateQuestData(f);
+      expect(errors.join("\n")).toContain(`buffs.json: buffs[${i}].standIns[0].speaker`);
+    });
+
+    it("rejects a stand-in whose area is not in areas.json", () => {
+      const f = miniFiles();
+      const i = buffIndex(f, "cold");
+      f.buffs.buffs[i].standIns = [{ ...standIn, area: "G9_9" }];
+      expect(validateQuestData(f).join("\n")).toContain(
+        `buffs.json: buffs[${i}].standIns[0].area`,
+      );
+    });
+
+    it("accepts a stand-in with an empty text prefix", () => {
+      const f = miniFiles();
+      f.buffs.buffs[buffIndex(f, "cold")].standIns = [standIn];
+      expect(validateQuestData(f).filter((e) => e.includes("standIns"))).toEqual([]);
+    });
+
+    it("rejects a stand-in on a buff that has points", () => {
+      const f = miniFiles();
+      const i = buffIndex(f, "pts-a");
+      f.buffs.buffs[i].standIns = [standIn];
+      const errors = validateQuestData(f);
+      expect(errors.join("\n")).toContain(`buffs[${i}].standIns`);
+      expect(errors.join("\n")).toContain("points already prove it");
+    });
+
+    it("rejects two options of one choice group that both carry stand-ins", () => {
+      const f = miniFiles();
+      f.buffs.buffs[buffIndex(f, "ch-str")].standIns = [standIn];
+      f.buffs.buffs[buffIndex(f, "ch-int")].standIns = [standIn];
+      expect(validateQuestData(f).join("\n")).toContain("proven once");
+    });
+
+    it("accepts a stand-in on one option of a choice group", () => {
+      const f = miniFiles();
+      f.buffs.buffs[buffIndex(f, "ch-str")].standIns = [standIn];
+      expect(validateQuestData(f).filter((e) => e.includes("proven once"))).toEqual([]);
+    });
+
+    it("rejects a buff with an empty areas list", () => {
+      const f = miniFiles();
+      const i = buffIndex(f, "cold");
+      f.buffs.buffs[i].areas = [];
+      expect(validateQuestData(f).join("\n")).toContain(`buffs.json: buffs[${i}].areas`);
+    });
+
+    it("rejects landsIn codes that are not in areas.json", () => {
+      const f = miniFiles();
+      const i = buffIndex(f, "pts-a");
+      f.buffs.buffs[i].landsIn = ["G_Nowhere"];
+      expect(validateQuestData(f).join("\n")).toContain(`buffs[${i}].landsIn[0]`);
+    });
+
+    it("rejects passive or weapon-set points that do not total 24", () => {
+      const errors = validatePointTotals(miniFiles());
+      expect(errors.join("\n")).toContain("passive points total 4");
+      expect(errors.join("\n")).toContain("weapon-set points total 0");
+    });
+  });
+
+  // Needs the 1.0 data (Tasks 6-7): today Acts 1-4 give 16 of each pool.
+  it.todo("real data: passive and weapon-set points each total 24");
 });

@@ -117,6 +117,29 @@ export function validateQuestData(files: Record<QuestDataFile, unknown>): string
       checkArea("buffs", `${p}.areas[${ai}]`, c),
     );
     if (b.quest !== undefined) checkQuest("buffs", `${p}.quest`, b.quest);
+    // An empty list would make the buff "missed" the moment the player leaves its
+    // act, with nothing to say where it could have been taken.
+    if (!Array.isArray(b.areas) || b.areas.length === 0) {
+      err("buffs", `${p}.areas`, "empty: a buff needs at least one area");
+    }
+    (b.landsIn ?? []).forEach((c: unknown, li: number) =>
+      checkArea("buffs", `${p}.landsIn[${li}]`, c),
+    );
+    if (b.standIns !== undefined && b.points !== undefined) {
+      err("buffs", `${p}.standIns`, "buff has points; points already prove it");
+    }
+    (b.standIns ?? []).forEach((s: Obj, si: number) => {
+      const sp = `${p}.standIns[${si}]`;
+      if (!speakers.includes(s?.speaker)) {
+        err("buffs", `${sp}.speaker`, `speaker "${String(s?.speaker)}" not in speakers`);
+      }
+      // "" is valid: any line of that speaker.
+      if (typeof s?.text !== "string") err("buffs", `${sp}.text`, "not a string");
+      checkArea("buffs", `${sp}.area`, s?.area);
+      if (typeof s?.measured !== "string" || s.measured === "") {
+        err("buffs", `${sp}.measured`, "missing or empty");
+      }
+    });
 
     // 4. exactly one of texts and points
     const hasTexts = b.texts !== undefined;
@@ -149,6 +172,20 @@ export function validateQuestData(files: Record<QuestDataFile, unknown>): string
     if (!pools.get(pointsKey(b))?.has(other)) {
       err("buffs", `buffs[${i}].points`, `no ${other} twin for "${String(b.id)}"`);
     }
+  });
+
+  // A choice group is proven once: the player takes one option, so stand-ins on two
+  // of them could not tell which was taken.
+  const withStandIns = new Map<string, number>();
+  buffs.forEach((b, i) => {
+    if (typeof b.choiceGroup !== "string" || !b.standIns?.length) return;
+    if (withStandIns.has(b.choiceGroup)) {
+      err(
+        "buffs",
+        `buffs[${i}].standIns`,
+        `choice group "${b.choiceGroup}" is proven once; buffs[${withStandIns.get(b.choiceGroup)}] already has stand-ins`,
+      );
+    } else withStandIns.set(b.choiceGroup, i);
   });
 
   function checkText(file: QuestDataFile, path: string, text: unknown) {
@@ -207,5 +244,21 @@ export function validateQuestData(files: Record<QuestDataFile, unknown>): string
     });
   });
 
+  return errors;
+}
+
+// The campaign grants 24 passive and 24 weapon-set points (owner, 2026-12-09). Kept out
+// of `validateQuestData` because Acts 1-4 data gives 16 of each until the 1.0 recheck
+// (Task 7) lands; call it on the real data then.
+export function validatePointTotals(files: Record<QuestDataFile, unknown>): string[] {
+  const buffs = (files.buffs as Obj | undefined)?.buffs;
+  const total: Record<string, number> = { "passive": 0, "weapon-set": 0 };
+  for (const b of Array.isArray(buffs) ? buffs : []) {
+    if (b?.points) total[b.points.pool] = (total[b.points.pool] ?? 0) + b.points.amount;
+  }
+  const errors: string[] = [];
+  for (const [pool, sum] of Object.entries(total)) {
+    if (sum !== 24) errors.push(`buffs.json: buffs: ${pool} points total ${sum}, not 24`);
+  }
   return errors;
 }
