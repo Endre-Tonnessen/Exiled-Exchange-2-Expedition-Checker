@@ -3,7 +3,7 @@
 // keyed by buff kind.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
-import type { BuffRow } from "./types";
+import type { BuffLabel, BuffRow } from "./types";
 
 /** `lookup` returns the translated kind label, or null when i18n has no entry
  * (a kind added to buffs.json before its string); the kind id is shown then. */
@@ -14,11 +14,16 @@ export function kindLabel(
   return lookup(kind) ?? kind;
 }
 
-/** The buff's own text when the data has one, else "+<amount> <kind label>". */
+/** The buff's own text when the data has one, else "+<amount> <kind label>". A
+ * pick-unknown group's row reads "one of: A / B" through `oneOf` (the translated
+ * frame around the joined options); without it, the row's own option shows. */
 export function buffText(
-  row: Pick<BuffRow, "text" | "amount" | "kind">,
+  row: BuffLabel & { oneOf?: BuffRow["oneOf"] },
   lookup: (kind: string) => string | null,
+  oneOf?: (options: string) => string,
 ): string {
+  if (row.oneOf && oneOf)
+    return oneOf(row.oneOf.map((o) => buffText(o, lookup)).join(" / "));
   return row.text ?? `+${row.amount} ${kindLabel(row.kind, lookup)}`;
 }
 

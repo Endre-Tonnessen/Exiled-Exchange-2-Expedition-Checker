@@ -20,6 +20,20 @@ describe("labels", () => {
       "+3 Testa points",
     );
   });
+  it("names every option of a pick-unknown group", () => {
+    const row = {
+      text: "Mira Vale",
+      amount: 3,
+      kind: "testa",
+      oneOf: [
+        { text: "Mira Vale", amount: 3, kind: "testa" },
+        { text: null, amount: 2, kind: "testa" },
+      ],
+    };
+    expect(buffText(row, lookup, (o) => `one of: ${o}`)).toBe(
+      "one of: Mira Vale / +2 Testa points",
+    );
+  });
   it("labels only unconfirmed, with the hint", () => {
     const tr = (k: string) =>
       ({

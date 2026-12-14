@@ -44,6 +44,9 @@
             <div class="text-xs text-gray-500">
               {{ b.where }} · {{ b.source }}
             </div>
+            <div v-if="b.oneOf" class="text-xs text-gray-400">
+              {{ t(":pick_unknown") }}
+            </div>
             <div
               v-if="labels.note(b.status)"
               class="text-xs text-gray-400"
@@ -63,8 +66,8 @@
           <span
             v-if="b.confirm"
             class="text-xs text-gray-500"
-            :title="t(b.confirm === 'log' ? ':confirm_log' : ':confirm_hand')"
-            >{{ t(b.confirm === "log" ? ":badge_log" : ":badge_hand") }}</span
+            :title="t(`:confirm_${b.confirm}`)"
+            >{{ t(`:badge_${b.confirm}`) }}</span
           >
         </div>
       </template>

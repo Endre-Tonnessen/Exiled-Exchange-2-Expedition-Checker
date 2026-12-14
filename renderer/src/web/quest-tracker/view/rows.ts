@@ -5,6 +5,7 @@
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestEngine } from "../engine/engine";
+import { isStandInKey } from "../engine/buffs";
 import type { QuestIndex } from "../data/index";
 import type { BuffDef, RouteObjective } from "../data/types";
 import type {
@@ -19,8 +20,9 @@ import type {
 
 /**
  * How a collected buff got that way: "hand" for a done override or a saved
- * assignment (the player said so), "log" when the game log said so, null when
- * it isn't collected. Hand wins: an assignment also sits in `collected`.
+ * assignment (the player said so), "inferred" for a stand-in line (DESIGN_1_0 §5.2:
+ * the line, not a reward line, proved it), "log" when a reward or points line said
+ * so, null when it isn't collected. Hand wins: an assignment also sits in `collected`.
  */
 export function buffConfirm(
   engine: QuestEngine,
@@ -32,7 +34,10 @@ export function buffConfirm(
   if (ov?.items[`buff:${buffId}`]?.done === true) return "hand";
   const ch = engine.characters().get(name);
   if (ch?.unassigned.some((u) => ov?.assign[u.key] === buffId)) return "hand";
-  return ch?.collected.has(buffId) ? "log" : null;
+  if (engine.optionPickUnknown(name, buffId)) return "inferred";
+  const key = ch?.collected.get(buffId);
+  if (key === undefined) return null;
+  return isStandInKey(key) ? "inferred" : "log";
 }
 
 function areaName(index: QuestIndex, code: string): string {
@@ -60,7 +65,33 @@ export function buffRow(
       status === "missed" && buff.areas.length > 0
         ? areaName(index, buff.areas[0])
         : null,
+    oneOf: null,
   };
+}
+
+/**
+ * Rows for `buffs`, in order, except that a choice group a stand-in proved with the
+ * pick unknown becomes one row at its first option's place, listing every option of
+ * the group: one ✔ for the group, not one per option (DESIGN_1_0 §5.1).
+ */
+export function buffRows(
+  engine: QuestEngine,
+  index: QuestIndex,
+  name: string,
+  buffs: BuffDef[],
+): BuffRow[] {
+  const shown = new Set<string>();
+  return buffs.flatMap((b) => {
+    const g = b.choiceGroup;
+    if (g === undefined || !engine.groupPickUnknown(name, g))
+      return [buffRow(engine, index, name, b)];
+    if (shown.has(g)) return [];
+    shown.add(g);
+    const oneOf = index.data.buffs
+      .filter((o) => o.choiceGroup === g)
+      .map((o) => ({ text: o.texts?.[0]?.text ?? null, kind: o.kind, amount: o.amount }));
+    return [{ ...buffRow(engine, index, name, b), oneOf }];
+  });
 }
 
 export function objectiveRow(
@@ -76,10 +107,15 @@ export function objectiveRow(
     done: engine.routeObjectiveDone(name, o.id),
     optional: o.optional === true,
     league: o.league === true,
-    buffs: (o.buffs ?? []).flatMap((id) => {
-      const b = byId.get(id);
-      return b ? [buffRow(engine, index, name, b)] : [];
-    }),
+    buffs: buffRows(
+      engine,
+      index,
+      name,
+      (o.buffs ?? []).flatMap((id) => {
+        const b = byId.get(id);
+        return b ? [b] : [];
+      }),
+    ),
   };
 }
 

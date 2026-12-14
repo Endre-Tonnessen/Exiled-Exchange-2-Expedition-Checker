@@ -4,7 +4,10 @@
 
 import { describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import {
+  EARLY_ACCESS_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
 import { classifyUnparsed } from "@/web/quest-tracker/log/marker-check";
 import { isCampaignLike } from "@/web/quest-tracker/engine/drift";
 import { miniData } from "./support/mini-data";
@@ -113,7 +116,7 @@ describe("drift", () => {
         .enter("G1_town")
         .points(2),
     );
-    expect(e.drift()["9.9.9"].unattributedPoints).toBe(1);
+    expect(e.drift()[EARLY_ACCESS_TEST_VERSION].unattributedPoints).toBe(1);
     const held = new QuestEngine(miniData());
     const s = new ScenarioLog().launch("1.0").enter("G1_1").points(2).launch("1.0");
     held.applyLines(s.lines());
