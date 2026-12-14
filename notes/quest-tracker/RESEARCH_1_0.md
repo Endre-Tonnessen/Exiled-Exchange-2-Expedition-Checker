@@ -131,3 +131,69 @@ manual. OCR is out of scope for us (DESIGN §2).
 2. **Conquerors zones:** campaign, league or endgame? Ignore them until known?
 3. **Old characters:** pre-1.0 evidence (reward lines) stays valid for characters
    played before 1.0. Keep both paths.
+
+Answered 2026-12-14: log-only detection, no required ticks (DESIGN_1_0.md); Conquerors is
+the league mechanic, ignored; old reward lines stay valid.
+
+## 5. Log facts for the builders (owner's 1.0 log, measured 2026-12-14)
+
+Area codes in first-entry order, with the area level logged (`*` = not in `areas.json`):
+
+- Act 1: G1_1(1) G1_town(15) G1_2(2) G1_4(4) G1_3(3) G1_5(5) G1_6(6) G1_7(7) G1_9(8) G1_8(9)
+  G1_11(10) G1_12(11) G1_13_1(12) G1_13_2(13) G1_14(14) G1_15(15)
+- Act 2: G2_1(16) G2_town(32) G2_3a(20) G2_10_1(17) G2_10_2(18) G2_2(19) G2_3(20) G2_6(21)
+  G2_7(22) G2_4_1(23) G2_4_2(24) G2_4_3(25) G2_5_1(26) G2_5_2(27) G2_13(22) G2_8(28) G2_9_1(29)
+  G2_9_2(30) G2_12(31)
+- Act 3: G3_1(33) G3_town(44) G3_3(34) G3_4(35) G3_2_1(35) G3_5(36) G3_10_Airlock(38) G3_6_1(37)
+  G3_6_2(38) G3_2_2(39) G3_7(40) G3_10(38) G3_8(40) G3_9(41) G3_11(41) G3_12(42) G3_14(43)
+  G3_16(44) G3_17(45)
+- Act 4: G4_town(53) G4_1_1(46) G4_1_2(47) G4_2_1(47) G4_2_2(48) G4_3_1(48) G4_3_2(49)
+  G4_11_1a(53) G4_5_1(49) G4_5_2(50) G4_4_1(50) G4_4_2(51) G4_4_3(51) G4_7(51) G4_8b(52)
+  G4_10(52) G4_13(53) G4_11_1b(53) G4_11_2(53)
+- Act 5: G5_1(54)\* G5_town(60)\* G5_2(54)\* G5_3_1(55)\* G5_5(55)\* G5_7(56)\* G5_8_1(56)\*
+  G5_9(57)\* G5_10(57)\* G5_11(58)\* G5_12(58)\* G5_13(59)\* G5_14(59)\* G5_15(60)\* G5_16(60)\*
+  G5_4(59)\* G5_8_2(58)\*. Not entered: `G5_6` (The Grand Arena, so no Thrax reward).
+- Act 6: G6_town(64)\* G6_1(61)\* G6_2(61)\* G6_4(62)\* G6_3(63)\* G6_5(63)\* G6_6_1(64)\*
+  G6_6_2(64)\*
+- Outside the campaign: Abyss_Intro, Abyss_Hub, Sanctum_1_Foyer_1, G_Endgame_Town, hideouts,
+  maps, `Conquerors_*`.
+- In `areas.json` but not entered on this log: `G2_12_1`, `G2_12_2`, `G4_8a` (partial log:
+  not proof of removal).
+
+**Where each points pair landed** (zone at the time of the line), 11 pairs: G1_11, G1_town,
+G2_4_1, G2_town, G3_2_1, G3_16, G4_4_3, G4_town, G5_4, G6_3, G_Endgame_Town. ExilePact2's
+full 1.0 run adds G3_3, G5_town (Thrax, via town) and G6_5. **Rewards land wherever the
+player is when granted:** Oriana's pair came in `G6_3` after leaving `G6_5` (sequence G6_5,
+G6_6_1, G6_3, points), and the Beast's in `G_Endgame_Town` right after Act 6 completes. So a
+buff's `areas` must list every landing zone measured by either log.
+
+**A stranger in town is not a character:** the second "character" in the replay is another
+player levelling up in `G5_town` (one `is now level` line, class Deadeye, no join line:
+towns don't log joins of non-party players). Fix in Task 4: a record that never received an
+area event of its own is kept out of the dropdown and the `known` list.
+
+## 6. Stand-in measurements (owner's pre-1.0 log, 2026-12-14)
+
+Method: for each candidate, the runs where the line was said in its area (lines under 10 min
+apart are one run), only after the first reward line in the log; the run's character is the
+last level-up or reward name not seen in a party join/leave line. A run counts against the
+line when its character never received the reward. Reward within 20 min of the line counts
+as "with reward". Script output, counts only.
+
+| Buff (id) | Speaker | Line prefix | Area | Pre-1.0 runs: with reward / other | Offset reward − last line | On 1.0 | Verdict |
+|---|---|---|---|---|---|---|---|
+| spirit-mists | The King in the Mists | `We will meet again`, `So long as you know me`, `This is not the end` | G1_12 | 7/7 | 8..64 s | seen | **keep** |
+| res-cold-beira | Beira of the Rotten Pack | any line | G1_2 | 8/9, 1 got it later (item used later) | 9..939 s | seen | **keep** |
+| res-fire-blackjaw | BlackJaw | any line | G3_6_1 | 5/5 | 8..159 s | seen | **keep** |
+| spirit-ignagduk | Ignagduk, the Bog Witch | any line | G3_7 | 6/6 | −83..161 s | seen | **keep** |
+| tawhoa (group) | Hinekora | `The cycle of life continues` | G4_4_2 | 6/7, 1 revisit (already had) | 5..133 s | seen | **keep** |
+| tasalio (group) | Hinekora | `The sea holds many secrets` | G4_4_2 | 6/7, 1 revisit | 7..28 s | seen | **keep** |
+| ngamahu (group) | Hinekora | `The warrior emerges` | G4_4_2 | 4/5, 1 revisit | 4..8 s | seen | **keep** |
+| life-candlemass | The Countess | any line | G1_15 | 7/8, 1 revisit | −790..218 s | seen | **drop**: she speaks at the mandatory Geonor fight, so the line can't tell whether optional Candlemass died; no skip case measured |
+| res-lightning-sisters | Jamanra, the Risen King / the Abomination | `You are relentless` | G2_9_2 | 4/10, **5 never got it** | — | seen | **drop** |
+| mana-navali | Hinekora | `The Ancestors see you` | G4_4_1 | 3/7, **3 never got it** | — | seen | **drop** |
+
+"Any line" means an empty prefix: every line of that speaker in that area. Acts 5-6 have no
+pre-1.0 runs, so no Act 5-6 stand-in can pass this test; their non-points buffs show
+`unconfirmed` once visited. The kept speakers go into `speakers.json` and
+`QUEST_LOG_SPEAKER_MARKERS` exactly as written above (`BlackJaw` with a capital J, as logged).

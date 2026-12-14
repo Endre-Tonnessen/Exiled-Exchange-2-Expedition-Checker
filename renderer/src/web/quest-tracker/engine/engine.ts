@@ -27,6 +27,7 @@ import { matchArea } from "./route";
 import { DriftTracker, type Drift } from "./drift";
 import { computeTotals, versionCheck, type Totals } from "./totals";
 import { classifyUnparsed } from "../log/marker-check";
+import { isEarlyAccess } from "../data/version";
 
 export interface CharacterSnapshot {
   name: string;
@@ -40,6 +41,10 @@ export interface CharacterSnapshot {
   choice: [string, string | null][];
   unassigned: CharacterState["unassigned"];
   routeIndex: number | null;
+  visited: string[];
+  furthestAct: number;
+  provenGroups: string[];
+  earlyAccess: boolean;
 }
 
 /** Plain, sorted and serialisable; leaves out live-only state (Decision 11). */
@@ -313,6 +318,10 @@ export class QuestEngine {
         choice: [...c.choice].sort(byName),
         unassigned: c.unassigned.map((u) => ({ ...u })),
         routeIndex: c.routeIndex,
+        visited: [...c.visited].sort(),
+        furthestAct: c.furthestAct,
+        provenGroups: [...c.provenGroups].sort(),
+        earlyAccess: c.earlyAccess,
       }));
     return {
       characters,
@@ -522,19 +531,29 @@ export class QuestEngine {
     ev: QuestLogEvent,
     live: boolean,
   ): void {
+    // The version in force when the event is applied (held events: when a name
+    // arrives, normally under the same version since a launch is also a boundary).
+    ch.earlyAccess = this.version !== null && isEarlyAccess(this.version);
     switch (ev.kind) {
       case "level":
         ch.cls = ev.cls;
         ch.level = ev.level;
         break;
-      case "area":
+      case "area": {
         this.updateRoute(ch, ev.code, live);
         ch.area = ev.code;
-        if (this.index.areaAct(ev.code) !== null) {
+        const act = this.index.areaAct(ev.code);
+        if (act !== null) {
           ch.campaignArea = ev.code;
           if (ev.code !== this.index.firstArea) ch.visitedOtherThanFirst = true;
+          ch.visited.add(ev.code);
+          ch.furthestAct = Math.max(
+            ch.furthestAct,
+            this.index.actOrder.get(act) ?? -1,
+          );
         }
         break;
+      }
       default:
         break;
     }

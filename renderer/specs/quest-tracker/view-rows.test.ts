@@ -163,7 +163,9 @@ describe("buildView", () => {
 
   describe("route", () => {
     it("shows the first route act before any area event", () => {
-      const e = engineFor((s) => s.launch().levelUp("Testa", "Witch", 3));
+      // A hideout, not a route area: a record with no area event at all is a
+      // stranger in town and left out of the view (RESEARCH_1_0 §5).
+      const e = engineFor((s) => s.launch().enter("Hideout1").levelUp("Testa", "Witch", 3));
       const r = view(e).route;
       expect(r.act).toBe("Act 1");
       expect(r.zones.length).toBe(6);

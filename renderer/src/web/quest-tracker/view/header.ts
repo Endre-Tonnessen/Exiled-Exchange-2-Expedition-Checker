@@ -6,11 +6,20 @@ import type { QuestEngine } from "../engine/engine";
 import type { QuestIndex } from "../data/index";
 import type { CharacterOption, HeaderVm, TotalChip, ViewInput } from "./types";
 
-function visibleNames(engine: QuestEngine, input: ViewInput): string[] {
+/** Records that are characters of this player: not party members (DECISIONS.md Phase 3,
+ * decision 9), and not strangers in town. A stranger's level-up is logged in a town
+ * (measured on 1.0: one `is now level` line in an act 5 town, no join line, since
+ * towns don't log non-party joins), so its record never gets an area event of its own.
+ * The engine keeps the record; the dropdown and the saved `known` list leave it out. */
+export function listedNames(engine: QuestEngine): string[] {
   const excluded = engine.excludedNames();
-  return [...engine.characters().keys()].filter(
-    (n) => !excluded.has(n) && !input.forgotten.includes(n),
-  );
+  return [...engine.characters().values()]
+    .filter((c) => !excluded.has(c.name) && c.area !== null)
+    .map((c) => c.name);
+}
+
+function visibleNames(engine: QuestEngine, input: ViewInput): string[] {
+  return listedNames(engine).filter((n) => !input.forgotten.includes(n));
 }
 
 /** The selection when it is still visible, else the engine's active character

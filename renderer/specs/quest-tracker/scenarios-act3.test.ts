@@ -10,7 +10,7 @@ import { indexQuestData } from "@/web/quest-tracker/data/index";
 import { buildView } from "@/web/quest-tracker/view/build";
 import type { QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
-import { walkAct, walkedBuffs } from "./support/walk";
+import { nonTownAreas, walkAct, walkedBuffs } from "./support/walk";
 
 let data: QuestData;
 beforeAll(async () => {
@@ -21,15 +21,20 @@ const NAME = "Testa";
 const ACT1 = "act1";
 const ACT2 = "act2";
 const ACT3 = "act3";
-const start = () => new ScenarioLog().launch().levelUp(NAME, "Witch", 1);
+// The default version is early access (4.x era); 1.0 cases pass "1.0.0".
+const start = (version?: string) =>
+  new ScenarioLog().launch(version).levelUp(NAME, "Witch", 1);
 const replay = (s: ScenarioLog) => {
   const e = new QuestEngine(data);
   e.applyLines(s.lines());
   return e;
 };
-const walk123 = (opts: { skipBuffs?: string[] } = {}) =>
+const walk123 = (
+  opts: { skipBuffs?: string[]; skipAreas?: string[] } = {},
+  version?: string,
+) =>
   walkAct(
-    walkAct(walkAct(start(), data, ACT1), data, ACT2),
+    walkAct(walkAct(start(version), data, ACT1), data, ACT2),
     data,
     ACT3,
     opts,
@@ -95,6 +100,8 @@ describe("Act 3 scenarios (real data)", () => {
     }
   });
 
+  // Early-access log: a reward line always came when the buff was taken, so a walked
+  // zone with no line is a sure miss (DESIGN_1_0 §5.1, controller's ruling).
   it("missed buff after entering Act 4", () => {
     const missed = data.buffs.find((b) => b.kind === "fire-res" && b.act === ACT3)!;
     const s = walk123({ skipBuffs: [missed.id] });
@@ -109,6 +116,26 @@ describe("Act 3 scenarios (real data)", () => {
         expect(e.buffStatus(NAME, b.id)).toBe("collected");
     const act3 = view(e).buffActs.find((a) => a.id === ACT3)!;
     expect(act3.missed).toBe(1);
+  });
+
+  describe("on a 1.0 log", () => {
+    const buff = () => data.buffs.find((b) => b.kind === "fire-res" && b.act === ACT3)!;
+
+    it("a skipped buff in a walked zone is unconfirmed after entering Act 4", () => {
+      const s = walk123({ skipBuffs: [buff().id] }, "1.0.0");
+      s.enter(nextActCode());
+      const e = replay(s);
+      expect(e.buffStatus(NAME, buff().id)).toBe("unconfirmed");
+      expect(view(e).buffActs.find((a) => a.id === ACT3)!.missed).toBe(0);
+    });
+
+    it("its zone never entered, town visited: missed after entering Act 4", () => {
+      const b = buff();
+      expect(b.areas.some((a) => data.areas[a]?.town)).toBe(true); // lists a town
+      const s = walk123({ skipBuffs: [b.id], skipAreas: nonTownAreas(data, b) }, "1.0.0");
+      s.enter(nextActCode());
+      expect(replay(s).buffStatus(NAME, b.id)).toBe("missed");
+    });
   });
 
   it("a return zone moves the marker forward", () => {
