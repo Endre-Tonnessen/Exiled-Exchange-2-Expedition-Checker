@@ -26,7 +26,7 @@ const replay = (s: ScenarioLog) => {
   e.applyLines(s.lines());
   return e;
 };
-const walkTo5 = (opts: { skipAreas?: string[] } = {}) => {
+const walkTo5 = (opts: { skipAreas?: string[]; skipBuffs?: string[] } = {}) => {
   let s = start();
   for (const act of data.acts.slice(0, 4)) s = walkAct(s, data, act.id, { era: "1.0" });
   return walkAct(s, data, ACT5, { era: "1.0", ...opts });
@@ -105,6 +105,28 @@ describe("Act 5 scenarios (real data)", () => {
     e = replay(start().enter("G5_4").points(2, "Passive").points(2, "Weapon Set Passive"));
     for (const b of [armandoP, armandoW]) expect(e.buffStatus(NAME, b.id)).toBe("collected");
     for (const b of [thraxP, thraxW]) expect(e.buffStatus(NAME, b.id)).not.toBe("collected");
+  });
+
+  it("after a walk that skipped the arena, Thrax's pair landing in G5_town collects", () => {
+    const [thraxP, thraxW] = pointsAt("G5_6");
+    const [armandoP, armandoW] = pointsAt("G5_4");
+    // Armando's pair also still open (his zone walked, the kill skipped): the town
+    // listing, not "the only open pair in the act", has to pick Thrax.
+    const s = walkTo5({ skipAreas: ["G5_6"], skipBuffs: [armandoP.id, armandoW.id] });
+    s.enter("G5_town").points(2, "Passive").points(2, "Weapon Set Passive");
+    const e = replay(s);
+    for (const b of [thraxP, thraxW])
+      expect(e.buffStatus(NAME, b.id), b.id).toBe("collected");
+    for (const b of [armandoP, armandoW])
+      expect(e.buffStatus(NAME, b.id), b.id).not.toBe("collected");
+    expect(e.unassigned(NAME)).toEqual([]);
+    // Taken on the walk instead, Armando's pair leaves Thrax's the only one open.
+    const both = walkTo5({ skipAreas: ["G5_6"] });
+    both.enter("G5_town").points(2, "Passive").points(2, "Weapon Set Passive");
+    const e2 = replay(both);
+    for (const b of [thraxP, thraxW, armandoP, armandoW])
+      expect(e2.buffStatus(NAME, b.id), b.id).toBe("collected");
+    expect(e2.unassigned(NAME)).toEqual([]);
   });
 
   it("Thrax's zone never entered, town visited: missed after entering Act 6", () => {

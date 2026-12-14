@@ -4,7 +4,10 @@
 
 import { describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import {
+  EARLY_ACCESS_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
 import { miniData, standInData } from "./support/mini-data";
 
 function engineFor(build: (s: ScenarioLog) => void) {
@@ -77,7 +80,7 @@ describe("buff resolution", () => {
     );
     expect(e.buffStatus("Testa", "cold")).toBe("collected");
     expect(e.unassigned("Testa")).toEqual([]);
-    expect(e.drift()["9.9.9"]?.unattributedPoints ?? 0).toBe(0);
+    expect(e.drift()[EARLY_ACCESS_TEST_VERSION]?.unattributedPoints ?? 0).toBe(0);
   });
 
   it("a saved assignment of an archived record does not count for a reused name", () => {
@@ -364,9 +367,20 @@ describe("1.0: visited areas, unconfirmed, stand-ins (DESIGN_1_0 §5.1, §5.2)",
     expect(e.buffStatus("Testa", "tat-b")).toBe("collected");
     expect(e.choicePick("Testa", "tat")).toBeNull();
     expect(e.snapshot().characters[0].provenGroups).toEqual(["tat"]);
+    // The pick, and so the kind, is unknown: no per-kind collected, counted apart.
     const t = e.totals("Testa");
-    expect(t.a2.dexterity).toMatchObject({ collected: 4, campaign: 4, unconfirmed: 0 });
-    expect(t.all.dexterity.collected).toBe(4);
+    expect(t.a2.dexterity).toMatchObject({ collected: 0, campaign: 4, unconfirmed: 0 });
+    expect(t.all.dexterity.collected).toBe(0);
+    expect(e.pickUnknown("Testa")).toMatchObject({ a2: 1, all: 1 });
+  });
+
+  it("a proven group whose option is ticked by hand has a known pick", () => {
+    const e = siEngine((s) => base10(s).enter("G2_2").npc("Ancestor", "Hi.").enter("G3_1"));
+    e.setItemOverride("Testa", "buff:tat-b", { done: true });
+    expect(e.buffStatus("Testa", "tat-b")).toBe("collected");
+    expect(e.buffStatus("Testa", "tat-a")).not.toBe("collected");
+    expect(e.pickUnknown("Testa").all).toBe(0);
+    expect(e.totals("Testa").a2.dexterity.collected).toBe(4);
   });
 
   it("totals count unconfirmed apart from collected, a group once", () => {

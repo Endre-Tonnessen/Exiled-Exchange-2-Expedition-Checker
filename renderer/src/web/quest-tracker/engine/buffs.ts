@@ -34,6 +34,23 @@ function eventKeyOf(
   return { key: `${base}|${ch.keyCounts.get(base) ?? 0}`, base };
 }
 
+/** The act a reward belongs to: the current area's, else the last campaign area's
+ * (a reward granted in a hideout or map belongs to the act just left). */
+function currentAct(ch: CharacterState, index: QuestIndex): string | null {
+  const here = ch.area === null ? null : index.areaAct(ch.area);
+  return here ?? (ch.campaignArea === null ? null : index.areaAct(ch.campaignArea));
+}
+
+/** `<at>|npc:<speaker>|<n>`: the key a stand-in line collects a plain buff under. */
+const standInBase = (at: string | null | undefined, speaker: string) =>
+  `${at ?? ""}|npc:${speaker}`;
+
+/** True when a `collected` key comes from a stand-in line, not a reward line. Speaker
+ * names have no `|`, and no reward text starts with `npc:`. */
+export function isStandInKey(key: string | undefined): boolean {
+  return key !== undefined && /\|npc:[^|]*\|\d+$/.test(key);
+}
+
 function candidates(index: QuestIndex, ev: RewardEvent): BuffDef[] {
   if (ev.kind === "received") return index.buffsByText.get(ev.stat) ?? [];
   return index.pointBuffs.filter(
@@ -65,8 +82,7 @@ export function resolveReward(
     );
     return landed ? { buff: landed.id } : { ignored: "no-campaign-area" };
   }
-  const act =
-    here ?? (ch.campaignArea === null ? null : index.areaAct(ch.campaignArea));
+  const act = currentAct(ch, index);
   if (act === null) return { ignored: "no-campaign-area" };
 
   const open = all.filter((b) => !ch.collected.has(b.id));
@@ -150,6 +166,22 @@ export function applyBuffEvent(
       ch.keyCounts.set(k.base, (ch.keyCounts.get(k.base) ?? 0) + 1);
       return null;
     }
+    // Before 1.0 a stand-in line and its buff's reward line both come, in either order
+    // (Ignagduk's reward came up to 83 s before her line). Line first: the stand-in has
+    // collected the buff, so the reward line would find no open buff and turn up as
+    // unassigned. It is that buff's own reward: it takes over the key, so the buff
+    // reads as proven by the log; once re-keyed, a later identical line resolves as
+    // usual. Same act only: "+30 to Spirit" is a stand-in buff in two acts.
+    const act = currentAct(ch, index);
+    const byLine = (index.buffsByText.get(ev.stat) ?? []).find(
+      (b) => b.act === act && isStandInKey(ch.collected.get(b.id)),
+    );
+    if (byLine) {
+      const k = eventKeyOf(ch, ev);
+      ch.collected.set(byLine.id, k.key);
+      ch.keyCounts.set(k.base, (ch.keyCounts.get(k.base) ?? 0) + 1);
+      return null;
+    }
   }
   const { key, base } = eventKeyOf(ch, ev);
   const res = resolveReward(ch, ev, index, key);
@@ -187,7 +219,7 @@ function applyStandIn(
       ch.provenGroups.add(buff.choiceGroup);
     } else if (!ch.collected.has(buff.id)) {
       // Keyed like a reward event, so it reads the same in `collected`.
-      const base = `${ev.at ?? ""}|npc:${ev.speaker}`;
+      const base = standInBase(ev.at, ev.speaker);
       const n = ch.keyCounts.get(base) ?? 0;
       ch.collected.set(buff.id, `${base}|${n}`);
       ch.keyCounts.set(base, n + 1);
@@ -197,6 +229,21 @@ function applyStandIn(
 
 export function choicePick(ch: CharacterState, group: string): string | null {
   return ch.choice.get(group) ?? null;
+}
+
+/** A stand-in proved the group was taken, but nothing names the pick: no reward line
+ * (pre-1.0) and no option ticked by hand. Such a group is collected as a group, of
+ * unknown kind (DESIGN_1_0 §5.1). */
+export function groupPickUnknown(
+  ch: CharacterState,
+  ov: CharacterOverrides | undefined,
+  index: QuestIndex,
+  group: string,
+): boolean {
+  if (!ch.provenGroups.has(group) || choicePick(ch, group) !== null) return false;
+  return !index.data.buffs.some(
+    (b) => b.choiceGroup === group && ov?.items[`buff:${b.id}`]?.done === true,
+  );
 }
 
 export function buffStatus(
@@ -213,13 +260,14 @@ export function buffStatus(
   const picked = buff.choiceGroup
     ? ch.choice.get(buff.choiceGroup) === buff.id
     : true;
-  // A stand-in proved the group but not the pick, so every option counts — unless a
-  // pre-1.0 reward line named the pick, which then wins (DESIGN_1_0 §5.1).
+  // A stand-in proved the group but not the pick, so every option reads collected —
+  // unless a pre-1.0 reward line or a hand tick named the pick, which then wins
+  // (DESIGN_1_0 §5.1). The view shows such a group as one row and the totals count it
+  // apart from every kind (groupPickUnknown).
   const pick = buff.choiceGroup ? ch.choice.get(buff.choiceGroup) : undefined;
   const proven =
     buff.choiceGroup !== undefined &&
-    ch.provenGroups.has(buff.choiceGroup) &&
-    (pick ?? null) === null;
+    groupPickUnknown(ch, ov, index, buff.choiceGroup);
   if (done === true || (done !== false && ((has && picked) || proven)))
     return "collected";
   if (ch.area !== null && buff.areas.includes(ch.area)) return "here";

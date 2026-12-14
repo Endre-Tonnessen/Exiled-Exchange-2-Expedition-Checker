@@ -173,4 +173,35 @@ describe("Act 4 scenarios (real data)", () => {
     }
     expect(e.unassigned(NAME)).toEqual([]);
   });
+
+  // Before 1.0 Hinekora's test-end line and the reward line both come, the reward 5 to
+  // 133 s after the line; the reward line names the pick, which wins over the proof.
+  it("pre-1.0: Hinekora's line then the reward line names the pick, nothing unassigned", () => {
+    const res = data.buffs.find((b) => b.id === "tawhoa-res")!;
+    const attr = data.buffs.find((b) => b.id === "tawhoa-attribute")!;
+    const group = res.choiceGroup!;
+    const si = res.standIns![0];
+    for (const [taken, other] of [
+      [res, attr],
+      [attr, res],
+    ]) {
+      const e = replay(
+        start()
+          .enter(si.area)
+          .npc(si.speaker, si.text + "…")
+          .receive(NAME, taken.texts![0].text)
+          .enter("G4_town"),
+      );
+      expect(e.choicePick(NAME, group)).toBe(taken.id);
+      expect(e.buffStatus(NAME, taken.id)).toBe("collected");
+      expect(e.buffStatus(NAME, other.id)).not.toBe("collected");
+      expect(e.unassigned(NAME)).toEqual([]);
+      expect(e.totals(NAME)[ACT4][taken.kind].collected).toBe(taken.amount);
+      expect(e.pickUnknown(NAME)[ACT4]).toBe(0);
+      const row = view(e)
+        .buffActs.find((a) => a.id === ACT4)!
+        .rows.find((r) => r.id === taken.id)!;
+      expect(row).toMatchObject({ oneOf: null, confirm: "log" });
+    }
+  });
 });

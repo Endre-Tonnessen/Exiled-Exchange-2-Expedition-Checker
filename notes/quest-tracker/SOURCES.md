@@ -28,6 +28,13 @@ the notice kept (decided 2026-12-08, `PRIOR_ART_TECHNICAL.md` §4).
 | exile-leveling | https://github.com/HeartofPhos/exile-leveling | `external/exile-leveling` | d6951db |
 | poe2db | https://poe2db.tw/us/ | none (website) | n/a |
 
+**For the 1.0 rework (2026-12-14)** the same clones were re-read at newer commits:
+ExilePact2 `e5a0785`, ExileCompass `75ff8cd`, MrW overlay `2d1b7cc` (its measured Acts 1-4
+area list, `campaign_test.go`). poe2db pages were fetched on 2026-12-14; the snapshot is
+kept privately and is not in the repo. Where sources disagree the log wins, then poe2db;
+an unsettled disagreement is listed under "Open items", not guessed. Evidence per claim:
+`RESEARCH_1_0.md`.
+
 ### Files to diff after a patch
 
 Run `git -C external/<clone> log <analysed commit>..HEAD -- <path>` after a
@@ -129,7 +136,7 @@ Open items in the data:
   added.
 - ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).
 
-Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
+Checked on the owner's log 2026-12-09 (pre-1.0; local replay, counts only): 0 reward texts
 unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 12
 rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4: cause
 not established, a pre-1.0 measurement with an unknown source; the 2 "+1 Charm Slot" repeats in Act 2
@@ -180,6 +187,29 @@ measured areas; the rest stay `"source"`.
   unknown codes, engine time and `excludedReceived` in the commit message and in the
   "Checked on the owner's log" paragraph above. An unmatched text means a `buffs.json`
   fix.
+
+## Updating for 1.0 and later
+
+The steps `DESIGN.md` §13 lists, as done for 1.0 (`DESIGN_1_0.md`), plus the stand-in
+measurement:
+
+1. Fetch the clones (`fetch`, then `pull --ff-only`) and review their agent-instruction
+   files first. Diff the files above against the commits in the table.
+2. Snapshot the poe2db quest, area and reward pages for each act, privately (`own/`).
+3. Recheck each act in full, not as a patch: areas (every zone a buff can be taken in,
+   or "missed" turns false), buffs, quests, route. Report every source mismatch.
+4. Run the local replay (`EE2_QT_LOG=<log path>`, `real-log.local.test.ts`) on the newest log; it must show 0 parser failures, 0
+   unknown campaign codes and 0 unattributed points lines. Its per-act counts of
+   collected, unconfirmed, missed and stand-ins fired show what a patch changed.
+5. Bump `_source` (`date`, `game_version`) in every data file.
+
+**Measuring a stand-in** (`RESEARCH_1_0.md` §6) needs a log that has both speaker lines and
+reward lines, so the last pre-change one. A throwaway scan, counts only, no names: for each
+candidate speaker, group its lines said in the buff's area into runs (under 10 minutes
+apart); attribute each run to the last level-up or reward name not in a party line; a run
+counts against the line when that character never got the reward (a reward within 20
+minutes counts as "with"). Keep the line only when every run has the reward. A new act has
+no such log, so its buffs get no stand-in and show `unconfirmed` once visited.
 
 ## In code
 

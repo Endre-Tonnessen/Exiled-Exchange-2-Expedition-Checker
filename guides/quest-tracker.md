@@ -43,11 +43,17 @@ In the widget's settings (**Edit**).
 
 ## Limitations
 
-- **Some things never reach the log:** talking to an NPC and +skill-level rewards. Tick
-  those by hand; the undo button in the header takes back your last tick.
+- **Since 1.0 the log records only skill points.** Most other rewards leave no line.
+  Seven are confirmed by what the game says when you finish them: the King in the Mists,
+  Beira, Blackjaw, Ignagduk and Hinekora's three trials.
+- **The rest show `unconfirmed`** once you have been to the zone where you can take
+  them: the log can't prove them either way. A buff whose zone you never entered before
+  moving on to a later act shows as missed. For a complete check, see your character's
+  page on [poe.ninja](https://poe.ninja) (log in there).
+- **Tick by hand** what the log can't show; the undo button in the header takes back your
+  last tick.
 - **English clients only.** The log lines are matched in English.
-- **Quest data covers Acts 1–4,** as of game version 4.5.3. The interludes and the PoE2
-  1.0 acts follow as a data update.
+- **Quest data covers Acts 1–6,** as of game version 1.0.0.
 
 ## Design notes
 

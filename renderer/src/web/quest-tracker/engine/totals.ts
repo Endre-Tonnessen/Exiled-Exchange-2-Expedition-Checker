@@ -24,15 +24,16 @@ function appliesTo(act: ActDef, version: string | null): boolean {
 }
 
 /**
- * `all` is the sum of the act rows. A choice group counts once: by its pick, or by
- * its first option when nothing is picked (so a group a stand-in proved, every option
- * collected and no pick, counts once too). Unconfirmed is its own sum, apart from
- * collected.
+ * `all` is the sum of the act rows. A choice group counts once: by its pick, else by
+ * an option ticked by hand, else by its first option. A group a stand-in proved with
+ * no pick named adds to no kind's collected, since the kind is the pick's
+ * (pickUnknownTotals counts it). Unconfirmed is its own sum, apart from collected.
  */
 export function computeTotals(
   index: QuestIndex,
   statusOf: (buffId: string) => BuffStatus,
   pickOf: (group: string) => string | null,
+  pickUnknownOf: (group: string) => boolean,
   currentAct: string | null,
   latestVersion: string | null,
 ): Totals {
@@ -60,9 +61,10 @@ export function computeTotals(
   for (const [group, options] of groups) {
     const pick = pickOf(group);
     const picked = options.find((o) => o.id === pick);
-    const rep = picked ?? options[0];
     const judged = picked ? [picked] : pick === null ? options : [];
-    const got = judged.some((o) => statusOf(o.id) === "collected");
+    const taken = judged.find((o) => statusOf(o.id) === "collected");
+    const rep = picked ?? taken ?? options[0];
+    const got = taken !== undefined && !pickUnknownOf(group);
     const unsure = !got && judged.some((o) => statusOf(o.id) === "unconfirmed");
     rows.push({ buff: rep, counts: got, unsure });
   }
@@ -79,6 +81,26 @@ export function computeTotals(
         target.soFar += buff.amount;
       if (appliesTo(act, latestVersion)) target.campaign += buff.amount;
     }
+  }
+  return out;
+}
+
+/** Groups proven by a stand-in with the pick unknown, per act and `all` (DESIGN_1_0
+ * §5.1): collected as a group, so kept apart from the per-kind sums. */
+export function pickUnknownTotals(
+  index: QuestIndex,
+  pickUnknownOf: (group: string) => boolean,
+): Record<string, number> {
+  const out: Record<string, number> = { all: 0 };
+  for (const a of index.data.acts) out[a.id] = 0;
+  const seen = new Set<string>();
+  for (const b of index.data.buffs) {
+    const g = b.choiceGroup;
+    if (g === undefined || seen.has(g)) continue;
+    seen.add(g);
+    if (!pickUnknownOf(g) || out[b.act] === undefined) continue;
+    out[b.act]++;
+    out.all++;
   }
   return out;
 }

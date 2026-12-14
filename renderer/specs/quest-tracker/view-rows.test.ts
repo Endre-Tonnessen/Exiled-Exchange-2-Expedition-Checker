@@ -5,14 +5,17 @@
 import { describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
 import { indexQuestData } from "@/web/quest-tracker/data/index";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
-import { buffConfirm, nextObjective } from "@/web/quest-tracker/view/rows";
+import {
+  RELEASE_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
+import { buffConfirm, nextObjective, objectiveRow } from "@/web/quest-tracker/view/rows";
 import { buildView } from "@/web/quest-tracker/view/build";
 import type {
   ViewInput,
   ViewSettings,
 } from "@/web/quest-tracker/view/types";
-import { miniData } from "./support/mini-data";
+import { miniData, standInData } from "./support/mini-data";
 
 function engineFor(build: (s: ScenarioLog) => void, data = miniData()) {
   const s = new ScenarioLog();
@@ -149,6 +152,34 @@ describe("buildView", () => {
     expect(pts.text).toBeNull();
     expect(a1.rows.find((r) => r.id === "ch-str")!.choice).toBe(true);
     expect(acts[1]).toMatchObject({ collected: 0, total: 1, missed: 0 });
+  });
+
+  it("shows unconfirmed apart from collected and missed in the act summary", () => {
+    const e = engineFor((s) =>
+      s
+        .launch("1.0.0")
+        .enter("G1_1")
+        .levelUp("Testa", "Witch", 3)
+        .enter("G1_2")
+        .enter("G1_3")
+        .enter("G1_4"),
+    );
+    const a1 = view(e).buffActs[0];
+    const cold = a1.rows.find((r) => r.id === "cold")!;
+    expect(cold.status).toBe("unconfirmed");
+    expect(cold.goBack).toBeNull(); // only missed rows point back
+    const statuses = a1.rows.map((r) => r.status);
+    expect(a1.unconfirmed).toBe(
+      statuses.filter((x) => x === "unconfirmed").length,
+    );
+    expect(a1.unconfirmed).toBeGreaterThan(0);
+    expect(a1.collected).toBe(0);
+    expect(a1.missed).toBe(0);
+    // The chip carries the unconfirmed amount for the kind.
+    expect(view(e).totals.find((c) => c.kind === "cold-res")).toMatchObject({
+      collected: 0,
+      unconfirmed: 10,
+    });
   });
 
   it("marks an act finished only when everything is collected", () => {
@@ -298,6 +329,85 @@ describe("buildView", () => {
     expect(v.character).toBe("Testa");
     expect(v.header.name).toBe("Testa");
     expect(v.header.unsure).toBe(false);
+  });
+});
+
+// DESIGN_1_0 §5.1-5.2: a stand-in proves a choice group but not its pick.
+describe("a group proven by a stand-in, pick unknown", () => {
+  const siData = () => {
+    const d = standInData();
+    d.route.push({
+      act: "a2",
+      zones: [
+        {
+          id: "z-G2_2",
+          area: "G2_2",
+          objectives: [{ id: "o-tat", text: "Pass the test", buffs: ["tat-a", "tat-b"] }],
+        },
+      ],
+    });
+    return d;
+  };
+  const proven = (s: ScenarioLog) =>
+    s
+      .launch(RELEASE_TEST_VERSION)
+      .enter("G1_1")
+      .levelUp("Testa", "Witch", 1)
+      .enter("G2_2")
+      .npc("Ancestor", "The cycle continues.")
+      .enter("G3_1");
+
+  it("is one row naming every option, collected, inferred, pick unknown", () => {
+    const d = siData();
+    const e = engineFor(proven, d);
+    const v = buildView(e, indexQuestData(d), input());
+    const a2 = v.buffActs.find((a) => a.id === "a2")!;
+    const tat = a2.rows.filter((r) => r.id === "tat-a" || r.id === "tat-b");
+    expect(tat).toHaveLength(1);
+    expect(tat[0]).toMatchObject({
+      status: "collected",
+      confirm: "inferred",
+      oneOf: [
+        { text: "+4 to Dexterity", kind: "dexterity", amount: 4 },
+        { text: "+4% to Dexterity", kind: "dexterity", amount: 4 },
+      ],
+    });
+    // The group counts once in the act summary, as collected.
+    expect(a2.collected).toBe(1);
+    // The guide's objective shows the group the same way.
+    const o = d.route[1].zones[0].objectives[0];
+    const obj = objectiveRow(e, indexQuestData(d), "Testa", o);
+    expect(obj.buffs.map((b) => [b.id, b.oneOf?.length])).toEqual([["tat-a", 2]]);
+  });
+
+  it("is a plain row per option once a reward line names the pick", () => {
+    const d = siData();
+    const e = engineFor(
+      (s) => proven(s).enter("G2_2").receive("Testa", "+4% to Dexterity"),
+      d,
+    );
+    const rows = buildView(e, indexQuestData(d), input())
+      .buffActs.find((a) => a.id === "a2")!
+      .rows.filter((r) => r.choice);
+    expect(rows.map((r) => [r.id, r.oneOf, r.status])).toEqual([
+      ["tat-a", null, "here"],
+      ["tat-b", null, "collected"],
+    ]);
+  });
+
+  it("marks a plain buff collected by its stand-in as inferred", () => {
+    const d = siData();
+    const e = engineFor(
+      (s) =>
+        s
+          .launch(RELEASE_TEST_VERSION)
+          .enter("G1_1")
+          .levelUp("Testa", "Witch", 1)
+          .enter("G2_1")
+          .npc("The Old Sage", "We will meet again, exile."),
+      d,
+    );
+    expect(buffConfirm(e, "Testa", "si-sage")).toBe("inferred");
   });
 });
 

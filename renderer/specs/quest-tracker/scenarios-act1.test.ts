@@ -4,9 +4,13 @@
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import {
+  EARLY_ACCESS_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
 import { indexQuestData } from "@/web/quest-tracker/data/index";
 import { buildView } from "@/web/quest-tracker/view/build";
+import { buffConfirm } from "@/web/quest-tracker/view/rows";
 import type { QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
 import { nonTownAreas, receiveBuff, walkAct } from "./support/walk";
@@ -173,5 +177,43 @@ describe("Act 1 scenarios (real data)", () => {
       expect(actBuffs.find((b) => b.id === id)!.points).toBeUndefined();
     }
     expect(e.unassigned(NAME)).toEqual([]);
+  });
+
+  // Before 1.0 a stand-in line and the reward line both come. Beira's reward came 9 to
+  // 939 s after her line (the item is used later), so only that order is measured.
+  describe("pre-1.0: a stand-in line and its own reward line", () => {
+    const beira = () => data.buffs.find((b) => b.id === "res-cold-beira")!;
+    const lineThenReward = () => {
+      const b = beira();
+      const si = b.standIns![0];
+      return start(EARLY_ACCESS_TEST_VERSION)
+        .enter(zones()[0].area)
+        .enter(si.area)
+        .npc(si.speaker, si.text + "Rot!")
+        .enter(zones()[2].area)
+        .receive(NAME, b.texts![0].text);
+    };
+
+    it("collects the buff once, with no unassigned reward", () => {
+      const e = replay(lineThenReward());
+      expect(e.buffStatus(NAME, beira().id)).toBe("collected");
+      expect(e.unassigned(NAME)).toEqual([]);
+      expect(e.snapshot().characters[0].unassigned).toEqual([]);
+      const t = e.totals(NAME);
+      expect(t[beira().act][beira().kind].collected).toBe(beira().amount);
+      // The reward line now holds it: proof from the log itself, not inferred.
+      expect(buffConfirm(e, NAME, beira().id)).toBe("log");
+    });
+
+    it("gives the same state for a replay split anywhere", () => {
+      const lines = lineThenReward().lines();
+      const all = replay(lineThenReward());
+      for (let cut = 1; cut < lines.length; cut++) {
+        const e = new QuestEngine(data);
+        e.applyLines(lines.slice(0, cut));
+        e.applyLines(lines.slice(cut));
+        expect(e.snapshot()).toEqual(all.snapshot());
+      }
+    });
   });
 });

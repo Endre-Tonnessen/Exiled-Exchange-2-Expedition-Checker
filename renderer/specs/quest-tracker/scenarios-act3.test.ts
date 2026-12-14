@@ -5,7 +5,10 @@
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import {
+  EARLY_ACCESS_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
 import { indexQuestData } from "@/web/quest-tracker/data/index";
 import { buildView } from "@/web/quest-tracker/view/build";
 import type { QuestData } from "@/web/quest-tracker/data/types";
@@ -226,5 +229,25 @@ describe("Act 3 scenarios (real data)", () => {
       expect(actBuffs.find((b) => b.id === id)!.points).toBeUndefined();
     }
     expect(e.unassigned(NAME)).toEqual([]);
+  });
+
+  // Before 1.0 a stand-in line and the reward line both come. Ignagduk's reward was
+  // measured from 83 s before her last line to 161 s after it, so both orders occur.
+  it("pre-1.0: Ignagduk's line and her reward line, in either order, collect once", () => {
+    const b = data.buffs.find((x) => x.id === "spirit-ignagduk")!;
+    const si = b.standIns![0];
+    const town = b.areas.find((a) => data.areas[a]?.town)!;
+    const line = (s: ScenarioLog) => s.npc(si.speaker, si.text + "Bog!");
+    const reward = (s: ScenarioLog) => s.receive(NAME, b.texts![0].text);
+    const lineFirst = start(EARLY_ACCESS_TEST_VERSION).enter(si.area);
+    reward(line(lineFirst).enter(town));
+    const rewardFirst = start(EARLY_ACCESS_TEST_VERSION).enter(si.area);
+    line(reward(rewardFirst));
+    for (const s of [lineFirst, rewardFirst]) {
+      const e = replay(s);
+      expect(e.buffStatus(NAME, b.id)).toBe("collected");
+      expect(e.unassigned(NAME)).toEqual([]);
+      expect(e.totals(NAME)[ACT3][b.kind].collected).toBe(b.amount);
+    }
   });
 });
