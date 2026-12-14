@@ -3,7 +3,7 @@
 **Tønna Exiled Exchange 2 v{{VERSION}}**: based on upstream **v{{UPSTREAM_VERSION}}**, built from commit [`{{SHA}}`](https://github.com/{{REPO}}/commit/{{SHA}}).
 
 > [!WARNING]
-> - **Unsigned.** Windows SmartScreen will warn on first run: **More info → Run anyway**.
+> - **Unsigned.** The `.exe` files are not code-signed, so Windows SmartScreen shows a warning on first run.
 > - **Don't run it beside upstream's Exiled Exchange 2.** Both register the same hotkeys and overlay.
 
 ## Fork changes
