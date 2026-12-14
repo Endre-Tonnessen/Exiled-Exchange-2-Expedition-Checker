@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/rewards.json (Act 1-4 rows) and ExilePact2 Act 1-4 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text. Rechecked for game 1.0.0 on 2026-12-14 (RESEARCH_1_0 section 7): poe2db 1.0 snapshot, the owner's 1.0 log (landing zones) and pre-1.0 log (stand-in measurements), ExilePact2 1.0 notes, MrW measured area list.",
+    "origin": "ExileCompass src/lib/data/rewards.json (Act 1-4 rows) and ExilePact2 Act 1-4 reward categories; texts marked \"measured\" appear as \"has received\" lines in the owner's own Client.txt (areas = where they were counted); the rest are from sources. Book of Specialisation amount: poe2db item text. Rechecked for game 1.0.0 on 2026-12-14 (RESEARCH_1_0 section 7): poe2db 1.0 snapshot, the owner's 1.0 log (landing zones) and pre-1.0 log (stand-in measurements), ExilePact2 1.0 notes, MrW measured area list. Acts 5-6 added 2026-12-14 (RESEARCH_1_0 section 7b): poe2db Quest \"Quest Choice Passive\" and Act_5/Act_6 tables, the owner's 1.0 log (where each points pair landed), ExilePact2's 1.0 run (G5_town, G6_5), MrW guide notes.",
     "date": "2026-12-14",
     "game_version": "1.0.0",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
@@ -783,6 +783,180 @@
       "choiceGroup": "prison-flask",
       "quest": "abandoned-prison",
       "note": "Swappable choice (a loss line then the other option); measured in G4_5_1."
+    },
+    {
+      "id": "life-cisterns",
+      "act": "act5",
+      "areas": [
+        "G5_3_1"
+      ],
+      "source": "Mysterious Vial (Restoring the Supply, Waterwheel)",
+      "kind": "life",
+      "amount": 5,
+      "texts": [
+        {
+          "text": "5% increased maximum Life",
+          "verified": "source"
+        }
+      ],
+      "quest": "restoring-the-supply",
+      "note": "poe2db Quest choice-passive table: \"Clear the blockage in the Cisterns\"; the item is handed over by Elwynian in The Hideaway. Drinking logs no line on 1.0 and nothing stands in (no pre-1.0 run exists to measure one), so it shows unconfirmed once The Cisterns is visited."
+    },
+    {
+      "id": "spirit-gemcrust",
+      "act": "act5",
+      "areas": [
+        "G5_8_2"
+      ],
+      "source": "Gemcrust Skull (The Blighted, Blighted Crypt)",
+      "kind": "spirit",
+      "amount": 40,
+      "texts": [
+        {
+          "text": "+40 to Spirit",
+          "verified": "source"
+        }
+      ],
+      "quest": "the-blighted",
+      "note": "poe2db Quest choice-passive table: \"Explore the Blighted Crypt\"; the item text says \"Grants +40 to Maximum Spirit\". Breaking the skull logs no line on 1.0 and nothing stands in, so it shows unconfirmed once the Blighted Crypt is visited."
+    },
+    {
+      "id": "points-thrax",
+      "act": "act5",
+      "areas": [
+        "G5_6",
+        "G5_town"
+      ],
+      "source": "Book of Specialisation (Dear Veronica, Thrax)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "dear-veronica",
+      "note": "Points lines carry no text; measured only by area. The owner never entered G5_6 on the 1.0 log; ExilePact2's 1.0 run got the pair in G5_town after handing in Veronica's book (RESEARCH_1_0 section 5), so both are listed."
+    },
+    {
+      "id": "weapon-set-thrax",
+      "act": "act5",
+      "areas": [
+        "G5_6",
+        "G5_town"
+      ],
+      "source": "Book of Specialisation (Dear Veronica, Thrax)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "dear-veronica",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-armando",
+      "act": "act5",
+      "areas": [
+        "G5_4"
+      ],
+      "source": "Book of Specialisation (Pleasure and Pain, Armando)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "pleasure-and-pain",
+      "note": "Points lines carry no text; measured only by area: the owner's 1.0 log has the pair in G5_4 (RESEARCH_1_0 section 5)."
+    },
+    {
+      "id": "weapon-set-armando",
+      "act": "act5",
+      "areas": [
+        "G5_4"
+      ],
+      "source": "Book of Specialisation (Pleasure and Pain, Armando)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "pleasure-and-pain",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-oriana",
+      "act": "act6",
+      "areas": [
+        "G6_5",
+        "G6_3"
+      ],
+      "source": "Oriana, the Fractured (Oriana's Dream)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "quest": "the-edge-of-oblivion",
+      "note": "Points lines carry no text; measured only by area. ExilePact2's 1.0 run got the pair in G6_5; the owner's 1.0 log got it in G6_3 after leaving G6_5 (sequence G6_5, G6_6_1, G6_3), so both are listed. Which quest owns this reward is unestablished (ExilePact2: not attributed); the Edge of Oblivion carries it as the quest that visits G6_5."
+    },
+    {
+      "id": "weapon-set-oriana",
+      "act": "act6",
+      "areas": [
+        "G6_5",
+        "G6_3"
+      ],
+      "source": "Oriana, the Fractured (Oriana's Dream)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "quest": "the-edge-of-oblivion",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
+    },
+    {
+      "id": "points-beast",
+      "act": "act6",
+      "areas": [
+        "G6_6_2"
+      ],
+      "source": "The Beast (Nexus of Nightmare)",
+      "kind": "passive",
+      "amount": 2,
+      "points": {
+        "pool": "passive",
+        "amount": 2
+      },
+      "landsIn": [
+        "G_Endgame_Town"
+      ],
+      "quest": "the-edge-of-oblivion",
+      "note": "Points lines carry no text; measured only by area. The owner's 1.0 log got the pair in G_Endgame_Town right after the Act 6 story ended, not in G6_6_2, which is not a campaign area, hence landsIn."
+    },
+    {
+      "id": "weapon-set-beast",
+      "act": "act6",
+      "areas": [
+        "G6_6_2"
+      ],
+      "source": "The Beast (Nexus of Nightmare)",
+      "kind": "weapon-set",
+      "amount": 2,
+      "points": {
+        "pool": "weapon-set",
+        "amount": 2
+      },
+      "landsIn": [
+        "G_Endgame_Town"
+      ],
+      "quest": "the-edge-of-oblivion",
+      "note": "Every passive points reward comes with as many weapon-set points (owner, 2026-12-09)."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09. Rechecked for 1.0.0: Siege of Oriath removed from Act 4: an Act 5 quest on 1.0 (poe2db Act_5).",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09. Rechecked for 1.0.0: Siege of Oriath removed from Act 4: an Act 5 quest on 1.0 (poe2db Act_5). Acts 5-6 added 2026-12-14: the 11 Act 5 and 4 Act 6 quests of poe2db's lists (Act_5, Act_6), steps and zones from ExilePact2 (area-entry signals only; its NPC-line and area-entry done signals are not used).",
     "date": "2026-12-14",
     "game_version": "1.0.0",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
@@ -6234,6 +6234,2064 @@
       "detection": "auto",
       "source_url": "https://poe2db.tw/us/Quest",
       "notes": "Done on the reward line, counted in Eye of Hinekora; poe2db's community table places it in Halls of the Dead. Listed in poe2db's community table of permanent rewards, not as a quest page."
+    },
+    {
+      "id": "the-siege-of-oriath",
+      "name": "The Siege of Oriath",
+      "act": "act5",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G5_1",
+        "G5_town",
+        "G5_2",
+        "G5_3_1",
+        "G5_5",
+        "G5_7",
+        "G5_8_1",
+        "G5_9",
+        "G5_10",
+        "G5_11",
+        "G5_12",
+        "G5_13",
+        "G5_14",
+        "G5_15",
+        "G5_16"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel inland",
+          "text": "You have arrived in Oriath. Get your bearings and travel inland in search of the city.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to the Hooded One",
+          "text": "You have arrived in Oriath. Get your bearings and speak to the Hooded One about how to gain entrance to the city.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Reach the City Walls",
+          "text": "Reach the City Walls.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Free the Stranded Man",
+          "text": "The Twilight Order has crucified someone, but he's still alive. Free him.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Speak to Cedrus",
+          "text": "You have freed Cedrus. Speak to him to find out what happened.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Reach Cedrus' Hideaway",
+          "text": "Cedrus claims he knows of a safe place. Locate the Hideaway.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Defeat Odyg, the Watch Sergeant",
+          "text": "Twilight Order soldiers have found Cedrus' safe place, but there's still a chance to stop them from telling the others. Kill Odyg, the Watch Sergeant.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Reach Cedrus' Hideaway",
+          "text": "You have defeated Odyg, the Watch Sergeant. Proceed to the The Hideaway.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Enter the Hideaway",
+          "text": "Enter the Hideaway.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_town"
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "title": "Follow Cedrus",
+          "text": "Follow Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Speak to Cedrus",
+          "text": "Speak to Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Enter the Slums of Theopolis",
+          "text": "Enter the Slums of Theopolis.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_2"
+            }
+          ]
+        },
+        {
+          "id": "step-14",
+          "title": "Find the entrance to the Cisterns",
+          "text": "Find the entrance to the Cisterns.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Enter the Cisterns",
+          "text": "Enter the Cisterns.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_3_1"
+            }
+          ]
+        },
+        {
+          "id": "step-16",
+          "title": "Find the entrance to the Plaza of Patrons",
+          "text": "Find the entrance to the Plaza of Patrons.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Defeat the Vermin Lord",
+          "text": "Defeat the Vermin Lord.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Find the entrance to the Plaza of Patrons",
+          "text": "Find the entrance to the Plaza of Patrons.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Enter the Plaza of Patrons",
+          "text": "Enter the Plaza of Patrons.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_5"
+            }
+          ]
+        },
+        {
+          "id": "step-20",
+          "title": "Find the entrance to the Eternal Pantheon",
+          "text": "Find the entrance to the Eternal Pantheon.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Enter the Eternal Pantheon",
+          "text": "Enter the Eternal Pantheon.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_7"
+            }
+          ]
+        },
+        {
+          "id": "step-22",
+          "title": "Find the Temple of Innocence",
+          "text": "Find the Temple of Innocence.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "Summon Cedrus and Hooded One",
+          "text": "Summon Cedrus and Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-24",
+          "title": "Follow Cedrus and Hooded One",
+          "text": "Follow Cedrus and Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-25",
+          "title": "Speak to Innocence",
+          "text": "Speak to Innocence.",
+          "signals": []
+        },
+        {
+          "id": "step-26",
+          "title": "Enter the Hallowed Tombs",
+          "text": "Enter the Hallowed Tombs.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_8_1"
+            }
+          ]
+        },
+        {
+          "id": "step-27",
+          "title": "Find the entrance to the Gardens of Cecilia",
+          "text": "Find the entrance to the Gardens of Cecilia.",
+          "signals": []
+        },
+        {
+          "id": "step-28",
+          "title": "Enter the Gardens of Cecilia",
+          "text": "Enter the Gardens of Cecilia.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_9"
+            }
+          ]
+        },
+        {
+          "id": "step-29",
+          "title": "Find the entrance to the Fallen Estates",
+          "text": "Find the entrance to the Fallen Estates.",
+          "signals": []
+        },
+        {
+          "id": "step-30",
+          "title": "Enter the Fallen Estates",
+          "text": "Enter the Fallen Estates.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_10"
+            }
+          ]
+        },
+        {
+          "id": "step-31",
+          "title": "Reach the Gate",
+          "text": "Reach the Gate.",
+          "signals": []
+        },
+        {
+          "id": "step-32",
+          "title": "Summon Cedrus and Elwynian",
+          "text": "Summon Cedrus and Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-33",
+          "title": "Speak to Cedrus",
+          "text": "Speak to Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-34",
+          "title": "Reach the High Templar's Estate",
+          "text": "Reach the High Templar's Estate.",
+          "signals": []
+        },
+        {
+          "id": "step-35",
+          "title": "Enter the Estate of the High Templar",
+          "text": "Enter the Estate of the High Templar.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_11"
+            }
+          ]
+        },
+        {
+          "id": "step-36",
+          "title": "Speak to Elwynian",
+          "text": "Speak to Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-37",
+          "title": "Search the Estate for Busts",
+          "text": "Search the Estate of the High Templar for the four Busts that Elwynian mentioned.",
+          "signals": []
+        },
+        {
+          "id": "step-38",
+          "title": "Search the Estate for Busts",
+          "text": "Search the Estate of the High Templar for the four Busts that Elwynian mentioned.",
+          "signals": []
+        },
+        {
+          "id": "step-39",
+          "title": "Search the Estate for Busts",
+          "text": "Search the Estate of the High Templar for the four Busts that Elwynian mentioned.",
+          "signals": []
+        },
+        {
+          "id": "step-40",
+          "title": "Search the Estate for Busts",
+          "text": "Search the Estate of the High Templar for the four Busts that Elwynian mentioned.",
+          "signals": []
+        },
+        {
+          "id": "step-41",
+          "title": "Meet Elwynian in the Dining Room",
+          "text": "Meet Elwynian in the Dining Room.",
+          "signals": []
+        },
+        {
+          "id": "step-42",
+          "title": "Place the Busts on the Plinths",
+          "text": "Place the Busts on the Plinths.",
+          "signals": []
+        },
+        {
+          "id": "step-43",
+          "title": "Defeat Siro, the Tortured Beast",
+          "text": "Defeat Siro, the Tortured Beast.",
+          "signals": []
+        },
+        {
+          "id": "step-44",
+          "title": "Enter the Undercroft",
+          "text": "Enter the Undercroft.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_12"
+            }
+          ]
+        },
+        {
+          "id": "step-45",
+          "title": "Explore the Undercroft for an Exit",
+          "text": "Explore the Undercroft in search of an Exit.",
+          "signals": []
+        },
+        {
+          "id": "step-46",
+          "title": "Enter the Cradle of the Nine",
+          "text": "Enter the Cradle of the Nine.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_13"
+            }
+          ]
+        },
+        {
+          "id": "step-47",
+          "title": "Explore the Cradle of the Nine",
+          "text": "Explore the Cradle of the Nine.",
+          "signals": []
+        },
+        {
+          "id": "step-48",
+          "title": "Summon Cedrus",
+          "text": "Summon Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-49",
+          "title": "Speak to Cedrus",
+          "text": "Speak to Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-50",
+          "title": "Explore the Cradle of the Nine",
+          "text": "Explore the Cradle of the Nine.",
+          "signals": []
+        },
+        {
+          "id": "step-51",
+          "title": "Witness the Choosing Ceremony",
+          "text": "Witness the Choosing Ceremony.",
+          "signals": []
+        },
+        {
+          "id": "step-52",
+          "title": "Reach the Sarcophagus",
+          "text": "Reach the Sarcophagus.",
+          "signals": []
+        },
+        {
+          "id": "step-53",
+          "title": "Speak to Essie",
+          "text": "Speak to Essie, the Missing Child.",
+          "signals": []
+        },
+        {
+          "id": "step-54",
+          "title": "Defeat Paulius, Protector of the Nine",
+          "text": "Defeat Paulius, Protector of the Nine.",
+          "signals": []
+        },
+        {
+          "id": "step-55",
+          "title": "Investigate the Ancient Sarcophagus",
+          "text": "Investigate the Ancient Sarcophagus.",
+          "signals": []
+        },
+        {
+          "id": "step-56",
+          "title": "Speak to Innocence",
+          "text": "Speak to Innocence.",
+          "signals": []
+        },
+        {
+          "id": "step-57",
+          "title": "Witness the Transference",
+          "text": "Witness the Transference.",
+          "signals": []
+        },
+        {
+          "id": "step-58",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-59",
+          "title": "Speak to Innocence",
+          "text": "Speak to Innocence.",
+          "signals": []
+        },
+        {
+          "id": "step-60",
+          "title": "Enter the Procession Hall",
+          "text": "Enter the Procession Hall.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_14"
+            }
+          ]
+        },
+        {
+          "id": "step-61",
+          "title": "Explore the Procession Hall",
+          "text": "Explore the Procession Hall.",
+          "signals": []
+        },
+        {
+          "id": "step-62",
+          "title": "Defeat Nero, Pontifex of Utopia",
+          "text": "Defeat Nero, Pontifex of Utopia.",
+          "signals": []
+        },
+        {
+          "id": "step-63",
+          "title": "Explore the Procession Hall",
+          "text": "Explore the Procession Hall.",
+          "signals": []
+        },
+        {
+          "id": "step-64",
+          "title": "Enter the Noble Terraces",
+          "text": "Enter the Noble Terraces.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_15"
+            }
+          ]
+        },
+        {
+          "id": "step-65",
+          "title": "Find the Sea Gate",
+          "text": "Find the Sea Gate.",
+          "signals": []
+        },
+        {
+          "id": "step-66",
+          "title": "Witness Lumerius' Speech",
+          "text": "Witness Lumerius' Speech.",
+          "signals": []
+        },
+        {
+          "id": "step-67",
+          "title": "Defeat Magnus, Gavel of the Saviour",
+          "text": "Defeat Magnus, Gavel of the Saviour.",
+          "signals": []
+        },
+        {
+          "id": "step-68",
+          "title": "Open the Sea Gate",
+          "text": "Use the lever to open the Sea Gate.",
+          "signals": []
+        },
+        {
+          "id": "step-69",
+          "title": "Enter the Square of the Saviour",
+          "text": "Enter the Square of the Saviour.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_16"
+            }
+          ]
+        },
+        {
+          "id": "step-70",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-71",
+          "title": "Reach the Beast",
+          "text": "Reach the Beast.",
+          "signals": []
+        },
+        {
+          "id": "step-72",
+          "title": "Defeat Lumerius, the Saviour",
+          "text": "Defeat Lumerius, the Saviour.",
+          "signals": []
+        },
+        {
+          "id": "step-73",
+          "title": "Witness Oriana and the Beast",
+          "text": "Witness Oriana and the Beast.",
+          "signals": []
+        },
+        {
+          "id": "step-74",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have defeated Lumerius but the Beast still remains.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Siege_of_Oriath",
+      "notes": "Entering a zone ticks its step. Nothing in the owner's log proves the quest done (entering All That Remains also marks skipped quests, so it is not a done signal): tick it by hand."
+    },
+    {
+      "id": "infiltrating-oriath",
+      "name": "Infiltrating Oriath",
+      "act": "act5",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Infiltrating_Oriath",
+      "notes": "No signal established: ExilePact2's 1.0 notes found none and poe2db lists no area for it. Tick it by hand."
+    },
+    {
+      "id": "restoring-the-supply",
+      "name": "Restoring the Supply",
+      "act": "act5",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G5_town",
+        "G5_3_1"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Mysterious Vial"
+        },
+        {
+          "category": "life",
+          "text": "5% increased maximum Life"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: 5% increased maximum Life.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Elwynian",
+          "text": "Speak to Elwynian about the Well.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Search for the Cisterns",
+          "text": "Elwynian has talked about an issue with the water supply. Make your way to the Cisterns to investigate.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Enter the Cisterns",
+          "text": "Enter the Cisterns.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_3_1"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Explore the Cisterns",
+          "text": "Explore the Cisterns.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Search for the blockage",
+          "text": "Search the Cisterns for the cause of the blockage.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Destroy the Roach Nests",
+          "text": "Destroy the Roach Nests on the Waterwheel.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Speak to Elwynian",
+          "text": "Return to Elwynian and let her know that the Waterwheel has been restarted and water should be flowing freely once again.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Take the Reward from Elwynian",
+          "text": "Take the Reward from Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Use the Molten One's Gift",
+          "text": "Use the Molten One's Gift.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have restarted the Waterwheel and have already been rewarded for your help.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Drink the Mysterious Vial",
+          "text": "Drink the Mysterious Vial.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have restarted the Waterwheel and have been given a reward by Elwynian for your help.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Restoring_the_Supply",
+      "notes": "Entering The Cisterns ticks a step. The reward line is not in the 1.0 log, so the quest and buff life-cisterns are ticked by hand or stay unconfirmed.",
+      "buffs": [
+        "life-cisterns"
+      ]
+    },
+    {
+      "id": "dear-veronica",
+      "name": "Dear Veronica",
+      "act": "act5",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G5_5",
+        "G5_6",
+        "G5_town"
+      ],
+      "rewards": [
+        {
+          "category": "weapon_set_points",
+          "text": "Book of Specialisation"
+        },
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Book of Specialisation; 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Summon Cedrus",
+          "text": "Summon Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to Cedrus",
+          "text": "Speak to Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Locate the Grand Arena",
+          "text": "Locate the Grand Arena.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Enter the Grand Arena",
+          "text": "Enter the Grand Arena.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_6"
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "title": "Locate Thrax, Cyclops of Trarthus",
+          "text": "Locate Thrax, Cyclops of Trarthus.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Thrax, Cyclops of Trarthus",
+          "text": "Defeat Thrax, Cyclops of Trarthus.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Pick up Veronica",
+          "text": "Pick up Veronica.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Cedrus",
+          "text": "Speak to Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Speak to Elwynian",
+          "text": "Speak to Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Take the Book of Specialisation",
+          "text": "Take the Book of Specialisation from Cedrus.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Take the Book of Specialisation",
+          "text": "Take the Book of Specialisation from Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Use the Book of Specialisation",
+          "text": "Use the Book of Specialisation.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have defeated Thrax, Cyclops of Trarthus and have been given a reward for returning Veronica.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_5"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G5_town"
+        },
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G5_6"
+        }
+      ],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Dear_Veronica",
+      "notes": "Done on the passive points line in The Hideaway (ExilePact2's 1.0 run, 3 s after Cedrus's line on Veronica's return) or in the Grand Arena. A points pair of Armando's book used in town would fire it too, hence partial.",
+      "buffs": [
+        "points-thrax",
+        "weapon-set-thrax"
+      ]
+    },
+    {
+      "id": "pinned-down",
+      "name": "Pinned Down",
+      "act": "act5",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Reefsteel Greaves"
+        },
+        {
+          "category": "story",
+          "text": "Story progress"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Pinned_Down",
+      "notes": "No signal established: ExilePact2's 1.0 notes found none and poe2db lists no area for it. Tick it by hand."
+    },
+    {
+      "id": "pleasure-and-pain",
+      "name": "Pleasure and Pain",
+      "act": "act5",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G5_10",
+        "G5_4",
+        "G5_12"
+      ],
+      "rewards": [
+        {
+          "category": "item",
+          "text": "Rogue's Marker x5"
+        },
+        {
+          "category": "weapon_set_points",
+          "text": "Book of Specialisation"
+        },
+        {
+          "category": "passive_points",
+          "text": "2 Passive Skill Points"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: Book of Specialisation; 2 Passive Skill Points.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Locate the Den of Pleasure",
+          "text": "Locate the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Travel to the Den of Pleasure",
+          "text": "Travel to the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Enter the Den of Pleasure",
+          "text": "Enter the Den of Pleasure.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_4"
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "title": "Enter the Den of Pleasure",
+          "text": "Enter the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Locate Armando, the Showman",
+          "text": "Locate Armando, the Showman.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Armando, the Showman",
+          "text": "Defeat Armando, the Showman.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Pick up the Book of Specialisation",
+          "text": "Pick up the Book of Specialisation.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Use the Book of Specialisation",
+          "text": "Use the Book of Specialisation.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have defeated Armando, the Showman and have cleansed the Den of Pleasure.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_10"
+        }
+      ],
+      "done": [
+        {
+          "kind": "points",
+          "type": "passive",
+          "area": "G5_4"
+        }
+      ],
+      "window_closes": [],
+      "detection": "auto",
+      "source_url": "https://poe2db.tw/us/Pleasure_and_Pain",
+      "notes": "Done on the passive points line in the Den of Pleasure (the owner's 1.0 log and ExilePact2's run). That the points are this quest's is a static reading: its steps end at Armando and a Book of Specialisation, and no other quest ends in the Den.",
+      "buffs": [
+        "points-armando",
+        "weapon-set-armando"
+      ]
+    },
+    {
+      "id": "the-blighted",
+      "name": "The Blighted",
+      "act": "act5",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G5_8_2",
+        "G5_town"
+      ],
+      "rewards": [
+        {
+          "category": "skill_gem",
+          "text": "Uncut Skill Gem (Level 14)"
+        },
+        {
+          "category": "spirit",
+          "text": "+40 to Spirit"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "A permanent gain for the character: +40 to Spirit.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Travel to the Blighted Crypt",
+          "text": "Travel to the Blighted Crypt.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Enter the Blighted Crypt",
+          "text": "Enter the Blighted Crypt.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G5_8_2"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Blighted Crypt",
+          "text": "Explore the Blighted Crypt.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Summon Elwynian",
+          "text": "Summon Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Speak to Elwynian",
+          "text": "Speak to Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Find the Source of the Blight",
+          "text": "Find the Source of the Blight.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Defeat the swarming Blighted monsters",
+          "text": "Destroy the Heart of the Blight by defeating the swarming Blighted monsters.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Defeat the Blighted Revulsion",
+          "text": "Destroy the Heart of the Blight and defeat the Blighted Revulsion.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Defeat the Blighted Revulsion",
+          "text": "Defeat the Blighted Revulsion.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Pick up the Gemcrust Skull",
+          "text": "Pick up the Gemcrust Skull.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Consume the Gemcrust Skull",
+          "text": "Consume the Gemcrust Skull.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Speak to Elwynian",
+          "text": "Speak to Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Take a Reward from Elwynian",
+          "text": "Take a Reward from Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Take a Reward from Elwynian",
+          "text": "Take a Reward from Elwynian.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have destroyed the Heart of the Blight and consumed the Gemcrust Skull.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_8_2"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Blighted",
+      "notes": "Entering the Blighted Crypt ticks a step. The Gemcrust Skull's +40 Spirit logs no line on 1.0, so the quest and buff spirit-gemcrust are ticked by hand or stay unconfirmed.",
+      "buffs": [
+        "spirit-gemcrust"
+      ]
+    },
+    {
+      "id": "a-call-to-arms-act5",
+      "name": "A Call to Arms",
+      "act": "act5",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G5_town"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/A_Call_to_Arms",
+      "notes": "In poe2db's Act 5 list only (\"Speak to Varric in The Hideaway\"); ExilePact2 has no entry for it. No steps or signal known: tick it by hand."
+    },
+    {
+      "id": "eternal-servants",
+      "name": "Eternal Servants",
+      "act": "act5",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G5_town"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to Varric in The Hideaway",
+          "text": "Speak to Varric in The Hideaway.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to Varric",
+          "text": "Speak to Varric.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Gather Supplies",
+          "text": "Another battle awaits. Gather Supplies and then speak to Varric to travel to the Garrisoned Estate.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Make your Battle Preparations",
+          "text": "Make your Battle Preparations.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Defeat the enemy Troops",
+          "text": "Defeat the enemy Troops.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat the Enemy Commander",
+          "text": "Defeat the Enemy Commander.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Defeat Tirox, Gemling Commander",
+          "text": "Defeat Tirox, Gemling Commander.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Varric in The Hideaway",
+          "text": "Speak to Varric in The Hideaway.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Speak to Varric",
+          "text": "Speak to Varric.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Pick up the Estate Key",
+          "text": "Pick up the Estate Key.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Use the Estate Key",
+          "text": "Use the Estate Key to loot the Treasury.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Loot the Treasury",
+          "text": "Loot the Treasury.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Gather Supplies",
+          "text": "Another battle awaits. Gather Supplies and then speak to Varric to travel to the Heretical Temple.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Make your Battle Preparations",
+          "text": "Make your Battle Preparations.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Defeat the enemy Troops",
+          "text": "Defeat the enemy Troops.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Defeat the Enemy Commander",
+          "text": "Defeat the Enemy Commander.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Defeat Kyros, the Ruptured",
+          "text": "Defeat Kyros, the Ruptured.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Quest Complete",
+          "text": "Quest Complete - The undying servants serve a new master.",
+          "signals": []
+        },
+        {
+          "id": "step-19",
+          "title": "Pick up the Temple Key",
+          "text": "Pick up the Temple Key.",
+          "signals": []
+        },
+        {
+          "id": "step-20",
+          "title": "Use the Temple Key",
+          "text": "Use the Temple Key to loot the Treasury.",
+          "signals": []
+        },
+        {
+          "id": "step-21",
+          "title": "Loot the Treasury",
+          "text": "Loot the Treasury.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Eternal_Servants",
+      "notes": "Varric gives it in The Hideaway. Its battles are fought in areas of their own that are not in this data, and no line of the log marks its end: tick it by hand."
+    },
+    {
+      "id": "blood-beneath-the-tombs",
+      "name": "Blood Beneath the Tombs",
+      "act": "act5",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G5_8_1"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Summon Varric",
+          "text": "Summon Varric.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to Varric",
+          "text": "Speak to Varric.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Locate the Sanguar Acolyte",
+          "text": "Locate the Sanguar Acolyte.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Use the Blood Basin",
+          "text": "Use the Blood Basin.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Defeat the Sanguar Acolyte",
+          "text": "Defeat the Sanguar Acolyte.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have defeated the Sanguar Acolyte.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/Blood_Beneath_the_Tombs",
+      "notes": "The Sanguar Acolyte is in The Hallowed Tombs. No line of the log marks its defeat: tick it by hand."
+    },
+    {
+      "id": "the-rat-eater",
+      "name": "The Rat Eater",
+      "act": "act5",
+      "poe2db_type": "Optional",
+      "giver": null,
+      "zones": [
+        "G5_12",
+        "G5_8_2",
+        "G5_4",
+        "G5_3_1"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "no",
+      "worth_reason": "Side content with no lasting reward.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Find the Deranged Man",
+          "text": "Find the Deranged Man.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Speak to the Deranged Man",
+          "text": "Speak to the Deranged Man.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about the Blighted Crypt.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about Forbidden Treasure.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about the Blighted Crypt. Speak to Rafe to learn what he might know about the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about the Blighted Crypt. Speak to Rafe to learn what he might know about Forbidden Treasure.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about the Den of Pleasure. Speak to Rafe to learn what he might know about Forbidden Treasure.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Speak to Rafe",
+          "text": "Speak to Rafe to learn what he might know about the Blighted Crypt. Speak to Rafe to learn what he might know about the Den of Pleasure. Speak to Rafe to learn what he might know about Forbidden Treasure.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Investigate Rafe's leads",
+          "text": "Investigate the Blighted Crypt.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Investigate Rafe's leads",
+          "text": "Investigate the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Investigate Rafe's leads",
+          "text": "Locate the Forbidden Treasure in the Cisterns.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Investigate Rafe's leads",
+          "text": "Investigate the Blighted Crypt. Investigate the Den of Pleasure.",
+          "signals": []
+        },
+        {
+          "id": "step-14",
+          "title": "Investigate Rafe's leads",
+          "text": "Investigate the Blighted Crypt. Locate the Forbidden Treasure in the Cisterns.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Investigate Rafe's leads",
+          "text": "Investigate the Den of Pleasure. Locate the Forbidden Treasure in the Cisterns.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Investigate Rafe's leads",
+          "text": "Investigate the Blighted Crypt. Investigate the Den of Pleasure. Locate the Forbidden Treasure in the Cisterns.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have followed up on everything Rafe told you about.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G5_12"
+        }
+      ],
+      "done": [],
+      "window_closes": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "detection": "manual",
+      "source_url": "https://poe2db.tw/us/The_Rat_Eater",
+      "notes": "The Deranged Man is in The Undercroft; his leads point at the Blighted Crypt, the Den of Pleasure and a Forbidden Treasure in The Cisterns. Nothing in the log marks the leads as followed: tick it by hand."
+    },
+    {
+      "id": "saving-the-sekhema",
+      "name": "Saving the Sekhema",
+      "act": "act6",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G6_1",
+        "G6_2"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Enter Asala's Dream",
+          "text": "Enter Asala's Dream.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_2"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Explore Asala's Dream",
+          "text": "Explore Asala's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Find a way to free Asala",
+          "text": "Find a way to free Asala.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Find a way to free Asala",
+          "text": "Find a way to free Asala.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Asala, the Divine Sekhema",
+          "text": "Defeat Asala, the Divine Sekhema.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Open the Cocoon",
+          "text": "Open the Cocoon.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Asala",
+          "text": "Speak to Asala.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have shattered the Beast's hold over Asala's mind and have safely saved her.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G6_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Saving_the_Sekhema",
+      "notes": "Entering Asala's Dream ticks the first step. Nothing in the owner's log proves the rescue done: tick it by hand."
+    },
+    {
+      "id": "saving-the-thaumaturge",
+      "name": "Saving the Thaumaturge",
+      "act": "act6",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G6_1",
+        "G6_3"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Enter Doryani's Dream",
+          "text": "Enter Doryani's Dream.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_3"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Explore Doryani's Dream",
+          "text": "Explore Doryani's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Find a way to free Doryani",
+          "text": "Find a way to free Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Find a way to free Doryani",
+          "text": "Find a way to free Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Doryani, the Prodigium",
+          "text": "Defeat Doryani, the Prodigium.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Open the Cocoon",
+          "text": "Open the Cocoon.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have shattered the Beast's hold over Doryani's mind and have safely saved him.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G6_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Saving_the_Thaumaturge",
+      "notes": "Entering Doryani's Dream ticks the first step. Nothing in the owner's log proves the rescue done: tick it by hand."
+    },
+    {
+      "id": "saving-the-chieftain",
+      "name": "Saving the Chieftain",
+      "act": "act6",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G6_1",
+        "G6_4"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Enter Tavakai's Dream",
+          "text": "Enter Tavakai's Dream.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_4"
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "title": "Explore Tavakai's Dream",
+          "text": "Explore Tavakai's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-3",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Find a way to free Tavakai",
+          "text": "Find a way to free Tavakai.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Find a way to free Tavakai",
+          "text": "Find a way to free Tavakai.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Defeat Tavakai, the Ngakuramakoi",
+          "text": "Defeat Tavakai, the Ngakuramakoi.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Open the Cocoon",
+          "text": "Open the Cocoon.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Speak to Tavakai",
+          "text": "Speak to Tavakai.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have shattered the Beast's hold over Tavakai's mind and have safely saved him.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G6_1"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/Saving_the_Chieftain",
+      "notes": "Entering Tavakai's Dream ticks the first step. Nothing in the owner's log proves the rescue done: tick it by hand."
+    },
+    {
+      "id": "the-edge-of-oblivion",
+      "name": "The Edge of Oblivion",
+      "act": "act6",
+      "poe2db_type": "Normal",
+      "giver": null,
+      "zones": [
+        "G6_town",
+        "G6_1",
+        "G6_5",
+        "G6_6_1",
+        "G6_6_2"
+      ],
+      "rewards": [
+        {
+          "category": "story",
+          "text": "No reward listed"
+        }
+      ],
+      "worth": "yes",
+      "worth_reason": "Main story: the campaign does not move on without it.",
+      "steps": [
+        {
+          "id": "step-1",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-2",
+          "title": "Enter the Corrupted Expanse",
+          "text": "Enter the Corrupted Expanse.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_1"
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "title": "Explore the Corrupted Expanse",
+          "text": "Explore the Corrupted Expanse.",
+          "signals": []
+        },
+        {
+          "id": "step-4",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-5",
+          "title": "Find a way to access Oriana's Dream",
+          "text": "Find a way to access Oriana's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-6",
+          "title": "Return to the Corrupted Expanse",
+          "text": "Return to the Corrupted Expanse.",
+          "signals": []
+        },
+        {
+          "id": "step-7",
+          "title": "Explore the Corrupted Expanse",
+          "text": "Explore the Corrupted Expanse.",
+          "signals": []
+        },
+        {
+          "id": "step-8",
+          "title": "Find a way to access Oriana's Dream",
+          "text": "Find a way to access Oriana's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-9",
+          "title": "Find a way to access Oriana's Dream",
+          "text": "Find a way to access Oriana's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-10",
+          "title": "Find a way to access Oriana's Dream",
+          "text": "Find a way to access Oriana's Dream.",
+          "signals": []
+        },
+        {
+          "id": "step-11",
+          "title": "Return to the Hooded One",
+          "text": "Return to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-12",
+          "title": "Speak to the Hooded One",
+          "text": "Speak to the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-13",
+          "title": "Enter Oriana's Dream",
+          "text": "Enter Oriana's Dream.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_5"
+            }
+          ]
+        },
+        {
+          "id": "step-14",
+          "title": "Find Oriana",
+          "text": "Find Oriana.",
+          "signals": []
+        },
+        {
+          "id": "step-15",
+          "title": "Speak to Oriana",
+          "text": "Speak to Oriana.",
+          "signals": []
+        },
+        {
+          "id": "step-16",
+          "title": "Listen to Oriana",
+          "text": "Listen to Oriana.",
+          "signals": []
+        },
+        {
+          "id": "step-17",
+          "title": "Defeat Oriana, the Fractured",
+          "text": "Defeat Oriana, the Fractured.",
+          "signals": []
+        },
+        {
+          "id": "step-18",
+          "title": "Enter the Domain of the Beast",
+          "text": "Enter the Domain of the Beast.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_6_1"
+            }
+          ]
+        },
+        {
+          "id": "step-19",
+          "title": "Locate the Beast",
+          "text": "Locate the Beast.",
+          "signals": []
+        },
+        {
+          "id": "step-20",
+          "title": "Enter the Nexus of Nightmare",
+          "text": "Enter the Nexus of Nightmare.",
+          "signals": [
+            {
+              "kind": "area",
+              "code": "G6_6_2"
+            }
+          ]
+        },
+        {
+          "id": "step-21",
+          "title": "Locate the Beast",
+          "text": "Locate the Beast.",
+          "signals": []
+        },
+        {
+          "id": "step-22",
+          "title": "Defeat the Beast",
+          "text": "Defeat the Beast.",
+          "signals": []
+        },
+        {
+          "id": "step-23",
+          "title": "Witness the Hooded One",
+          "text": "Witness the Hooded One.",
+          "signals": []
+        },
+        {
+          "id": "step-24",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-25",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-26",
+          "title": "Travel to the Ziggurat Refuge",
+          "text": "Use the World Map to Quick Travel to the Ziggurat Refuge.",
+          "signals": []
+        },
+        {
+          "id": "step-27",
+          "title": "Travel to the Ziggurat Refuge",
+          "text": "Use the Act 6 World Map to travel to the Ziggurat Refuge.",
+          "signals": []
+        },
+        {
+          "id": "step-28",
+          "title": "Speak to Doryani",
+          "text": "Speak to Doryani.",
+          "signals": []
+        },
+        {
+          "id": "step-29",
+          "title": "Enter the Ziggurat Refuge",
+          "text": "Enter the Ziggurat Refuge.",
+          "signals": []
+        },
+        {
+          "id": "step-30",
+          "title": "Quest Complete",
+          "text": "Quest Complete - You have slain the Beast. The Hooded One has returned it to the Beast Seed and destroyed it, but at the cost of his life. Wraeclast is safe from the Beast, once and for all.",
+          "signals": []
+        }
+      ],
+      "unlock": [
+        {
+          "kind": "area",
+          "code": "G6_town"
+        }
+      ],
+      "done": [],
+      "window_closes": [],
+      "detection": "partial",
+      "source_url": "https://poe2db.tw/us/The_Edge_of_Oblivion",
+      "notes": "Entering Oriana's Dream, the Domain of the Beast and the Nexus ticks steps. The end comes after the Beast's fall, in the endgame town, which is outside this data: tick it by hand. The quest also carries the Oriana and Beast points buffs, which poe2db does not attribute to any quest.",
+      "buffs": [
+        "points-oriana",
+        "weapon-set-oriana",
+        "points-beast",
+        "weapon-set-beast"
+      ]
     }
   ]
 }

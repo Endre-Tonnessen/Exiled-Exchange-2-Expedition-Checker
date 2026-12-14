@@ -89,7 +89,7 @@ Open items in the data:
 - **Act 4:** the three "+5 to attribute" tattoo texts are `source`-only (never in the log).
 - **Resolved on 1.0 (2026-12-14): the interludes.** They are gone from the log. The data's
   "Siege of Oriath" quest left Act 4: poe2db Act_5 lists it as an Act 5 quest. Acts 1-4 hold
-  8 pairs of 2 + 2 points; Acts 5-6 hold the other 4 (Task 7).
+  8 pairs of 2 + 2 points; Acts 5-6 hold the other 4 (added 2026-12-14, section 7b of RESEARCH_1_0).
 - **Open (1.0 recheck):** ExilePact2 has 11 Acts 1-4 quests we never imported (A Call to
   Arms in each act, The Restless Dead, Forged in Blood, Prospero's Offer, Taming the
   Serpents, What Lies Sealed, Leading the Lost, Blood Among the Filth, March of the Kinfolk,
@@ -106,6 +106,24 @@ Open items in the data:
 - **Open (1.0 recheck):** stand-ins for Candlemass, the Sisters of Garukhan and Navali's Rest
   were measured and dropped (RESEARCH_1_0 section 6); the Sulphite Potion's text is
   `source`-verified from poe2db, never seen in a log.
+- **Open (Acts 5-6):** the owner's 1.0 log has `G6_3` at area level 63 and `G6_4` at 62;
+  poe2db has 61 for all three dreams. `G6_3` and `G6_4` have no `level` until something settles it.
+- **Open (Acts 5-6):** ExilePact2 has `no-rest-for-the-blighted`, `plumbing-the-depths` and
+  `trarthan-gladiator` (its 1.0 notes: not established); poe2db's Act 5 list (11 quests) has
+  none of them and has `A Call to Arms`, which ExilePact2 lacks. poe2db's list wins; ExilePact2's
+  `plumbing-the-depths` has steps near-identical to `restoring-the-supply`'s.
+- **Open (Acts 5-6):** the Act 5 route ends with the two optional dungeons (`G5_4`, `G5_8_2`)
+  because the owner's 1.0 log entered them last; the game puts the Crypt after the Hallowed
+  Tombs and the Den after the Fallen Estates (MrW). Reorder the zones if a second log shows the
+  usual order.
+- **Open (Acts 5-6):** `G5_6` (Thrax) was never entered on the owner's log: `points-thrax` rests
+  on ExilePact2's single run landing in `G5_town`. The quest owning the Oriana and Beast pairs
+  is unestablished (ExilePact2: not attributed); both sit under `the-edge-of-oblivion`.
+- **Open (Acts 5-6):** ExilePact2 measured NPC lines that finish `the-blighted`,
+  `restoring-the-supply`, the three `saving-the-*` quests and `the-edge-of-oblivion`, and
+  `dear-veronica`'s points came 3 s after a Cedrus line. None is on our log, so they are not
+  signals here; they could be after our own measurement (the speakers would then go into
+  `speakers.json` and the main prefilter).
 - poe2db's second Dark Mists entry (Mist-shrouded Tome, 7500 Gold, gem level 13) is not
   added.
 - ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).

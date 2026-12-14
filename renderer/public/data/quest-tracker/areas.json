@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-4. Rechecked for 1.0.0: every G1_-G4_ code the owner's 1.0 log entered is here; G2_12_1, G2_12_2 and G4_8a were not entered on it (partial log, kept).",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"areas\" (area codes measured in its logs; names cross-checked in the owner's own log scan). Acts 1-6. Rechecked for 1.0.0: every G1_-G4_ code the owner's 1.0 log entered is here; G2_12_1, G2_12_2 and G4_8a were not entered on it (partial log, kept). Acts 5-6 added with the 18 G5_ and 8 G6_ codes the owner's 1.0 log and ExilePact2 measured; levels from poe2db Act_5/Act_6 (the owner's 1.0 log agrees except G6_3 and G6_4, left without a level, see SOURCES open items). G_Endgame_Town is not a campaign area and stays out.",
     "date": "2026-12-14",
     "game_version": "1.0.0",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
@@ -313,6 +313,136 @@
     "G4_town": {
       "name": "Kingsmarch",
       "act": "act4",
+      "town": true
+    },
+    "G5_1": {
+      "name": "Oriath Harbour",
+      "act": "act5",
+      "level": 54
+    },
+    "G5_10": {
+      "name": "Fallen Estates",
+      "act": "act5",
+      "level": 57
+    },
+    "G5_11": {
+      "name": "Estate of the High Templar",
+      "act": "act5",
+      "level": 58
+    },
+    "G5_12": {
+      "name": "The Undercroft",
+      "act": "act5",
+      "level": 58
+    },
+    "G5_13": {
+      "name": "Cradle of the Nine",
+      "act": "act5",
+      "level": 59
+    },
+    "G5_14": {
+      "name": "The Procession Hall",
+      "act": "act5",
+      "level": 59
+    },
+    "G5_15": {
+      "name": "Noble Terraces",
+      "act": "act5",
+      "level": 60
+    },
+    "G5_16": {
+      "name": "Square of the Saviour",
+      "act": "act5",
+      "level": 60
+    },
+    "G5_2": {
+      "name": "Slums of Theopolis",
+      "act": "act5",
+      "level": 54
+    },
+    "G5_3_1": {
+      "name": "The Cisterns",
+      "act": "act5",
+      "level": 55
+    },
+    "G5_4": {
+      "name": "Den of Pleasure",
+      "act": "act5",
+      "level": 59
+    },
+    "G5_5": {
+      "name": "Plaza of Patrons",
+      "act": "act5",
+      "level": 55
+    },
+    "G5_6": {
+      "name": "The Grand Arena",
+      "act": "act5",
+      "level": 56
+    },
+    "G5_7": {
+      "name": "Eternal Pantheon",
+      "act": "act5",
+      "level": 56
+    },
+    "G5_8_1": {
+      "name": "The Hallowed Tombs",
+      "act": "act5",
+      "level": 56
+    },
+    "G5_8_2": {
+      "name": "Blighted Crypt",
+      "act": "act5",
+      "level": 58
+    },
+    "G5_9": {
+      "name": "Gardens of Cecilia",
+      "act": "act5",
+      "level": 57
+    },
+    "G5_town": {
+      "name": "The Hideaway",
+      "act": "act5",
+      "level": 60,
+      "town": true
+    },
+    "G6_1": {
+      "name": "Corrupted Expanse",
+      "act": "act6",
+      "level": 61
+    },
+    "G6_2": {
+      "name": "Asala's Dream",
+      "act": "act6",
+      "level": 61
+    },
+    "G6_3": {
+      "name": "Doryani's Dream",
+      "act": "act6"
+    },
+    "G6_4": {
+      "name": "Tavakai's Dream",
+      "act": "act6"
+    },
+    "G6_5": {
+      "name": "Oriana's Dream",
+      "act": "act6",
+      "level": 63
+    },
+    "G6_6_1": {
+      "name": "Domain of the Beast",
+      "act": "act6",
+      "level": 64
+    },
+    "G6_6_2": {
+      "name": "Nexus of Nightmare",
+      "act": "act6",
+      "level": 64
+    },
+    "G6_town": {
+      "name": "All That Remains",
+      "act": "act6",
+      "level": 64,
       "town": true
     }
   }

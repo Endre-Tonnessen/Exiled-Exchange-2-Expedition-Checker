@@ -238,6 +238,8 @@ describe("quest-tracker data validator", () => {
     });
   });
 
-  // Needs the 1.0 data (Tasks 6-7): today Acts 1-4 give 16 of each pool.
-  it.todo("real data: passive and weapon-set points each total 24");
+  // 12 grants of 2 + 2 points over Acts 1-6 (RESEARCH_1_0 section 1): 8 in Acts 1-4, 4 in 5-6.
+  it("real data: passive and weapon-set points each total 24", async () => {
+    expect(validatePointTotals(await files())).toEqual([]);
+  });
 });

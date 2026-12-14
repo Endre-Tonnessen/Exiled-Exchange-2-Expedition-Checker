@@ -264,3 +264,56 @@ zone measured in section 5; towns stay (the engine ignores them for "visited").
 never imported (story quests, no buffs); the order of `G4_11_1a` (Kaimana): the owner's 1.0 log entered it right after
 `G4_3_2` and before `G4_5_1`, the route puts it after the prison and Hinekora zones; `G1_3` for
 Beira (ExilePact2 only); "Lost Catacombs" still has no code.
+
+## 7b. Acts 5-6 (game 1.0.0, 2026-12-14)
+
+Sources, in trust order: the owner's 1.0 log (section 5: codes, levels, first-entry order,
+landing zones), poe2db 1.0 snapshot (`Act_5`, `Act_6`, `Quest`), ExilePact2 `e5a0785` (area
+table, quests, a second 1.0 run), MrW `guide.json` (notes), ExileCompass (hints only, not
+used). Nothing in Acts 5-6 has a pre-1.0 log, so no stand-in could pass the section 6 test.
+
+**Areas** (`areas.json`): 18 `G5_*` and 8 `G6_*` codes, names equal in poe2db, ExilePact2 and
+MrW. Levels are poe2db's and equal the owner's 1.0 log everywhere except two dreams.
+
+| Area | Verdict | Source |
+|---|---|---|
+| `G5_1` to `G5_16`, `G5_town`, `G6_1`, `G6_2`, `G6_5`, `G6_6_1`, `G6_6_2`, `G6_town` | added with level | owner's 1.0 log, poe2db |
+| `G5_6` The Grand Arena | added, level 56 | poe2db; not entered on the owner's log |
+| `G6_3` Doryani's, `G6_4` Tavakai's Dream | added **without a level** | poe2db says 61 for all three dreams, the owner's log shows 62 (G6_4) and 63 (G6_3): nothing settles it, so SOURCES open item |
+| `G_Endgame_Town` | **not** added | not a campaign area; carried by `landsIn` (the validator rejects a campaign code there) |
+
+**Route zones** (`route.json`): 18 Act 5 and 8 Act 6 zones in section 5's first-entry order,
+`G5_6` after Plaza of Patrons (MrW and ExilePact2 order; the owner never entered it). The owner
+entered the two optional dungeons `G5_4` and `G5_8_2` last, so they close the act's list; the
+marker follows the player back and forth inside an act, so the game's own order (the Crypt
+after the Hallowed Tombs) costs only a jump of the marker (SOURCES open item).
+
+**Buffs** (`buffs.json`): ten added, `areas` as the controller's decision listed them.
+
+| Buff | Verdict | Areas and detection |
+|---|---|---|
+| `life-cisterns` 5% increased maximum Life | added | `G5_3_1`; poe2db choice table, `verified: source`; no log line, no stand-in: unconfirmed once visited |
+| `spirit-gemcrust` +40 to Spirit | added | `G5_8_2`; same |
+| `points-thrax`, `weapon-set-thrax` | added | `G5_6`, `G5_town`: ExilePact2's run landed it in town; the owner never entered `G5_6` |
+| `points-armando`, `weapon-set-armando` | added | `G5_4` = measured landing |
+| `points-oriana`, `weapon-set-oriana` | added | `G6_5`, `G6_3`: the owner's pair came in `G6_3` after `G6_5`, `G6_6_1`; ExilePact2's in `G6_5` |
+| `points-beast`, `weapon-set-beast` | added | `G6_6_2`, `landsIn: ["G_Endgame_Town"]`: measured landing, right after the story ends |
+
+Totals: 12 passive and 12 weapon-set buffs of 2 over Acts 1-6, so 24 each. The real-data test
+`validate-data.test.ts` checks it.
+
+**Quests** (`quests.json`): poe2db's 11 Act 5 and 4 Act 6 quests, steps and zones from
+ExilePact2 reduced to area-entry signals.
+
+| Quest | Verdict | Detection |
+|---|---|---|
+| `pleasure-and-pain` | added | auto: points in `G5_4` (measured on both logs) |
+| `dear-veronica` | added | partial: points in `G5_town` or `G5_6`; Armando's pair used in town would fire it too |
+| `the-siege-of-oriath` | added | partial: ExilePact2 also marks it done on entering `G6_town`, which marks skipped quests done, so not used |
+| `restoring-the-supply`, `the-blighted` | added | partial: reward lines not in the 1.0 log; ExilePact2's NPC-line done signals are not ours (no speaker is measured on our logs) |
+| `infiltrating-oriath`, `pinned-down`, `a-call-to-arms-act5`, `eternal-servants`, `blood-beneath-the-tombs`, `the-rat-eater` | added | manual, window closes on `G6_town` |
+| `saving-the-sekhema`, `-thaumaturge`, `-chieftain`, `the-edge-of-oblivion` | added | partial: area-entry steps only |
+| `no-rest-for-the-blighted`, `plumbing-the-depths`, `trarthan-gladiator` | **not added** | ExilePact2 has them, poe2db's Act 5 list does not (SOURCES open item) |
+
+**Not changed:** Act 7 (three optional Ritual quests, no buffs) and the Grand Expedition Boons
+stay out of scope (section 2).
