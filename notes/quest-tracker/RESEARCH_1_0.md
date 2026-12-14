@@ -103,6 +103,26 @@ manual. OCR is out of scope for us (DESIGN §2).
 - MrW's `campaign_test.go:8-17` measured area list, to diff against ours.
 - ExileCompass's Act 5-6 objective text and boss tips, as unverified hints.
 
+## 3a. New 1.0 log lines that can stand in (measured 2026-12-14)
+
+- **Steam achievements are logged:** `Achivement stored: <id>` (the game's spelling), each
+  written twice, then `Steam stats stored`. None in the owner's pre-1.0 log (0 lines), so
+  they're new with 1.0 or with the Steam client. In the owner's 1.0 log:
+  - `FRGemSkull1` in `G1_12` (Freythorn, +30 Spirit), `FRGemSkull2` in `G3_town`
+    (Ignagduk's skull used in town, +30 Spirit), `FRGemSkull3` in `G5_8_2` (Blighted Crypt,
+    +40 Spirit): the three Spirit buffs.
+  - `FRAct1Complete` to `FRAct6Complete`, `FRAscend1/2`, `FRKalguuranTombAct4Entered`,
+    `FRAbyssHubEntered` and a few counters.
+  - **Limit:** achievements are per Steam account, so likely only the first character
+    that earns one logs it. Not yet seen on a second character.
+- **`Successfully allocated passive skill id: <id>, name: <name>`** is the player's own
+  tree clicks. No quest buff appears in it (0 matches on the poe2db buff names), so it's
+  no stand-in.
+- **Boss lines in buff zones:** Beira, the King in the Mists, Geonor and the Countess,
+  Jamanra, Blackjaw and Ignagduk all speak in their zones on 1.0. Whether a line is the
+  last before the reward can be checked on the owner's pre-1.0 log, which has both
+  speaker and reward lines (ExilePact2's control method).
+
 ## 4. Questions for the plan
 
 1. **How to mark the 22 undetectable buffs.** Options: NPC-line stand-ins where a line
