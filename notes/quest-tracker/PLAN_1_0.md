@@ -109,7 +109,8 @@ Test `renderer/specs/quest-tracker/validate-data.test.ts`.
 **Interfaces:**
 - Produces in `types.ts`:
   `export interface StandIn { speaker: string; text: string; area: string; measured: string }`
-  (`text` is a prefix of the NPC line; `area` the code it must be said in) and on `BuffDef`:
+  (`text` is a prefix of the NPC line, `""` meaning any line of that speaker; `area` the
+  code it must be said in) and on `BuffDef`:
   `standIns?: StandIn[]`, `landsIn?: string[]` (non-campaign codes where its points line may
   land, e.g. `G_Endgame_Town`).
 - No `proof` field (DESIGN_1_0 §5.3 named one): whether the log can prove a buff follows
@@ -159,6 +160,10 @@ stand-in choice group, a `landsIn` buff).
   - `resolveReward`: a points line in a non-campaign area resolves only to an open buff whose
     `landsIn` contains `ch.area`; otherwise ignored as today.
   - Totals: `Total` gains `unconfirmed: number`; a proven group counts once.
+  - **Strangers in town** (RESEARCH_1_0 §5): a character record that never received an
+    `area` event of its own is left out of the dropdown and of the `known` list the widget
+    saves (view/session level; the engine keeps the record). Test: a lone `levelUp` of
+    another name in a town while a character is active adds no dropdown entry.
 
 - [ ] **Step 1: Failing tests** — `buffs.test.ts` / `status.test.ts`:
   - visited a stand-in buff's area, no line, then entered the next act → `unconfirmed`;
