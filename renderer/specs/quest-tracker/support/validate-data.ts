@@ -122,9 +122,23 @@ export function validateQuestData(files: Record<QuestDataFile, unknown>): string
     if (!Array.isArray(b.areas) || b.areas.length === 0) {
       err("buffs", `${p}.areas`, "empty: a buff needs at least one area");
     }
-    (b.landsIn ?? []).forEach((c: unknown, li: number) =>
-      checkArea("buffs", `${p}.landsIn[${li}]`, c),
-    );
+    // landsIn holds NON-campaign codes (e.g. G_Endgame_Town); a campaign code belongs
+    // in `areas`, so one that is in areas.json is a mistake.
+    if (b.landsIn !== undefined) {
+      if (!Array.isArray(b.landsIn)) {
+        err("buffs", `${p}.landsIn`, "not a list");
+      } else {
+        b.landsIn.forEach((c: unknown, li: number) => {
+          const lp = `${p}.landsIn[${li}]`;
+          if (typeof c !== "string" || c === "") err("buffs", lp, "not a non-empty string");
+          else if (c in areas) err("buffs", lp, `"${c}" is a campaign area: list it in areas`);
+        });
+      }
+    }
+    if (b.standIns !== undefined && !Array.isArray(b.standIns)) {
+      err("buffs", `${p}.standIns`, "not a list");
+      b.standIns = undefined;
+    }
     if (b.standIns !== undefined && b.points !== undefined) {
       err("buffs", `${p}.standIns`, "buff has points; points already prove it");
     }

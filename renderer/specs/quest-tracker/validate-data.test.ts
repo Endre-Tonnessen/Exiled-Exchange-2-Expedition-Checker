@@ -195,11 +195,29 @@ describe("quest-tracker data validator", () => {
       expect(validateQuestData(f).join("\n")).toContain(`buffs.json: buffs[${i}].areas`);
     });
 
-    it("rejects landsIn codes that are not in areas.json", () => {
+    it("accepts landsIn codes that are not in areas.json", () => {
+      const f = miniFiles();
+      f.buffs.buffs[buffIndex(f, "pts-a")].landsIn = ["G_Nowhere"];
+      expect(validateQuestData(f).filter((e) => e.includes("landsIn"))).toEqual([]);
+    });
+
+    it("rejects a landsIn code that is a campaign area or empty", () => {
       const f = miniFiles();
       const i = buffIndex(f, "pts-a");
-      f.buffs.buffs[i].landsIn = ["G_Nowhere"];
-      expect(validateQuestData(f).join("\n")).toContain(`buffs[${i}].landsIn[0]`);
+      f.buffs.buffs[i].landsIn = ["G1_2", ""];
+      const errors = validateQuestData(f).join("\n");
+      expect(errors).toContain(`buffs[${i}].landsIn[0]`);
+      expect(errors).toContain(`buffs[${i}].landsIn[1]`);
+    });
+
+    it("reports standIns or landsIn that is not a list instead of throwing", () => {
+      const f = miniFiles();
+      const i = buffIndex(f, "cold");
+      f.buffs.buffs[i].standIns = "x";
+      f.buffs.buffs[i].landsIn = "y";
+      const errors = validateQuestData(f).join("\n");
+      expect(errors).toContain(`buffs[${i}].standIns: not a list`);
+      expect(errors).toContain(`buffs[${i}].landsIn: not a list`);
     });
 
     it("rejects passive or weapon-set points that do not total 24", () => {
