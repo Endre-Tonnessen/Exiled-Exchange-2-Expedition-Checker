@@ -208,7 +208,17 @@ not guessed (Phase 4a Decision 3's rule).
 - **README (owner, 2026-12-14):** a short paragraph in the "Campaign quest tracker"
   section now, not at §15: since 1.0 the log no longer names most rewards; GGG's API
   would know, but only registered apps may use it and this tool doesn't; so unproven
-  buffs are marked as such; poe.ninja for a complete read. Concise. The guide's
+  buffs are marked as such; poe.ninja for a complete read. Concise. Owner-approved text,
+  use verbatim:
+
+  > Since the PoE2 1.0 release, the game log no longer records most quest rewards; only
+  > passive skill points are still logged. Grinding Gear Games' API holds the complete
+  > record of each character's rewards, but access is limited to applications registered
+  > with GGG, and this tool does not use it. Buffs that the log cannot confirm are
+  > therefore marked as unconfirmed. For a complete overview, one can optionally see the
+  > character's page on [poe.ninja](https://poe.ninja) by logging in.
+
+  The widget's label for the unproven status is therefore "unconfirmed". The guide's
   "Limitations" (`guides/quest-tracker.md`) gets the same facts, and its stale
   "Acts 1–4, 4.5.3" line is updated.
 
