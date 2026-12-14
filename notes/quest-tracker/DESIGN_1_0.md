@@ -72,11 +72,20 @@ widget says so and points to poe.ninja for a complete read.
 - Dropped: area entry as "collected" (false positives), Steam achievements (per
   account), OCR (non-goal).
 
-**Rebuilding the data** (designer's recommendation; owner to confirm)
-- **Check and patch:** keep Acts 1-4 (all codes still match), diff each buff and quest
-  against poe2db's 1.0 data, add Acts 5-6, drop the interludes. Keeps the measured
-  detail and makes every 1.0 change a reviewable diff.
-- Rebuild from poe2db: loses the route order and notes poe2db doesn't have.
+**Rebuilding the data** (owner, 2026-12-14: "there are likely changes and holes in
+acts 1 to 4 as well, it should be rechecked")
+- **Full recheck of Acts 1-6, editing in place:** every area, buff, quest and route
+  objective in Acts 1-4 is re-verified against the 1.0 sources, not assumed, and gets
+  a verdict (unchanged / changed / removed / added) in a recheck table in
+  `RESEARCH_1_0.md`. Acts 5-6 are added the same way. Editing the existing files keeps
+  ids stable and makes every change a reviewable diff.
+- Rebuild from scratch: loses the route order, notes and stable ids poe2db doesn't
+  have, for no gain over a full recheck.
+- Holes already measured on the owner's 1.0 log: 7 of its 73 Act 1-4 codes aren't on
+  the route (`G1_3`, `G1_8`, `G1_9`, `G2_12`, `G2_13`, `G2_3a`, `G3_10_Airlock`), and
+  3 data codes never appeared (`G2_12_1`, `G2_12_2`, `G4_8a`; the log is partial, so
+  "not seen" isn't "removed"). Known reward changes: the Sulphite Potion added, the
+  Act 4 trials now in the Halls of the Dead, Act 3 points landing in `G3_2_1`.
 
 ## 5. Design
 
@@ -145,6 +154,13 @@ the speakers the data uses, and never chat (`# $ % @ &` prefixes). How main lear
 speaker list is **left to the builder** (a generated shared list or the data file).
 
 ### 5.3 Data changes (1.0)
+
+**Recheck sources, in order of trust:** the owner's 1.0 log (measured, partial); poe2db
+1.0 (datamined quest, reward and area lists); ExilePact2's 1.0 area table and stand-in
+measurements (one full 1.0 run); MrW's measured Act 1-4 area list
+(`campaign_test.go`); ExileCompass's 1.0 guide (unverified hints only). Where sources
+disagree, the log wins, then poe2db; a disagreement nothing settles is listed as open,
+not guessed (Phase 4a Decision 3's rule).
 
 - **One data set, written for 1.0** (no per-version copies). Acts 1-4 buffs keep their
   pre-1.0 reward texts beside the new `proof`, so old characters still match.
