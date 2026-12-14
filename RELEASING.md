@@ -19,7 +19,8 @@ upstream.
 3. The run builds on `windows-2025` and leaves a **draft** release `v<version>`
    with the assets and notes. A draft has no tag yet, so nothing is public.
 4. Check the draft:
-   - Fill in **Fork changes**.
+   - Fill in **Fork changes** and the collapsed **Security review of this release**
+     (what came in from upstream and how it was checked; the sync PR has it).
    - Download the assets and verify them as below.
    - Optionally install and run it.
 5. **Publish** the draft. That creates the tag, and installed copies see the update.
@@ -29,7 +30,11 @@ If a run fails after creating a draft, delete the draft before re-running the sa
 
 ## Versions
 
-`<upstream version>-tonna.<N>`, e.g. `0.16.3-tonna.1`; tag `v0.16.3-tonna.1`.
+`<upstream version>-tonna.<N>`, e.g. `1.0.101-tonna.1`; tag `v1.0.101-tonna.1`.
+
+- Upstream moved from `0.16.5` to `1.0.101` when PoE2 reached 1.0; that is all the
+  jump means. The fork follows it, so `0.16.5-tonna.1` is followed by
+  `1.0.101-tonna.1`, which semver orders above it, so the updater offers it.
 
 - The upstream part comes from `main/package.json`, which the fork never edits (so
   it never conflicts). The suffix is injected at package time with

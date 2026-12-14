@@ -17,8 +17,8 @@ Upstream comes in **one release tag at a time**, through a PR. There is no
 upstream mirror branch on GitHub (the old `master` mirror was deleted on
 2026-12-08): a pushed mirror ran upstream's workflows in this repo.
 
-**Last merged upstream tag: `v0.16.5`** (as `upstream/v0.16.5`, which includes v0.16.4;
-merged 2026-12-11).
+**Last merged upstream tag: `v1.0.101`** (as `upstream/v1.0.101`; merged 2026-12-14,
+app changes only, see row 16).
 Found with `git tag --merged HEAD 'upstream/*' | sort -V | tail -1` (the highest
 tag that is an ancestor of the branch; `git merge-base --is-ancestor` agrees).
 Update this line in the same commit as each sync merge.
@@ -390,6 +390,20 @@ code rather than in generated data, costs nothing at merge time.
   them. Drop when upstream removes them itself. Its four eslint entries also moved
   from `optionalDependencies` to `devDependencies`, as in `main`; that doesn't change
   the app (Vite bundles only imports) but keeps `npm audit --omit=dev` honest.
+
+### 16. Syncs take upstream's app changes only
+
+- **Files:** `docs/` (upstream's VitePress site), `.github/ISSUE_TEMPLATE/`,
+  `versionCheck.py`, plus `README.md` (row 5).
+- **Why it exists:** owner's decision (2026-12-14): a sync brings in the app —
+  `main/`, `renderer/` code and data, version fields — and nothing that serves
+  upstream's own project (its docs site, issue forms, release tooling). From the
+  v1.0.101 merge on, these files are resolved to the fork's side even without a
+  conflict (`git checkout HEAD -- <files>` before committing the merge).
+- **Drop it when:** never; it's a scope rule, not a workaround.
+- **Careful:** a tag merge records the files as resolved, so a later upstream edit
+  to the same lines comes back as a conflict; keep ours again. Before committing a
+  sync, `git diff --cached --name-only HEAD` should list only app paths.
 
 ## When a conflict hits
 
