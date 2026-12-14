@@ -112,8 +112,8 @@ Open items in the data:
 
 Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
 unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 12
-rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4: the
-interlude completion Book, see the open item above; the 2 "+1 Charm Slot" repeats in Act 2
+rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4: cause
+not established, a pre-1.0 measurement with an unknown source; the 2 "+1 Charm Slot" repeats in Act 2
 are gone since a `lost` line un-collects a buff). Engine time 58 ms for
 12,618 lines. Scenarios on this data: `renderer/specs/quest-tracker/scenarios-act{1,2,3,4}.test.ts`.
 
