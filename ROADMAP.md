@@ -640,9 +640,8 @@ data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area 
 yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
 expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
 in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
-4.5.3; procedure in SOURCES.md, decisions in DECISIONS.md) is built on `feat/quest-data-acts-2-4`. **Next:**
-Phase 4b (interludes / Act 6, Act 5, speaker forwarding if still wanted: DESIGN §13 on a
-1.0 log).
+4.5.3; procedure in SOURCES.md, decisions in DECISIONS.md) is built on `feat/quest-data-acts-2-4`.
+Phase 4b (Act 5, Act 6, speaker forwarding) was done as the 1.0 rework, below.
 
 **Status (2026-12-14): supports PoE2 1.0.** Acts 1-6 on rechecked data; the log no longer
 names most rewards, so buffs show collected, here, unconfirmed (zone visited, no proof),

@@ -136,7 +136,7 @@ Open items in the data:
   added.
 - ExilePact2 gives Servi's ailment-threshold option as 25%; the log shows 30% (used).
 
-Checked on the owner's log 2026-12-09 (local replay, counts only): 0 reward texts
+Checked on the owner's log 2026-12-09 (pre-1.0; local replay, counts only): 0 reward texts
 unmatched in `G1_`-`G4_` areas, 0 unknown `G1_`-`G4_` codes, 0 parser failures; 12
 rewards left unassigned (6 passive + 6 weapon-set lines of 2 points in Act 4: cause
 not established, a pre-1.0 measurement with an unknown source; the 2 "+1 Charm Slot" repeats in Act 2
@@ -198,7 +198,7 @@ measurement:
 2. Snapshot the poe2db quest, area and reward pages for each act, privately (`own/`).
 3. Recheck each act in full, not as a patch: areas (every zone a buff can be taken in,
    or "missed" turns false), buffs, quests, route. Report every source mismatch.
-4. Run the local replay on the owner's newest log; it must show 0 parser failures, 0
+4. Run the local replay (`EE2_QT_LOG=<log path>`, `real-log.local.test.ts`) on the newest log; it must show 0 parser failures, 0
    unknown campaign codes and 0 unattributed points lines. Its per-act counts of
    collected, unconfirmed, missed and stand-ins fired show what a patch changed.
 5. Bump `_source` (`date`, `game_version`) in every data file.

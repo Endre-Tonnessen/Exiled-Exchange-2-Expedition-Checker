@@ -160,7 +160,6 @@ don't renumber. A later phase that overturns one says so in its own list.
    left out of `route.json` and listed under "Open items" in `SOURCES.md`, as "Lost
    Catacombs" was. Don't guess codes.
 
-
 ## Phase 1.0: PoE2 1.0 rework (`DESIGN_1_0.md`)
 
 Designer's calls first, then rulings made while building. Evidence: `RESEARCH_1_0.md`.
@@ -187,17 +186,19 @@ Designer's calls first, then rulings made while building. Evidence: `RESEARCH_1_
    codes where a points line may land (the endgame town); in `areas.json` they would
    become campaign areas and feed the route and the unconfirmed check.
 9. **A record created only by a stranger levelling in town is hidden** from the dropdown
-   and from `known`. Why: a stranger's level-up seen in a
-   town makes a record that never entered an area of its own; it is not the owner's
-   character and would clutter the list. The engine keeps the record.
+   and from `known`. Why: a stranger's level-up seen in a town makes a record that
+   never entered an area of its own; it is not the owner's character and would clutter
+   the list. The engine keeps the record.
 10. **Stand-ins were measured on the owner's pre-1.0 log: 7 kept, 3 dropped**
-    (RESEARCH_1_0 §6). Why: a line counts only where the reward followed it in every run;
-    the dropped three failed it (Sisters of Garukhan, Navali's Rest: the line came
-    without the reward; Candlemass: the speaker also talks at a mandatory fight). Acts 5-6 have no pre-1.0 runs, so they have none.
-11. **Dear Veronica is done only from points in `G5_6`.** Why: a points line in town cannot be told
-    from another reward's, so only `G5_6` finishes her.
-12. **A town landing in Act 5 is attributed to Thrax, not Armando.** Why: Thrax's pair comes on
-    the quest turn-in; Armando's was measured on the kill in `G5_4`.
+    (RESEARCH_1_0 §6). Why: a line counts only where the reward followed it in every run.
+    The dropped three failed it (Sisters of Garukhan, Navali's Rest: the line came without
+    the reward; Candlemass: the speaker also talks at a mandatory fight). Acts 5-6 have no
+    pre-1.0 runs, so they have no stand-ins.
+11. **Dear Veronica is done only from points in `G5_6`.** Why: a points line in town
+    cannot be told from another reward's, so only `G5_6` finishes her.
+12. **A town landing in Act 5 is attributed to Thrax, not Armando.** Why: Thrax's pair
+    comes on the quest turn-in; Armando's landing zone `G5_4` was measured on the
+    owner's 1.0 log (RESEARCH_1_0 §5). That is a points landing, not a stand-in.
 13. **Phase 4a Decision 1 (speaker forwarding deferred) ended for the five stand-in
     speakers.** Why: a stand-in is only useful if main forwards its speaker's lines; they
     are listed in `speakers.json` and `QUEST_LOG_SPEAKER_MARKERS`. Other speakers stay
