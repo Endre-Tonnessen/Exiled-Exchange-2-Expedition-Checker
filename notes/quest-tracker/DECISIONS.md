@@ -160,3 +160,45 @@ don't renumber. A later phase that overturns one says so in its own list.
    left out of `route.json` and listed under "Open items" in `SOURCES.md`, as "Lost
    Catacombs" was. Don't guess codes.
 
+
+## Phase 1.0: PoE2 1.0 rework (`DESIGN_1_0.md`)
+
+Designer's calls first, then rulings made while building. Evidence: `RESEARCH_1_0.md`.
+
+1. **Missed uses the furthest act ever entered.** Going back to an earlier act never turns
+   a missed buff into ahead. Why: a return trip is not a reason to doubt a skipped zone.
+2. **Choice groups are judged per group.** A stand-in or tick proves the group, the pick
+   shows unknown, totals count the group once. Why: 1.0 logs no pick, so any per-option
+   status would be a guess.
+3. **Interludes are gone from `acts.json`.** Old characters' interlude evidence is simply
+   unmatched (DESIGN §13). Why: 1.0 removed them from the log.
+4. **Version compare uses an era order.** Any `4.x` is early access, before `0.x`/`1.x`.
+   Why: the version line restarted at 1.0, so 1.0.0 must count as newer than 4.5.3.
+5. **A points line outside the campaign areas resolves only to a buff that lists that
+   exact area.** Why: the last Act 6 reward lands in the endgame town; everywhere else
+   "ignore outside campaign" stays.
+6. **Unconfirmed counts visits to a buff's non-town areas only** (its towns if it has no
+   other). Why: every run passes through towns and they are listed as landing zones, so
+   counting them would hide sure misses.
+7. **Early-access (4.x) characters skip the unconfirmed rung for reward-line buffs.** Why:
+   on 4.x a reward line always came when the buff was taken, so a visit with no line was
+   a miss, not doubt.
+8. **`landsIn` entries are never in `areas.json`.** Why: they name non-campaign
+   codes where a points line may land (the endgame town); in `areas.json` they would
+   become campaign areas and feed the route and the unconfirmed check.
+9. **A record created only by a stranger levelling in town is hidden** from the dropdown
+   and from `known`. Why: a stranger's level-up seen in a
+   town makes a record that never entered an area of its own; it is not the owner's
+   character and would clutter the list. The engine keeps the record.
+10. **Stand-ins were measured on the owner's pre-1.0 log: 7 kept, 3 dropped**
+    (RESEARCH_1_0 §6). Why: a line counts only where the reward followed it in every run;
+    the dropped three failed it (Sisters of Garukhan, Navali's Rest: the line came
+    without the reward; Candlemass: the speaker also talks at a mandatory fight). Acts 5-6 have no pre-1.0 runs, so they have none.
+11. **Dear Veronica is done only from points in `G5_6`.** Why: a points line in town cannot be told
+    from another reward's, so only `G5_6` finishes her.
+12. **A town landing in Act 5 is attributed to Thrax, not Armando.** Why: Thrax's pair comes on
+    the quest turn-in; Armando's was measured on the kill in `G5_4`.
+13. **Phase 4a Decision 1 (speaker forwarding deferred) ended for the five stand-in
+    speakers.** Why: a stand-in is only useful if main forwards its speaker's lines; they
+    are listed in `speakers.json` and `QUEST_LOG_SPEAKER_MARKERS`. Other speakers stay
+    unforwarded.

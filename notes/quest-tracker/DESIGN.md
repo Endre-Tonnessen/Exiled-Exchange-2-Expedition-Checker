@@ -446,6 +446,9 @@ shows [Yes] [Dismiss]; after Yes, "Ticked N skipped steps [Undo]" undoes the jum
 
 ## 12. Build order (phases)
 
+> **For 1.0, [DESIGN_1_0.md](DESIGN_1_0.md) supersedes this section** (the interludes were
+> removed, Acts 5-6 added) and the 1.0 half of §13. What follows is the pre-1.0 plan.
+
 PoE2 1.0 is due on 2026-12-11. It adds Act 5, and the interludes appear to become
 Act 6 rather than being removed. Seen 2026-12-09:
 - poe2db's Quest page files the interlude quests under Act 6;
@@ -477,6 +480,9 @@ Each phase ends with typecheck, lint and tests green and is reviewable on its ow
 Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.
 
 ## 13. Game updates (1.0 and every patch after)
+
+> **Done for 1.0 as [DESIGN_1_0.md](DESIGN_1_0.md) describes**; the 1.0 steps are in
+> `SOURCES.md` ("Updating for 1.0 and later"). The mechanism below still holds.
 
 **Built in, so a patch is a data edit, not a code change:**
 - **Acts, areas, buffs, quests and route are all data** (§8). Nothing in code names an
