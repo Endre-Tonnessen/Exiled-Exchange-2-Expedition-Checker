@@ -1,6 +1,6 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09. Rechecked for 1.0.0: Siege of Oriath (Act 4, interlude Book) removed, it is an Act 5 quest without a Book on 1.0.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json (Acts 1-4 quests, non-code zone names and screen signals and evidence dropped); reward wording and The Runeseeker (Act 1) from https://poe2db.tw/us/Quest, fetched 2026-12-08 and 2026-12-09. Rechecked for 1.0.0: Siege of Oriath removed from Act 4: an Act 5 quest on 1.0 (poe2db Act_5).",
     "date": "2026-12-14",
     "game_version": "1.0.0",
     "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
@@ -5292,7 +5292,7 @@
       "window_closes": [],
       "detection": "partial",
       "source_url": "https://poe2db.tw/us/Dark_Mists",
-      "notes": "Tick the end by hand. Its 2 passive points are taken from Tujen in Kingsmarch, but a passive points line there is not unique to this quest: the source of the Kingsmarch points in the owner's log is not established, and Siege of Oriath also hands out a reward there on the newer patch. So that line is not a signal, neither for done nor for a step; the steps follow Kedge Bay, Journey's End and Captain Hartlin's voiced lines."
+      "notes": "Tick the end by hand. Its 2 passive points are taken from Tujen in Kingsmarch, but a passive points line there is not unique to this quest: the source of the Kingsmarch points in the owner's log is not established. So that line is not a signal, neither for done nor for a step; the steps follow Kedge Bay, Journey's End and Captain Hartlin's voiced lines."
     },
     {
       "id": "trial-of-the-ancestors",

@@ -249,14 +249,14 @@ zone measured in section 5; towns stay (the engine ignores them for "visited").
 | `points-hinekora`, `weapon-set-hinekora` | unchanged | `G4_4_3`, `G4_town` = measured landing |
 | `mana-navali` | unchanged | `G4_4_1`; no stand-in (3 of 7 runs never got it) |
 | `defences-tribal` | changed | + `G4_11_1b` (ExilePact2: Kaimana's reward in `G4_11_1a`, `G4_11_1b` or `G4_town`) |
-| `tawhoa-*`, `tasalio-*`, `ngamahu-*` (Act 4 trials in the Halls of the Dead) | changed | + `G4_4_3` (second reward giver, Navali); the stand-in sits on each group's `-res` option: Hinekora, `G4_4_2` |
+| `tawhoa-*`, `tasalio-*`, `ngamahu-*` (Act 4 trials in the Halls of the Dead) | changed | + `G4_4_3` (ExilePact2's step hands in to Navali there; unmeasured, poe2db says nothing about tattoos from Navali, see SOURCES open items); the stand-in sits on each group's `-res` option: Hinekora, `G4_4_2` |
 | `flask-*-prison` | unchanged | `G4_5_1`; no stand-in (not observed on 1.0) |
 
 **Quests** (`quests.json`)
 
 | Quest | Verdict | Source |
 |---|---|---|
-| `siege-of-oriath` (Act 4, Book of Specialisation) | removed | poe2db: "The Siege of Oriath" is an Act 5 quest with no Book; the Book was the interlude completion reward |
+| `siege-of-oriath` (Act 4, Book of Specialisation) | removed | poe2db Act_5 lists "The Siege of Oriath" as an Act 5 quest on 1.0 |
 | `the-blind-beast` | unchanged, note now names the buff | poe2db |
 | the other 67 | unchanged | poe2db quest list |
 

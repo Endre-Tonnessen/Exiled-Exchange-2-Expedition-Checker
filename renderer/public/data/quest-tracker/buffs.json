@@ -628,7 +628,7 @@
       ],
       "choiceGroup": "tawhoa-test",
       "quest": "tawhoas-test",
-      "note": "Pick one of two tattoos, from the Hinekora Totem (G4_4_2) or Navali (G4_4_3). Resistance measured (4-6x in G4_4_2)."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Resistance measured (4-6x in G4_4_2)."
     },
     {
       "id": "tawhoa-attribute",
@@ -648,7 +648,7 @@
       ],
       "choiceGroup": "tawhoa-test",
       "quest": "tawhoas-test",
-      "note": "Pick one of two tattoos, from the Hinekora Totem (G4_4_2) or Navali (G4_4_3). Attribute text from ExilePact2, never seen in the owner's log."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Attribute text from ExilePact2, never seen in the owner's log."
     },
     {
       "id": "tasalio-res",
@@ -676,7 +676,7 @@
       ],
       "choiceGroup": "tasalio-test",
       "quest": "tasalios-test",
-      "note": "Pick one of two tattoos, from the Hinekora Totem (G4_4_2) or Navali (G4_4_3). Resistance measured (4-6x in G4_4_2)."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Resistance measured (4-6x in G4_4_2)."
     },
     {
       "id": "tasalio-attribute",
@@ -696,7 +696,7 @@
       ],
       "choiceGroup": "tasalio-test",
       "quest": "tasalios-test",
-      "note": "Pick one of two tattoos, from the Hinekora Totem (G4_4_2) or Navali (G4_4_3). Attribute text from ExilePact2, never seen in the owner's log."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Attribute text from ExilePact2, never seen in the owner's log."
     },
     {
       "id": "ngamahu-res",
@@ -724,7 +724,7 @@
       ],
       "choiceGroup": "ngamahu-test",
       "quest": "ngamahus-test",
-      "note": "Pick one of two tattoos, from the Hinekora Totem (G4_4_2) or Navali (G4_4_3). Resistance measured (4-6x in G4_4_2)."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Resistance measured (4-6x in G4_4_2)."
     },
     {
       "id": "ngamahu-attribute",
@@ -744,7 +744,7 @@
       ],
       "choiceGroup": "ngamahu-test",
       "quest": "ngamahus-test",
-      "note": "Pick one of two tattoos, from the Hinekora Totem (G4_4_2) or Navali (G4_4_3). Attribute text from ExilePact2, never seen in the owner's log."
+      "note": "Pick one of two tattoos (Hinekora Totem, G4_4_2). G4_4_3 is listed only because ExilePact2's step has a hand-in to Navali there; unmeasured, and poe2db Act_4 says nothing about tattoos from Navali. Attribute text from ExilePact2, never seen in the owner's log."
     },
     {
       "id": "flask-life-prison",

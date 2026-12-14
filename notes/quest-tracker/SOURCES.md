@@ -87,14 +87,18 @@ Open items in the data:
   real-run order (8b, then Excavation; 11_1b, then Heart of the Tribe) was read off log
   transitions: medium confidence.
 - **Act 4:** the three "+5 to attribute" tattoo texts are `source`-only (never in the log).
-- **Resolved on 1.0 (2026-12-14): the interlude completion Book.** The interludes and their
-  Book are gone, and so is the "Siege of Oriath" quest the data kept for it (poe2db: an Act 5
-  quest, no Book). Acts 1-4 hold 8 pairs of 2 + 2 points; Acts 5-6 hold the other 4 (Task 7).
+- **Resolved on 1.0 (2026-12-14): the interludes.** They are gone from the log. The data's
+  "Siege of Oriath" quest left Act 4: poe2db Act_5 lists it as an Act 5 quest. Acts 1-4 hold
+  8 pairs of 2 + 2 points; Acts 5-6 hold the other 4 (Task 7).
 - **Open (1.0 recheck):** ExilePact2 has 11 Acts 1-4 quests we never imported (A Call to
   Arms in each act, The Restless Dead, Forged in Blood, Prospero's Offer, Taming the
   Serpents, What Lies Sealed, Leading the Lost, Blood Among the Filth, March of the Kinfolk,
   The Way of War, Blood Behind Bars). Story quests, no buffs; poe2db lists them. Left out
   until someone wants them.
+- **Open (1.0 recheck):** do the Act 4 tattoo rewards come from Navali in `G4_4_3` as well
+  as from the Hinekora Totem? Only ExilePact2's quest steps say so; poe2db Act_4 has Navali
+  giving 2 weapon-set points and nothing about tattoos. `G4_4_3` stays in the six tattoo
+  options' `areas` (it only errs toward fewer false "missed").
 - **Open (1.0 recheck):** the owner's 1.0 log entered `G4_11_1a` before `G4_5_1`; the route
   puts Ngakanu after the prison and Hinekora zones (order read from 4.x runs, medium
   confidence). `G2_12_1`, `G2_12_2` and `G4_8a` were not entered on that partial log and

@@ -111,8 +111,8 @@ describe("quest-tracker data validator", () => {
   it("act 4 counts", async () => {
     const data = await loadQuestDataFromDisk();
     // ExilePact2 lists 24; its The Runeseeker is already in the Act 1 data (poe2db),
-    // so Act 4 held 23. On 1.0 "Siege of Oriath" is an Act 5 quest (its Book was the
-    // interlude reward), so it left Act 4: 22. poe2db adds no other Act 4 quest.
+    // so Act 4 held 23. On 1.0 "Siege of Oriath" is an Act 5 quest (poe2db Act_5), so
+    // it left Act 4: 22. poe2db adds no other Act 4 quest.
     expect(data.quests.filter((q) => q.act === "act4")).toHaveLength(22);
     for (const zone of data.route.find((r) => r.act === "act4")!.zones) {
       expect(data.areas[zone.area]?.act).toBe("act4");
