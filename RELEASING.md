@@ -19,7 +19,8 @@ upstream.
 3. The run builds on `windows-2025` and leaves a **draft** release `v<version>`
    with the assets and notes. A draft has no tag yet, so nothing is public.
 4. Check the draft:
-   - Fill in **Fork changes**.
+   - Fill in **Fork changes** and the collapsed **Security review of this release**
+     (what came in from upstream and how it was checked; the sync PR has it).
    - Download the assets and verify them as below.
    - Optionally install and run it.
 5. **Publish** the draft. That creates the tag, and installed copies see the update.
