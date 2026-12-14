@@ -40,6 +40,7 @@ export interface HeaderVm {
 export interface TotalChip {
   kind: string;
   collected: number;
+  unconfirmed: number;
   soFar: number;
   campaign: number;
 }
@@ -64,6 +65,7 @@ export interface BuffActVm {
   name: string;
   collected: number;
   total: number;
+  unconfirmed: number;
   missed: number;
   finished: boolean;
   rows: BuffRow[];

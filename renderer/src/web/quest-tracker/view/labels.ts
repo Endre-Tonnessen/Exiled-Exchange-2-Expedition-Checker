@@ -21,3 +21,14 @@ export function buffText(
 ): string {
   return row.text ?? `+${row.amount} ${kindLabel(row.kind, lookup)}`;
 }
+
+/** Label and hint for a status the log can't prove; null for every other status.
+ * `lookup` returns the translated string for a quest_tracker key suffix. */
+export function statusNote(
+  status: BuffRow["status"],
+  lookup: (key: string) => string,
+): { label: string; hint: string } | null {
+  return status === "unconfirmed"
+    ? { label: lookup("unconfirmed"), hint: lookup("unconfirmed_hint") }
+    : null;
+}

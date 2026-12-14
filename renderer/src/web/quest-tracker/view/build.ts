@@ -31,7 +31,8 @@ import type {
 } from "./types";
 
 /** A choice group counts once, as in the totals: collected if its pick is,
- * missed if no option was taken and every one is missed. */
+ * missed if no option was taken and every one is missed, unconfirmed if
+ * none was taken and one could still have been (the log can't tell). */
 function actCounts(rows: BuffRow[], buffs: BuffDef[]) {
   const unit = new Map<string, BuffRow[]>();
   for (const [i, r] of rows.entries()) {
@@ -40,11 +41,13 @@ function actCounts(rows: BuffRow[], buffs: BuffDef[]) {
   }
   let collected = 0;
   let missed = 0;
+  let unconfirmed = 0;
   for (const group of unit.values()) {
     if (group.some((r) => r.status === "collected")) collected++;
     else if (group.every((r) => r.status === "missed")) missed++;
+    else if (group.some((r) => r.status === "unconfirmed")) unconfirmed++;
   }
-  return { collected, total: unit.size, missed };
+  return { collected, total: unit.size, unconfirmed, missed };
 }
 
 /** Missed rows for the compact list. Like actCounts, a choice group is one unit:

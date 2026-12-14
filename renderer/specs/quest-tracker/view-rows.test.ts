@@ -151,6 +151,34 @@ describe("buildView", () => {
     expect(acts[1]).toMatchObject({ collected: 0, total: 1, missed: 0 });
   });
 
+  it("shows unconfirmed apart from collected and missed in the act summary", () => {
+    const e = engineFor((s) =>
+      s
+        .launch("1.0.0")
+        .enter("G1_1")
+        .levelUp("Testa", "Witch", 3)
+        .enter("G1_2")
+        .enter("G1_3")
+        .enter("G1_4"),
+    );
+    const a1 = view(e).buffActs[0];
+    const cold = a1.rows.find((r) => r.id === "cold")!;
+    expect(cold.status).toBe("unconfirmed");
+    expect(cold.goBack).toBeNull(); // only missed rows point back
+    const statuses = a1.rows.map((r) => r.status);
+    expect(a1.unconfirmed).toBe(
+      statuses.filter((x) => x === "unconfirmed").length,
+    );
+    expect(a1.unconfirmed).toBeGreaterThan(0);
+    expect(a1.collected).toBe(0);
+    expect(a1.missed).toBe(0);
+    // The chip carries the unconfirmed amount for the kind.
+    expect(view(e).totals.find((c) => c.kind === "cold-res")).toMatchObject({
+      collected: 0,
+      unconfirmed: 10,
+    });
+  });
+
   it("marks an act finished only when everything is collected", () => {
     const e = engineFor(at("G1_1"));
     for (const b of ["cold", "spirit", "pts-a", "pts-b", "ch-str"])
