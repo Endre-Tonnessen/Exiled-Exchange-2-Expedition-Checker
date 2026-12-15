@@ -18,7 +18,7 @@ community PoE2 tools into one tool for my own use.
 | --- | --- |
 | [Expedition price check](#expedition-price-check) | Prices every row of the Expedition reward panel, on a hotkey. |
 | [Rune detection](#rune-detection-experimental) (experimental) | Names each row's runes and flags the good and dangerous ones. |
-| [Campaign quest tracker](#campaign-quest-tracker) | Tracks each character's permanent campaign buffs from the game log: collected, missed, and where to get the rest. |
+| [Campaign quest tracker](#campaign-quest-tracker) | Tracks each character's permanent campaign buffs from the game log: collected, missed, and where to get the rest. Incomplete by necessity: since 1.0 the log confirms only some buffs. |
 | [Smaller changes](#smaller-changes) | Drag widgets by their background; better trade matching for some mods and magic tablets. |
 
 ## Expedition price check
@@ -51,20 +51,23 @@ PoE2 barely signals which side quests give permanent buffs: resistances, spirit,
 points, life, charm slots. The tracker reads the game's `Client.txt` and shows, per
 character, which buffs were collected, which were missed, and where to get the rest.
 
-![Quest tracker](./docs/reference-images/QuestTracker.png)
+**The tracker cannot be fully complete.** Since the PoE2 1.0 release, the game log no
+longer records most quest rewards: only passive skill points and seven buffs the game
+announces are still confirmed. The rest are assumed taken once you have been to their
+zone and marked `?` until you correct them. Grinding Gear Games' API holds the complete
+record, but only applications registered with GGG may use it, and this tool does not.
+For a full check, log in and link you account to [poe.ninja](https://poe.ninja) and open your character's page.
+
+<p align="center">
+  <img src="./docs/reference-images/QuestTracker.png" alt="Quest tracker with a missed buff">
+  <img src="./docs/reference-images/QuestTracker2.png" alt="Quest tracker with nothing missed">
+</p>
 
 - **One screen, opened with the overlay:** what you missed and where to go back for it,
   the next buff on your way, then every buff by act.
 - **Done buffs fade out** in green, so what is left stands out. A `?` marks a buff
   assumed taken; click any buff to correct it.
 - **Per character:** follows whoever is playing, or pick one from the header.
-
-Since the PoE2 1.0 release, the game log no longer records most quest rewards; only
-passive skill points are still logged. Grinding Gear Games' API holds the complete
-record of each character's rewards, but access is limited to applications registered
-with GGG, and this tool does not use it. Buffs that the log cannot confirm are
-therefore marked as unconfirmed. For a complete overview, one can optionally see the
-character's page on [poe.ninja](https://poe.ninja) by logging in.
 
 **Setup and settings:** [Quest tracker guide](./guides/quest-tracker.md).
 
