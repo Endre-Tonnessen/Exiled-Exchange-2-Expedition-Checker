@@ -43,7 +43,7 @@ copy of that folder (107.8 MB).
 Electron supports only the latest three majors; 40 came out 2026-01-16 and most likely
 stopped getting Chromium security fixes when 43 came out (2026-06-30). The UI loads only
 its own files, which limits the exposure, but main and the renderer talk to the trade
-site and upstream's price API. Planned as its own step (ROADMAP §19 step 5), not done.
+site and upstream's price API. Planned as its own step (`notes/platform/TRIM_DEPENDENCIES.md`, step 5), not done.
 
 ## main: development only
 

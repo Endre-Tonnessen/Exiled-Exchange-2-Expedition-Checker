@@ -45,12 +45,12 @@ mechanic doc sets — is built there and not here.
   We re-detect from scratch on every request and have no latch. Our row finding rests
   on a calibrated region ("row height must be 8–40% of the region's width"), where they
   search placements by cell regularity.
-  Critical note on our docs: the fixture suite reports cage 87/87 (100%), yet CLAUDE.md
+  Critical note on our docs: the fixture suite reports cage 87/87 (100%), yet `notes/expedition/README.md`
   calls gilding "unreliable in practice". Both can be true only if the fixtures miss the
   failing cases — hover being the likeliest — so the 100% shouldn't be read as health.
 - Proposed verdict: take — the outside-ring contrast and the panel-session latch, tried
   against a hovered-row fixture first (ROADMAP §2); the placement score as a later,
-  separate experiment. This is the "obvious next thing to improve" in CLAUDE.md.
+  separate experiment. This is the "obvious next thing to improve" in `notes/expedition/README.md`.
 - Owner's verdict: take (2026-12-08) → CANDIDATES.md [C2](CANDIDATES.md#c2-gilding-compare-with-the-ring-outside-the-cell), [C3](CANDIDATES.md#c3-gilding-latch-for-the-panel-session), [C4](CANDIDATES.md#c4-find-the-rune-row-by-cell-regularity). The owner confirms gilding works only sometimes in game.
 
 ### Rune identity from the combinations table

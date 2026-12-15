@@ -10,7 +10,7 @@ import type { ExpeditionCaptureRegion } from "@/web/overlay/widgets";
 //
 // The extra width is safe for rune row detection, which needs each row's height
 // to be 8-40% of the capture region's WIDTH (an over-wide region silently finds
-// zero rune rows while prices keep resolving - see CLAUDE.md). At 1920x1080 this
+// zero rune rows while prices keep resolving - see notes/expedition/README.md). At 1920x1080 this
 // is ~377px wide and ~539px tall, so a ~77px row sits at ~20% of the width,
 // nearer the middle of that band than the old narrower region managed.
 //

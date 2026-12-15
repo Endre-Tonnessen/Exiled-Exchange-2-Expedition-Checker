@@ -77,7 +77,7 @@ export interface RuneReplayDetail extends RuneReplayScore {
   /**
    * Gradable matched rows that SHOW runes (a non-empty answer) differing from truth. A
    * ceiling, and the promise behind "correctness over coverage": an ambiguous row answers
-   * [] (not counted here), it never guesses. Pins CLAUDE.md's "0 wrong".
+   * [] (not counted here), it never guesses. Pins notes/expedition/README.md's "0 wrong".
    */
   runesWrong: number;
   /** Slots predicted gilded (carriesForward true) whose truth is false. A ceiling: a
