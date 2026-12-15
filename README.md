@@ -47,20 +47,16 @@ default: turn on **Track succession runes** in the Expedition widget's settings.
 
 ## Campaign quest tracker
 
-PoE2 barely signals which side quests give permanent buffs: resistances, spirit, passive
-points, life, charm slots. The tracker reads the game's `Client.txt` and shows, per
-character, which buffs were collected, which were missed, and where to get the rest.
+Shows, per character, which permanent campaign buffs (resistances, spirit, passive
+points, life, charm slots) you collected, which you missed, and where to get the rest.
 
-**The tracker cannot be fully complete.** Since the PoE2 1.0 release, the game log no
-longer records most quest rewards: only passive skill points and seven buffs the game
-announces are still confirmed. The rest are assumed taken once you have been to their
-zone and marked `?` until you correct them. Grinding Gear Games' API holds the complete
-record, but only applications registered with GGG may use it, and this tool does not.
-For a full check, log in and link you account to [poe.ninja](https://poe.ninja) and open your character's page.
+**It cannot be complete.** Since 1.0 the game log confirms only passive points and a few
+buffs; the rest are assumed taken and marked `?`. For the full record, link your account
+on [poe.ninja](https://poe.ninja) and open your character's page.
 
 <p align="center">
-  <img src="./docs/reference-images/QuestTracker.png" alt="Quest tracker with a missed buff">
-  <img src="./docs/reference-images/QuestTracker2.png" alt="Quest tracker with nothing missed">
+  <img src="./docs/reference-images/QuestTrackerMissed.png" alt="Quest tracker with a missed buff">
+  <img src="./docs/reference-images/QuestTrackerClean.png" alt="Quest tracker with nothing missed">
 </p>
 
 - **One screen, opened with the overlay:** what you missed and where to go back for it,

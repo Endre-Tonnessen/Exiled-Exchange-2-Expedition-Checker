@@ -52,6 +52,8 @@ In the widget's settings (**Edit**).
   you skipped; it then counts as missed once you have moved on. A buff whose zone you
   never entered before moving on to a later act shows as missed. For a complete check,
   see your character's page on [poe.ninja](https://poe.ninja) (log in there).
+- **No GGG API.** Grinding Gear Games' API holds the complete record, but only
+  applications registered with GGG may use it, and this tool does not.
 - **English clients only.** The log lines are matched in English.
 - **Buff data covers Acts 1–6,** as of game version 1.0.0.
 

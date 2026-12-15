@@ -34,14 +34,14 @@ const VIEWS = [
   {
     view: "screen",
     scenario: "showcase",
-    file: "QuestTracker.png",
+    file: "QuestTrackerMissed.png",
     width: 400,
     height: HEIGHT,
   },
   {
     view: "screen",
     scenario: "showcase-clean",
-    file: "QuestTracker2.png",
+    file: "QuestTrackerClean.png",
     width: 400,
     height: HEIGHT,
   },
