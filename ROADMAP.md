@@ -449,6 +449,69 @@ nothing committed, output diffed against Kvan's latest data commit) needs the ow
 yes on the packages. **Don't replace upstream's data files:** regenerating them would
 conflict at every sync and cut against §21.
 
+## 23. Price check: stat-group presets
+
+**What:** for mods where buyers accept alternatives, add a switched-off search row that
+matches them: spell levels on wands and staves (the item's element or all Spell), flat
+attack damage on gloves, rings and quivers, and "extra damage as" on wands and staves (any
+mix, as a sum). Only mods magic and rare items can roll count. Presets are a data file, not
+code. Owner's request, 2026-12-15; preset list approved 2026-12-16.
+
+**Key findings:** logged out, trade accepts `count` groups but refuses weighted sums; a
+*switched-off* weighted group is accepted, and the owner's signed-in browser shows it ready
+to tick. So sums travel in the Trade link only, and no login in the app is needed. Skill
+levels are one mod family per item, so "any one of" is an exact `count` search that also
+works in the app.
+
+**Status:** designed, not built. Not released before the owner has played with it.
+
+**Detail:** [notes/specs/2026-12-16-stat-group-presets-design.md](notes/specs/2026-12-16-stat-group-presets-design.md).
+
+## 24. Price check: a "Rarity: Magic" switch on every magic item
+
+**What:** on the Pseudo tab a magic item searches `rarity: nonunique`, so rares dilute the
+result. The "Rarity: Magic" switch exists only when the item level is at least 4 below the
+category's max useful level, and then sits under **Hidden** ("Item has too low an item level
+to roll all mods"); above that there is no switch at all. Show it in the main row for every
+modifiable magic item, **off by default** (owner, 2026-12-15).
+
+**Why it's hidden:** upstream (`create-stat-filters.ts`, `finalFilterTweaks`), with no
+recorded reason: removed 2025-09-13 (`9b7d89fa`), restored the next day (`f18150c1`), cut
+off moved by 3 (`0cfe20a4`). Presumably a high-ilvl magic item is valued as a crafting
+base, where rares compete. That doesn't hold for items priced on their mods, like a +3
+fire spell skills wand.
+
+**Where:** the same function; the magic-tablet chip just above it (`LOCAL_DIVERGENCE.md`
+row 2) becomes a special case of the general rule, so fold it in and update that row.
+
+**Not the same as** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`,
+C16): that only covers the Base Item tab's badge.
+
+**Status:** ready to build.
+
+## 25. Harden the local server before anyone signs in through the builtin browser
+
+**What:** upstream's "Enable builtin browser" setting lets the owner sign in to
+pathofexile.com inside the app; the session cookie then rides on every request through the
+local proxy. A read-only audit (2026-12-15) found the password itself safe (real
+`https://` page, no preload or node integration in the `<webview>`), but the proxy unsafe
+to leave signed in:
+- `main/src/proxy.ts` and `main/src/server.ts` check neither Host nor Origin, and the
+  proxy strips Origin. Any local process, and in principle a web page via DNS rebinding
+  against `127.0.0.1:<port>`, can act on the trade site as the owner. Dev mode's fixed port
+  8584 makes that easier.
+- `/uploads` and static serving join the URL onto a folder without blocking `..`; matters
+  only with `--listen` on a LAN address.
+- The cookie sits in Electron's default session on disk, probably unencrypted.
+
+**Fix (small, local):** accept `/proxy` and `/events` only with Host `127.0.0.1` or
+`localhost:<port>` and no foreign Origin; block `..`; optionally a separate session
+partition for the webview and proxy.
+
+**Status:** not needed for §23 (sums go out in the Trade link, opened in the owner's own
+browser). Do this first if the builtin browser is ever used signed in. All findings are in
+upstream's code; none are fork changes. The audit read code only.
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
