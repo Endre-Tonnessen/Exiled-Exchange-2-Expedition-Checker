@@ -5,7 +5,7 @@
 // identity matcher; that is deliberately NOT ported yet - identity here is
 // resolved from the reward text via combo-logic.ts, which needs no sprite
 // library at all and is the path that actually measured well. See
-// EXPEDITION_RUNE_PORT_PLAN.md.
+// EXPEDITION_RUNE_TRACKING.md.
 //
 // !! CHANNEL ORDER !!
 // The playground worked on RGBA (canvas pixels). Everything here works on

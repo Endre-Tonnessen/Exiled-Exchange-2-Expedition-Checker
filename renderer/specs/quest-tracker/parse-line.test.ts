@@ -1,5 +1,5 @@
 // Tests for the quest-tracker log line parser, driven by invented-name line fixtures.
-// Line shapes were measured on a real log (counts only); see PRIOR_ART_TECHNICAL.md §1.
+// Line shapes were measured on a real log (counts only); see notes/quest-tracker/DESIGN.md §15.
 // Read notes/quest-tracker/SOURCES.md before updating.
 import { describe, it, expect } from "vitest";
 import { parseLine, stripMarkup } from "@/web/quest-tracker/log/parse-line";

@@ -12,8 +12,9 @@ Existing docs this defers to, rather than repeating:
 | `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md` | how the in-game mechanic actually works |
 | `notes/expedition/EXPEDITION_STRATEGY.md` | how to *play* it — measured findings on tablets, node mods and runes |
 | `notes/expedition/EXPEDITION_CHECK.md` | the price-check feature as built |
-| `notes/expedition/EXPEDITION_RUNE_TRACKING.md` | rune-feature scoping, features 1–5 in build order |
-| `notes/expedition/EXPEDITION_RUNE_PORT_PLAN.md` | what was ported from the playground, and what deliberately wasn't |
+| `notes/expedition/EXPEDITION_RUNE_TRACKING.md` | the rune layer: why it's shaped this way, what's built, features 4–5 still open |
+| `notes/expedition/FINDINGS.md` | open Expedition bugs and risks |
+| `notes/expedition/AUDIT.md` | sourced game-knowledge claims (mechanic, runes) and the in-game check list |
 | `notes/expedition/EXPEDITION_OCR_PERFORMANCE.md` | **the** performance analysis — measured numbers, ranked options, one dead end |
 | `notes/prior-art/README.md` | index of analysed third-party tools and their proposed/owner verdicts |
 | `notes/prior-art/CANDIDATES.md` | every feature, fix or idea taken from prior art, with pros and cons across tools |
@@ -31,23 +32,9 @@ to open it should eventually become a reason to open this app instead.
 
 ## Where things stand today
 
-```
-cd main && npx vitest run
-cd renderer && npx vitest run
-```
-
-All tests pass; the rune-detection suite skips without the OpenCV WASM. (Counts are
-left out on purpose: they aged within days, see the audit ledger rows I-49 to I-52.)
-
-Rune detection accuracy, graded over 11 real captures (19 rows, 95 cells):
-
-```
-rows 17/19   cell counts 17/19 exact   tier 85/87 (97.7%)   cage 87/87 (100%)
-```
-
-That suite **measures, it does not gate** — it fails only when a number drops
-below `main/specs/fixtures/baseline.json`. Re-record after an improvement with
-`UPDATE_RUNE_BASELINE=1 npx vitest run specs/vision/expedition-runes`.
+All tests pass (`CLAUDE.md` "Test baseline"). Rune-detection accuracy is measured, not
+gated: the current numbers and how to re-record them are in
+[main/specs/fixtures/README.md](main/specs/fixtures/README.md).
 
 ---
 
@@ -167,9 +154,9 @@ Short version of what's open, in the doc's own order:
 - **E — lower the poll rate.** Cheapest possible change, but it buys performance
   by removing behaviour.
 
-Worth noting alongside: the rune detector costs 2.2–3.6 ms per capture on these
-fixtures (median of 20 runs, the 5-row panel being the slowest), so it is not
-where the time goes. OCR is.
+Worth noting alongside: the rune detector costs a few milliseconds per capture
+(about 5.7 ms median on a 472x520 capture with the locator, 21 ms on the largest;
+`main/specs/fixtures/README.md`), so it is not where the time goes. OCR is.
 
 One easy win inside that, if it ever matters: `classifyRowCells` crops each cell
 and converts BGRA→BGR→HSV **twice** — once per edge, since 2026-09-17 — while
@@ -422,7 +409,7 @@ tier table in §5 once you accept that blue tier is simply "not coloured". The
 coloured *frame* the detector reads is per-panel state, not a tier.
 
 **So the tier need not be detected at all.** Identity is already resolved in the
-renderer from the reward text (`notes/expedition/EXPEDITION_RUNE_PORT_PLAN.md`), and tier follows
+renderer from the reward text (`notes/expedition/EXPEDITION_RUNE_TRACKING.md`), and tier follows
 from identity through a 34-row static table. That is free, exact, and immune to
 every pixel problem this feature has had. Only the **cage** is genuinely
 per-instance and has to come from the panel.
@@ -462,7 +449,7 @@ being needed once: the debug view (1) covers visual troubleshooting, the fixture
 suite (2) covers regression measurement, and any remaining detector work happens
 against `main/specs/fixtures/`. The playground's `rune-sightings/` (46 labelled
 single-cell crops) and `rune-icons/` (33 reference sprites) have **not** been
-ported and currently have no use here — `notes/expedition/EXPEDITION_RUNE_PORT_PLAN.md` explains
+ported and currently have no use here — `notes/expedition/EXPEDITION_RUNE_TRACKING.md` explains
 why the image-matching path they exist for was dropped in favour of resolving
 identity from the reward text. Revisit only if generic currency rows ever need
 naming.
@@ -517,131 +504,14 @@ rewards.
 **Prior art:** [ExilePact2](notes/prior-art/exilepact2.md) (the most complete design,
 MIT) and [ExileCompass](notes/prior-art/exilecompass.md) (MIT) both do
 this for PoE2 from `Client.txt`. [exile-leveling](notes/prior-art/exile-leveling.md)
-is PoE1 only. None of this was checked against a real log here.
+is PoE1 only.
 
-### How quest progress is read
-
-- **`Client.txt` has a de facto format, not a documented one.** Each line has a
-  `YYYY/MM/DD HH:MM:SS` timestamp, a counter, an id, a `[LEVEL Client N]` tag and a
-  message. Both tools reverse-engineered the messages from their own play logs, on
-  English clients only.
-- **Messages that carry progress:**
-  - zone generation — the area code, which is the stable zone id;
-  - scene name (`Set Source [<name>]`);
-  - `<char> has received <stat>` — a permanent reward;
-  - `You have received N Passive Skill Points`;
-  - level-up, slain, party joined or left;
-  - NPC and boss lines `Speaker: text`, trusted only for allowlisted speakers, since
-    local chat looks the same.
-- **Upstream already parses most of them** (`renderer/src/web/client-log/client-log-parser.ts`:
-  rewards, skill points, scene names, slain, level-up; tailing in
-  `main/src/host-files/GameLogWatcher.ts`). We lack the speaker allowlist, party and
-  character inference, and the quest model.
-- **+skill level rewards are not in the log.** ExilePact2 measured its logs and never
-  saw one. Those quests need a manual tick, or OCR of the quest-complete banner.
-- **Talking to an NPC leaves no trace**, so some quest steps stay manual in both tools.
-- **Per character:** the log never says who is logged in. ExilePact2 infers it from
-  reward and level-up names, party lines and a new character's first zone, and stores
-  progress per character. ExileCompass keeps one global set.
-- **History:** both start from the end of the log or a saved position. Earlier progress
-  needs a full replay (ExilePact2 `--from-start`) or manual ticks.
-
-### Does it update itself after a PoE2 patch?
-
-- **No, in either tool.** The quest list, rewards and "worth it" notes are curated by
-  hand from poe2db and play logs, compiled into the app, and change only with a release.
-- **Log parsing is more stable than the data.** It breaks only if the game rewords a
-  line or renumbers area codes, and then it fails silently: the quest stops advancing.
-- **New acts and quests always need hand-curated data.**
-- **For us, "an update" means `git pull` and a rebuild.** Keeping the quest data as a
-  JSON under `renderer/public/data/` (as with `rune-ratings.json`) would make it editable
-  without a rebuild.
-- **ExilePact2's safety nets are worth copying:** a validator that rejects unknown
-  areas or speakers, and a replay tool that runs the engine over a saved log to check a
-  patch.
-
-### Embed their app, or build our own?
-
-- **Embedding fits none of them.**
-  - ExilePact2's UI renders a view sent from its Rust core, so there's no reusable UI.
-    The only embedding is running its exe as a separate overlay, which is just using
-    their app.
-  - ExileCompass is Svelte on Tauri: an iframe would need its whole toolchain plus a
-    bridge for its native calls. Its plain TypeScript (zone matching, log parsing) and
-    JSON data can be borrowed (MIT) instead.
-  - exile-leveling is PoE1 and React.
-- **Building our own is the realistic path:** a Vue widget on upstream's log tailing and
-  parser, with ExilePact2's engine design (MIT) ported to TypeScript. Its Rust engine is
-  about 2,000 lines.
-- **Data:** ExilePact2's `quests.json` (87 quests, signals, "worth it" reasons) is the
-  best start; ExileCompass's per-act JSON is the alternative. Both derive from poe2db,
-  which is free to reuse (`CLAUDE.md`). Keep each source's notice. The data inherits the
-  §6 staleness problem.
-
-**Where `Client.txt` lives:** in the game's `logs\` folder — `C:\Program Files
-(x86)\Grinding Gear Games\Path of Exile 2\logs\Client.txt` for the standalone client,
-`…\Steam\steamapps\common\Path of Exile 2\logs\Client.txt` for Steam (the defaults
-upstream's `GameLogWatcher.ts` tries). No clone ships a real one. ExilePact2 has
-hand-written synthetic lines with invented names (`apps/quest-tracker/fixtures/logs/`,
-MIT), which are safe as test input.
-
-**The log is large: plan for it.** The owner's `Client.txt` measured 165 MB on
-2026-12-08 (the game never trims it). Never read it whole or into memory:
-- **Live:** start at the end of the file, keep the byte offset, and read only what's
-  appended. ExileCompass also caps catch-up at 2 MB and treats a smaller file as a reset.
-- **Backfill** (progress made before the widget existed): a one-off streaming scan that
-  drops every line without a known marker (`Set Source`, `has received`, `Skill Points`,
-  `is now level`) before parsing, run off the UI thread and saved as progress. Don't
-  repeat it on every start.
-- Check first how upstream's `GameLogWatcher.ts` starts reading. This hasn't been measured.
-
-### Plan: approved 2026-12-08
-
-The consolidation pass is done. Verdicts are in the tool notes and C14. **The design is
-[notes/quest-tracker/DESIGN.md](notes/quest-tracker/DESIGN.md)**, built on
-[PRIOR_ART_TECHNICAL.md](notes/quest-tracker/PRIOR_ART_TECHNICAL.md) (tool comparison and
-measured log facts). Where to look for updates after a patch:
-[SOURCES.md](notes/quest-tracker/SOURCES.md).
-
-Some of what this section says above is superseded by measurement:
-- **A full replay of the 165 MB log takes 1.7 s**, so history is just replayed at every
-  start; no saved offsets.
-- **Upstream's `GameLogWatcher` breaks lines at 64 KB chunk boundaries**, and we don't
-  build on it.
-
-In short:
-- **Core:** per-character permanent buffs (collected / missed / here / ahead, with where
-  and from whom), plus a route guide and quest list. Three views switchable at any time:
-  Compact, Buffs, Full guide. Mockups were shown in browser mode from the local-only
-  branch `spike/quest-mockups`.
-- **Architecture:** its own log reader in `main/` (replay + follow), with parser, engine
-  and view model as pure TypeScript in the renderer.
-- **Engine:** ExilePact2's evidence model: what the log proved is kept apart from manual
-  ticks, and status is computed.
-- **Characters:** at each login boundary, wait for the first named line, exclude party
-  members, and offer a dropdown to override.
-- **Tests:** Vitest only, fake data only (line samples, generated scenarios, a data
-  validator, a privacy tripwire), plus a local-only replay of the real log that prints
-  counts.
-- **Widget:** settings via Edit, including a dev mode that steps through scenarios in
-  browser mode.
-- **Not in scope:** OCR, pixel checks, timers (maybe an optional setting later).
-- **PoE2 1.0 (2026-12-11)** adds Act 5. The interludes appear to become Act 6 on the
-  same `P*` area codes (poe2db and ExilePact2, seen 2026-12-09; confirm on a 1.0 log,
-  DESIGN §12). Acts and areas are
-  data, a version check flags stale data, and DESIGN §13 is the update procedure. Build
-  order: foundation, engine with Act 1 data, then the widget; the full data waits for 1.0.
-
-**Plans:** [notes/quest-tracker/plans/](notes/quest-tracker/plans/), one per phase.
-Phase 1 (foundation: parser, scenario builder, privacy tripwire, main-side reader, IPC)
-is built on `feat/quest-tracker-foundation`. Phase 2 (engine with Act 1 data, Act 2 stub,
-real-data scenarios, local log replay) is built on `feat/quest-tracker-engine`. Open
-data item: ExileCompass's "Lost Catacombs" zone is not in `route.json` (no area code
-yet; see SOURCES.md). Phase 3 (the widget: three views, settings, hotkeys, dev mode;
-expedition-check also keeps one copy) is built on `feat/quest-tracker-widget`; checked
-in browser mode, not yet over the game. Phase 4a (Acts 2-4 data on the pre-1.0 game,
-4.5.3; procedure in SOURCES.md, decisions in DECISIONS.md) is built on `feat/quest-data-acts-2-4`.
-Phase 4b (Act 5, Act 6, speaker forwarding) was done as the 1.0 rework, below.
+**Built** on its own log reader in `main/` (a full replay of the 165 MB log takes 1.7 s,
+so history is replayed at every start), with parser, engine and view model as pure
+TypeScript in the renderer. Design: [DESIGN_1_0.md](notes/quest-tracker/DESIGN_1_0.md);
+rulings: [DECISIONS.md](notes/quest-tracker/DECISIONS.md); data refresh after a patch:
+[SOURCES.md](notes/quest-tracker/SOURCES.md). Open data item: ExileCompass's "Lost
+Catacombs" zone is not in `route.json` (no area code yet; see SOURCES.md).
 
 **Status (2026-12-14): supports PoE2 1.0.** Acts 1-6 on rechecked data; the log no longer
 names most rewards, so buffs show collected, here, unconfirmed (zone visited, no proof),
@@ -666,22 +536,9 @@ it while playing"). It replaced the 2026-12-09 "Later" idea of a separate always
 **What:** a release made by hand that produces a Windows `.exe` the owner downloads
 and runs on their own PC, which has no Node, with a `SHA256SUMS` file beside it.
 
-**Why:** today the fork only runs as two dev servers, which need Node.
-
-**Status (2026-12-08): built.** PR #24 merged; `release.yml` produced the first draft,
-`v0.16.3-tonna.1`. Its checksums, attestations and fork-only updater files were
-verified, and it installs and runs in the DevVM (owner). Not yet verified: in game,
-and the updater applying a newer fork release. Design:
-`notes/specs/2026-12-08-release-pipeline-design.md`; how to release: `RELEASING.md`.
-In short: a fork-only electron-builder config (own app ID and name, updater pointed
-at this repo), a manual `release.yml` that builds a draft release with checksums
-and attestations, and `ci.yml` on release PRs. The owner allowed workflow edits for
-this work.
-
-**Limits to state honestly:**
-- The exe is unsigned, so Windows SmartScreen will warn on first run.
-- A checksum proves the download matches what was built, not that the build is clean.
-- On first run the app still downloads its OpenCV runtime into `%APPDATA%`.
+**Built (PR #24).** How it works, how to release and its known limits:
+`RELEASING.md`. A checksum proves the download matches what was built, not that the
+build is clean.
 
 ---
 
@@ -745,59 +602,58 @@ Atoll and "Bleak and awful" is Bleached Shoals (ledger rows M-9, M-10). The two 
 descend from one sheet, so their agreement counted once. An optional look at Barren
 Atoll in game would add a first-hand check.
 
+**Next:** source each open inconsistency independently (poe2db, the game text in
+poe2pricer's `RumourTexts.cs` / `Rumours.cs`, our captures, the other prior-art notes),
+then settle them with the owner one by one; mark each item's status in the note. The
+staged rumour data in `own/ocr-playground` is the owner's separate repo: ask first.
+
 **Watch:** the mechanic doc holds corrections measured in play that published guides
 got wrong (several gilded runes per row). Where the site and an observed fact
 disagree, record both and ask the owner. Don't overwrite either one silently.
 
 ---
 
-## 15. README and release text revamp — part of the 0.16.3-tonna.1 release
+## 15. README and release text revamp — done
 
-**What:** rewrite the main `README.md` and the release notes to describe what the fork
-now has: the expedition price check and rune tracking, the quest tracker, and the
-widgets still to come. Add images or short examples of each feature to the release.
-
-**Why:** the README is still upstream's and doesn't mention the fork's widgets.
-
-**When:** part of the `0.16.3-tonna.1` release (owner, 2026-12-09), moved up from "at
-the very end". Later features get their own section as they land.
-
-**Status (2026-12-09):** README rewritten on `feat/readme-revamp`, waiting for the
-owner's review. Design: `notes/specs/2026-12-09-readme-revamp-design.md`. The quest
-tracker images are regenerated with `npm run readme-images` in `renderer/`. Release notes
-are written with the release PR.
-
-**Watch:** the repo is public. Screenshots must show no account or character names,
-and no machine paths; use invented names (dev mode's scenarios use them).
-Upstream's README sections are upstream text, so record the change in
-`LOCAL_DIVERGENCE.md`.
+Built for `0.16.3-tonna.1` (`LOCAL_DIVERGENCE.md` row 5). New features get their own
+README section as they land. Screenshots must show no account or character names and
+no machine paths; use invented names (dev mode's scenarios use them).
 
 ---
 
-## 16. Move overlay widgets like normal windows — after the quest tracker
+## 16. Move every screen like a normal window — dragging done, the rest open
 
-**What:** drag a widget by its empty top area, like a window title bar.
+**Done (#40):** a widget drags by its empty top area (`Widget.vue`,
+`LOCAL_DIVERGENCE.md` row 12). Item check and Delve grid keep `move-handles="none"`.
 
-**Why:** moving one today takes four steps: open its settings, press Move, drag a move
-handle, then go back and press Move again to leave move mode (owner, 2026-12-09:
-"that is dumb").
+**Open — the owner wants to revisit this (2026-12-15):**
+- **Make ALL screens movable, settings screens included.** Settings is a fixed window
+  and Price check is docked to the stash/inventory side; neither is a `Widget`, so the
+  drag above doesn't reach them.
+- **The Move button.** It stays for choosing the anchor corner (which way a widget
+  grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
 
-**Where:** upstream's move mode is in `renderer/src/web/overlay/Widget.vue`
-(`isMoving`, the `move` action and the `mover` handles). Every widget uses it, so this
-changes upstream code: keep it in one place and record it in `LOCAL_DIVERGENCE.md`.
+**How the widget drag is built** (2026-12-09): on by default, opt out with
+`data-no-drag`, logic in the fork file `background-drag.ts` and one `@mousedown` in
+`Widget.vue`. Rejected: an opt-in prop (about 10 upstream widget files to change) and
+per-widget grab areas (Timer, the menu bar and Image strip have no title row). A drag
+starts after 4 px, never on a control, link, editable element or scrollbar, nor in Move
+mode; the click after a drag is swallowed; the anchor's x/y move, `anchor.pos` doesn't,
+so the saved format is unchanged.
 
-**Watch:**
-- A drag must not fire the widget's own clicks or text selection.
-- Widgets have no title bar of the same shape, so each needs a defined drag area.
-- Each widget's position is saved as an `anchor` in the config
-  (`renderer/src/web/overlay/widgets.ts`), so keep that format.
+**Manual checks** (happy-dom can't reach them; redo them when this changes):
+1. Mouse released over a different element than pressed: no click fires, and the
+   click-swallowing listener doesn't linger to eat the next real click.
+2. Pressing a scrollbar (Notepad, Quest tracker, Stash search, Library) scrolls, not drags.
+3. In Move mode the mover handles' mousedown bubbles to the widget box: background drag
+   must be off there.
+4. Button released outside the window (browser mode): the next `mousemove` with
+   `buttons === 0` ends the drag.
+5. Notepad textarea and Stash search inputs: typing, caret and text selection still work.
 
-**When:** once the quest tracker is done (owner, 2026-12-09). Before §15, so the
-README images show the final behaviour.
-
-**Status (2026-12-09):** built on `feat/drag-widgets`, not yet tried in game. Design
-and scope: `notes/specs/2026-12-09-drag-widgets-design.md`. The Move button stays for
-choosing the anchor corner; the owner wants to revisit it next.
+**Watch:** each widget's position is an `anchor` in the config
+(`renderer/src/web/overlay/widgets.ts`), so keep that format; upstream code, so keep it
+in one place and record it in `LOCAL_DIVERGENCE.md`.
 
 ---
 
@@ -829,47 +685,12 @@ deferred until the static tips prove too little.
 unit tests.
 
 **Why:** be sure of the implementation without much manual testing in game (owner,
-2026-12-10). The owner also believes our approach is dated next to other tools. The
-docs audit (`notes/expedition/AUDIT.md`) found the installed build missing the OCR
-script entirely: something tests should have caught.
+2026-12-10). The owner also believes our approach is dated next to other tools.
 
-**Where it lives:** branch `feat/expedition-refactor`, the branch for all large
-Expedition work.
-
-**How to start:** scope first, no implementation. Compare our pipeline with how the
-`external/` tools do it: OCR engine, finding the panel, splitting rows, keeping a row's
-reading stable. Use PoeAncientsPriceHelper, RuneshapePriceChecker, RuneHelper,
-exile-appraiser and poe2pricer, and fold in CANDIDATES C1, C4 and C7 plus §4's options.
-Their tests and fixtures may show what is worth testing. Then rank the options and pick
-with the owner.
-
-**Scoped 2026-12-10:** [notes/expedition/REVIEW.md](notes/expedition/REVIEW.md) has the
-comparison, the tests to add and the ranked options, and ends with four owner decisions.
-[notes/expedition/HARVEST.md](notes/expedition/HARVEST.md) ranks what the `external/` tools
-offer it: fixtures with ground truth, test machinery, data, code.
-
-**Planned 2026-12-10:** [notes/plans/2026-12-10-expedition-refactor.md](notes/plans/2026-12-10-expedition-refactor.md)
-has the order:
-1. Honest scoring.
-2. Name-first runes: the text picks the recipe; vision only reads gilding per slot.
-3. Slots from the recipe count.
-4. Reference-height scaling (built, measured worse, then removed).
-5. A panel locator inside the user region.
-
-The owner's decisions are recorded in REVIEW.md. Deferred here: request ids, resident
-PowerShell, the gate, row stability, and the price-side B5 fix.
-
-**Done (branch `feat/expedition-refactor`, 2026-12-10).** Measured numbers are in
-`main/specs/fixtures/README.md`; rows fixed are marked in `notes/expedition/FINDINGS.md`.
-1. Honest scoring: rows 270/351 + 4 phantom (was 274); a rune replay over the 49 fixtures
-   (`rune-replay-baseline.json`), with text-only identity as its reference.
-2. Name-first runes: `resolveRecipe` picks the recipe from the text (textUnique 292/313, 0 wrong);
-   the join is by vertical position (`row-join.ts`); gradable rows named 294/296 (was 182).
-3. Slots from the recipe count: gold-profile gilding, gildRight 127 -> 133/165; a strip whose cell
-   count differs is cut only when its width fits N cell pitches, otherwise `null`.
-4. Panel locator inside the user region: on, guarded. Reference-height scaling: built, then **removed** (it
-   cut rows found 270 -> 195; the numbers are in the fixtures README).
-5. Tier 1 tests #1-#4 and #7-#9, and Tier 2 #11, of REVIEW.md.
+**Done 2026-12-10 (#62-#71, #84):** honest scoring, name-first runes, slots from the
+recipe count, a panel locator inside the user region; reference-height scaling was built
+and removed (rows found 270 -> 195). Measured numbers: `main/specs/fixtures/README.md`;
+fixed rows: `notes/expedition/FINDINGS.md`.
 
 **Follow-ups from the execution** (one line each; the evidence is in FINDINGS R32-R37):
 - Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling (re-add it; the code is gone).
@@ -881,8 +702,19 @@ PowerShell, the gate, row stability, and the price-side B5 fix.
 - Price-side B5 (a shared normaliser) and the two price-match behaviours R30/R31 belong together.
 
 **After this plan, not scheduled:**
-- REVIEW options 4-7: request ids, resident PowerShell, the gate, row stability.
+- Request ids, a resident PowerShell, a gate (skip OCR when the panel isn't open), and
+  row stability across scans. Leads in `external/` (read-only; MIT): exile-appraiser's
+  resident OCR process (`main/src/ocr/WinOcr.ts`, `win-ocr.ps1`: JSON lines, request ids,
+  8 s timeout and restart), its change gate (`panel-scan.ts`: 64 px grey thumbnail) and
+  matcher rules (`poe2/src/runeshape/match-core.ts`: digits must match, ties refused);
+  PoeAncientsPriceHelper's `MergeReads` (`ScanEngine.cs`) and poe2pricer's `RowPicture.cs`
+  for row stability.
+- Untested pipeline parts: the PowerShell bridge's output parsing, the `ocr-text` IPC
+  contract, and an installed build actually containing the OCR script (the docs audit
+  found it missing once).
 - The B5 price-side fix (shared normaliser, option 3), guarded by the OCR replay floor.
+- A `rune-ratings.json` override in the user data folder: the shipped file sits inside
+  `app.asar`, so an installed build can't edit it (CLAUDE.md).
 - RH 1280 OCR phantoms (G6; exile-appraiser's vertical-text retry is a lead).
 - Two-band rows beyond what the Task 5 search zone catches (no tool solves it).
 - New captures, only if the release PR's "Not verified" list can't be answered otherwise: ultrawide, a hovered row, two gilded runes in our own capture.
@@ -891,14 +723,9 @@ PowerShell, the gate, row stability, and the price-side B5 fix.
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.
 
-**From the docs audit** (`notes/expedition/AUDIT.md`, owner decision 2026-12-10): numbers
-and claims no repo file records. Re-measure each, or turn it into a test.
+**From the 2026-12-10 docs audit** (owner decision): numbers and claims no repo file
+records. Re-measure each, or turn it into a test.
 
-- I-3: done. Native screenshots are BGRA; `channel-order.test.ts` (Task 8) pins the byte
-  order with a synthetic buffer, and CLAUDE.md cites it. The fixtures are 24-bit BMPs, so
-  they never proved it.
-- I-6: done. Re-measured 2026-12-10 and recorded in `main/specs/fixtures/README.md`: about 5.7 ms
-  on a 472x520 capture with the profile and locator (they add 0.4 and 0.5 ms), 21 ms on the largest.
 - I-7: a single scan costs about 300 ms wall, about 18 ms of it the OCR engine (five runs).
   Measured once, not recorded; re-time with the `elapsedMs` the bridge prints and keep the log.
 - I-24: Windows OCR misreads only 1 and 0, only in the leading quantity token. Back
@@ -907,10 +734,6 @@ and claims no repo file records. Re-measure each, or turn it into a test.
   captured output. Re-check and date-stamp before building on them.
 - I-59: gilding detection under HDR and f.lux is untested. Capture under each and add a
   fixture or drop the warning.
-- I-64: the dHash and gold-pixel numbers in the tracking doc come from a third-party tool
-  with no recorded source. Re-derive from `external/` or label them unverified.
-- I-73: the performance doc says the rune layer's cost was never measured; I-6 is now
-  recorded, so update it to cite the figure.
 - R-25: "identity from the recipe table beats pixel matching, 37/52 vs 3/52" lives only in
   `own/ocr-playground/` (gitignored). Rerun as a test over the committed fixtures, or soften.
 
@@ -933,24 +756,19 @@ supply-chain risk on every bump.
 **Audited 2026-12-11: `notes/DEPENDENCIES.md`** holds the per-package record (why,
 ships or not, how far behind, advisories and when they would apply). Outcome:
 
-1. **Done.** eslint no longer ships: upstream listed it under `optionalDependencies`,
-   which npm treats as production (not, as first thought, an old lockfile). `app.asar`
-   59.4 → 37.4 MB, 253 → 4 packages, `npm audit --omit=dev` in main 18 → 0 (FINDINGS
-   R25, LOCAL_DIVERGENCE row 15). The renderer's eslint moved the same way (audit
-   honesty only; Vite bundles imports).
-2. **Done.** Unused: `vitest-mock-extended`, `@vitest/coverage-v8` removed. Everything
-   else is used.
-3. **Not now (owner):** replacing single-use packages (`dot-prop`, `object-hash`,
+1. **Done:** eslint no longer ships (`app.asar` 59.4 → 37.4 MB; LOCAL_DIVERGENCE row
+   15), and the two unused packages are removed. Everything else is used.
+2. **Not now (owner):** replacing single-use packages (`dot-prop`, `object-hash`,
    `animate.css`, `fast-deep-equal`, `sockette`) edits upstream files.
-4. **Size:** packages aren't the size (all under 2 MB of a 379 MB app; Electron is
+3. **Size:** packages aren't the size (all under 2 MB of a 379 MB app; Electron is
    ~290 MB). Tried and reverted (owner): Chromium translations en-US only (−45 MB) and
    dropping the source map (−5.4 MB); neither was worth a fork-only packaging
    difference. Kept: game data for all languages, `electron-devtools-installer`.
-5. **Next: bump Electron** (40 → 45; 40 most likely gets no security fixes since
+4. **Next: bump Electron** (40 → 45; 40 most likely gets no security fixes since
    2026-06-30). The weightiest security item and the riskiest change: check
    `electron-overlay-window` (5.x needs Electron ≥ 35), `uiohook-napi`, the vision
    worker and the packaged build, then a play test. Its own plan and branch.
-6. **Watch:** Vue 3.2.37 and vue-i18n 10 carry advisories that don't apply to how the
+5. **Watch:** Vue 3.2.37 and vue-i18n 10 carry advisories that don't apply to how the
    app uses them (DEPENDENCIES.md lists the conditions); bump with upstream.
 
 **Not worth it:** swapping large frameworks (Vue, Tailwind, Electron) or the native

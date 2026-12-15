@@ -1,6 +1,6 @@
 # Quest tracker on PoE2 1.0 — design
 
-Status: **draft for the owner's review** (2026-12-14). Extends [DESIGN.md](DESIGN.md);
+Status: **built** (designed 2026-12-14). Extends [DESIGN.md](DESIGN.md);
 where the two disagree for 1.0, this file wins. Research behind every claim here:
 [RESEARCH_1_0.md](RESEARCH_1_0.md). Calls made by the designer rather than the owner are
 marked **(designer's call)**.

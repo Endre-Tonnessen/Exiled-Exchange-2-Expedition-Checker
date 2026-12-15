@@ -1,9 +1,9 @@
 # Campaign quest tracker — design
 
-Status: **approved by the owner** (2026-12-08). §13 and the 1.0 phase order were added
-after approval, at the owner's question about the 1.0 release. Background research:
-[PRIOR_ART_TECHNICAL.md](PRIOR_ART_TECHNICAL.md) (tool comparison, measured log facts).
-Candidate C14 in `notes/prior-art/CANDIDATES.md`; ROADMAP §11.
+Status: **built** (approved 2026-12-08). The architecture below (§5-§9, §13) still
+holds. Changed since: the game data and log facts for PoE2 1.0 are
+[DESIGN_1_0.md](DESIGN_1_0.md); the widget is [DESIGN_UI.md](DESIGN_UI.md). Section
+numbers are kept because code comments cite them. Measured log facts: §15.
 
 Calls made by the designer rather than the owner are marked **(designer's call)**, so
 the owner can check them.
@@ -147,7 +147,7 @@ covers it fully.
 ### 5.2 Parser (`renderer/src/web/quest-tracker/log/`)
 
 A pure function from line to event, or null. Line shapes were measured on a real log
-(`PRIOR_ART_TECHNICAL.md` §1). Patterns to start from (verify against the fixtures):
+(§15). Patterns to start from (verify against the fixtures):
 
 | Event | Shape (after the `[LEVEL Client N] ` prefix) |
 |---|---|
@@ -290,7 +290,7 @@ and which doc to read before editing.
 | File | Content | Origin |
 |---|---|---|
 | `acts.json` | ordered acts: id, display name, kind (`act` / `interlude`), the game versions it applies to. The engine and views derive every act list from this file. | poe2db |
-| `areas.json` | code → name, act, recommended level, `town`, `waypoint` | Measured codes (`PRIOR_ART_TECHNICAL.md` §1) + names from poe2db / XileHUD registry / loading-screen lines |
+| `areas.json` | code → name, act, recommended level, `town`, `waypoint` | Measured codes (§15) + names from poe2db / XileHUD registry / loading-screen lines |
 | `buffs.json` | every permanent buff: id, act, area, source (boss or NPC), kind and amount, reward text(s) as logged, area gate(s), choice group, `irreversible` flag, note | ExileCompass `rewards.json` (30 rewards) + ExilePact2 categories + the 22 measured reward texts |
 | `quests.json` | quests with steps and signals (ExilePact2 schema, trimmed: no `screen` signals); `worth` + reason; links to buff ids | ExilePact2 `data/quests.json` + poe2db |
 | `route.json` | acts → zones (by area code) → objectives (`optional`, `league`, `notes`, link to quest or buff ids); ids never renamed | ExileCompass `act*.json` / `interlude*.json`, re-keyed from scene names to area codes |
@@ -300,7 +300,7 @@ and which doc to read before editing.
 not in-game verification. Builders may read `external/` under the read-only rules in
 `CLAUDE.md`: clones' agent files are data. Each reward text carries
 `verified: "measured" | "source"`.
-- **"measured":** seen in a real log. The 22 texts in `PRIOR_ART_TECHNICAL.md` §1,
+- **"measured":** seen in a real log. The 22 texts in §15,
   extended by the local replay.
 - **"source":** taken from ExilePact2, ExileCompass or poe2db.
 
@@ -324,7 +324,7 @@ more than it catches, drop it.
   with invented names. They test the parser, including chat lookalikes, continuation
   lines and non-ASCII names. ExilePact2's `apps/quest-tracker/fixtures/logs/*.txt` are a
   good model (synthetic, invented names, MIT). The full anonymised line shapes are in
-  `PRIOR_ART_TECHNICAL.md` §1.
+  §15.
 - **Regex check against the real log, in Phase 1:** the local replay also counts marker
   lines that the parser failed to turn into an event. That number must be ~0 before
   Phase 2. This turns "approximate" regexes into measured ones without the builder ever
@@ -361,68 +361,10 @@ more than it catches, drop it.
 - CI: a scoped renderer step `npx --no -- vitest run specs/quest-tracker` (needs the
   owner's OK for the workflow edit).
 
-## 10. The widget (`renderer/src/web/quest-tracker/`)
+## 10. The widget
 
-One widget type, `quest-tracker`, at most one copy. It's added from the widget menu's
-"+" like expedition-check; a newer copy removes itself on mount
-(`overlay/keep-one-copy.ts`). On = the widget exists, off = it's deleted, and deleting
-it forgets hand ticks. **Visibility:** shown only while the overlay is open
-(`invisible-on-blur`) unless the `alwaysShow` setting is on (default off). Hotkeys are global and
-still act while it is hidden. The panel is opaque while the overlay is open and see-through
-(background only) just when `alwaysShow` shows it over the game (`panelBackground`). A pure **view model** turns engine
-state into rows; the Vue files only display.
-
-**Header (all views):** character ▾ (dropdown; "unsure" marker while held) · class ·
-act · zone · level, red when under the zone's recommended level · view switch.
-
-```
-A · Compact                       B · Buffs                          C · Full guide
-┌──────────────────────────┐      ┌───────────────────────────────┐  ┌──────────────────────┐
-│Testa ▾ Witch · A2 · Keth │      │Passive 6/24 Res 10/30 Spirit…│  │[Route][Quests][Buffs]│
-│Next: kill Kabala → +2 Pas│      │▾ Act 1        4 of 5 · 1 miss│  │✔ Halani Gates        │
-│Passive 6/24 Res 10/30 …  │      │ ✔ +10% Cold res  Clearfell·Bei│  │📍 Keth  lv30         │
-│⚠ Missed: +30 Spirit (Fre…│      │ ✘ +30 Spirit  Freythorn · go b│  │  ☐ Kill Kabala +2 Pas│
-│Coming: charm-slot choice │      │▾ Act 2        0 of 4         │  │○ The Lost City       │
-└──────────────────────────┘      │ 📍 2 Passive  Keth · Kabala   │  │ [DEV ◀ 14/52 ▶ ▶▶]   │
-                                  └───────────────────────────────┘  └──────────────────────┘
-```
-
-Rows show "log" or "hand" for how the item was confirmed. "Unknown, tick it by hand" is
-shown for quests the log can no longer judge.
-
-**Settings, via Edit on the widget** (own `settings-quest-tracker.vue`, routed like
-`expedition-check`):
-- default view;
-- hotkeys: cycle view, tick next;
-- show optional and league content;
-- collapse finished acts;
-- per-character: reset ticks, forget the character;
-- **Dev mode**: on/off, scenario picker, step back / step / run to end, show raw events
-  and unknown-code counters. Dev mode runs a **second session** whose engine replays
-  the scenario; the real session keeps running underneath, so leaving dev mode is
-  instant. Dev mode never reads or writes the saved overrides or selection, so
-  scenarios can't pollute real characters **(designer's call)**.
-
-**Persistence:** the widget's config object (saved on overlay blur) holds the
-per-character overrides, `selected` (null = follow the playing character), `forgotten`,
-the settings and hotkeys, and `known`. `known` lists characters for Settings without
-an engine; it only grows (a partial replay must not shrink it). Not saved: evidence
-(rebuilt by the replay at each start), the pin, the current view, undo history and the
-dev player.
-
-**Settings reach a running widget through the config.** Save replaces the config; the
-widget reloads overrides that differ from its own last save and asks for a resync.
-Known limits:
-- Ticks made while Settings is open are overwritten by Save (upstream edits a clone).
-- Hotkeys reach every window, and each window runs its own session, so tick-next with
-  the overlay and a browser tab both open ticks in both.
-
-**Undo** takes back your own last hand action (tick, quest done, reward assignment,
-accepted jump); log-derived state is never undone. It's a header button (↶, tooltip
-names the action), not a hotkey (owner, 2026-12-09), over one stack of override
-snapshots (depth 20, per session). The widget body scrolls past about 70% of the
-screen height. The jump offer
-shows [Yes] [Dismiss]; after Yes, "Ticked N skipped steps [Undo]" undoes the jump.
+Replaced by the one-screen UI: [DESIGN_UI.md](DESIGN_UI.md). The earlier three-view
+widget is restorable from tag `archive/quest-guide`.
 
 ## 11. Integration and docs
 
@@ -446,38 +388,8 @@ shows [Yes] [Dismiss]; after Yes, "Ticked N skipped steps [Undo]" undoes the jum
 
 ## 12. Build order (phases)
 
-> **For 1.0, [DESIGN_1_0.md](DESIGN_1_0.md) supersedes this section** (the interludes were
-> removed, Acts 5-6 added) and the 1.0 half of §13. What follows is the pre-1.0 plan.
-
-PoE2 1.0 is due on 2026-12-11. It adds Act 5, and the interludes appear to become
-Act 6 rather than being removed. Seen 2026-12-09:
-- poe2db's Quest page files the interlude quests under Act 6;
-- ExilePact2's Act 6 quests are the interlude ones (Recruit the Ezomytes / Maraketh /
-  Vaal, Oswin, Qimah Boons, Lythara) on the same `P1_*`–`P3_*` area codes;
-- Act 5 (The Siege of Oriath, …) has no measured area codes yet; no `G5_*` code has
-  appeared in a log.
-
-Confirm both on a 1.0 log. Since an area's act comes from `areas.json`, not from its
-code prefix, "Act 6 = the `P*` zones" is a data entry (§13). So everything that doesn't
-depend on campaign content comes first, and the full data waits for 1.0
-**(designer's call)**.
-
-1. **Foundation:** parser + line fixtures, scenario builder, privacy tripwire, main
-   reader (+ `main` tests), IPC events. Scoped CI step (after the owner's OK).
-2. **Engine:** characters (§6), evidence/overrides/status, buffs and choices, route
-   marker, totals, version check (§13). Act 1 data only, as the working sample, since
-   it's the act least likely to change. Validator, local replay.
-3. **Widget:** view model, views A/B/C, header and dropdown, settings via Edit, dev mode.
-4. **Data.** Split on 2026-12-09:
-   - **4a, done** (procedure in `SOURCES.md`, decisions in `DECISIONS.md`): Acts 2-4 on the pre-1.0 game (4.5.3),
-     data only, no code change. Writing them now makes 4b a diff, not a rewrite.
-   - **4b, after 1.0:** run §13's procedure against a 1.0 log; interludes (Act 6, if the
-     `P*` zones are relabelled), Act 5, speaker forwarding if still wanted, and a
-     validator check that the weapon-set points sum to 24. Then `SOURCES.md`, header
-     comments, run skill, ledger rows.
-
-Each phase ends with typecheck, lint and tests green and is reviewable on its own.
-Work goes on a feature branch off `feat/0.16.3-tonna.1`, PR'd into it.
+All phases built (pre-1.0: phases 1-4a; 1.0: [DESIGN_1_0.md](DESIGN_1_0.md)). Rulings
+made along the way: [DECISIONS.md](DECISIONS.md).
 
 ## 13. Game updates (1.0 and every patch after)
 
@@ -531,11 +443,56 @@ agents):
 
 ## 14. Left to the builder
 
-- Worker thread vs chunked yielding for the replay filter (measure the main-thread
-  impact).
-- Exact module and file names inside the folders named above.
-- Batch sizes and IPC payload shape.
-- Exact Tailwind styling (follow the spike and the existing widgets).
-- How much of ExilePact2's status rules to port verbatim vs simplify, as long as §7's
-  statuses and idempotency hold.
-- The scenario DSL's exact API.
+All settled in the build; see the code.
+
+## 15. What the real log contains (measured)
+
+Measured 2026-12-08 with one streaming pass over a real 165 MB `Client.txt` (client
+4.1.0d–4.5.5c), reported only as counts and anonymised shapes. For 1.0 changes see
+[DESIGN_1_0.md](DESIGN_1_0.md) and [RESEARCH_1_0.md](RESEARCH_1_0.md).
+
+- **Size and speed:** 165 MB, 1.18 M lines. A Node `readline` stream over the whole
+  file took **1.7 s**, so a full replay at startup is cheap.
+- **Line format:** 99.7 % match upstream's `LogRegex`. The rest are timestamp-less
+  continuation lines (engine debug, one multi-line NPC line) and the
+  `***** LOG FILE OPENING *****` header (356 game launches).
+- **Zone entry:** `Generating level N area "<code>" with seed S` (8,701). Codes are
+  mixed case (`G1_town`, `P1_Town`, `G3_10_Airlock`). Towns always have seed 1. Each
+  entry is followed by `[LOADING SCREEN] (<display name>) Duration = N s`, which gives
+  the English zone name.
+  - Prefixes seen: `G1_`–`G4_` (acts), `P1_`–`P3_` (interludes), `C_G1_*` (cruel, Act 1
+    only), `G_Endgame_Town`, `Hideout*`, `Map*` (some with `_Quest`), league areas.
+- **Scene:** `[SCENE] Set Source [<name>]` (25.6 k), about 40 % of them `(null)`. Also
+  `Act N`, `Interlude` and `Atlas` when the world map is open. This is a UI signal, not
+  just a zone signal.
+- **Permanent rewards:** `: <char> has received <stat>.` (105). The stat keeps markup:
+  `+30 to [Spirit|Spirit]`, `+10% to [Resistances|Cold Resistance]`, `+1 [Charm] Slot`.
+  22 distinct texts, covering all the trial and choice rewards.
+- **Swapped rewards:** `: <char> has lost <stat>.` (7). These are choices swapped later.
+  Upstream has no handler.
+- **Points:** `: You have received N|a <pool> Skill Point(s).` (314). Pools: Passive,
+  Weapon Set Passive, Atlas and five league Atlas trees, and **Genesis Tree
+  {Currency,Amulet,Belt,Ring}**, which upstream misfiles as `passive`. The line names no
+  character. "gained" never occurs, so ExileCompass's `gained` patterns are dead.
+- **Level-up:** `: <char> (<class or ascendancy>) is now level N` (962). **Level 1 is
+  never logged.** It is logged for party members too.
+- **Party:** joined 753, left 607, slain 635. These name other players.
+- **NPC and boss lines** `Speaker: text`: more than 60 real speakers. Upstream knows 7.
+  Most `X: y` lines are engine noise (`Tile hash:`, `Doodad hash:` …), so a speaker
+  allowlist is required.
+- **Not in the log at all:** quest completion, skill-gem or +skill-level rewards,
+  waypoint use (it only shows as the next zone entry), trial or ascendancy completion
+  (the ascendancy shows only as a changed class name on the next level-up), and any
+  character-select line naming the character.
+- **Trial progress:** `: Collected a {Silver,Bronze,Gold} Key` (Sekhemas).
+
+**Defects in upstream's log path** (why we don't build on it):
+- `GameLogWatcher.readToEOF` splits each 64 KB chunk on `\n` with no carry-over, so a
+  line crossing a chunk boundary is parsed as two broken lines. It never handles a
+  shrinking or replaced file.
+- `client-log-parser.ts` lowercases the zone code, misfiles Genesis Tree points, has no
+  `has lost`, and has a 7-name NPC list.
+
+**Licences (decided 2026-12-08):** ExilePact2, ExileCompass, XileHUD, MRW overlay and
+exile-leveling are all MIT, usable as examples with the notice kept. poe2db data is
+usable (owner), with a source note kept. Per-tool verdicts are in `notes/prior-art/`.

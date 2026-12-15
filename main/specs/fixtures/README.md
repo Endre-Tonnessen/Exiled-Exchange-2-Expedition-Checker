@@ -122,7 +122,7 @@ and partly four ground-truth cells that turned out to be recording the cage (see
 
 - **`runeId`** — optional, and **not graded here**. Identity is resolved in the
   renderer from the reward text, never from pixels (see
-  `notes/expedition/EXPEDITION_RUNE_PORT_PLAN.md`). It is recorded for the renderer-side tests and
+  `notes/expedition/EXPEDITION_RUNE_TRACKING.md`). It is recorded for the renderer-side tests and
   because it is the most valuable thing in a dictation.
 
 - **`rewardText`** — also not graded here; this suite never runs OCR. Kept for

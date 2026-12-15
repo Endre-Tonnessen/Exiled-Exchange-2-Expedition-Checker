@@ -103,7 +103,7 @@ This is the min-max layer the user is scoping tooling for.
   exactly one slot per Remnant, and this document previously repeated that; observing
   real reward panels shows otherwise. Treat "one gilded rune per row" as **false** —
   any tooling must handle a set, not a single slot. (The display layer originally
-  stored one and silently dropped the rest; see `EXPEDITION_RUNE_PORT_PLAN.md`.)
+  stored one and silently dropped the rest; see `EXPEDITION_RUNE_TRACKING.md`.)
   **Confirmed by the owner from play (2026-12-10):** a row can have several gilded
   runes, and every gilded one propagates to all later remnants in the explosion chain.
   This is first-hand observation and outranks guides that say one per remnant. No
@@ -267,7 +267,7 @@ is its cage and its *glyph*; its frame is the ordinary brown one.
 
 **Consequence for tooling.** The tier is a static property of the rune shape, and
 identity is already resolved in the renderer from the reward text
-(`EXPEDITION_RUNE_PORT_PLAN.md`). So the tier does not need to be read from pixels
+(`EXPEDITION_RUNE_TRACKING.md`). So the tier does not need to be read from pixels
 **at all** — it can come from a 34-row lookup table keyed by rune id. The only
 genuinely per-instance thing in a cell is the **cage**, which is randomised per
 Remnant (§4) and must be read from the panel. `ROADMAP.md` item 8 has that entry.

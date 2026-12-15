@@ -1,6 +1,6 @@
 // Drag a widget by its background, like a window by its title bar (ROADMAP §16).
 // A fork file, so upstream's Widget.vue only gains the one @mousedown that calls
-// it. Design: notes/specs/2026-12-09-drag-widgets-design.md.
+// it. Design and manual checks: ROADMAP.md §16.
 import type { Anchor } from "./widgets";
 
 export const DRAG_THRESHOLD_PX = 4;

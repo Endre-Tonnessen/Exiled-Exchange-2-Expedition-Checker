@@ -4,18 +4,14 @@ This documents the "Expedition Price Check" widget: an OCR-based price checker f
 PoE2's Expedition "Runeshape Combinations" reward panel, built into this fork. It's
 written for whoever (human or agent) picks this feature up next.
 
-**OCR engine history, read this first:** the OCR step was originally built on
-Tesseract.js/OpenCV.js (the same WASM engine `HeistGemFinder.ts` still uses), then
-**replaced entirely with Windows' native OCR** (`Windows.Media.Ocr`) after a
-side-by-side comparison tool (`own/ocr-playground/`, a standalone repo — see its README)
-showed it read every real item name correctly, including ones the Tesseract pipeline's
-confidence scoring couldn't safely separate from icon-glyph noise, and produced zero
-garbage text from the icon glyphs themselves — with no image preprocessing at all. That
-comparison is worth reading before reintroducing Tesseract or any other engine; most of
-the failure modes documented below were specific to Tesseract's character segmentation
-and don't apply to the current engine. The Tesseract-based implementation was never
-committed to this fork's history (audit I-26: no `ExpeditionOcr*` file exists in any
-commit); it survives only in the playground (`own/ocr-playground/`).
+**OCR engine history, read this first:** the OCR step was first built on
+Tesseract.js/OpenCV.js, then **replaced entirely with Windows' native OCR**
+(`Windows.Media.Ocr`) after a side-by-side comparison (`own/ocr-playground/`, a
+standalone repo — see its README) showed it read every real item name correctly and
+produced zero garbage text from the icon glyphs, with no image preprocessing at all.
+Read that comparison before reintroducing Tesseract or any other engine. The
+Tesseract version was never committed here; it survives only in the playground.
+(Tesseract is gone from the fork entirely: Heist gem OCR, its other user, was removed.)
 
 Provenance: the parsing/matching algorithm (quantity/name parsing, exact→prefix→fuzzy
 price matching, gem-level safety rule) is ported from a separate third-party project,
@@ -30,10 +26,10 @@ column, never wraps) and does not solve the layout problem described below.
   pure JS, no OpenCV involved), encodes it to PNG via Electron's `nativeImage`, and
   spawns `windows-ocr-recognize.ps1` (a PowerShell/WinRT bridge to
   `Windows.Media.Ocr` — there's no Node/Electron API for it) to get back text lines.
-  **Not routed through the worker thread** `HeistGemFinder.ts` uses
-  (`main/src/vision/link-worker.ts`/`link-main.ts`): that worker exists to isolate
-  OpenCV.js/Tesseract.js's heavy *synchronous* WASM computation off the main thread,
-  and this has none — spawning a subprocess is already async. `link-main.ts`'s
+  **Not routed through the vision worker thread**
+  (`main/src/vision/link-worker.ts`/`link-main.ts`): that worker exists to keep
+  OpenCV's heavy *synchronous* WASM work (now the rune detector) off the main thread,
+  and OCR has none — spawning a subprocess is already async. `link-main.ts`'s
   `OcrWorker.ocrExpeditionPanel()` calls straight into `WindowsOcr.ts`.
 - `main/build/script.mjs` copies `windows-ocr-recognize.ps1` next to the compiled
   output after each build (esbuild's bundler doesn't touch non-JS files) —
@@ -95,18 +91,10 @@ icons. The OCR engine is therefore always fed real reward text mixed with colore
 icon-glyph noise, in a proportion that varies unpredictably by which layout the current
 combination happens to render as.
 
-Under Tesseract, this produced three distinct, well-characterized failure modes
-(dark-border-skews-Otsu, icon-glyphs-misread-as-plausible-text, and an unexplained
-missing row) that took real effort to characterize and partially mitigate — the
-Tesseract implementation is only in the playground, not in this repo's git history.
-**Windows OCR does not exhibit any of them**, validated against every
-real test capture available (including the exact image that used to reproduce the
-missing-row case — it now reads correctly): no image preprocessing of any kind is
-applied, and it produced zero garbage text from icon glyphs across every test. Whether
-that holds up under significantly more real-world use than the test set covers is
-still worth watching, but there's no known reason to expect the old failure modes to
-resurface — they were specific to Tesseract's classic character-segmentation approach,
-which the current engine doesn't use.
+Under Tesseract this caused three failure modes (a dark border skewing Otsu, icon
+glyphs misread as plausible text, a missing row). **Windows OCR shows none of them** on
+every real capture available, including the one that reproduced the missing row, with
+no preprocessing. They were specific to Tesseract's character segmentation.
 
 ### The one real quirk found so far: quantity-prefix digit substitution
 
@@ -165,21 +153,18 @@ similar tolerance.
 
 ## What's implemented vs. not
 
-**Implemented**: hotkey-triggered single scan; continuous re-scan + auto-close-detection
-once a scan finds real rows; drag-to-calibrate region (move + resize handles, correctly
-scoped to survive Settings' save flow); quantity/name parsing and exact/prefix/fuzzy
-price matching; the gem-level "never guess" safety rule; a raw-OCR debug toggle
-(`showRawOcr`); Windows OCR's quantity-prefix digit-substitution fix.
+**Implemented**: hotkey-triggered scan; continuous re-scan (`continuousScan`,
+`pollIntervalMs`) with auto-close once the panel is gone; drag-to-calibrate region
+(move + resize, scoped to survive Settings' save flow); quantity/name parsing and
+exact/prefix/fuzzy price matching; the gem-level "never guess" safety rule; a raw-OCR
+debug toggle (`showRawOcr`); the quantity-prefix digit-substitution fix; a sectioned
+settings screen with rendered previews, opened when the widget is added; price-only
+reward rows by default (the Reward names setting). The rune layer is described in
+[EXPEDITION_RUNE_TRACKING.md](./EXPEDITION_RUNE_TRACKING.md).
 
-Also implemented since this list was written: the standalone continuous-scan
-toggle, as `ExpeditionWidget.continuousScan` plus a user-set `pollIntervalMs`,
-both wired to the settings UI. `ExpeditionWidget.mode` is nearly vestigial —
-`WidgetExpedition.vue` sets it to `"hotkey"` when a widget is created, but
-`Config.ts` still gates registering the scan hotkey on `mode === "hotkey"`, so a
-stored widget with another mode would have no hotkey (audit I-22). And the whole
-succession-rune layer, described below as unbuilt; see
-[EXPEDITION_RUNE_TRACKING.md](./EXPEDITION_RUNE_TRACKING.md) for which of its
-five features shipped.
+`ExpeditionWidget.mode` is nearly vestigial: `WidgetExpedition.vue` sets it to
+`"hotkey"` on creation, but `Config.ts` still gates the scan hotkey on
+`mode === "hotkey"`, so a stored widget with another mode would have no hotkey.
 
 **Not implemented / deferred**: any confidence/row-drop indicator in
 the UI (also less relevant now - `Windows.Media.Ocr` doesn't expose a per-word
@@ -197,13 +182,6 @@ that's exactly what it's for, and it's how this replacement itself was validated
 [EXPEDITION_PRICE_SOURCES.md](./EXPEDITION_PRICE_SOURCES.md) for the researched
 plan, including why the obvious CORS blocker isn't actually one.
 
-The gilded/succession-rune layer that this section used to list as speculative is
-no longer: detection, identity resolution and the hover rationale all ship, off
-by default behind `trackRunes`. What remains unbuilt there is the carried-set
-tracking and the blended row score — Features 4 and 5 in
-[EXPEDITION_RUNE_TRACKING.md](./EXPEDITION_RUNE_TRACKING.md), which now carries a
-per-feature status table.
-
 ## File map
 
 ```
@@ -212,21 +190,32 @@ main/src/vision/WindowsOcr.ts                       crop -> PNG -> Windows.Media
 main/src/vision/windows-ocr-recognize.ps1           the PowerShell/WinRT bridge script itself
 main/src/vision/link-main.ts                        OcrWorker.ocrExpeditionPanel (calls WindowsOcr directly)
 main/src/vision/link-worker.ts                      worker-thread side of the vision link
+main/src/vision/ocr-json.ts                         parses the bridge's JSON output
 main/src/vision/ocr-text-repair.ts                  quantity-prefix digit-substitution repair
 main/src/vision/utils.ts                            cropImageFraction
-main/src/vision/expedition-runes/                   cell + gilding detection (rune layer, OpenCV)
+main/src/vision/opencv-path.ts, opencv-loader.ts    where the vendored OpenCV loads from, lazily
+main/src/vision/expedition-runes/                   panel locator, cell + gilding detection (rune layer, OpenCV)
 main/build/script.mjs                               copies the .ps1 next to compiled output
 main/src/shortcuts/Shortcuts.ts                     runOcrAndReply, hotkey + poll trigger paths
 renderer/src/web/expedition-check/
   WidgetExpedition.vue                              display + auto-close polling
   ExpeditionRow.vue                                 one rendered row, shared with the settings preview
-  settings-expedition.vue                           hotkey field + region calibration UI + rune preview
+  settings-expedition.vue                           the sectioned settings screen + region calibration
+  SettingsSection.vue, PreviewPicker.vue            a settings section; options chosen from rendered cards
+  settings-preview.ts                               sample rows for the previews (from real captures)
+  settings-hider.ts                                 hides Settings while the region box is dragged
+  open-on-add.ts                                    opens the settings when the widget is added
+  scan-status.ts                                    last scan's outcome, shared by widget and settings
+  region.ts, region-follow.ts                       DEFAULT_REGION; the widget follows region edits by value
   parsing.ts                                        normalize / parseLine / resolveGemKey
+  row-text.ts                                       one reading of a row's quantity and name (shared)
   price-match.ts                                    buildPriceIndex / resolvePrice
-  rune-identity.ts                                  reward text + cell position -> rune name
+  reward-names.ts                                   whether a row names its reward, and the widget width
+  rune-identity.ts                                  reward text -> recipe -> rune names
+  row-join.ts                                       pairs text rows with rune strips by vertical position
+  rune-slots.ts                                     cuts a strip into the recipe's slots; gilding per slot
   rune-value.ts                                     loads the two data files; ratings and urgency
   rune-display.ts                                   marker/underline styling and display modes
-  region.ts                                         DEFAULT_REGION
 renderer/public/data/expedition/                    rune-combinations.json, rune-ratings.json (see its README)
 renderer/src/web/overlay/widgets.ts                 ExpeditionWidget, ExpeditionCaptureRegion
 renderer/src/web/overlay/widget-registry.ts          registration
