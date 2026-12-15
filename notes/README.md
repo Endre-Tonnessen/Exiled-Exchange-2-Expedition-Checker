@@ -24,6 +24,7 @@ Add a new doc here when you create it, with its kind.
 | `notes/README.md` | This index | living |
 | `notes/DEPENDENCIES.md` | Every npm package: why it's there, whether it ships, advisories. Read before adding, removing or bumping one | living |
 | `notes/EXTERNAL_RESOURCES.md` | Outside data, binaries and tools that need updating over time, and where each procedure is | living |
+| `notes/specs/2026-12-16-stat-group-presets-design.md` | Design for ROADMAP §23: the three presets, mod-family and trade-API measurements, the preset file | working paper (merge into living docs once built) |
 
 ## Expedition (`notes/expedition/`)
 
