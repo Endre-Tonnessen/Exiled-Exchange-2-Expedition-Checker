@@ -40,6 +40,10 @@ export function rowsWidth(
   names: RewardNames,
   mode: RuneDisplayMode | null,
 ): string {
+  // No rows: the container holds a text message instead (idle hint, "no text",
+  // OCR error), and the price-only minimum squeezed it to one word per line
+  // (owner, seen in browser mode). 26ch is the old default (floor 20 + 6).
+  if (rows.length === 0) return "26ch";
   if (names === "short") return "16rem";
   const hidden = names === "hidden";
   const longest = rows.reduce(

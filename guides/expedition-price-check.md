@@ -36,15 +36,16 @@ In the widget's settings panel (**Edit**, per step 2).
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Hotkey | `Shift + M` | Runs a single scan of the calibrated region. |
-| Region | per-user | The area passed to OCR. Drag the green box, or enter x/y/width/height fractions. |
-| Watch for the panel automatically (experimental) | Off | Shows the widget whenever the panel opens, without a keypress. Scans every interval for the whole session. |
-| Scan every (seconds) | 3 | Interval between scans while watching for the panel. Clamped to 1–30 s. |
-| Color-code prices by rank | On | Colours prices by rank among the rows on screen. A single row, or rows tied at one value, show green. |
+| Scan hotkey | `Shift + M` | Runs a single scan of the calibrated region. |
+| Region (green box) | per-user | The area passed to OCR. Drag the green box, or open "Region tips and exact values" for x/y/width/height. **Reset region** puts it back to the default. |
+| Status | - | Green when OCR works, red with the error when it fails. |
 | Reward names | Hidden | Hidden shows the price alone. Short adds the recognised name, cut to fit a narrow widget. Full widens the widget to show the whole name, so a misread is visible. |
-| Show raw OCR text (debug) | Off | Lists every recognised line below the parsed rows, to diagnose a layout or matching problem. |
-| Track succession runes (experimental) | Off | Turns on rune detection. While off, no rune analysis runs at all. |
-| Show (rune detail) | Only runes worth reacting to | How much rune information is shown with the price. |
+| Price colours | By rank | By rank colours prices by rank among the rows on screen (a single row, or rows tied at one value, show green). Plain shows them all white. |
+| Show automatically when the panel opens (experimental) | Off | Shows the widget whenever the panel opens, without a keypress. Scans every interval for the whole session. |
+| Scan every (seconds) | 3 | Interval between scans. Clamped to 1-30 s. |
+| Track runes (experimental) | Off | Turns on rune detection. While off, no rune analysis runs at all. |
+| Show (rune detail) | Worth reacting to | Worth reacting to is one line; Gilded runes and All runes add a second line. |
+| Show the text OCR read (under Troubleshooting) | Off | Lists every recognised line below the parsed rows, to diagnose a layout or matching problem. |
 
 ## Rune markers
 

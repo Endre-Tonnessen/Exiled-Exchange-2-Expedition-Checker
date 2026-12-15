@@ -33,6 +33,11 @@ describe("migrateRewardNames", () => {
 });
 
 describe("rowsWidth", () => {
+  it("with no rows yet, keeps the old default width so the idle and empty messages don't squeeze", () => {
+    expect(rowsWidth([], "hidden", null)).toBe("26ch");
+    expect(rowsWidth([], "full", "all")).toBe("26ch");
+  });
+
   it("short keeps the old fixed compact width", () => {
     expect(rowsWidth([row("51 exalted")], "short", null)).toBe("16rem");
   });
