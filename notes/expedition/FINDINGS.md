@@ -53,7 +53,7 @@ Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test
 | R38 | `electron-builder.yml` (upstream's) has no `extraResources`, so `npm run package` with it ships no OpenCV. The fork's `electron-builder.fork.yml` has it and is the one guarded by `packaging-config.test.ts` | Task 8 finding 3; high | open (fork config only is guarded) |
 | R40 | Stale strips can join fresh text: a vision result carries no request id, so a strip from an earlier screenshot can pair with a newer OCR read, and the strip's cell count can now break an L0/L20 recipe tie. Predates this branch | final review | deferred with request ids (ROADMAP §18) |
 | R41 | The replay builds its own text rows (`lineFractions`/`repairLines` re-implement `WindowsOcr` row building); everything downstream of the rows is shared code, so a change to the real row building would not show in the replay | final review | open |
-| R42 | Four docs (`CLAUDE.md`, `DEVELOPING.md`, `RELEASING.md`, the run-app skill) and the workflows still run `npm run make-index-files` by hand, but upstream now generates the index files in its build (`vite-plugin-make-indexes.ts`, ROADMAP §21 Part 1). Unmeasured whether the manual step is still needed | docs housekeeping 2026-12-15 | open: measure once, then fix all of them together |
+| R42 | Four docs (`CLAUDE.md`, `DEVELOPING.md`, `RELEASING.md`, the run-app skill) and the workflows still run `npm run make-index-files` by hand, but upstream now generates the index files in its build (`vite-plugin-make-indexes.ts`, ROADMAP §21 Part 1). Unmeasured whether the manual step is still needed | docs housekeeping 2026-12-15 | open: ROADMAP §21 Part 1 (follow upstream unless measured otherwise) |
 
 ## Gaps (cases no fixture covers)
 
