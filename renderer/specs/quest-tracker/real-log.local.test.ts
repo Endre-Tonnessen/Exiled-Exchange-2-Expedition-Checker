@@ -110,6 +110,37 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
         `  #${i + 1}: level=${c.level} routeIndex=${c.routeIndex} collected=${JSON.stringify(perAct)}`,
       );
     });
+    // 1.0 status ladder (DESIGN_1_0 §5.1), per character number and act: counts only.
+    // A stand-in fired shows as a collected buff whose event key is `<at>|npc:<speaker>|n`
+    // (applyStandIn), plus a proven group for choice buffs; the speaker is never printed.
+    const standInBuffs = new Set(
+      data.buffs.filter((b) => (b.standIns?.length ?? 0) > 0).map((b) => b.id),
+    );
+    chars.forEach((c, i) => {
+      const perAct: Record<
+        string,
+        { collected: number; unconfirmed: number; missed: number; standIns: number }
+      > = {};
+      for (const b of data.buffs) {
+        const a = (perAct[b.act] ??= {
+          collected: 0,
+          unconfirmed: 0,
+          missed: 0,
+          standIns: 0,
+        });
+        const st = engine.buffStatus(c.name, b.id);
+        if (st === "collected") a.collected++;
+        else if (st === "unconfirmed") a.unconfirmed++;
+        else if (st === "missed") a.missed++;
+        if (
+          standInBuffs.has(b.id) &&
+          (/\|npc:/.test(c.collected.get(b.id) ?? "") ||
+            (b.choiceGroup !== undefined && c.provenGroups.has(b.choiceGroup)))
+        )
+          a.standIns++;
+      }
+      out(`  #${i + 1} status per act=${JSON.stringify(perAct)}`);
+    });
     out(`unassigned=${chars.reduce((n, c) => n + c.unassigned.length, 0)}`);
     // What the unassigned rewards are: game reward text (or points pool) and act, counts only.
     const unassignedBy: Record<string, number> = {};

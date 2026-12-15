@@ -4,13 +4,14 @@
 
 import { useI18n } from "vue-i18n";
 import type { BuffStatus } from "../engine/buffs";
-import { buffText, kindLabel } from "../view/labels";
-import type { BuffRow } from "../view/types";
+import { buffText, kindLabel, statusNote } from "../view/labels";
+import type { BuffLabel, BuffRow } from "../view/types";
 
 export const STATUS_ICON: Record<BuffStatus, string> = {
   collected: "✔",
   missed: "✘",
   here: "📍",
+  unconfirmed: "?",
   ahead: "○",
 };
 
@@ -18,6 +19,7 @@ export const STATUS_CLASS: Record<BuffStatus, string> = {
   collected: "text-green-400",
   missed: "text-red-400",
   here: "text-yellow-300",
+  unconfirmed: "text-gray-400",
   ahead: "text-gray-400",
 };
 
@@ -30,8 +32,12 @@ export function useBuffLabels() {
   };
   return {
     lookup,
+    note: (status: BuffRow["status"]) =>
+      statusNote(status, (key) => t(`quest_tracker.${key}`) as string),
     kind: (kind: string) => kindLabel(kind, lookup),
-    text: (row: Pick<BuffRow, "text" | "amount" | "kind">) =>
-      buffText(row, lookup),
+    text: (row: BuffLabel & { oneOf?: BuffRow["oneOf"] }) =>
+      buffText(row, lookup, (options) =>
+        t("quest_tracker.one_of", [options]) as string,
+      ),
   };
 }

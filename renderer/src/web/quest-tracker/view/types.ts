@@ -40,11 +40,16 @@ export interface HeaderVm {
 export interface TotalChip {
   kind: string;
   collected: number;
+  unconfirmed: number;
   soFar: number;
   campaign: number;
 }
 
-export type Confirm = "log" | "hand" | null;
+// "inferred": proven by a stand-in line, not a reward line (DESIGN_1_0 §5.2).
+export type Confirm = "log" | "hand" | "inferred" | null;
+
+/** What a buff's label needs; also one option of a pick-unknown group. */
+export type BuffLabel = Pick<BuffRow, "text" | "kind" | "amount">;
 
 export interface BuffRow {
   id: string;
@@ -57,6 +62,9 @@ export interface BuffRow {
   confirm: Confirm;
   choice: boolean;
   goBack: string | null; // missed only: areas.json name of areas[0]
+  // A choice group a stand-in proved with the pick unknown, shown as this one row:
+  // every option of the group, in data order. Null for every other row.
+  oneOf: BuffLabel[] | null;
 }
 
 export interface BuffActVm {
@@ -64,6 +72,7 @@ export interface BuffActVm {
   name: string;
   collected: number;
   total: number;
+  unconfirmed: number;
   missed: number;
   finished: boolean;
   rows: BuffRow[];

@@ -9,7 +9,7 @@ import { indexQuestData } from "@/web/quest-tracker/data/index";
 import { buildView } from "@/web/quest-tracker/view/build";
 import type { QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
-import { walkAct, walkedBuffs } from "./support/walk";
+import { nonTownAreas, walkAct, walkedBuffs } from "./support/walk";
 
 let data: QuestData;
 beforeAll(async () => {
@@ -19,7 +19,9 @@ beforeAll(async () => {
 const NAME = "Testa";
 const ACT1 = "act1";
 const ACT2 = "act2";
-const start = () => new ScenarioLog().launch().levelUp(NAME, "Witch", 1);
+// The default version is early access (4.x era); 1.0 cases pass "1.0.0".
+const start = (version?: string) =>
+  new ScenarioLog().launch(version).levelUp(NAME, "Witch", 1);
 const replay = (s: ScenarioLog) => {
   const e = new QuestEngine(data);
   e.applyLines(s.lines());
@@ -77,6 +79,8 @@ describe("Act 2 scenarios (real data)", () => {
     }
   });
 
+  // Early-access log: a reward line always came when the buff was taken, so a walked
+  // zone with no line is a sure miss (DESIGN_1_0 §5.1, controller's ruling).
   it("missed buff after entering Act 3", () => {
     const missed = data.buffs.find((b) => b.kind === "lightning-res" && b.act === ACT2)!;
     const s = walkAct(walkAct(start(), data, ACT1), data, ACT2, {
@@ -92,6 +96,30 @@ describe("Act 2 scenarios (real data)", () => {
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     const act2 = view(e).buffActs.find((a) => a.id === ACT2)!;
     expect(act2.missed).toBe(1);
+  });
+
+  describe("on a 1.0 log", () => {
+    const buff = () => data.buffs.find((b) => b.kind === "lightning-res" && b.act === ACT2)!;
+
+    it("a skipped buff in a walked zone is unconfirmed after entering Act 3", () => {
+      const s = walkAct(walkAct(start("1.0.0"), data, ACT1), data, ACT2, {
+        skipBuffs: [buff().id],
+      });
+      s.enter(nextActCode());
+      const e = replay(s);
+      expect(e.buffStatus(NAME, buff().id)).toBe("unconfirmed");
+      expect(view(e).buffActs.find((a) => a.id === ACT2)!.missed).toBe(0);
+    });
+
+    it("its zones never entered: missed after entering Act 3", () => {
+      const b = buff();
+      const s = walkAct(walkAct(start("1.0.0"), data, ACT1), data, ACT2, {
+        skipBuffs: [b.id],
+        skipAreas: nonTownAreas(data, b),
+      });
+      s.enter(nextActCode());
+      expect(replay(s).buffStatus(NAME, b.id)).toBe("missed");
+    });
   });
 
   it("a choice option taken, swapped or not, is not missed after Act 2", () => {
@@ -158,6 +186,29 @@ describe("Act 2 scenarios (real data)", () => {
     expect(e.buffStatus(NAME, slot.id)).toBe("collected");
     expect(e.choicePick(NAME, "charm-valley")).toBe(b.id);
     expect(e.buffStatus(NAME, b.id)).toBe("collected");
+    expect(e.unassigned(NAME)).toEqual([]);
+  });
+
+  // 1.0 log (DESIGN_1_0 §5): no reward line for text buffs, so only a points line or a
+  // stand-in line proves a buff; every other buff in a walked zone is unconfirmed.
+  it("a clean 1.0 walk: points and stand-ins collect, the rest is unconfirmed", () => {
+    let s = new ScenarioLog().launch("1.0.0").levelUp(NAME, "Witch", 1);
+    for (const act of data.acts.slice(0, 2))
+      s = walkAct(s, data, act.id, { era: "1.0" });
+    // Entering the next act ends the walk away from every buff zone (a buff is "here"
+    // while the character stands in one of its areas).
+    s.enter(Object.entries(data.areas).find(([, a]) => a.act === data.acts[2].id)![0]);
+    const e = replay(s);
+    const actBuffs = data.buffs.filter((b) => b.act === data.acts[1].id);
+    const status = (st: string) =>
+      actBuffs.filter((b) => e.buffStatus(NAME, b.id) === st).map((b) => b.id);
+    expect(status("collected")).toHaveLength(4);
+    expect(status("unconfirmed")).toHaveLength(4);
+    expect(status("collected").length + status("unconfirmed").length).toBe(actBuffs.length);
+    // A points buff is never unconfirmed: its line always comes when it is taken.
+    for (const id of status("unconfirmed")) {
+      expect(actBuffs.find((b) => b.id === id)!.points).toBeUndefined();
+    }
     expect(e.unassigned(NAME)).toEqual([]);
   });
 });

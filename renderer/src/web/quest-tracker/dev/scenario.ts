@@ -15,6 +15,12 @@ const CHAT_PREFIX: Record<ChatChannel, string> = {
 
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
 
+/** A client version of the early-access era (4.x): a reward line comes for every
+ * `texts` buff taken. `launch()`'s default, so a test that needs 1.0 says so. */
+export const EARLY_ACCESS_TEST_VERSION = "4.5.3";
+/** A client version of the release era (1.0 on): the log names no text reward. */
+export const RELEASE_TEST_VERSION = "1.0.0";
+
 export class ScenarioLog {
   private out: string[] = [];
   private clock: number;
@@ -45,7 +51,7 @@ export class ScenarioLog {
     return this;
   }
 
-  launch(version = "9.9.9"): this {
+  launch(version = EARLY_ACCESS_TEST_VERSION): this {
     this.out.push(`${this.stamp()} ***** LOG FILE OPENING *****`);
     this.line(`[HTTP2] User agent: PoE poe2_fake/tags/${version} Testagent 1`);
     return this.relog();

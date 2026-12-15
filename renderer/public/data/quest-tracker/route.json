@@ -1,9 +1,9 @@
 {
   "_source": {
-    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json.",
-    "date": "2026-12-09",
-    "game_version": "4.5.3",
-    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "origin": "ExileCompass src/lib/data/campaign/act1.json (zone ids and objective ids kept; zones re-keyed to area codes by name; quest and buff links added by hand); Acts 2-4 from campaign/act2.json to act4.json. Rechecked for 1.0.0: seven zones the owner's 1.0 log entered were added or re-keyed (G1_3, G1_8, G1_9, G2_3a, G2_12, G2_13, G3_10_Airlock). Acts 5-6 added 2026-12-14: zones in the first-entry order of the owner's 1.0 log (RESEARCH_1_0 section 5) with The Grand Arena after Plaza of Patrons (MrW and ExilePact2 order, never entered on that log), and the optional Blighted Crypt and Den of Pleasure right after the zones they are entered from (game order; the owner entered them last); objective wording from poe2db and the MrW guide notes.",
+    "date": "2026-12-14",
+    "game_version": "1.0.0",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
   },
   "route": [
@@ -122,6 +122,20 @@
           ]
         },
         {
+          "id": "act1_mudburrow",
+          "area": "G1_3",
+          "objectives": [
+            {
+              "id": "mdb_1",
+              "text": "Kill The Devourer",
+              "optional": true,
+              "quests": [
+                "treacherous-ground"
+              ]
+            }
+          ]
+        },
+        {
           "id": "act1_redvale",
           "area": "G1_5",
           "objectives": [
@@ -217,7 +231,13 @@
               "id": "cem_7",
               "text": "Ancient Ruins sarcophagus near the checkpoint",
               "optional": true
-            },
+            }
+          ]
+        },
+        {
+          "id": "act1_mausoleum",
+          "area": "G1_8",
+          "objectives": [
             {
               "id": "cem_2",
               "text": "Mausoleum of the Praetor → kill Draven, loot Key Piece",
@@ -228,7 +248,13 @@
               "text": "Mausoleum hidden cache (Forgotten Riches)",
               "optional": true,
               "notes": "Find the hidden switch to open it"
-            },
+            }
+          ]
+        },
+        {
+          "id": "act1_tomb",
+          "area": "G1_9",
+          "objectives": [
             {
               "id": "cem_4",
               "text": "Tomb of the Consort → kill Asinia, loot Key Piece"
@@ -238,7 +264,13 @@
               "text": "Haunted Treasure secret in the Tomb of the Consort",
               "optional": true,
               "notes": "Kill the rare it summons"
-            },
+            }
+          ]
+        },
+        {
+          "id": "act1_cemetery_return",
+          "area": "G1_7",
+          "objectives": [
             {
               "id": "cem_5",
               "text": "Open the Memorial Gate, kill Lachlann, loot ring"
@@ -545,6 +577,17 @@
           ]
         },
         {
+          "id": "act2_halani_early",
+          "area": "G2_3a",
+          "objectives": [
+            {
+              "id": "hlg_a1",
+              "text": "The Halani Gates, first visit (a second area code for the same name)",
+              "optional": true
+            }
+          ]
+        },
+        {
           "id": "act2_mawdun_q",
           "area": "G2_10_1",
           "objectives": [
@@ -634,6 +677,17 @@
             {
               "id": "hlg_3",
               "text": "Stairs up, search the checkpoint, then TP back to town"
+            }
+          ]
+        },
+        {
+          "id": "act2_sekhemas",
+          "area": "G2_13",
+          "objectives": [
+            {
+              "id": "sek_1",
+              "text": "Trial of the Sekhemas: your first ascendancy points",
+              "optional": true
             }
           ]
         },
@@ -983,7 +1037,7 @@
         },
         {
           "id": "act2_dreadnought",
-          "area": "G2_12_1",
+          "area": "G2_12",
           "objectives": [
             {
               "id": "drd_1",
@@ -1237,6 +1291,17 @@
             {
               "id": "chm_5",
               "text": "Enter Jiquani's Machinarium (behind the boss)"
+            }
+          ]
+        },
+        {
+          "id": "act3_airlock",
+          "area": "G3_10_Airlock",
+          "objectives": [
+            {
+              "id": "tch_0",
+              "text": "Enter the Temple of Chaos, the way to the Trial of Chaos",
+              "optional": true
             }
           ]
         },
@@ -1794,7 +1859,13 @@
             {
               "id": "ilk_4",
               "text": "Primal Arena → kill the Blind Beast",
-              "optional": true
+              "optional": true,
+              "quests": [
+                "the-blind-beast"
+              ],
+              "buffs": [
+                "res-lightning-sulphite"
+              ]
             },
             {
               "id": "ilk_5",
@@ -2087,6 +2158,443 @@
             {
               "id": "nga_3",
               "text": "Return, talk to The Hooded One — unlocks the Interludes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act5",
+      "zones": [
+        {
+          "id": "act5_harbour",
+          "area": "G5_1",
+          "objectives": [
+            {
+              "id": "hrb_1",
+              "text": "Free the crucified man (Cedrus) and speak to him: he knows the way to The Hideaway",
+              "quests": [
+                "the-siege-of-oriath"
+              ]
+            },
+            {
+              "id": "hrb_2",
+              "text": "Boss: Odyg, the Watch Sergeant, then on to The Hideaway"
+            }
+          ]
+        },
+        {
+          "id": "act5_hideaway",
+          "area": "G5_town",
+          "objectives": [
+            {
+              "id": "hid_1",
+              "text": "Speak to Elwynian about the Well before The Cisterns",
+              "optional": true,
+              "quests": [
+                "restoring-the-supply"
+              ]
+            },
+            {
+              "id": "hid_2",
+              "text": "Speak to Varric (A Call to Arms, Eternal Servants)",
+              "quests": [
+                "a-call-to-arms-act5",
+                "eternal-servants"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act5_slums",
+          "area": "G5_2",
+          "objectives": [
+            {
+              "id": "slm_1",
+              "text": "Boss: Ursea, Matron of the Slumborn, then on to The Cisterns"
+            }
+          ]
+        },
+        {
+          "id": "act5_cisterns",
+          "area": "G5_3_1",
+          "objectives": [
+            {
+              "id": "cst_1",
+              "text": "Waterwheel: destroy the Roach Nests, then take the Mysterious Vial from Elwynian in The Hideaway",
+              "notes": "Drinking the vial logs no line on 1.0, so the buff shows unconfirmed",
+              "optional": true,
+              "quests": [
+                "restoring-the-supply"
+              ],
+              "buffs": [
+                "life-cisterns"
+              ]
+            },
+            {
+              "id": "cst_2",
+              "text": "The Forbidden Treasure of The Rat Eater is in this area",
+              "optional": true,
+              "quests": [
+                "the-rat-eater"
+              ]
+            },
+            {
+              "id": "cst_3",
+              "text": "Boss: The Vermin Lord, then on to Plaza of Patrons"
+            }
+          ]
+        },
+        {
+          "id": "act5_plaza",
+          "area": "G5_5",
+          "objectives": [
+            {
+              "id": "plz_1",
+              "text": "Summon Cedrus, then find the entrance to The Grand Arena",
+              "optional": true,
+              "quests": [
+                "dear-veronica"
+              ]
+            },
+            {
+              "id": "plz_2",
+              "text": "Boss: The Profane Colossus, then on to Eternal Pantheon"
+            }
+          ]
+        },
+        {
+          "id": "act5_arena",
+          "area": "G5_6",
+          "objectives": [
+            {
+              "id": "gla_1",
+              "text": "Thrax, Cyclops of Trarthus: pick up Veronica, then take the Book of Specialisation from Cedrus or Elwynian in The Hideaway and use it",
+              "optional": true,
+              "quests": [
+                "dear-veronica"
+              ],
+              "buffs": [
+                "points-thrax",
+                "weapon-set-thrax"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act5_pantheon",
+          "area": "G5_7",
+          "objectives": [
+            {
+              "id": "pnt_1",
+              "text": "Find the Temple of Innocence, summon Cedrus and the Hooded One and follow them"
+            },
+            {
+              "id": "pnt_2",
+              "text": "Boss: Phanos, Last Disciple of Auria, then on to The Hallowed Tombs"
+            }
+          ]
+        },
+        {
+          "id": "act5_tombs",
+          "area": "G5_8_1",
+          "objectives": [
+            {
+              "id": "tmb_1",
+              "text": "The entrance to the Blighted Crypt is here",
+              "optional": true,
+              "quests": [
+                "the-blighted"
+              ]
+            },
+            {
+              "id": "tmb_2",
+              "text": "Summon Varric and find the Sanguar Acolyte",
+              "quests": [
+                "blood-beneath-the-tombs"
+              ]
+            },
+            {
+              "id": "tmb_3",
+              "text": "Boss: Caelus, Blighted Knight, then on to Gardens of Cecilia"
+            }
+          ]
+        },
+        {
+          "id": "act5_crypt",
+          "area": "G5_8_2",
+          "objectives": [
+            {
+              "id": "cry_1",
+              "text": "Summon Elwynian, destroy the Heart of the Blight and defeat the Blighted Revulsion: the Gemcrust Skull gives +40 Spirit",
+              "notes": "Breaking the skull logs no line on 1.0, so the buff shows unconfirmed",
+              "optional": true,
+              "quests": [
+                "the-blighted"
+              ],
+              "buffs": [
+                "spirit-gemcrust"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act5_gardens",
+          "area": "G5_9",
+          "objectives": [
+            {
+              "id": "gdn_1",
+              "text": "Find the entrance to Fallen Estates"
+            }
+          ]
+        },
+        {
+          "id": "act5_estates",
+          "area": "G5_10",
+          "objectives": [
+            {
+              "id": "est_1",
+              "text": "Reach the Gate and summon Cedrus and Elwynian to get on to the Estate of the High Templar"
+            },
+            {
+              "id": "est_2",
+              "text": "The Den of Pleasure can be entered from here or from The Undercroft",
+              "optional": true,
+              "quests": [
+                "pleasure-and-pain"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act5_den",
+          "area": "G5_4",
+          "objectives": [
+            {
+              "id": "den_1",
+              "text": "Armando, the Showman: pick up the Book of Specialisation and use it",
+              "optional": true,
+              "quests": [
+                "pleasure-and-pain"
+              ],
+              "buffs": [
+                "points-armando",
+                "weapon-set-armando"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act5_templar",
+          "area": "G5_11",
+          "objectives": [
+            {
+              "id": "tpl_1",
+              "text": "Find the four Busts, meet Elwynian in the Dining Room and place the Busts on the Plinths"
+            },
+            {
+              "id": "tpl_2",
+              "text": "Boss: Siro, the Tortured Beast, then on to The Undercroft"
+            }
+          ]
+        },
+        {
+          "id": "act5_undercroft",
+          "area": "G5_12",
+          "objectives": [
+            {
+              "id": "udc_1",
+              "text": "The Deranged Man (Rafe) gives The Rat Eater: Blighted Crypt, Den of Pleasure and a Forbidden Treasure in The Cisterns",
+              "optional": true,
+              "quests": [
+                "the-rat-eater"
+              ]
+            },
+            {
+              "id": "udc_2",
+              "text": "The Den of Pleasure can be entered from here too",
+              "optional": true,
+              "quests": [
+                "pleasure-and-pain"
+              ]
+            },
+            {
+              "id": "udc_3",
+              "text": "Find the way on to Cradle of the Nine"
+            }
+          ]
+        },
+        {
+          "id": "act5_cradle",
+          "area": "G5_13",
+          "objectives": [
+            {
+              "id": "cdl_1",
+              "text": "Twilight Doctrine (library): use it to gain Experience",
+              "optional": true
+            },
+            {
+              "id": "cdl_2",
+              "text": "Summon Cedrus and watch the Choosing Ceremony, then head for the Sarcophagus"
+            },
+            {
+              "id": "cdl_3",
+              "text": "Boss: Paulius, Protector of the Nine. Then investigate the Ancient Sarcophagus and speak to Innocence"
+            }
+          ]
+        },
+        {
+          "id": "act5_procession",
+          "area": "G5_14",
+          "objectives": [
+            {
+              "id": "prc_1",
+              "text": "Boss: Nero, Pontifex of Utopia, then on to Noble Terraces"
+            }
+          ]
+        },
+        {
+          "id": "act5_terraces",
+          "area": "G5_15",
+          "objectives": [
+            {
+              "id": "trc_1",
+              "text": "Find the Sea Gate; after Magnus, use the lever to open it"
+            },
+            {
+              "id": "trc_2",
+              "text": "Boss: Magnus, Gavel of the Saviour, then on to Square of the Saviour"
+            }
+          ]
+        },
+        {
+          "id": "act5_square",
+          "area": "G5_16",
+          "objectives": [
+            {
+              "id": "sqr_1",
+              "text": "Boss: Lumerius, the Saviour, then on to All That Remains",
+              "quests": [
+                "the-siege-of-oriath"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "act": "act6",
+      "zones": [
+        {
+          "id": "act6_remains",
+          "area": "G6_town",
+          "objectives": [
+            {
+              "id": "rem_1",
+              "text": "Speak to the Hooded One, then on to Corrupted Expanse",
+              "quests": [
+                "the-edge-of-oblivion"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act6_expanse",
+          "area": "G6_1",
+          "objectives": [
+            {
+              "id": "exp_1",
+              "text": "Find all three Dream entrances and free Asala, Doryani and Tavakai: Oriana's Dream opens only after all three",
+              "quests": [
+                "saving-the-sekhema",
+                "saving-the-thaumaturge",
+                "saving-the-chieftain"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act6_asala",
+          "area": "G6_2",
+          "objectives": [
+            {
+              "id": "asl_1",
+              "text": "Defeat Asala, open the Cocoon and speak to her",
+              "quests": [
+                "saving-the-sekhema"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act6_tavakai",
+          "area": "G6_4",
+          "objectives": [
+            {
+              "id": "tav_1",
+              "text": "Defeat Tavakai, open the Cocoon and speak to him",
+              "quests": [
+                "saving-the-chieftain"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act6_doryani",
+          "area": "G6_3",
+          "objectives": [
+            {
+              "id": "dry_1",
+              "text": "Defeat Doryani, open the Cocoon and speak to him",
+              "quests": [
+                "saving-the-thaumaturge"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act6_oriana",
+          "area": "G6_5",
+          "objectives": [
+            {
+              "id": "ori_1",
+              "text": "Oriana, the Fractured: 2 passive and 2 weapon set points",
+              "notes": "The pair can land in Doryani's Dream if you leave first",
+              "quests": [
+                "the-edge-of-oblivion"
+              ],
+              "buffs": [
+                "points-oriana",
+                "weapon-set-oriana"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "act6_domain",
+          "area": "G6_6_1",
+          "objectives": [
+            {
+              "id": "dom_1",
+              "text": "Cross the Domain of the Beast, then on to Nexus of Nightmare"
+            }
+          ]
+        },
+        {
+          "id": "act6_nexus",
+          "area": "G6_6_2",
+          "objectives": [
+            {
+              "id": "nex_1",
+              "text": "The Beast: 2 passive and 2 weapon set points",
+              "notes": "The pair lands in the endgame town after the story ends",
+              "quests": [
+                "the-edge-of-oblivion"
+              ],
+              "buffs": [
+                "points-beast",
+                "weapon-set-beast"
+              ]
             }
           ]
         }
