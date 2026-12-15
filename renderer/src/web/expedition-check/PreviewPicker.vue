@@ -11,7 +11,6 @@
     <button
       v-for="(option, i) in options"
       :key="String(option.value)"
-      ref="cards"
       type="button"
       role="radio"
       :aria-checked="option.value === modelValue"
@@ -38,8 +37,6 @@
 <script setup lang="ts">
 // Not generic (`<script setup generic>` needs Vue 3.3, this repo is on 3.2): the
 // only values used are strings and booleans, so that is the type.
-import { ref } from "vue";
-
 type Value = string | boolean;
 
 const props = defineProps<{
@@ -49,8 +46,6 @@ const props = defineProps<{
   columns?: number;
 }>();
 const emit = defineEmits<{ (e: "update:modelValue", value: Value): void }>();
-
-const cards = ref<HTMLElement[]>([]);
 
 // Radio-group behaviour: one tab stop (the selected card, or the first when
 // nothing matches), arrow keys move the selection.
@@ -75,6 +70,9 @@ function onKey(e: KeyboardEvent) {
   );
   const next = (current + step + n) % n;
   emit("update:modelValue", props.options[next].value);
-  cards.value[next]?.focus();
+  // From the DOM, not a v-for template ref: Vue 3.2 doesn't guarantee that array
+  // is in option order, so the wrong card could take focus.
+  const radios = (e.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role="radio"]');
+  radios[next]?.focus();
 }
 </script>
