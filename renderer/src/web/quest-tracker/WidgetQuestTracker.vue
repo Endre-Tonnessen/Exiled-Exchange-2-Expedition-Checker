@@ -3,22 +3,20 @@
     <div
       v-if="isOnlyCopy"
       class="widget-default-style text-gray-100 text-sm"
-      :style="{ width: '23rem', background: panelBg ?? undefined }"
+      style="width: 23rem"
     >
       <div v-if="error" class="p-3 text-red-400">{{ error }}</div>
       <div v-else-if="!view" class="p-3 text-gray-400">{{ t(":loading") }}</div>
       <template v-else>
         <QtHeader
           :view="view"
-          :view-id="viewId"
           :undo-title="undoTitle"
           @select="select"
           @pin="(n) => current?.pin(n)"
-          @set-view="setView"
           @undo="undo"
         />
-        <!-- Only the body scrolls: the header, view switch and dev strip stay in reach
-             when the Full guide is taller than the screen. -->
+        <!-- Only the body scrolls: the header and dev strip stay in reach when the
+             list is taller than the screen. -->
         <div class="overflow-y-auto" style="max-height: 70vh">
           <div
             v-if="!view.character && logHint"
@@ -26,26 +24,14 @@
           >
             {{ t(":" + logHint) }}
           </div>
-          <QtCompact v-if="viewId === 'compact'" :view="view" />
+          <!-- No character, no verdict: "Nothing missed" would be a claim about nobody. -->
+          <QtStatus v-if="view.character" :status="view.status" />
           <QtBuffs
-            v-else-if="viewId === 'buffs'"
             :view="view"
             :collapse-finished="config.collapseFinished"
+            @flip="flip"
+            @pick="pick"
             @assign="assign"
-          />
-          <QtGuide
-            v-else
-            :view="view"
-            :tab="config.guideTab"
-            :collapse-finished="config.collapseFinished"
-            @tick="tick"
-            @toggle-quest="toggleQuest"
-            @assign="assign"
-            :jump-banner="jumpBannerVm"
-            @accept-jump="acceptJump"
-            @dismiss-jump="dismissJump"
-            @undo="undo"
-            @set-tab="setTab"
           />
         </div>
         <QtDevStrip
@@ -65,7 +51,8 @@
 </template>
 
 <script lang="ts">
-// Quest tracker widget shell: owns the session, wires the log feed and hotkeys to it.
+// Quest tracker widget shell: owns the session, wires the log feed to it, and shows the
+// one screen (DESIGN_UI): header, status block, buff list.
 // Origin: written for this fork (quest tracker Phase 3); structure follows
 // expedition-check/WidgetExpedition.vue.
 // Read notes/quest-tracker/SOURCES.md before updating.
@@ -97,12 +84,7 @@ import { Host } from "@/web/background/IPC";
 import type { WidgetManager } from "../overlay/interfaces";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
-import {
-  fillDefaults,
-  panelBackground,
-  visibilityFlags,
-  type QuestTrackerWidget,
-} from "./widget";
+import { fillDefaults, type QuestTrackerWidget } from "./widget";
 import {
   createSession,
   QuestTrackerSession,
@@ -113,17 +95,15 @@ import { ScenarioPlayer } from "./dev/player";
 import { describeEvent, summariseDrift } from "./dev/summary";
 import { browserFetchJson } from "./data/load";
 import { buildView } from "./view/build";
-import type { QuestView, ViewId } from "./view/types";
+import type { BuffRow, QuestView } from "./view/types";
 import { selectionFor } from "./view/header";
 import { undoLabel } from "./view/undo-label";
 import { useBuffLabels } from "./components/use-labels";
-import { jumpBanner, reconcileJumpUi, type JumpUi } from "./view/jump-banner";
 import { mergeKnown } from "./settings-edit";
 import type { QuestLogStatus } from "@ipc/quest-log";
 import QtHeader from "./components/QtHeader.vue";
-import QtCompact from "./components/QtCompact.vue";
+import QtStatus from "./components/QtStatus.vue";
 import QtBuffs from "./components/QtBuffs.vue";
-import QtGuide from "./components/QtGuide.vue";
 import QtDevStrip from "./components/QtDevStrip.vue";
 
 const props = defineProps<{
@@ -134,10 +114,7 @@ const wm = inject<WidgetManager>("wm")!;
 const { t } = useI18nNs("quest_tracker");
 const labels = useBuffLabels();
 
-const VIEW_ORDER: ViewId[] = ["compact", "buffs", "guide"];
-
 const view = shallowRef<QuestView | null>(null);
-const viewId = ref<ViewId>("compact");
 const session = shallowRef<QuestTrackerSession | null>(null);
 // The undo button's tooltip; set on every rebuild, since every action and undo ends in one.
 const undoTitle = ref<string | null>(null);
@@ -157,15 +134,6 @@ let devApi: {
   move: (m: DevMove) => void;
 } | null = null;
 type DevMove = "back" | "step" | "toEnd" | "reset";
-// Widget-only state of the Guide's jump banner; reconciled on every rebuild.
-const jumpUi = ref<JumpUi>({ done: null, dismissed: null });
-const jumpBannerVm = computed(() =>
-  jumpBanner(
-    view.value?.jump ?? null,
-    view.value?.character ?? null,
-    jumpUi.value,
-  ),
-);
 // Why there is no character, when the log reader is the reason.
 const logStatus = ref<QuestLogStatus>("off");
 const logHint = computed(() =>
@@ -204,69 +172,43 @@ function select(name: string) {
   if (devSession.value) devSelected.value = stored;
   else props.config.selected = stored; // the config watch rebuilds the view
 }
-function setView(id: ViewId) {
-  viewId.value = id; // not saved: each start begins at `defaultView`
-}
-function setTab(tab: QuestTrackerWidget["guideTab"]) {
-  props.config.guideTab = tab;
-}
-// The "ticked N steps, undo" notice ends at the next action of any kind.
-function endJumpNotice() {
-  jumpUi.value = { ...jumpUi.value, done: null };
-}
-function tick(id: string) {
+// A plain row flips taken <-> not taken; an assumed take (`unconfirmed`) reads as taken,
+// so a click on it says "not taken" (DESIGN_UI §5.3).
+function flip(row: BuffRow) {
   const n = view.value?.character;
-  endJumpNotice();
-  if (n) current.value?.tickObjective(n, id);
+  const done = !(row.status === "collected" || row.status === "unconfirmed");
+  if (n)
+    current.value?.setBuffDone(n, Object.fromEntries(row.ids.map((id) => [id, done])));
 }
-function toggleQuest(id: string) {
+// A choice row: the picked option taken, every other one not; null: none taken.
+function pick(row: BuffRow, optionId: string | null) {
   const n = view.value?.character;
-  endJumpNotice();
-  if (n) current.value?.toggleQuestDone(n, id);
+  if (n)
+    current.value?.setBuffDone(
+      n,
+      Object.fromEntries(row.ids.map((id) => [id, id === optionId])),
+    );
 }
 function assign(key: string, buffId: string) {
   const n = view.value?.character;
-  endJumpNotice();
   if (n) current.value?.assign(n, key, buffId);
 }
-// The header button and the jump notice's Undo both come here.
 function undo() {
-  endJumpNotice();
   current.value?.undo();
-}
-function acceptJump() {
-  const n = view.value?.character;
-  const count = view.value?.jump?.count;
-  if (!n || count === undefined) return;
-  current.value?.acceptJump(n); // pushes the undo entry the notice's Undo uses
-  jumpUi.value = { ...jumpUi.value, done: { character: n, count } };
-}
-function dismissJump() {
-  const count = view.value?.jump?.count;
-  if (count !== undefined) jumpUi.value = { ...jumpUi.value, dismissed: count };
 }
 
 // A second copy removes itself and must do nothing else: no data load, no listener,
 // no host push ("off means no cost").
 const isOnlyCopy = keepOneCopy(props.config, wm);
-const panelBg = computed(() =>
-  panelBackground(wm.active.value, props.config.alwaysShow),
-);
 
 if (isOnlyCopy) {
   const freshlyCreated = props.config.wmFlags[0] === "uninitialized";
-  // Always, not only when new: fields added in later versions must exist on old configs.
+  // Always, not only when new: fields added in later versions must exist on old configs,
+  // and fields of removed features must leave them.
   fillDefaults(props.config);
-  viewId.value = props.config.defaultView;
-  // Off by default: hidden while the overlay is inactive. The hotkeys are global and
-  // reach the mounted widget either way, so they still work while it is hidden.
-  props.config.wmFlags = visibilityFlags(props.config.alwaysShow);
-  watch(
-    () => props.config.alwaysShow,
-    (v) => {
-      props.config.wmFlags = visibilityFlags(v);
-    },
-  );
+  // Shown only while the overlay is open: it is read between runs, never mid-run
+  // (DESIGN_UI §5.7, owner 2026-12-15).
+  props.config.wmFlags = ["invisible-on-blur"];
   if (freshlyCreated) {
     wm.show(props.config.wmId);
     // Main reads the client log only while a quest-tracker widget exists, and is told
@@ -290,11 +232,7 @@ if (isOnlyCopy) {
       // keeps its own unsaved one.
       selected: devSession.value ? devSelected.value : props.config.selected,
       forgotten: props.config.forgotten,
-      settings: {
-        showOptional: props.config.showOptional,
-        showLeague: props.config.showLeague,
-        collapseFinished: props.config.collapseFinished,
-      },
+      settings: { collapseFinished: props.config.collapseFinished },
     });
     logStatus.value = s.status;
     const top = s.undoTop();
@@ -302,11 +240,6 @@ if (isOnlyCopy) {
       const l = undoLabel(s.index, top, labels.lookup);
       undoTitle.value = t(":undo_tooltip", [t(":" + l.key, l.args)]);
     } else undoTitle.value = null;
-    jumpUi.value = reconcileJumpUi(
-      jumpUi.value,
-      view.value.jump,
-      view.value.character,
-    );
   }
 
   function devReplay() {
@@ -353,23 +286,6 @@ if (isOnlyCopy) {
     },
   };
 
-  function onAction(target: string) {
-    const s = current.value;
-    if (!s) return;
-    if (target === "quest-tracker:cycle-view") {
-      viewId.value =
-        VIEW_ORDER[(VIEW_ORDER.indexOf(viewId.value) + 1) % VIEW_ORDER.length];
-    } else if (target === "quest-tracker:tick-next") {
-      // The view already applies the marker position and the optional/league filters.
-      const name = view.value?.character;
-      const next = view.value?.compact.next;
-      // Ends the jump notice like the click paths do: its Undo would otherwise revert
-      // this tick while the notice still says "jump".
-      endJumpNotice();
-      if (name && next) s.tickObjective(name, next.id);
-    }
-  }
-
   onMounted(() => {
     createSession(
       browserFetchJson,
@@ -396,9 +312,6 @@ if (isOnlyCopy) {
         // Listeners only now: before the data loads there is nothing to feed.
         listeners.push(
           Host.onEvent("MAIN->CLIENT::quest-log", (m) => s.handle(m)),
-          Host.onEvent("MAIN->CLIENT::widget-action", (e) =>
-            onAction(e.target),
-          ),
         );
         s.start();
         rebuild();
@@ -429,8 +342,6 @@ if (isOnlyCopy) {
       props.config.selected,
       devSelected.value,
       props.config.forgotten,
-      props.config.showOptional,
-      props.config.showLeague,
       props.config.collapseFinished,
     ],
     rebuild,
@@ -448,5 +359,5 @@ if (isOnlyCopy) {
   });
 }
 
-defineExpose({ view, viewId, session, error, devSession });
+defineExpose({ view, session, error, devSession });
 </script>

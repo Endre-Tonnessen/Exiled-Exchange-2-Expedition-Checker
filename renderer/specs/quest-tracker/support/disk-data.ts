@@ -11,7 +11,6 @@ export const QUEST_DATA_FILES: QuestDataFile[] = [
   "acts",
   "areas",
   "buffs",
-  "quests",
   "route",
   "speakers",
 ];

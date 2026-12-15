@@ -1,4 +1,4 @@
-// Loads the six quest-tracker data files and merges them into one `QuestData`.
+// Loads the five quest-tracker data files and merges them into one `QuestData`.
 // Origin: own code; fetch pattern from expedition-check/rune-value.ts.
 // Read notes/quest-tracker/SOURCES.md before updating.
 //
@@ -8,7 +8,7 @@
 import { compareVersions } from "./version";
 import type { QuestData, QuestDataFile, SourceBlock } from "./types";
 
-const FILES: QuestDataFile[] = ["acts", "areas", "buffs", "quests", "route", "speakers"];
+const FILES: QuestDataFile[] = ["acts", "areas", "buffs", "route", "speakers"];
 
 export function browserFetchJson(f: QuestDataFile): Promise<unknown> {
   return fetch(`${import.meta.env.BASE_URL}data/quest-tracker/${f}.json`).then((resp) => {
@@ -36,7 +36,6 @@ export async function loadQuestData(
     acts: raw.acts.acts,
     areas: raw.areas.areas,
     buffs: raw.buffs.buffs,
-    quests: raw.quests.quests,
     route: raw.route.route,
     speakers: raw.speakers.speakers,
     gameVersion: gameVersion!,

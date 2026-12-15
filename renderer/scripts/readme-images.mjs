@@ -21,10 +21,30 @@ const OUT = resolve(RENDERER, "..", "docs", "reference-images");
 const PORT = 5199;
 const BASE = `http://127.0.0.1:${PORT}/showcase.html`;
 // The window is the image: 400 wide = the 23rem panel plus the page's 1rem padding on each
-// side; 560 high fits the panel with its body capped at 454px (60% of the widget's 70vh on a 1080 screen).
+// side. Width and height are CSS pixels; SCALE (Edge's device scale factor) zooms out so the
+// README shows more rows without much scrolling (owner, 2026-12-15), and the PNGs come out
+// SCALE times the window: 340x466. HEIGHT fits the whole panel, whose body is capped at 454px
+// (60% of the widget's 70vh on a 1080 screen), so each image ends at the panel's own bottom
+// edge, as in game, instead of a window cut through a line of text (shorter cuts, tried
+// 2026-12-15, never fell between lines in both images at once).
+// One screen since DESIGN_UI (the Buffs and Guide views are gone); `view` only names it.
+const SCALE = 0.85;
+const HEIGHT = 548;
 const VIEWS = [
-  { view: "buffs", file: "QuestTrackerBuffs.png", width: 400, height: 560 },
-  { view: "guide", file: "QuestTrackerGuide.png", width: 400, height: 560 },
+  {
+    view: "screen",
+    scenario: "showcase",
+    file: "QuestTrackerMissed.png",
+    width: 400,
+    height: HEIGHT,
+  },
+  {
+    view: "screen",
+    scenario: "showcase-clean",
+    file: "QuestTrackerClean.png",
+    width: 400,
+    height: HEIGHT,
+  },
 ];
 const EDGE = [
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
@@ -59,8 +79,14 @@ async function main() {
   // Vite's errors go to the terminal, so "exited before answering" comes with its cause.
   const vite = spawn(
     process.execPath,
-    [join(RENDERER, "node_modules", "vite", "bin", "vite.js"),
-      "--host", "127.0.0.1", "--port", String(PORT), "--strictPort"],
+    [
+      join(RENDERER, "node_modules", "vite", "bin", "vite.js"),
+      "--host",
+      "127.0.0.1",
+      "--port",
+      String(PORT),
+      "--strictPort",
+    ],
     { cwd: RENDERER, stdio: ["ignore", "ignore", "inherit"] },
   );
   let spawnError = null;
@@ -69,17 +95,21 @@ async function main() {
   try {
     const deadline = Date.now() + 30_000;
     while ((await probe()) !== "ready") {
-      if (spawnError) throw new Error(`vite did not start: ${spawnError.message}`);
-      if (vite.exitCode !== null) throw new Error("vite exited before answering");
-      if (Date.now() > deadline) throw new Error("vite did not answer within 30 s");
+      if (spawnError)
+        throw new Error(`vite did not start: ${spawnError.message}`);
+      if (vite.exitCode !== null)
+        throw new Error("vite exited before answering");
+      if (Date.now() > deadline)
+        throw new Error("vite did not answer within 30 s");
       await new Promise((r) => setTimeout(r, 500));
     }
     for (const v of VIEWS) {
-      const url = `${BASE}?view=${v.view}`;
+      const url = `${BASE}?view=${v.view}&scenario=${v.scenario}`;
       const common = [
         `--user-data-dir=${profile}`,
         "--virtual-time-budget=10000",
         `--window-size=${v.width},${v.height}`,
+        `--force-device-scale-factor=${SCALE}`,
       ];
       const dom = await edge([...common, "--dump-dom", url]);
       if (!dom.includes('data-ready="1"'))
@@ -103,7 +133,12 @@ async function main() {
     // A timed-out Edge can leave children holding the profile; never let cleanup replace
     // the error that got us here.
     try {
-      rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+      rmSync(profile, {
+        recursive: true,
+        force: true,
+        maxRetries: 5,
+        retryDelay: 200,
+      });
     } catch (e) {
       console.warn(`readme-images: could not remove ${profile}: ${e.message}`);
     }
