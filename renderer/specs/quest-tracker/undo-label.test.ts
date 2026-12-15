@@ -30,6 +30,15 @@ describe("undoLabel", () => {
     ).toEqual({ key: "undo_quest_open", args: [q.name] });
   });
 
+  it("names the buff for a hand 'taken' and 'not taken'", () => {
+    expect(
+      undoLabel(index, { kind: "buff", id: "cold", done: true }, lookup),
+    ).toEqual({ key: "undo_buff_done", args: ["+10% to Cold Resistance"] });
+    expect(
+      undoLabel(index, { kind: "buff", id: "cold", done: false }, lookup),
+    ).toEqual({ key: "undo_buff_open", args: ["+10% to Cold Resistance"] });
+  });
+
   it("names the reward and the buff for an assignment", () => {
     expect(
       undoLabel(

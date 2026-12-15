@@ -383,6 +383,28 @@ describe("1.0: visited areas, unconfirmed, stand-ins (DESIGN_1_0 §5.1, §5.2)",
     expect(e.totals("Testa").a2.dexterity.collected).toBe(4);
   });
 
+  it("a hand 'not taken' beats unconfirmed: missed once the act is left", () => {
+    const e = siEngine((s) => base10(s).enter("G2_1").enter("G2_town").enter("G3_1"));
+    expect(e.buffStatus("Testa", "si-sage")).toBe("unconfirmed");
+    e.setItemOverride("Testa", "buff:si-sage", { done: false });
+    expect(e.buffStatus("Testa", "si-sage")).toBe("missed");
+  });
+
+  it("a hand 'not taken' in the buff's own act reads ahead, not unconfirmed", () => {
+    const e = siEngine((s) => base10(s).enter("G2_1").enter("G2_town"));
+    e.setItemOverride("Testa", "buff:si-sage", { done: false });
+    expect(e.buffStatus("Testa", "si-sage")).toBe("ahead");
+  });
+
+  it("'not taken' on every option of a stand-in-proven group: none collected", () => {
+    const e = siEngine((s) => base10(s).enter("G2_2").npc("Ancestor", "The cycle continues."));
+    for (const id of ["tat-a", "tat-b"])
+      e.setItemOverride("Testa", `buff:${id}`, { done: false });
+    expect(["tat-a", "tat-b"].map((id) => e.buffStatus("Testa", id))).not.toContain(
+      "collected",
+    );
+  });
+
   it("totals count unconfirmed apart from collected, a group once", () => {
     const e = siEngine((s) => base10(s).enter("G2_1").enter("G2_2").enter("G3_1"));
     const t = e.totals("Testa");

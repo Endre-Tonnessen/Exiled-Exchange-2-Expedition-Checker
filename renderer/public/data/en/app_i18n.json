@@ -392,6 +392,8 @@
     "undo_untick": "unticked {0}",
     "undo_quest_done": "marked {0} done",
     "undo_quest_open": "marked {0} not done",
+    "undo_buff_done": "marked {0} as taken",
+    "undo_buff_open": "marked {0} as not taken",
     "undo_assign": "assigned {0} to {1}",
     "undo_unassign": "cleared the choice for {0}",
     "undo_jump": "accepted the jump ({0} steps)",

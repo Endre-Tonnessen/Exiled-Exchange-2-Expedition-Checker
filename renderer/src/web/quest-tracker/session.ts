@@ -106,6 +106,19 @@ export class QuestTrackerSession {
     this.toggleDone(name, `quest:${id}`, (done) => ({ kind: "quest", id, done }));
   }
 
+  /** Hand "taken"/"not taken" on one row, which may stand for several buffs (a choice
+   * group, a points pair): one undo entry for the lot. The label names the buff the row
+   * now reads as taken, else the first. */
+  setBuffDone(name: string, changes: Record<string, boolean>): void {
+    const ids = Object.keys(changes);
+    if (ids.length === 0) return;
+    const id = ids.find((i) => changes[i]) ?? ids[0];
+    this.act({ kind: "buff", id, done: changes[id] }, () => {
+      for (const i of ids)
+        this.engine.setItemOverride(name, `buff:${i}`, { done: changes[i] });
+    });
+  }
+
   assign(name: string, key: string, buffId: string | null): void {
     // Read before the engine drops the entry; the label names the reward.
     const u = this.engine.unassigned(name).find((x) => x.key === key);

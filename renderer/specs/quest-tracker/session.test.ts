@@ -87,6 +87,20 @@ describe("QuestTrackerSession", () => {
     expect(t.session.engine.overrides().Testa.items["quest:q-auto"]?.done).toBeNull();
   });
 
+  it("setBuffDone sets every given buff as one undo entry", () => {
+    const t = setup();
+    t.session.handle(t.snapshot(townPoints()));
+    t.save.mockClear();
+    t.session.setBuffDone("Testa", { cold: true, spirit: false });
+    expect(t.session.engine.buffStatus("Testa", "cold")).toBe("collected");
+    expect(t.session.engine.overrides().Testa.items["buff:spirit"]?.done).toBe(false);
+    expect(t.save).toHaveBeenCalledTimes(1);
+    expect(t.session.undoTop()).toEqual({ kind: "buff", id: "cold", done: true });
+    t.session.undo();
+    expect(t.session.engine.overrides().Testa?.items["buff:cold"]).toBeUndefined();
+    expect(t.session.undoTop()).toBeNull();
+  });
+
   it("undo restores the overrides and requests a resync; empty stack is false", () => {
     const t = setup();
     const lines = townPoints();
