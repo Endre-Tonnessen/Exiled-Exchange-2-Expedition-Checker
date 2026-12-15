@@ -51,13 +51,12 @@ PoE2 barely signals which side quests give permanent buffs: resistances, spirit,
 points, life, charm slots. The tracker reads the game's `Client.txt` and shows, per
 character, which buffs were collected, which were missed, and where to get the rest.
 
-| Buffs | Full guide |
-| --- | --- |
-| ![Quest tracker, Buffs view](./docs/reference-images/QuestTrackerBuffs.png) | ![Quest tracker, Full guide view](./docs/reference-images/QuestTrackerGuide.png) |
+![Quest tracker](./docs/reference-images/QuestTracker.png)
 
-- **Three views,** with different detail levels: **Compact**, **Buffs** and **Full guide**
-  (route, quests and buffs).
-- **Missed buffs** are shown with where they're still reachable.
+- **One screen, opened with the overlay:** what you missed and where to go back for it,
+  the next buff on your way, then every buff by act.
+- **Done buffs fade out** in green, so what is left stands out. A `?` marks a buff
+  assumed taken; click any buff to correct it.
 - **Per character:** follows whoever is playing, or pick one from the header.
 
 Since the PoE2 1.0 release, the game log no longer records most quest rewards; only

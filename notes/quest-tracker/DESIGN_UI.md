@@ -4,6 +4,10 @@ Owner-approved in brainstorming, 2026-12-14. Follows [DESIGN_1_0.md](DESIGN_1_0.
 engine for PoE2 1.0); replaces its §5.5 "minimal UI" and ROADMAP §11's "Later" always-on view.
 Mockup picked: layout A (summary on top, full list below).
 
+**Status (2026-12-15): built** (branch `feat/quest-ui-one-screen`); typecheck, lint, tests
+and a showcase screenshot checked; not yet checked in game. Rulings: DECISIONS.md
+"UI one screen".
+
 ## 1. Intent
 
 The owner opens the tracker only with the overlay key, never mid-run, and asks two

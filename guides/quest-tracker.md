@@ -15,18 +15,23 @@ collected, which were missed, and where to get the rest.
 3. Play: the widget picks up the character from the log, including progress made before
    it was added.
 
-## Views
+## The screen
 
-Switch at any time with the tabs in the header, or a hotkey.
+One screen, shown while the overlay is open. From the top:
 
-| View | Shows |
-| --- | --- |
-| Compact | The next step, totals per buff kind, missed buffs and the next buff coming up. |
-| Buffs | Every buff per act: collected, missed (with where it's still reachable), here, ahead. |
-| Full guide | The route through the current act, the quest list and the buffs. |
+- **Header:** the character (pick another from its list), class, act, zone and level.
+  The level turns red when it is below the zone's recommended level. **↶** takes back
+  your last click.
+- **Missed:** each buff you can no longer get where you are, with where to go back for
+  it. "Nothing missed" when there is none.
+- **Next:** the buff in the zone you are in, else the next one on the route, and the
+  few after it.
+- **Every buff by act,** with how many are done. Done buffs are faded green (✔); a `?`
+  means assumed taken (unconfirmed, see below); 📍 is the zone you are in; ○ is still
+  ahead; ✘ is missed.
 
-The header names the character (pick another from its list), class, act, zone and level.
-The level turns red when it is below the zone's recommended level.
+**Click a buff to correct it:** taken becomes not taken and back. A choice (one of
+several rewards) asks which one you took.
 
 ## Settings
 
@@ -34,26 +39,21 @@ In the widget's settings (**Edit**).
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Default view | Compact | The view shown at start. |
-| Always show | Off | Shows the widget over the game; otherwise only while the overlay is open. |
-| Show optional quests | On | Includes optional steps. |
-| Show league mechanic steps | Off | Includes league content steps. |
-| Collapse finished acts | On | Folds acts with every buff collected. |
-| Cycle view, Tick next objective | Unbound | Hotkeys. |
+| Collapse finished acts | On | Folds acts where every buff is done. An act with a miss stays open. |
+| Dev mode | Off | Replays a test scenario instead of the game log. |
 
 ## Limitations
 
 - **Since 1.0 the log records only skill points.** Most other rewards leave no line.
   Seven are confirmed by what the game says when you finish them: the King in the Mists,
   Beira, Blackjaw, Ignagduk and Hinekora's three trials.
-- **The rest show `unconfirmed`** once you have been to the zone where you can take
-  them: the log can't prove them either way. A buff whose zone you never entered before
-  moving on to a later act shows as missed. For a complete check, see your character's
-  page on [poe.ninja](https://poe.ninja) (log in there).
-- **Tick by hand** what the log can't show; the undo button in the header takes back your
-  last tick.
+- **The rest are assumed taken** once you have been to the zone where you can take
+  them, and marked `?` (unconfirmed): the log can't prove them either way. Click one
+  you skipped; it then counts as missed once you have moved on. A buff whose zone you
+  never entered before moving on to a later act shows as missed. For a complete check,
+  see your character's page on [poe.ninja](https://poe.ninja) (log in there).
 - **English clients only.** The log lines are matched in English.
-- **Quest data covers Acts 1–6,** as of game version 1.0.0.
+- **Buff data covers Acts 1–6,** as of game version 1.0.0.
 
 ## Design notes
 
