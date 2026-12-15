@@ -62,7 +62,7 @@ const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 
 describe("Act 3 scenarios (real data)", () => {
@@ -91,7 +91,7 @@ describe("Act 3 scenarios (real data)", () => {
       expect(row.collected).toBe(row.total);
       expect(row.missed).toBe(0);
     }
-    expect(v.compact.missed).toEqual([]);
+    expect(v.status.missed).toEqual([]);
     expect(e.characters().get(NAME)?.routeIndex).toBe(
       edgesBefore(ACT3) + act3Zones().length - 1,
     );

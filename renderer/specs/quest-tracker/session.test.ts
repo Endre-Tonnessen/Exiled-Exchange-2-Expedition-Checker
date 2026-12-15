@@ -5,7 +5,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { QuestLogMessage } from "@ipc/quest-log";
 import { createSession, QuestTrackerSession } from "@/web/quest-tracker/session";
-import { fillDefaults, visibilityFlags, type QuestTrackerWidget } from "@/web/quest-tracker/widget";
+import { fillDefaults, type QuestTrackerWidget } from "@/web/quest-tracker/widget";
 import type { CharacterOverrides } from "@/web/quest-tracker/engine/state";
 import type { QuestDataFile } from "@/web/quest-tracker/data/types";
 import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
@@ -270,18 +270,39 @@ describe("createSession", () => {
 
 describe("fillDefaults", () => {
   it("fills undefined fields and keeps set ones", () => {
-    const w = { showLeague: true } as unknown as QuestTrackerWidget;
+    const w = { collapseFinished: false } as unknown as QuestTrackerWidget;
     fillDefaults(w);
-    expect(w.showLeague).toBe(true);
-    expect(w.defaultView).toBe("compact");
+    expect(w.collapseFinished).toBe(false);
     expect(w.anchor).toEqual({ pos: "tl", x: 5, y: 10 });
     expect(w.known).toEqual([]);
-    expect(w.collapseFinished).toBe(true);
-    expect(w.alwaysShow).toBe(false);
+    expect(w.overrides).toEqual({});
+    expect(w.dev).toBe(false);
   });
 
-  it("maps alwaysShow to wm flags", () => {
-    expect(visibilityFlags(false)).toEqual(["invisible-on-blur"]);
-    expect(visibilityFlags(true)).toEqual([]);
+  it("drops the fields of the removed views, always-show and hotkeys", () => {
+    // A config saved by the three-view build (DESIGN_UI §5.4, §5.7).
+    const w = {
+      defaultView: "guide",
+      guideTab: "quests",
+      showOptional: false,
+      showLeague: true,
+      alwaysShow: true,
+      cycleViewKey: "Ctrl + Q",
+      tickNextKey: "Ctrl + W",
+    } as unknown as QuestTrackerWidget;
+    fillDefaults(w);
+    for (const k of [
+      "defaultView",
+      "guideTab",
+      "showOptional",
+      "showLeague",
+      "alwaysShow",
+      "cycleViewKey",
+      "tickNextKey",
+    ])
+      expect(k in w, k).toBe(false);
+    expect(w.collapseFinished).toBe(true);
+    expect(w.overrides).toEqual({});
+    expect(w.dev).toBe(false);
   });
 });

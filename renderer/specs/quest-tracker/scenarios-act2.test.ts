@@ -37,7 +37,7 @@ const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 
 describe("Act 2 scenarios (real data)", () => {
@@ -67,7 +67,7 @@ describe("Act 2 scenarios (real data)", () => {
       expect(row.collected).toBe(row.total);
       expect(row.missed).toBe(0);
     }
-    expect(v.compact.missed).toEqual([]);
+    expect(v.status.missed).toEqual([]);
     const lastAct2 = data.route.find((r) => r.act === ACT2)!.zones.length;
     const act1Len = data.route.find((r) => r.act === ACT1)!.zones.length;
     expect(e.characters().get(NAME)?.routeIndex).toBe(act1Len + lastAct2 - 1);

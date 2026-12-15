@@ -3,7 +3,7 @@
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import { describe, expect, it } from "vitest";
-import { buffText, kindLabel, statusNote } from "@/web/quest-tracker/view/labels";
+import { buffText, kindLabel } from "@/web/quest-tracker/view/labels";
 
 const lookup = (k: string) => (k === "testa" ? "Testa points" : null);
 
@@ -20,31 +20,20 @@ describe("labels", () => {
       "+3 Testa points",
     );
   });
-  it("names every option of a pick-unknown group", () => {
+  it("names every option of a choice row with no pick, the pick once there is one", () => {
     const row = {
       text: "Mira Vale",
       amount: 3,
       kind: "testa",
-      oneOf: [
-        { text: "Mira Vale", amount: 3, kind: "testa" },
-        { text: null, amount: 2, kind: "testa" },
+      options: [
+        { id: "a", picked: false, text: "Mira Vale", amount: 3, kind: "testa" },
+        { id: "b", picked: false, text: null, amount: 2, kind: "testa" },
       ],
     };
     expect(buffText(row, lookup, (o) => `one of: ${o}`)).toBe(
       "one of: Mira Vale / +2 Testa points",
     );
-  });
-  it("labels only unconfirmed, with the hint", () => {
-    const tr = (k: string) =>
-      ({
-        unconfirmed: "unconfirmed",
-        unconfirmed_hint: "the log can't confirm this one",
-      })[k] ?? k;
-    expect(statusNote("unconfirmed", tr)).toEqual({
-      label: "unconfirmed",
-      hint: "the log can't confirm this one",
-    });
-    for (const st of ["collected", "missed", "here", "ahead"] as const)
-      expect(statusNote(st, tr)).toBeNull();
+    row.options[0].picked = true;
+    expect(buffText(row, lookup, (o) => `one of: ${o}`)).toBe("Mira Vale");
   });
 });

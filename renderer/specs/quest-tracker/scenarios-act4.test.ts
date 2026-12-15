@@ -43,7 +43,7 @@ const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 
 describe("Act 4 scenarios (real data)", () => {
@@ -201,7 +201,8 @@ describe("Act 4 scenarios (real data)", () => {
       const row = view(e)
         .buffActs.find((a) => a.id === ACT4)!
         .rows.find((r) => r.id === taken.id)!;
-      expect(row).toMatchObject({ oneOf: null, confirm: "log" });
+      expect(row).toMatchObject({ confirm: "log" });
+      expect(row.options?.find((o) => o.picked)?.id).toBe(taken.id);
     }
   });
 });

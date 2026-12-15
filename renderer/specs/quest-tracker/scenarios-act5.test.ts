@@ -35,7 +35,7 @@ const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 const act5Buffs = () => data.buffs.filter((b) => b.act === ACT5);
 const textBuff = (kind: string): BuffDef =>

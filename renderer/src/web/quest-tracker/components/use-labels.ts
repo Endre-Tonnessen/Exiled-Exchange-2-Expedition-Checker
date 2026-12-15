@@ -1,26 +1,28 @@
 // Shared i18n glue and status styling for the quest tracker components.
-// Origin: own code; icons and colours come from the spike mockup the owner picked.
+// Origin: own code; icons and colours come from the spike mockup the owner picked, and the
+// one-screen mockup (DESIGN_UI §5.3: done rows faded green, an assumed take marked `?`).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import { useI18n } from "vue-i18n";
 import type { BuffStatus } from "../engine/buffs";
-import { buffText, kindLabel, statusNote } from "../view/labels";
-import type { BuffLabel, BuffRow } from "../view/types";
+import { buffText, kindLabel } from "../view/labels";
+import type { BuffLabel, BuffOption, BuffRow } from "../view/types";
 
+// An unconfirmed buff reads as done (assumed taken); the row adds a small `?`.
 export const STATUS_ICON: Record<BuffStatus, string> = {
   collected: "✔",
   missed: "✘",
   here: "📍",
-  unconfirmed: "?",
+  unconfirmed: "✔",
   ahead: "○",
 };
 
 export const STATUS_CLASS: Record<BuffStatus, string> = {
-  collected: "text-green-400",
+  collected: "text-green-400 opacity-45",
   missed: "text-red-400",
-  here: "text-yellow-300",
-  unconfirmed: "text-gray-400",
-  ahead: "text-gray-400",
+  here: "",
+  unconfirmed: "text-green-400 opacity-45",
+  ahead: "",
 };
 
 export function useBuffLabels() {
@@ -30,14 +32,13 @@ export function useBuffLabels() {
     const key = `quest_tracker.kind.${kind}`;
     return te(key) ? (t(key) as string) : null;
   };
+  const text = (row: BuffLabel & { options?: BuffOption[] | null }) =>
+    buffText(row, lookup, (options) => t("quest_tracker.one_of", [options]) as string);
   return {
     lookup,
-    note: (status: BuffRow["status"]) =>
-      statusNote(status, (key) => t(`quest_tracker.${key}`) as string),
     kind: (kind: string) => kindLabel(kind, lookup),
-    text: (row: BuffLabel & { oneOf?: BuffRow["oneOf"] }) =>
-      buffText(row, lookup, (options) =>
-        t("quest_tracker.one_of", [options]) as string,
-      ),
+    text,
+    /** A row's label with any merged pair half: "+2 passives, +2 weapon-set". */
+    row: (row: BuffRow) => [text(row), ...row.also.map((a) => text(a))].join(", "),
   };
 }

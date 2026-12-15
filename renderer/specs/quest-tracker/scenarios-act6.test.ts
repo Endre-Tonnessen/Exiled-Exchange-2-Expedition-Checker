@@ -34,7 +34,7 @@ const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 const pair = (first: string) =>
   data.buffs.filter((b) => b.act === ACT6 && b.points && b.areas[0] === first);

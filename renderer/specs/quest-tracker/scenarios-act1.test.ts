@@ -44,12 +44,12 @@ describe("Act 1 scenarios (real data)", () => {
     const v = buildView(e, indexQuestData(data), {
       selected: null,
       forgotten: [],
-      settings: { showOptional: true, showLeague: true, collapseFinished: false },
+      settings: { collapseFinished: false },
     });
     expect(v.buffActs[0].collected).toBe(v.buffActs[0].total);
     expect(v.buffActs[0].total).toBeGreaterThan(0);
     expect(v.buffActs[0].missed).toBe(0);
-    expect(v.compact.missed).toEqual([]);
+    expect(v.status.missed).toEqual([]);
     expect(idx(e)).toBe(zones().length - 1);
     const firstQuest = data.route[0].zones[0].objectives.flatMap((o) => o.quests ?? [])[0];
     expect(firstQuest).toBeDefined();
