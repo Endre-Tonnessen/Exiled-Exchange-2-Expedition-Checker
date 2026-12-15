@@ -5,11 +5,14 @@
        normal play. Price-first also means every price starts at the same
        left-aligned X by construction, so no width computation is needed just to
        keep them lined up. -->
-  <div class="flex items-baseline gap-2">
+  <div class="flex items-baseline gap-x-2" :class="{ 'flex-wrap': names === 'full' }">
     <span class="shrink-0 text-lg font-semibold" :class="priceClass">{{ row.priceText }}</span>
     <!-- Off by default (reward-names.ts): only needed to spot a misread. "short"
          and "full" share this markup; the widget's width is what differs. -->
-    <span v-if="names !== 'hidden'" class="truncate min-w-0 text-sm text-gray-500"
+    <span
+      v-if="names !== 'hidden'"
+      class="min-w-0 text-sm text-gray-500"
+      :class="names === 'short' ? 'truncate' : ''"
       >{{ row.quantity }}x {{ row.displayName }}</span
     >
     <!-- Named inline, on the price's own line, so this costs no extra height -

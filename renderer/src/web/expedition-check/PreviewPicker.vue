@@ -23,11 +23,13 @@
       "
       @click="emit('update:modelValue', option.value)"
     >
-      <div class="text-xs">
-        <span :class="option.value === modelValue ? 'text-white font-semibold' : 'text-gray-200'"
-          >{{ option.value === modelValue ? "● " : "○ " }}{{ option.label }}</span
-        >
-        <span v-if="option.sub" class="text-gray-300"> {{ option.sub }}</span>
+      <!-- The ring marks the selected card; the label only turns bold. A white
+           label plus a bullet read as a second title on top of the card (owner). -->
+      <div class="flex flex-wrap items-baseline gap-x-1.5 text-xs">
+        <span class="text-gray-100" :class="{ 'font-bold': option.value === modelValue }">{{
+          option.label
+        }}</span>
+        <span v-if="option.sub" class="text-gray-300">{{ option.sub }}</span>
       </div>
       <slot name="preview" :value="option.value" />
     </button>

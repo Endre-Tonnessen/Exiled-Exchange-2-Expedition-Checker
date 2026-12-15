@@ -89,10 +89,13 @@
         <div class="font-medium">{{ t(":reward_names") }}</div>
         <PreviewPicker v-model="rewardNames" :options="nameOptions">
           <template #preview="{ value }">
+            <!-- Full wraps here: the card is narrower than the widget would grow,
+                 and a cut-off name would look exactly like Short. -->
             <div
               v-for="(sample, i) in PREVIEW_ROWS.slice(0, 2)"
               :key="i"
-              class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden"
+              class="widget-default-style px-2 py-1 overflow-hidden"
+              :class="asNames(value) === 'full' ? 'whitespace-normal' : 'whitespace-nowrap'"
             >
               <ExpeditionRow
                 :row="noRunes(sample.row)"
