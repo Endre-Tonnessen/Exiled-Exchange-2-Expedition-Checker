@@ -449,69 +449,22 @@ nothing committed, output diffed against Kvan's latest data commit) needs the ow
 yes on the packages. **Don't replace upstream's data files:** regenerating them would
 conflict at every sync and cut against §21.
 
-## 23. Price check: search flat attack damage as a group
+## 23. Price check: stat-group presets
 
-**What:** an item with, say, fire and cold "Adds # to # damage to Attacks" is searched for
-exactly those two. Buyers mostly want any mix of fire, cold, lightning and physical, so the
-search misses comparable items and the price is off. Add a grouped row that matches any mix.
-Owner's request, 2026-12-15.
+**What:** for mods where buyers accept alternatives, add a switched-off search row that
+matches them: spell, attack and other skill levels (the item's own or a broader version),
+flat attack damage and "extra damage as" (any mix, as a sum). Presets are a data file, not
+code. Owner's request, 2026-12-15; preset list approved 2026-12-16.
 
-**Measured (2026-12-15, `/api/trade2`, league Conquerors of Wraeclast):**
-- PoE2 trade has no pseudo stat for added damage (its 36 pseudos cover resistances,
-  attributes, life, mana, ES, movement speed and mod counts), so it must be a stat group.
-- "Adds # to #" filters compare the **average** of the two numbers: a fire filter of
-  exactly 30 returned 24-36. The weighted-sum "Sum" column agreed with hand-computed averages
-  on five listings.
-- **`count` works logged out; `weight` and `weight2` don't.** Logged out, any weighted sum
-  (even one filter, even the owner's working query) returns 400 "Query is too complex …
-  Logging in will increase this limit." Logged in, in the browser, the weighted link works.
-- The averages make the elements comparable: top tier averages fire ~34, lightning ~34,
-  cold ~28.5, physical ~21 (poe2db). Lightning's 1-71 spread doesn't skew a sum.
-- Trade ids (explicit): fire `stat_1573130764`, cold `stat_4067062424`, lightning
-  `stat_1754445556`, physical `stat_3032590688`.
+**Key findings:** logged out, trade accepts `count` groups but refuses weighted sums; a
+*switched-off* weighted group is accepted, and the owner's signed-in browser shows it ready
+to tick. So sums travel in the Trade link only, and no login in the app is needed. Skill
+levels are one mod family per item, so "any one of" is an exact `count` search that also
+works in the app.
 
-**Approaches:**
-- **Count** (works logged out): "at least N of" the four, each with its own min/max. N
-  defaults to how many the item has; each filter's min defaults to the item's weakest
-  average, so a 1-5 lightning roll doesn't count.
-- **Weighted sum**: one row, "total added attack damage ≥ X", each weight 1; X defaults
-  to the item's sum of averages (40.5 for 21-34 fire + 10-16 cold). The better
-  comparison, but needs a logged-in search.
+**Status:** designed, not built. Not released before the owner has played with it.
 
-**Where:** `renderer/src/web/price-check/trade/pathofexile-trade.ts` already emits
-`type: "count"` groups (`TradeRequest`, and the `stat.tradeId.length > 1` branch);
-filter rows come from `filters/create-stat-filters.ts`; resistances and attributes get
-their pseudo rows from `filters/pseudo/index.ts`. A grouped row is new and needs a
-`LOCAL_DIVERGENCE.md` row.
-
-**Login already exists, upstream's way:** the price-check setting "Enable builtin
-browser" opens trade links in an in-app `<webview>` (`PriceCheckWindow.vue`); signing in
-there stores the session cookie, which the proxy sends with every search
-(`main/src/proxy.ts`, `useSessionCookies`). Upstream's own "too complex" hint says the same
-(`fix_complex_query` in `app_i18n.json`, matched in `TradeListing.vue`). The setting warns
-that a malicious release could steal the POESESSID. **Not verified in the running app.**
-
-**Upstream had weighted sums and removed them:** `f3497619` "Remove weighted sum calcs",
-fixes upstream issue #654, 2025-09-09. They covered resistances only
-(`createResistanceWeightFilter`); the old code is in `git show f3497619^`. Read #654
-before rebuilding, to know why.
-
-**Prior art (survey of `external/`, 2026-12-15):** MrW Overlay (MIT,
-[notes/prior-art/mrw-overlay-poe2.md](notes/prior-art/mrw-overlay-poe2.md)) does exactly
-this: a sum line for fire/cold/lightning "Adds # to # damage to Attacks" as `weight2`,
-weight 1 each (`internal/overlay/pseudo.go`), pre-selected only when signed in;
-alternative ids go in `count` groups (`frontend/src/lib/overlayQuery.ts`). Its comments
-record the same measurement (signed out, any weighted group is refused; and/count pass),
-and it maps the error to "sign in" messages (`internal/app/overlay_service.go`). It signs
-in with a browser extension that hands over the POESESSID, stored with DPAPI. It also reads
-the `X-Rate-Limit-Account` rules when signed in. No other clone uses weighted sums; XileHUD
-logs in for merchant history only.
-
-**Open:** check the builtin-browser login in the running app. Which other groups (spell
-damage, "% increased X damage") need the same treatment.
-
-**Status:** researched. Owner wants **both**, count and weighted sum (2026-12-15); the
-sum depends on the login question above.
+**Detail:** [notes/specs/2026-12-16-stat-group-presets-design.md](notes/specs/2026-12-16-stat-group-presets-design.md).
 
 ## 24. Price check: a "Rarity: Magic" switch on every magic item
 
@@ -534,6 +487,29 @@ row 2) becomes a special case of the general rule, so fold it in and update that
 C16): that only covers the Base Item tab's badge.
 
 **Status:** ready to build.
+
+## 25. Harden the local server before anyone signs in through the builtin browser
+
+**What:** upstream's "Enable builtin browser" setting lets the owner sign in to
+pathofexile.com inside the app; the session cookie then rides on every request through the
+local proxy. A read-only audit (2026-12-15) found the password itself safe (real
+`https://` page, no preload or node integration in the `<webview>`), but the proxy unsafe
+to leave signed in:
+- `main/src/proxy.ts` and `main/src/server.ts` check neither Host nor Origin, and the
+  proxy strips Origin. Any local process, and in principle a web page via DNS rebinding
+  against `127.0.0.1:<port>`, can act on the trade site as the owner. Dev mode's fixed port
+  8584 makes that easier.
+- `/uploads` and static serving join the URL onto a folder without blocking `..`; matters
+  only with `--listen` on a LAN address.
+- The cookie sits in Electron's default session on disk, probably unencrypted.
+
+**Fix (small, local):** accept `/proxy` and `/events` only with Host `127.0.0.1` or
+`localhost:<port>` and no foreign Origin; block `..`; optionally a separate session
+partition for the webview and proxy.
+
+**Status:** not needed for §23 (sums go out in the Trade link, opened in the owner's own
+browser). Do this first if the builtin browser is ever used signed in. All findings are in
+upstream's code; none are fork changes. The audit read code only.
 
 ## Adding to this file
 
