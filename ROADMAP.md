@@ -449,6 +449,71 @@ nothing committed, output diffed against Kvan's latest data commit) needs the ow
 yes on the packages. **Don't replace upstream's data files:** regenerating them would
 conflict at every sync and cut against §21.
 
+## 23. Price check: search flat attack damage as a group
+
+**What:** an item with, say, fire and cold "Adds # to # damage to Attacks" is searched for
+exactly those two. Buyers mostly want any mix of fire, cold, lightning and physical, so the
+search misses comparable items and the price is off. Add a grouped row that matches any mix.
+Owner's request, 2026-12-15.
+
+**Measured (2026-12-15, `/api/trade2`, league Conquerors of Wraeclast):**
+- PoE2 trade has no pseudo stat for added damage (its 36 pseudos cover resistances,
+  attributes, life, mana, ES, movement speed and mod counts), so it must be a stat group.
+- "Adds # to #" filters compare the **average** of the two numbers: a fire filter of
+  exactly 30 returned 24-36. The weighted-sum "Sum" column agreed with hand-computed averages
+  on five listings.
+- **`count` works logged out; `weight` and `weight2` don't.** Logged out, any weighted sum
+  (even one filter, even the owner's working query) returns 400 "Query is too complex …
+  Logging in will increase this limit." Logged in, in the browser, the weighted link works.
+- The averages make the elements comparable: top tier averages fire ~34, lightning ~34,
+  cold ~28.5, physical ~21 (poe2db). Lightning's 1-71 spread doesn't skew a sum.
+- Trade ids (explicit): fire `stat_1573130764`, cold `stat_4067062424`, lightning
+  `stat_1754445556`, physical `stat_3032590688`.
+
+**Approaches:**
+- **Count** (works logged out): "at least N of" the four, each with its own min/max. N
+  defaults to how many the item has; each filter's min defaults to the item's weakest
+  average, so a 1-5 lightning roll doesn't count.
+- **Weighted sum**: one row, "total added attack damage ≥ X", each weight 1; X defaults
+  to the item's sum of averages (40.5 for 21-34 fire + 10-16 cold). The better
+  comparison, but needs a logged-in search.
+
+**Where:** `renderer/src/web/price-check/trade/pathofexile-trade.ts` already emits
+`type: "count"` groups (`TradeRequest`, and the `stat.tradeId.length > 1` branch);
+filter rows come from `filters/create-stat-filters.ts`; resistances and attributes get
+their pseudo rows from `filters/pseudo/index.ts`. A grouped row is new and needs a
+`LOCAL_DIVERGENCE.md` row.
+
+**Open:** whether the app's own searches are logged in. It sends Electron session cookies
+(`main/src/proxy.ts`, `useSessionCookies`) and has no login step that we found, so
+probably not; check in the running app before building the weighted sum. If not, logging in
+inside the app is its own work item. Which other groups (spell damage, "% increased X
+damage") need the same treatment.
+
+**Status:** researched, owner's pick between count, sum or both pending.
+
+## 24. Price check: a "Rarity: Magic" switch on every magic item
+
+**What:** on the Pseudo tab a magic item searches `rarity: nonunique`, so rares dilute the
+result. The "Rarity: Magic" switch exists only when the item level is at least 4 below the
+category's max useful level, and then sits under **Hidden** ("Item has too low an item level
+to roll all mods"); above that there is no switch at all. Show it in the main row for every
+modifiable magic item, **off by default** (owner, 2026-12-15).
+
+**Why it's hidden:** upstream (`create-stat-filters.ts`, `finalFilterTweaks`), with no
+recorded reason: removed 2025-09-13 (`9b7d89fa`), restored the next day (`f18150c1`), cut
+off moved by 3 (`0cfe20a4`). Presumably a high-ilvl magic item is valued as a crafting
+base, where rares compete. That doesn't hold for items priced on their mods, like a +3
+fire spell skills wand.
+
+**Where:** the same function; the magic-tablet chip just above it (`LOCAL_DIVERGENCE.md`
+row 2) becomes a special case of the general rule, so fold it in and update that row.
+
+**Not the same as** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`,
+C16): that only covers the Base Item tab's badge.
+
+**Status:** ready to build.
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
