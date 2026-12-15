@@ -15,7 +15,7 @@ Queued 2026-12-08. Background: "Next: a consolidation pass" in
 > quest tracking (exilepact2, exilecompass and exile-leveling at least; check the
 > others) into the C14 entry. Show me each note's proposed verdicts to mark, then
 > draft a concrete implementation plan as an update to ROADMAP §11. Work on a docs
-> branch off `feat/0.16.3-tonna.1` and PR into it.
+> branch off the current release branch (`release/…`) and PR into it.
 
 The same shape fits the later passes (C2–C5 gilding and rune chain, §5 Island
 Rumours, §13 Ritual): swap the candidate, the ROADMAP section and the notes to read.
@@ -38,6 +38,6 @@ in `own/ocr-playground`.
 > Items with no source say so. Then go through the items with me one at a time: I
 > decide each, and you fix our docs and data to match, citing the sources. Where
 > only in-game checking can settle an item, list what to look at in game. Mark each
-> item's status in the note. Work on a docs branch off the current feature branch
+> item's status in the note. Work on a docs branch off the current release branch
 > and PR into it. The staged data in `own/ocr-playground` is my separate repo: ask
 > before editing it.

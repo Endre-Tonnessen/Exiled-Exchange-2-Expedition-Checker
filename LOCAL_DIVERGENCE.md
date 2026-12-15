@@ -44,10 +44,10 @@ Then, when upstream publishes a release:
 
 ```sh
 git fetch upstream
-git switch -c sync/vX.Y.Z <current feature branch>
+git switch -c sync/vX.Y.Z <current release branch>
 git merge upstream/vX.Y.Z                      # resolve with the ledger below
 git diff --name-status HEAD^1 HEAD -- .github/workflows
-gh pr create --base <current feature branch>
+gh pr create --base <current release branch>
 ```
 
 - **Merge release tags, not upstream's `master` tip**, so each fork release is

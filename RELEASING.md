@@ -10,7 +10,8 @@ upstream.
 
 ## Cutting a release
 
-1. Work collects on a feature branch. When it's ready, open **one release PR into
+1. Work collects on the release candidate branch, `release/<version>` (CLAUDE.md
+   "Branches"). When it's ready, open **one release PR into
    `main`**. `ci.yml` checks it (typecheck, lint, `main` tests, bundle). Merge it with
    a **merge commit**: `gh pr merge <n> --merge`, never squash.
 2. GitHub → **Actions → Release → Run workflow** on `main`, with `fork_build`:
@@ -235,7 +236,7 @@ sorts above `tonna.3` and would not be offered a downgrade.
 
 See `LOCAL_DIVERGENCE.md` → Syncing. In short:
 1. Fetch the `upstream` remote and merge an upstream **release tag**
-   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current feature branch.
+   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current release branch.
 2. Keep upstream's workflow files deleted (`git rm` on a modify/delete conflict),
    and delete any new one.
 3. Ship it with the next release PR.

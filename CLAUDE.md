@@ -243,16 +243,18 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
 - Comments here explain **why**, usually citing a measurement or a failure that
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
-- **Branches:** work collects on a feature branch (`feat/…`, fixes and features
-  together); smaller branches PR into it and are **squash-merged**
+- **Branches:** all work collects on the release candidate branch,
+  `release/<upstream version>-tonna.<N>` (now `release/1.0.101-tonna.2`; owner,
+  2026-12-15). Each feature, fix or doc change gets its own branch (`feat/…`,
+  `fix/…`, `docs/…`) off it, PR'd into it and **squash-merged**
   (`gh pr merge --squash`), one commit per PR with its reasoning in the message.
   When it's ready, **one release PR goes into `main`**, merged with a **merge
   commit, not squash** (`gh pr merge --merge`), so each feature commit survives.
   Every turn taken along the way is not wanted in history (owner, 2026-12-11):
-  before a release PR, condense the feature branch to about one commit per
+  before a release PR, condense the release branch to about one commit per
   feature, on a new branch, with the final tree checked identical. `main` changes
   only through release PRs; `.github/workflows/ci.yml` checks them. Upstream
-  syncs (`sync/<tag>`) merge into the current feature branch.
+  syncs (`sync/<tag>`) merge into the current release branch.
 - **`git … main` is ambiguous here** because of the `main/` package folder:
   write `main --` or `refs/heads/main` (e.g. `git log main --`).
 - **Measure, don't assert.** This work has repeatedly punished confident
