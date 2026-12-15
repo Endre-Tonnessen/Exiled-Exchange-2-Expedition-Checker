@@ -414,6 +414,41 @@ owner decides on each one and opens it.
 
 **Detail:** [notes/upstream/UPSTREAM_ALIGNMENT.md](notes/upstream/UPSTREAM_ALIGNMENT.md).
 
+---
+
+## 22. Where the game data comes from — investigate and teach
+
+**What:** a walkthrough for the owner of how the item and mod data in
+`renderer/public/data/<lang>/` (`items.ndjson`, `stats.ndjson`, `client_strings.js`)
+is found, fetched and built from the base game, and whether the fork could regenerate it
+itself (e.g. after a patch, before upstream's data update lands).
+
+**Known so far (2026-12-15, read-only look, nothing run):**
+- Upstream builds it with `dataParser/` (Python). `main.py --pull` runs
+  `pathofexile-dat` (npm, SnosMe's poe-dat-viewer) in `dataParser/data/vendor/`, which
+  exports the tables and `.csd` stat descriptions listed in `config.json` from a Steam
+  install; then it pulls `/api/trade2/data/*` from the 9 language sites. `NdBuilderService`
+  joins the two; `--push` copies the output into the repo. The `.index.bin` files are
+  built from the ndjson by the Vite plugin (§21).
+- Kvan develops `dataParser` in a private repo and syncs it here now and then
+  (`dataParser/README.md`, `copymain.sh`), so the public copy may lag what he runs.
+  The data itself arrives as his "data update" commits, through our upstream merges.
+- `pathofexile-dat` can also take `"patch": "<version>"` and download from GGG's patch
+  servers instead of reading a Steam install. Its README only shows PoE1; **not verified
+  for PoE2.** That route would let it run in the DevVM.
+- Python deps are not declared anywhere; from the imports: pandas, numpy, requests,
+  cloudscraper, murmurhash, tqdm.
+
+**Open questions to answer and teach:** how `pathofexile-dat` locates and decodes the
+game's bundles and `.datc64` tables (and where its table schema comes from); what each
+`config.json` table feeds; how the trade API data is joined to the game tables; how the
+images are found.
+
+**Status:** not started. A trial run (patch route, tools installed outside the repo,
+nothing committed, output diffed against Kvan's latest data commit) needs the owner's
+yes on the packages. **Don't replace upstream's data files:** regenerating them would
+conflict at every sync and cut against §21.
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
