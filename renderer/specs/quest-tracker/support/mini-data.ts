@@ -1,13 +1,8 @@
 // A tiny hand-made campaign for engine tests: two acts, a six-zone route, one
-// choice group, two point rewards and three quests. Invented names only.
+// choice group and two point rewards. Invented names only.
 // Origin: own test data. Read notes/quest-tracker/SOURCES.md before updating.
 
-import type {
-  BuffDef,
-  QuestData,
-  QuestDef,
-  RouteZone,
-} from "@/web/quest-tracker/data/types";
+import type { BuffDef, QuestData, RouteZone } from "@/web/quest-tracker/data/types";
 
 const ROUTE_AREAS = ["G1_1", "G1_town", "G1_2", "G1_3", "G1_4", "G1_5"];
 
@@ -74,49 +69,6 @@ export function miniData(): QuestData {
     }),
   ];
 
-  const quest = (q: Partial<QuestDef> & Pick<QuestDef, "id">): QuestDef => ({
-    name: q.id,
-    act: "a1",
-    giver: null,
-    zones: [],
-    rewards: [],
-    worth: "worth",
-    steps: [],
-    unlock: [],
-    done: [],
-    window_closes: [],
-    detection: "auto",
-    ...q,
-  });
-  const quests: QuestDef[] = [
-    quest({
-      id: "q-auto",
-      unlock: [{ kind: "area", code: "G1_1" }],
-      steps: [
-        { id: "s1", title: "Go to town", signals: [{ kind: "area", code: "G1_town" }] },
-      ],
-      done: [{ kind: "area", code: "G1_2" }],
-    }),
-    quest({
-      id: "q-partial",
-      detection: "partial",
-      unlock: [{ kind: "quest", id: "q-auto", status: "done" }],
-      steps: [
-        {
-          id: "s1",
-          title: "Talk to Una",
-          signals: [{ kind: "npc", speaker: "Una", area: "G1_3" }],
-        },
-      ],
-      window_closes: [{ kind: "area", code: "G1_5" }],
-    }),
-    quest({
-      id: "q-reward",
-      done: [{ kind: "reward", text: "+30 to Spirit" }],
-      buffs: ["spirit"],
-    }),
-  ];
-
   return {
     acts: [
       { id: "a1", name: "Act 1", kind: "act" },
@@ -133,7 +85,6 @@ export function miniData(): QuestData {
       G2_town: { name: "Town 2", act: "a2", town: true },
     },
     buffs,
-    quests,
     route: [{ act: "a1", zones }],
     speakers: ["Una"],
     gameVersion: "4.5.3",

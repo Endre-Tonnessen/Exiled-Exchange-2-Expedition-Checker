@@ -8,7 +8,8 @@ export interface ItemOverrides {
   ticks: string[];
 }
 
-export type ItemKey = `quest:${string}` | `buff:${string}` | `route:${string}`;
+// Buff items only: `quest:` and `route:` keys went with the Guide (DESIGN_UI §5.4).
+export type ItemKey = `buff:${string}`;
 
 export interface CharacterOverrides {
   items: Partial<Record<ItemKey, ItemOverrides>>;
@@ -29,12 +30,10 @@ export interface CharacterState {
   area: string | null; // last area entered, any code
   campaignArea: string | null; // last area found in areas.json
   visitedOtherThanFirst: boolean; // Decision 5
-  evidence: Map<string, Set<string>>; // quest id -> signal ids (Task 4)
   collected: Map<string, string>; // buff id -> event key (Task 5)
   choice: Map<string, string | null>; // choice group -> buff id (Task 5)
   unassigned: Unassigned[]; // (Task 5)
   keyCounts: Map<string, number>; // identical reward keys so far (Decision 9)
-  routeIndex: number | null; // (Task 6)
   // 1.0 (DESIGN_1_0 §5.1): codes in areas.json only, so maps and hideouts never count.
   visited: Set<string>; // every campaign area code entered
   furthestAct: number; // highest actOrder entered, -1 before any; never goes back
@@ -53,12 +52,10 @@ export function newCharacter(name: string): CharacterState {
     area: null,
     campaignArea: null,
     visitedOtherThanFirst: false,
-    evidence: new Map(),
     collected: new Map(),
     choice: new Map(),
     unassigned: [],
     keyCounts: new Map(),
-    routeIndex: null,
     visited: new Set(),
     furthestAct: -1,
     provenGroups: new Set(),

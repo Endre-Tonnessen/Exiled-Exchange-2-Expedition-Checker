@@ -1,7 +1,7 @@
 // What the header's undo button says it will revert. Pure, so it is testable without Vue.
 // Origin: written for this fork (owner fixes after the browser check, O2).
 // The session stores a small descriptor next to each undo snapshot; the names are looked
-// up here from the data, so nothing in code names an objective, a quest or a reward.
+// up here from the data, so nothing in code names a reward.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestIndex } from "../data/index";
@@ -9,23 +9,13 @@ import { buffText } from "./labels";
 
 /** A hand action the undo button can take back. `done` is the state the action left. */
 export type UndoDescriptor =
-  | { kind: "tick"; id: string; done: boolean }
-  | { kind: "quest"; id: string; done: boolean }
   | { kind: "buff"; id: string; done: boolean }
-  | { kind: "assign"; buffId: string | null; reward: string | null }
-  | { kind: "jump"; count: number };
+  | { kind: "assign"; buffId: string | null; reward: string | null };
 
 /** An i18n key under `quest_tracker` (without the namespace) and its arguments. */
 export interface UndoLabel {
   key: string;
   args: string[];
-}
-
-function objectiveText(index: QuestIndex, id: string): string {
-  for (const r of index.data.route)
-    for (const z of r.zones)
-      for (const o of z.objectives) if (o.id === id) return o.text;
-  return id; // the data changed since the action: the id is still better than nothing
 }
 
 function buffLabel(
@@ -52,15 +42,6 @@ export function undoLabel(
   kindLookup: (kind: string) => string | null,
 ): UndoLabel {
   switch (d.kind) {
-    case "tick":
-      return {
-        key: d.done ? "undo_tick" : "undo_untick",
-        args: [objectiveText(index, d.id)],
-      };
-    case "quest": {
-      const name = index.questById.get(d.id)?.name ?? d.id;
-      return { key: d.done ? "undo_quest_done" : "undo_quest_open", args: [name] };
-    }
     case "buff":
       return {
         key: d.done ? "undo_buff_done" : "undo_buff_open",
@@ -73,7 +54,5 @@ export function undoLabel(
       // A points reward has no text of its own: the buff's generated text stands in.
       return { key: "undo_assign", args: [d.reward ?? target, target] };
     }
-    case "jump":
-      return { key: "undo_jump", args: [String(d.count)] };
   }
 }

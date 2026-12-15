@@ -64,27 +64,29 @@ describe("QuestTrackerSession", () => {
     expect(t.session.engine.characters().has("Testa")).toBe(true);
   });
 
-  it("tickObjective twice returns to not done; each save is a clone", () => {
+  it("setBuffDone twice returns to not done; each save is a clone", () => {
     const t = setup();
     t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));
     t.save.mockClear();
-    t.session.tickObjective("Testa", "o-G1_1");
-    expect(t.session.engine.routeObjectiveDone("Testa", "o-G1_1")).toBe(true);
-    t.session.tickObjective("Testa", "o-G1_1");
-    expect(t.session.engine.routeObjectiveDone("Testa", "o-G1_1")).toBe(false);
+    t.session.setBuffDone("Testa", { cold: true });
+    expect(t.session.engine.buffStatus("Testa", "cold")).toBe("collected");
+    t.session.setBuffDone("Testa", { cold: false });
+    expect(t.session.engine.buffStatus("Testa", "cold")).not.toBe("collected");
     expect(t.save).toHaveBeenCalledTimes(2);
     for (const [arg] of t.save.mock.calls)
       expect(arg.overrides).not.toBe(t.session.engine.overrides());
-    expect(t.save.mock.calls[0][0].overrides.Testa.items["route:o-G1_1"].done).toBe(true);
+    expect(t.save.mock.calls[0][0].overrides.Testa.items["buff:cold"].done).toBe(true);
   });
 
-  it("toggleQuestDone flips done between true and null", () => {
-    const t = setup();
-    t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));
-    t.session.toggleQuestDone("Testa", "q-auto");
-    expect(t.session.engine.overrides().Testa.items["quest:q-auto"]?.done).toBe(true);
-    t.session.toggleQuestDone("Testa", "q-auto");
-    expect(t.session.engine.overrides().Testa.items["quest:q-auto"]?.done).toBeNull();
+  it("drops saved override items of the removed Guide, keeps buff ones", () => {
+    const item = { done: true, skipped: false, ticks: [] };
+    const t = setup({
+      Testa: {
+        items: { "route:x": item, "quest:y": item, "buff:cold": item },
+        assign: {},
+      } as unknown as CharacterOverrides,
+    });
+    expect(Object.keys(t.session.engine.overrides().Testa.items)).toEqual(["buff:cold"]);
   });
 
   it("setBuffDone sets every given buff as one undo entry", () => {
@@ -119,67 +121,27 @@ describe("QuestTrackerSession", () => {
     expect(t.session.undo()).toBe(false);
   });
 
-  it("acceptJump pushes one undo entry; undo restores the pre-jump overrides and resyncs", () => {
-    const t = setup();
-    const head = base(new ScenarioLog()).lines();
-    t.session.handle(t.snapshot(head));
-    const live = new ScenarioLog().enter("G1_3").lines();
-    t.session.handle({
-      kind: "live",
-      generation: 1,
-      from: head.length,
-      lines: live,
-    });
-    const before = JSON.stringify(t.session.engine.overrides());
-    expect(t.session.engine.jumpOffer("Testa")).not.toBeNull();
-    t.session.acceptJump("Testa");
-    expect(t.session.engine.jumpOffer("Testa")).toBeNull();
-    expect(JSON.stringify(t.session.engine.overrides())).not.toBe(before);
-    t.requestResync.mockClear();
-    expect(t.session.undo()).toBe(true);
-    expect(JSON.stringify(t.session.engine.overrides())).toBe(before);
-    expect(t.requestResync).toHaveBeenCalledTimes(1);
-    expect(t.session.undo()).toBe(false); // exactly one entry was pushed
-  });
-
   it("undoTop describes the newest hand action and pops with undo", () => {
     const t = setup();
     t.session.handle(t.snapshot(townPoints()));
     expect(t.session.undoTop()).toBeNull();
-    t.session.tickObjective("Testa", "o-G1_1");
-    expect(t.session.undoTop()).toEqual({ kind: "tick", id: "o-G1_1", done: true });
-    t.session.toggleQuestDone("Testa", "q-auto");
-    expect(t.session.undoTop()).toEqual({ kind: "quest", id: "q-auto", done: true });
-    t.session.toggleQuestDone("Testa", "q-auto");
-    expect(t.session.undoTop()).toEqual({ kind: "quest", id: "q-auto", done: false });
+    t.session.setBuffDone("Testa", { cold: true });
+    expect(t.session.undoTop()).toEqual({ kind: "buff", id: "cold", done: true });
+    t.session.setBuffDone("Testa", { cold: false });
+    expect(t.session.undoTop()).toEqual({ kind: "buff", id: "cold", done: false });
     const u = t.session.engine.unassigned("Testa")[0];
     t.session.assign("Testa", u.key, "pts-b");
     expect(t.session.undoTop()).toMatchObject({ kind: "assign", buffId: "pts-b" });
     expect(t.session.undo()).toBe(true);
-    expect(t.session.undoTop()).toEqual({ kind: "quest", id: "q-auto", done: false });
+    expect(t.session.undoTop()).toEqual({ kind: "buff", id: "cold", done: false });
     while (t.session.undo());
     expect(t.session.undoTop()).toBeNull();
-  });
-
-  it("undoTop names a jump with its step count", () => {
-    const t = setup();
-    const head = base(new ScenarioLog()).lines();
-    t.session.handle(t.snapshot(head));
-    t.session.handle({
-      kind: "live",
-      generation: 1,
-      from: head.length,
-      lines: new ScenarioLog().enter("G1_3").lines(),
-    });
-    const n = t.session.engine.jumpOffer("Testa")!.objectives.length;
-    t.session.acceptJump("Testa");
-    expect(t.session.undoTop()).toEqual({ kind: "jump", count: n });
   });
 
   it("an outside edit of the overrides empties the undo stack", () => {
     const t = setup();
     t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));
-    t.session.tickObjective("Testa", "o-G1_1");
+    t.session.setBuffDone("Testa", { cold: true });
     t.session.externalOverrides({ Testa: { items: {}, assign: {} } });
     expect(t.session.undoTop()).toBeNull();
   });
@@ -187,7 +149,7 @@ describe("QuestTrackerSession", () => {
   it("keeps at most 20 undo steps", () => {
     const t = setup();
     t.session.handle(t.snapshot(base(new ScenarioLog()).lines()));
-    for (let i = 0; i < 25; i++) t.session.tickObjective("Testa", `o-${i}`);
+    for (let i = 0; i < 25; i++) t.session.setBuffDone("Testa", { [`b-${i}`]: true });
     let n = 0;
     while (t.session.undo()) n++;
     expect(n).toBe(20);

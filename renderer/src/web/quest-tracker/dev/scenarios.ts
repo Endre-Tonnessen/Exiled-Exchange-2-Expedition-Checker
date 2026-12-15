@@ -33,10 +33,10 @@ function walkRouteAct(
   s: ScenarioLog,
   d: QuestData,
   name: string,
-  routeIndex: number,
+  actAt: number, // index into `d.route`
   opts: { skip?: string; skipAreas?: string[]; zones?: number } = {},
 ) {
-  const act = d.route[routeIndex];
+  const act = d.route[actAt];
   const buffs = d.buffs.filter((b) => b.act === act.act);
   const seen = new Set<string>();
   for (const z of act.zones.slice(0, opts.zones ?? act.zones.length)) {

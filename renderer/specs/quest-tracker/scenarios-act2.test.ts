@@ -68,9 +68,6 @@ describe("Act 2 scenarios (real data)", () => {
       expect(row.missed).toBe(0);
     }
     expect(v.status.missed).toEqual([]);
-    const lastAct2 = data.route.find((r) => r.act === ACT2)!.zones.length;
-    const act1Len = data.route.find((r) => r.act === ACT1)!.zones.length;
-    expect(e.characters().get(NAME)?.routeIndex).toBe(act1Len + lastAct2 - 1);
     for (const d of Object.values(e.snapshot().drift)) {
       expect(d.unknownCodes).toEqual({});
       expect(d.unmatchedTexts).toEqual({});

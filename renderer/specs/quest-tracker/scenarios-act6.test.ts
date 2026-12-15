@@ -98,29 +98,15 @@ describe("Act 6 scenarios (real data)", () => {
       expect(e.buffStatus(NAME, b.id)).not.toBe("collected");
   });
 
-  it("the dreams can be entered in any order without moving the marker out of the act", () => {
-    const edges = indexQuestData(data).edges;
+  it("the dreams can be entered in any order and stay in the act", () => {
+    const idx = indexQuestData(data);
     const dreams = ["G6_2", "G6_3", "G6_4"];
     for (const order of [dreams, dreams.slice().reverse()]) {
       const s = walkTo6({ skipAreas: dreams });
       for (const code of order) s.enter(code);
       const ch = replay(s).characters().get(NAME)!;
-      // The marker follows the player to each dream, forward or back, inside Act 6.
       expect(ch.area).toBe(order[2]);
-      expect(edges[ch.routeIndex!].area).toBe(order[2]);
-      expect(edges[ch.routeIndex!].act).toBe(ACT6);
-    }
-  });
-
-  it("Act 6 quests: entering a dream ticks a step and nothing finishes by area alone", () => {
-    const e = replay(walkTo6());
-    for (const id of [
-      "saving-the-sekhema",
-      "saving-the-thaumaturge",
-      "saving-the-chieftain",
-      "the-edge-of-oblivion",
-    ]) {
-      expect(e.questStatus(NAME, id), id).toBe("in_progress");
+      expect(idx.areaAct(ch.campaignArea!)).toBe(ACT6);
     }
   });
 });

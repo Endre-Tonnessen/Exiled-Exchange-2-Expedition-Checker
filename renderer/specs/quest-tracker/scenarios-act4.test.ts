@@ -31,14 +31,6 @@ const walk1234 = (opts: { skipBuffs?: string[] } = {}) => {
   for (const act of ACTS) s = walkAct(s, data, act, act === ACT4 ? opts : {});
   return s;
 };
-const edgesBefore = (act: string) => {
-  let n = 0;
-  for (const r of data.route) {
-    if (r.act === act) return n;
-    n += r.zones.length;
-  }
-  throw new Error(`no route for ${act}`);
-};
 const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
@@ -67,10 +59,6 @@ describe("Act 4 scenarios (real data)", () => {
       expect(row.collected).toBe(row.total);
       expect(row.missed).toBe(0);
     }
-    const zones = data.route.find((r) => r.act === ACT4)!.zones;
-    expect(e.characters().get(NAME)?.routeIndex).toBe(
-      edgesBefore(ACT4) + zones.length - 1,
-    );
     for (const d of Object.values(e.snapshot().drift)) {
       expect(d.unknownCodes).toEqual({});
       expect(d.unmatchedTexts).toEqual({});
@@ -81,10 +69,8 @@ describe("Act 4 scenarios (real data)", () => {
 
   it("an interlude code after Act 4 counts as drift", () => {
     const s = walk1234();
-    const before = replay(s).characters().get(NAME)!.routeIndex;
     s.enter("P1_1");
     const e = replay(s);
-    expect(e.characters().get(NAME)?.routeIndex).toBe(before);
     const unknown = Object.values(e.snapshot().drift).flatMap((d) =>
       Object.keys(d.unknownCodes),
     );
