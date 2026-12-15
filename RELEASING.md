@@ -236,7 +236,7 @@ sorts above `tonna.3` and would not be offered a downgrade.
 
 See `LOCAL_DIVERGENCE.md` → Syncing. In short:
 1. Fetch the `upstream` remote and merge an upstream **release tag**
-   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current feature branch.
+   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current release branch.
 2. Keep upstream's workflow files deleted (`git rm` on a modify/delete conflict),
    and delete any new one.
 3. Ship it with the next release PR.
