@@ -36,8 +36,13 @@ Ruled out by the class lists (2026-12-16):
   a different build (melee vs projectile; melee/minion/projectile/spell/trap), so there is
   no alternative a buyer would accept. "+all Skills", "+all Attack Skills" and
   "+Fire/Cold/Chaos Skills" (e.g. the unique Fireflower) never roll on magic or rare items.
-- **An item with "+all Spell" levels** gets no group: a fire-spell wand is no substitute
-  for it.
+- **An item with "+all Spell" levels** gets no group (owner, 2026-12-16): its buyers come
+  from every element, so other all-spell items set its price.
+
+**Spell-level ceilings** (poe2db, 2026-12-16): the specific element levels go one higher
+than all Spell, wand +4 vs +3, staff +5 vs +4 (owner: that makes them the better endgame
+roll). No special case needed: "each member ≥ item value" means a top-tier specific item
+finds no all-spell match, as it should.
 - **Chaos damage to attacks:** not rollable on gloves, rings or quivers.
 - Martial weapons' local flat damage (the DPS filters cover it); "#% increased
   Fire/Cold/... Damage" on rings (build-specific, no broader version);
