@@ -484,13 +484,34 @@ filter rows come from `filters/create-stat-filters.ts`; resistances and attribut
 their pseudo rows from `filters/pseudo/index.ts`. A grouped row is new and needs a
 `LOCAL_DIVERGENCE.md` row.
 
-**Open:** whether the app's own searches are logged in. It sends Electron session cookies
-(`main/src/proxy.ts`, `useSessionCookies`) and has no login step that we found, so
-probably not; check in the running app before building the weighted sum. If not, logging in
-inside the app is its own work item. Which other groups (spell damage, "% increased X
-damage") need the same treatment.
+**Login already exists, upstream's way:** the price-check setting "Enable builtin
+browser" opens trade links in an in-app `<webview>` (`PriceCheckWindow.vue`); signing in
+there stores the session cookie, which the proxy sends with every search
+(`main/src/proxy.ts`, `useSessionCookies`). Upstream's own "too complex" hint says the same
+(`fix_complex_query` in `app_i18n.json`, matched in `TradeListing.vue`). The setting warns
+that a malicious release could steal the POESESSID. **Not verified in the running app.**
 
-**Status:** researched, owner's pick between count, sum or both pending.
+**Upstream had weighted sums and removed them:** `f3497619` "Remove weighted sum calcs",
+fixes upstream issue #654, 2025-09-09. They covered resistances only
+(`createResistanceWeightFilter`); the old code is in `git show f3497619^`. Read #654
+before rebuilding, to know why.
+
+**Prior art (survey of `external/`, 2026-12-15):** MrW Overlay (MIT,
+[notes/prior-art/mrw-overlay-poe2.md](notes/prior-art/mrw-overlay-poe2.md)) does exactly
+this: a sum line for fire/cold/lightning "Adds # to # damage to Attacks" as `weight2`,
+weight 1 each (`internal/overlay/pseudo.go`), pre-selected only when signed in;
+alternative ids go in `count` groups (`frontend/src/lib/overlayQuery.ts`). Its comments
+record the same measurement (signed out, any weighted group is refused; and/count pass),
+and it maps the error to "sign in" messages (`internal/app/overlay_service.go`). It signs
+in with a browser extension that hands over the POESESSID, stored with DPAPI. It also reads
+the `X-Rate-Limit-Account` rules when signed in. No other clone uses weighted sums; XileHUD
+logs in for merchant history only.
+
+**Open:** check the builtin-browser login in the running app. Which other groups (spell
+damage, "% increased X damage") need the same treatment.
+
+**Status:** researched. Owner wants **both**, count and weighted sum (2026-12-15); the
+sum depends on the login question above.
 
 ## 24. Price check: a "Rarity: Magic" switch on every magic item
 
