@@ -1,10 +1,10 @@
-// Header, character dropdown, version banner and total chips for the widget.
+// Header, character dropdown and version banner for the widget.
 // Origin: own code. Nothing here names an act, a zone or a reward.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestEngine } from "../engine/engine";
 import type { QuestIndex } from "../data/index";
-import type { CharacterOption, HeaderVm, TotalChip, ViewInput } from "./types";
+import type { CharacterOption, HeaderVm, ViewInput } from "./types";
 
 /** Records that are characters of this player: not party members (DECISIONS.md Phase 3,
  * decision 9), and not strangers in town. A stranger's level-up is logged in a town
@@ -98,14 +98,6 @@ export function versionBanner(
 ): { log: string; data: string } | null {
   const v = engine.versionCheck();
   return v.newer && v.log !== null ? { log: v.log, data: v.data } : null;
-}
-
-/** Overall row, kinds in buffs.json order; kinds with no campaign total are left out. */
-export function totalChips(engine: QuestEngine, name: string): TotalChip[] {
-  const all = engine.totals(name).all;
-  return Object.entries(all)
-    .filter(([, t]) => t.campaign > 0)
-    .map(([kind, t]) => ({ kind, ...t }));
 }
 
 /** What the dropdown stores for a pick: null for the character being played, so the

@@ -10,7 +10,7 @@ import { indexQuestData, type QuestIndex } from "./data/index";
 import { loadQuestData } from "./data/load";
 import type { QuestData, QuestDataFile } from "./data/types";
 import { QuestEngine } from "./engine/engine";
-import type { CharacterOverrides, ItemKey } from "./engine/state";
+import type { CharacterOverrides } from "./engine/state";
 import { QuestLogFeed } from "./log/feed";
 import type { UndoDescriptor } from "./view/undo-label";
 import { listedNames } from "./view/header";
@@ -32,6 +32,18 @@ const UNDO_DEPTH = 20;
 // so the engine, the config and the undo stack never share an object.
 const clone = (o: Record<string, CharacterOverrides>) =>
   JSON.parse(JSON.stringify(o)) as Record<string, CharacterOverrides>;
+
+/** A clone with only `buff:` items. Configs saved while the Guide existed also hold
+ * `route:` ticks and `quest:` toggles (DESIGN_UI §5.4); they are dropped here and leave
+ * the config on its next save. */
+function forEngine(o: Record<string, CharacterOverrides>): Record<string, CharacterOverrides> {
+  const c = clone(o);
+  for (const co of Object.values(c))
+    co.items = Object.fromEntries(
+      Object.entries(co.items ?? {}).filter(([k]) => k.startsWith("buff:")),
+    ) as CharacterOverrides["items"];
+  return c;
+}
 
 export class QuestTrackerSession {
   readonly engine: QuestEngine;
@@ -55,7 +67,7 @@ export class QuestTrackerSession {
   ) {
     this.index = indexQuestData(deps.data);
     this.engine = new QuestEngine(deps.data);
-    this.engine.setOverrides(clone(deps.overrides));
+    this.engine.setOverrides(forEngine(deps.overrides));
     this.lastSaved = JSON.stringify(deps.overrides);
     this.feed = new QuestLogFeed(clientId, {
       onReplay: (lines) => this.replay(lines),
@@ -90,7 +102,7 @@ export class QuestTrackerSession {
    * just the session's own last save coming back through the config. */
   externalOverrides(o: Record<string, CharacterOverrides>): void {
     if (JSON.stringify(o) === this.lastSaved) return;
-    this.engine.setOverrides(clone(o));
+    this.engine.setOverrides(forEngine(o));
     this.lastSaved = JSON.stringify(o);
     this.undoStack = [];
     this.deps.requestResync();
@@ -98,12 +110,17 @@ export class QuestTrackerSession {
     this.deps.onChange();
   }
 
-  tickObjective(name: string, id: string): void {
-    this.toggleDone(name, `route:${id}`, (done) => ({ kind: "tick", id, done }));
-  }
-
-  toggleQuestDone(name: string, id: string): void {
-    this.toggleDone(name, `quest:${id}`, (done) => ({ kind: "quest", id, done }));
+  /** Hand "taken"/"not taken" on one row, which may stand for several buffs (a choice
+   * group, a points pair): one undo entry for the lot. The label names the buff the row
+   * now reads as taken, else the first. */
+  setBuffDone(name: string, changes: Record<string, boolean>): void {
+    const ids = Object.keys(changes);
+    if (ids.length === 0) return;
+    const id = ids.find((i) => changes[i]) ?? ids[0];
+    this.act({ kind: "buff", id, done: changes[id] }, () => {
+      for (const i of ids)
+        this.engine.setItemOverride(name, `buff:${i}`, { done: changes[i] });
+    });
   }
 
   assign(name: string, key: string, buffId: string | null): void {
@@ -112,11 +129,6 @@ export class QuestTrackerSession {
     this.act({ kind: "assign", buffId, reward: u?.text ?? null }, () =>
       this.engine.assignUnassigned(name, key, buffId),
     );
-  }
-
-  acceptJump(name: string): void {
-    const count = this.engine.jumpOffer(name)?.objectives.length ?? 0;
-    this.act({ kind: "jump", count }, () => this.engine.acceptJump(name));
   }
 
   pin(name: string | null): void {
@@ -138,18 +150,6 @@ export class QuestTrackerSession {
     this.deps.requestResync();
     this.deps.onChange(); // same reason as in externalOverrides
     return true;
-  }
-
-  private toggleDone(
-    name: string,
-    key: ItemKey,
-    what: (done: boolean) => UndoDescriptor,
-  ): void {
-    // `null`, not `undefined`: the engine drops undefined patch fields.
-    const done = this.engine.overrides()[name]?.items[key]?.done === true;
-    this.act(what(!done), () =>
-      this.engine.setItemOverride(name, key, { done: done ? null : true }),
-    );
   }
 
   private act(what: UndoDescriptor, apply: () => void): void {

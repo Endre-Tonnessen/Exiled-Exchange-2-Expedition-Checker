@@ -647,12 +647,17 @@ Phase 4b (Act 5, Act 6, speaker forwarding) was done as the 1.0 rework, below.
 names most rewards, so buffs show collected, here, unconfirmed (zone visited, no proof),
 missed or ahead, with 7 measured stand-in lines and a limits notice linking poe.ninja
 ([DESIGN_1_0.md](notes/quest-tracker/DESIGN_1_0.md), decisions in DECISIONS.md "Phase
-1.0"). **Next:** the UI design review (its own brainstorm).
+1.0").
 
-**Later (owner, 2026-12-09, after testing a build in game):** redesign the Compact
-view, or add a separate always-on view of "what's next and what's critical". It would
-be the one shown while the overlay is closed ("Always show" on). The full views are
-for the open overlay.
+**Status (2026-12-15): one-screen UI built** ([DESIGN_UI.md](notes/quest-tracker/DESIGN_UI.md)):
+Missed and Next on top, every buff by act below with done rows faded green; a click
+corrects a buff. The Compact and Full guide views, the quest list, route ticks, both
+hotkeys and `quests.json` are gone (restorable from tag `archive/quest-guide`). Not yet
+checked in game.
+
+**Ruled out: an always-on view over the game** (owner, 2026-12-15: "we don't need to see
+it while playing"). It replaced the 2026-12-09 "Later" idea of a separate always-on
+"what's next" view; "Always show" was removed with it.
 
 ---
 

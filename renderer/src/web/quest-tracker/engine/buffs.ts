@@ -279,7 +279,10 @@ export function buffStatus(
   // and they are listed as landing zones, so counting them would hide sure misses.
   const nonTown = buff.areas.filter((a) => !index.isTown(a));
   const proofAreas = nonTown.length > 0 ? nonTown : buff.areas;
+  // A hand "not taken" is the player's word, so it never reads as an assumed take
+  // (DESIGN_UI §5.3): once the act is left it is a sure miss.
   if (
+    done !== false &&
     !buff.points &&
     !(ch.earlyAccess && buff.texts) &&
     (pick ?? null) === null &&

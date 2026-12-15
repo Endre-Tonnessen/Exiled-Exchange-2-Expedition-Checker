@@ -107,7 +107,7 @@ describe.runIf(existsSync(logPath))("real log: marker lines parse (local)", () =
         perAct[act] = (perAct[act] ?? 0) + 1;
       }
       out(
-        `  #${i + 1}: level=${c.level} routeIndex=${c.routeIndex} collected=${JSON.stringify(perAct)}`,
+        `  #${i + 1}: level=${c.level} collected=${JSON.stringify(perAct)}`,
       );
     });
     // 1.0 status ladder (DESIGN_1_0 §5.1), per character number and act: counts only.

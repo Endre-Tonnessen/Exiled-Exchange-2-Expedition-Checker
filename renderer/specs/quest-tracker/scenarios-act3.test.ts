@@ -48,21 +48,11 @@ const nextActCode = () => {
   const next = data.acts[data.acts.findIndex((a) => a.id === ACT3) + 1];
   return Object.entries(data.areas).find(([, a]) => a.act === next.id)![0];
 };
-/** Number of route edges before `act`'s first edge. */
-const edgesBefore = (act: string) => {
-  let n = 0;
-  for (const r of data.route) {
-    if (r.act === act) return n;
-    n += r.zones.length;
-  }
-  throw new Error(`no route for ${act}`);
-};
-const act3Zones = () => data.route.find((r) => r.act === ACT3)!.zones;
 const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 
 describe("Act 3 scenarios (real data)", () => {
@@ -91,10 +81,7 @@ describe("Act 3 scenarios (real data)", () => {
       expect(row.collected).toBe(row.total);
       expect(row.missed).toBe(0);
     }
-    expect(v.compact.missed).toEqual([]);
-    expect(e.characters().get(NAME)?.routeIndex).toBe(
-      edgesBefore(ACT3) + act3Zones().length - 1,
-    );
+    expect(v.status.missed).toEqual([]);
     for (const d of Object.values(e.snapshot().drift)) {
       expect(d.unknownCodes).toEqual({});
       expect(d.unmatchedTexts).toEqual({});
@@ -139,35 +126,6 @@ describe("Act 3 scenarios (real data)", () => {
       s.enter(nextActCode());
       expect(replay(s).buffStatus(NAME, b.id)).toBe("missed");
     });
-  });
-
-  it("a return zone moves the marker forward", () => {
-    const zones = act3Zones();
-    const first = zones.findIndex((z) => z.area === "G3_3");
-    const second = zones.findIndex((z, i) => i > first && z.area === "G3_3");
-    expect(first).toBeGreaterThanOrEqual(0);
-    expect(second).toBeGreaterThan(first + 1);
-    const s = walkAct(walkAct(start(), data, ACT1), data, ACT2);
-    // Walk to the edge after the first visit, then on to just before the return edge.
-    for (let i = 0; i < second; i++) s.enter(zones[i].area);
-    let e = replay(s);
-    const base = edgesBefore(ACT3);
-    expect(e.characters().get(NAME)?.routeIndex).toBe(base + second - 1);
-    s.enter(zones[second].area);
-    e = replay(s);
-    expect(e.characters().get(NAME)?.routeIndex).toBe(base + second);
-  });
-
-  it("an earlier act's town does not drag the marker back", () => {
-    const zones = act3Zones();
-    const i = zones.findIndex((z) => z.area === "G3_3");
-    const s = walkAct(walkAct(start(), data, ACT1), data, ACT2);
-    for (let k = 0; k <= i; k++) s.enter(zones[k].area);
-    const before = replay(s).characters().get(NAME)!.routeIndex;
-    expect(before).toBe(edgesBefore(ACT3) + i);
-    s.enter("G2_town").enter(zones[i].area);
-    const e = replay(s);
-    expect(e.characters().get(NAME)?.routeIndex).toBe(before);
   });
 
   it("the Servi choice taken, swapped or not, is not missed after Act 3", () => {

@@ -2,7 +2,7 @@
 // Origin: own code (DESIGN.md §7).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
-import type { BuffDef, QuestData, QuestDef, StandIn } from "./types";
+import type { BuffDef, QuestData, StandIn } from "./types";
 
 export interface RouteEdge {
   index: number;
@@ -20,7 +20,6 @@ export interface QuestIndex {
   firstArea: string | null; // edges[0].area
   buffsByText: Map<string, BuffDef[]>;
   pointBuffs: BuffDef[];
-  questById: Map<string, QuestDef>;
   speakers: ReadonlySet<string>;
   standInsBySpeaker: Map<string, { buff: BuffDef; standIn: StandIn }[]>;
 }
@@ -64,7 +63,6 @@ export function indexQuestData(d: QuestData): QuestIndex {
     firstArea: edges[0]?.area ?? null,
     buffsByText,
     pointBuffs,
-    questById: new Map(d.quests.map((q) => [q.id, q])),
     speakers: new Set(d.speakers),
     standInsBySpeaker,
   };

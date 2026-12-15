@@ -11,7 +11,6 @@ import {
   characterOptions,
   selectionFor,
   shownCharacter,
-  totalChips,
   versionBanner,
 } from "@/web/quest-tracker/view/header";
 import type { ViewInput } from "@/web/quest-tracker/view/types";
@@ -27,7 +26,7 @@ function engineFor(build: (s: ScenarioLog) => void, data = miniData()) {
 const input = (over: Partial<ViewInput> = {}): ViewInput => ({
   selected: null,
   forgotten: [],
-  settings: { showOptional: true, showLeague: true, collapseFinished: false },
+  settings: { collapseFinished: false },
   ...over,
 });
 const index = indexQuestData(miniData());
@@ -203,38 +202,6 @@ describe("versionBanner", () => {
     expect(
       versionBanner(engineFor((s) => s.launch("99.0.0").enter("G1_1"))),
     ).toEqual({ log: "99.0.0", data: "4.5.3" });
-  });
-});
-
-describe("totalChips", () => {
-  it("drops kinds without a campaign total and matches the engine", () => {
-    const e = engineFor((s) =>
-      s
-        .launch()
-        .enter("G1_1")
-        .levelUp("Testa", "Witch", 1)
-        .enter("G1_2")
-        .receive("Testa", "+10% to Cold Resistance"),
-    );
-    const all = e.totals("Testa").all;
-    const chips = totalChips(e, "Testa");
-    for (const c of chips) expect(c).toEqual({ kind: c.kind, ...all[c.kind] });
-    expect(chips.map((c) => c.kind)).toEqual(
-      Object.keys(all).filter((k) => all[k].campaign > 0),
-    );
-    expect(chips.length).toBeGreaterThan(0);
-  });
-  it("leaves out a kind that has no campaign total", () => {
-    const data = miniData();
-    data.acts[0].versions = { until: "1.0.0" }; // a1 no longer applies
-    const e = engineFor(
-      (s) => s.launch("4.5.3").enter("G1_1").levelUp("Testa", "Witch", 1),
-      data,
-    );
-    const all = e.totals("Testa").all;
-    expect(Object.keys(all).length).toBeGreaterThan(
-      totalChips(e, "Testa").length,
-    );
   });
 });
 

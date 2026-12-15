@@ -203,3 +203,25 @@ Designer's calls first, then rulings made while building. Evidence: `RESEARCH_1_
     speakers.** Why: a stand-in is only useful if main forwards its speaker's lines; they
     are listed in `speakers.json` and `QUEST_LOG_SPEAKER_MARKERS`. Other speakers stay
     unforwarded.
+
+## UI one screen (`DESIGN_UI.md`)
+
+Owner's choices from the brainstorm (DESIGN_UI §4), then rulings made while building.
+
+1. **Layout: summary on top, full list below.** Why: "have I missed one" and "what's next"
+   are answered on top however far back the miss is; the list keeps play order.
+2. **Unconfirmed buffs are assumed taken**, shown done with a `?` and corrected by a click.
+   Why: walking through the zone almost always means the quest was done; asking per buff
+   would nag every act.
+3. **The Guide is cut deep:** the screen, the code only it used, and `quests.json`
+   (restorable from tag `archive/quest-guide`). Why: the owner's rule is remove, don't
+   ship switched off; no buff status reads quest data.
+4. **A hand "not taken" beats unconfirmed**, so it becomes a sure miss once the act is
+   left. Why: it is the player's word.
+5. **"Then" lists only ahead buffs at or past Next's route position.** Why: an
+   early-access buff passed by without a line still reads `ahead`, and offering it as
+   "next" would point backwards.
+6. **A passive/weapon-set pair merges into one row only on the same source, areas and
+   status.** Why: a merged row must never hide a miss. Lute and Shambrin pay their halves
+   from different items, so they stay two rows; the data check still pairs twins by
+   quest id.
