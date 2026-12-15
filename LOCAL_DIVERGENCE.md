@@ -61,10 +61,6 @@ gh pr create --base <current release branch>
   last upstream commit merged in. Several commands below rely on that.
 - **Merge, never rebase.** The divergence is ~23 commits; a rebase re-resolves
   every conflict every time, a merge resolves each one once and remembers it.
-- After any merge that touched `renderer/public/data/`, run
-  `cd renderer && npm run make-index-files`. The `*.index.bin` files are
-  gitignored and rebuilt from the `.ndjson`, so they are never a conflict — but a
-  stale index silently breaks mod recognition, which looks like a parser bug.
 
 ## Where a conflict can happen at all
 

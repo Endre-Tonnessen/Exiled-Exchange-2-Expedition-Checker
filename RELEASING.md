@@ -157,7 +157,7 @@ hotkeys and overlay.
 ## Building locally (dry run)
 
 ```sh
-cd renderer && npm ci && npm run make-index-files && npm run build
+cd renderer && npm ci && npm run build
 cd ../main && npm ci --legacy-peer-deps && npm rebuild electron --ignore-scripts=false
 node build/script.mjs --prod
 npx --no -- electron-builder --win --x64 --config electron-builder.fork.yml \

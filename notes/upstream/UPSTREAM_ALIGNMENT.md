@@ -26,12 +26,12 @@ A session that explains, with the code open, rather than a doc to read:
   added a Vite plugin (`src/assets/vite-plugin-make-indexes.ts`). The plugin rebuilds
   the index files when a build starts (`vite build`, the dev server, and vitest, through
   `vitest.config.ts`) and again whenever an `.ndjson` changes while the dev server runs.
-- **What the fork still does.** It kept the npm script, and still runs it by hand in
-  `CLAUDE.md`, `DEVELOPING.md`, `RELEASING.md`, the `run-app` skill, `ci.yml` and
-  `release.yml`. That is now probably redundant, but not yet measured: check that a fresh
-  clone with no `.bin` files passes `vitest run`, `npm run build` and `npm run dev`
-  without it. If so, follow upstream: drop the script and the manual steps, and delete
-  the LOCAL_DIVERGENCE "Syncing" bullet about it.
+- **The fork now does the same (2026-12-15).** It had kept the npm script and ran it by
+  hand in the docs and workflows. Measured with every `.bin` deleted: `vitest run`
+  regenerated all 40, `npm run build` regenerated them and shipped all 40 in `dist/`,
+  and the dev server wrote them within 2 s of starting. So the script, the manual steps
+  and the LOCAL_DIVERGENCE bullet about running it after a merge are gone. A stale index
+  after a merge is now fixed by restarting the dev server or the tests.
 - **Also worth explaining:** how a sync works end to end (the `upstream` remote, release
   tags, why merge and not rebase, what the ledger rows are for), using the v0.16.5
   merge (`4a504015`) as the worked example.
@@ -48,7 +48,6 @@ along. Candidates to judge one at a time:
 | 2. Magic tablet chip | Maybe | Upstream chose `nonunique` on purpose; open an issue first. |
 | 3b. Tests in `main/` | Maybe | Upstream's `main` has no test runner; a minimal vitest setup could be welcome. |
 | 15. eslint as a dev dependency | Yes | It shrinks upstream's own `app.asar` (253 packages to 4 here). Small, clear benefit. |
-| Renderer `make-index-files` script | No PR: just follow upstream | Part 1's last bullet. |
 | 8, 9, 10 (workflows, packaging, About) | No | Fork identity. These stay for good. |
 | 3, 11, 12, 13, 14 (features, OpenCV) | No, or not now | Fork features, already kept in their own files. Row 12 (drag widgets) could be offered upstream, but it's a feature, not a fix. |
 
