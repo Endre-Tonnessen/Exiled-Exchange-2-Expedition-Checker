@@ -115,8 +115,8 @@ playground repo).
 
 **Status (2026-12-08):** the high-confidence items are corrected in this repo's docs:
 3, 5 and 6 (docs only), 9, 10, 11, 16 and 18. The staged data for 5 and 6 is not yet
-corrected. Everything else is open. The process for the open items is in
-`notes/plans/session-prompts.md`. The 2026-12-10 audit re-checked these claims against
+corrected. Everything else is open; the next step is in ROADMAP §14.
+The 2026-12-10 audit re-checked these claims against
 ranked sources: see `notes/expedition/AUDIT.md` (items 1 and 2 are confirmed there, rows
 M-9 and M-10).
 

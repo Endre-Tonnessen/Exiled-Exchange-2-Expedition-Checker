@@ -24,7 +24,7 @@
 // than in main/src/vision deliberately: it needs the OCR text, which the
 // renderer already receives, and it needs no pixels. Keeping it here means the
 // vision layer never has to wait for OCR, so the two layers stay independent -
-// see EXPEDITION_RUNE_PORT_PLAN.md.
+// see EXPEDITION_RUNE_TRACKING.md.
 
 import { distance } from "fastest-levenshtein";
 import { splitRowQuantity } from "./row-text";

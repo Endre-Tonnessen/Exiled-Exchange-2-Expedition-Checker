@@ -7,9 +7,11 @@ dead ends do not have to be rediscovered.
 **Scope caveat added 2026-09-17:** everything measured here predates the
 succession-rune layer. When `trackRunes` is on, each scan additionally runs
 OpenCV cell and gilding detection (`main/src/vision/expedition-runes/`) that is
-absent from the flow in §2 and from the 300 ms figure in §1. That cost has never
-been measured. The numbers below remain valid for the default configuration,
-where the rune layer is off and does no work at all.
+absent from the flow in §2 and from the 300 ms figure in §1. It runs on the worker
+thread, in parallel with OCR, and costs a few milliseconds per capture (about 5.7 ms
+median on a 472x520 capture with the locator, 21 ms on the largest:
+`main/specs/fixtures/README.md`), so OCR remains where the time goes. The numbers
+below hold for both configurations.
 
 Read this before `EXPEDITION_CHECK.md` if performance is the task; read that one
 instead if the task is behaviour.
@@ -143,22 +145,10 @@ possible change, but it buys performance by removing behaviour rather than cost.
 
 ---
 
-## 5. Working efficiently in this repo
+## 5. Measuring the bridge
 
-Context is the scarce resource here. What actually helps:
-
-- **Locate with `Grep`/`Glob`, then read only the range you need.** Read a file
-  end to end only when porting or refactoring it. `WidgetExpedition.vue` is
-  ~800 lines and rarely needs to be read whole for a performance question — the
-  polling section and the `ocr-text` handler are enough.
-- **Never read these**: `renderer/public/data/**/items.ndjson` and
-  `dataParser/output/**` (megabytes of generated game data),
-  `renderer/public/data/expedition/rune-combinations.json` (a 320-line recipe
-  table you almost certainly do not need), any `node_modules` or lockfile.
-- **Edit with `Edit`/`Write`, not `sed`.** Editing a file through the shell
-  makes the harness re-inject the whole file into context.
-- **Measure the bridge directly** instead of launching the app — it is a
-  standalone script and needs only an image:
+Measure the bridge directly instead of launching the app — it is a standalone
+script and needs only an image:
 
   ```
   powershell -NoProfile -ExecutionPolicy Bypass \
@@ -170,13 +160,6 @@ Context is the scarce resource here. What actually helps:
   Real panel captures live in the `own/ocr-playground` sandbox under
   `fixtures/images/` — that project is not part of this repo and is not needed
   for anything except supplying test images.
-
-- **Verify once, at the end**: `npx vue-tsc --noEmit`, `npx eslint --ext
-  .ts,.vue src`, `npx vitest run` in `renderer/`, and `npx tsc --noEmit` in
-  `main/`. Do not re-run the suite after every edit.
-- **Expect all tests to pass.** The rune-detection suite uses the vendored OpenCV
-  (`main/vendor/opencv`), so it no longer skips. (An earlier version of this note named a failing `client-log.test.ts` test and
-  a count; that test passes now, audit I-51.)
 
 ---
 

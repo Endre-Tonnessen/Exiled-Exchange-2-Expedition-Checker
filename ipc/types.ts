@@ -268,7 +268,7 @@ type IpcOcrText = Event<
 // by different engines on different threads and arrive at different times, and
 // either may be disabled while the other runs; one combined event would force
 // them to be sent together and couple exactly what this feature's design keeps
-// apart. See EXPEDITION_RUNE_PORT_PLAN.md.
+// apart. See EXPEDITION_RUNE_TRACKING.md.
 //
 // Carries geometry and border classification only - no rune NAMES. Naming a
 // rune needs the reward text, which the renderer already has, so it happens

@@ -123,7 +123,7 @@ export interface ExpeditionWidget extends Widget {
    * more valuable long-term modifier, not just the higher-priced item. OFF by
    * default, and gated at the request itself - with this off, no detection work
    * runs at all and the reward pricing behaves exactly as it did before this
-   * feature existed. See EXPEDITION_RUNE_PORT_PLAN.md. */
+   * feature existed. See EXPEDITION_RUNE_TRACKING.md. */
   trackRunes: boolean;
   /**
    * How much rune detail to show per row.

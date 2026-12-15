@@ -1,0 +1,95 @@
+# Island Rumours — a second mechanic, same pipeline shape
+
+Moved out of `ROADMAP.md` §5 on 2026-12-15 to keep that file a short plan. The section keeps its number there, with its status and the owner's decisions; this file holds the detail. `§N` below means a ROADMAP section.
+
+**The mechanic is documented in `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md` §6** — logbooks,
+Uncharted Waters, rumours, Sagas, and the sourcing caveats. Read that first; this
+section is only about whether and how to build something on top of it.
+
+**What to build:** read the rumour list and mark each line with its value tier,
+in place. The game gives no indication which lines are good, and the spread is
+enormous — "Fallen Stars" → Runestones is top-tier, "Warm but risky" → Azmeri
+Spirits is bottom.
+
+**The list isn't fixed** (corrected 2026-12-08): rumours belong to the area, at most
+three show at a time, and moving an inventory item draws them again. A useful
+overlay therefore collects lines across draws, as poe2pricer does, rather than
+reading one panel. See the mechanic doc.
+
+This is the same problem the rune work solves — *the game shows you a choice and
+helps you not at all* — on a different screen, with the same technical shape:
+capture region → OCR → fuzzy-match a closed catalog → overlay the verdict. A
+second application of this app's existing architecture, not a new one.
+
+### Data already staged
+
+`own/ocr-playground/rumours/data.json` — **19 rumours** (the known set is 20: it
+lacks Crazed Chieftain and misfiles Fallen Stars; see the mechanic doc's correction),
+tiered `S+` to `D`, with
+`{ id, name, aliases[], map, mods, rating, category }`, hand-compiled from real
+screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`; the mechanic doc
+records the poe2db cross-check (it agrees on every shared island) and the two
+islands poe2db has that this set lacks.
+
+Reconciling the two lists into a complete catalog is a self-contained task that
+needs no code and could be done any time.
+
+### Confirm the framing before designing anything
+
+Nobody on this fork has verified in game *where* rumours appear, or that Sagas are
+the separate mechanism the guides describe. **The capture region depends on it** —
+it decides which screen this feature even points at. That is the first thing to
+check, and it is free.
+
+### The one question that decides the cost
+
+**Rumour lines render in the game's handwritten italic parchment font**, not the
+block text Windows OCR reads near-perfectly today. There is no reason to assume it
+transfers.
+
+**Spike this before building anything.** One screenshot of the panel through the
+existing bridge answers it:
+
+- **If Windows OCR reads it** — this is a cheap feature. Pure text, no pixels, so
+  it lives entirely in the renderer alongside `rune-identity.ts`: no OpenCV, no
+  worker thread, no `main/` work beyond pointing OCR at a second region. Cheaper
+  than the rune layer was.
+- **If it doesn't** — the cost changes category. It needs a Tesseract path with
+  real preprocessing, which means pixel work in `main/`, a second engine, and its
+  own fixture suite. `own/ocr-playground/preprocess.js` has prior art. Worth knowing
+  *before* committing, not after.
+
+### Sketch, assuming the cheap path
+
+- **Data** → `renderer/public/data/expedition/rumours.json`, same as
+  `rune-combinations.json` and `rune-ratings.json`. Split it the way runes are
+  split: facts (island, mods) separate from opinion (rating), so the tier list
+  stays user-editable without touching the catalog.
+- **Matching** → reuse the *algorithm* in `price-match.ts`, not the prices. Its
+  exact → digit-folded → prefix → fuzzy ladder is generic string resolution, and
+  it should work **better** here: 20 entries is a far smaller closed vocabulary
+  than the price index, so the thresholds can be much looser before collisions
+  become possible. `buildPriceIndex` keys by normalised name; a rumour index keys
+  by name *and* every alias, which is the same shape.
+- **Panel discrimination** → needs its own version of `looksLikeGemReward`. Stray
+  world text drifting into a capture region already caused a bug once (a chest
+  label appearing as a phantom row); a different screen gets a different
+  "is this panel actually open" rule, derived the same way — from real captures.
+- **Overlay** → `ExpeditionRow.vue`'s pattern (a verdict positioned against an OCR
+  line's own bounding box) transfers directly, since `ExpeditionOcrLine` already
+  carries `y`/`height` fractions per line.
+- **Separate widget, not a mode of the existing one.** Different screen, different
+  capture region, different calibration. Sharing the widget would mean sharing the
+  region, which is exactly wrong.
+- **Tests** → `main/specs/fixtures/` now exists and takes a new group by dropping
+  files in. A rumours group needs its own captures and ground truth; if the
+  Tesseract path turns out to be necessary, the pixel suite is already there to
+  host it.
+
+### Honest sizing
+
+Bigger than anything else on this list even on the cheap path, because it is a
+whole second feature: data, matching, a panel detector, a widget, settings,
+calibration, tests. The staged tier data and the existing OCR bridge remove real
+chunks of it, but not most of it. **Do the font spike, then decide** — that is a
+half-hour of work that determines whether the rest is days or weeks.
