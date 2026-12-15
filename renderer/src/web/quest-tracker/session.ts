@@ -13,6 +13,7 @@ import { QuestEngine } from "./engine/engine";
 import type { CharacterOverrides, ItemKey } from "./engine/state";
 import { QuestLogFeed } from "./log/feed";
 import type { UndoDescriptor } from "./view/undo-label";
+import { listedNames } from "./view/header";
 
 export interface SessionDeps {
   data: QuestData;
@@ -162,12 +163,9 @@ export class QuestTrackerSession {
   private persist(): void {
     const overrides = clone(this.engine.overrides());
     this.lastSaved = JSON.stringify(overrides);
-    // Hidden characters (decision 9) are not "known": party members the log named.
-    const excluded = this.engine.excludedNames();
-    const known = [...this.engine.characters().keys()].filter(
-      (n) => !excluded.has(n),
-    );
-    this.deps.save({ overrides, known });
+    // Hidden characters (decision 9) are not "known": party members the log named, and
+    // strangers in town (RESEARCH_1_0 §5).
+    this.deps.save({ overrides, known: listedNames(this.engine) });
   }
 }
 

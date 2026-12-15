@@ -8,6 +8,31 @@ import { loadQuestData } from "@/web/quest-tracker/data/load";
 import { indexQuestData } from "@/web/quest-tracker/data/index";
 import type { QuestDataFile } from "@/web/quest-tracker/data/types";
 import { miniData } from "./support/mini-data";
+import { readQuestFileFromDisk } from "./support/disk-data";
+import { QUEST_LOG_SPEAKER_MARKERS, isQuestLogMarker } from "@ipc/quest-log";
+
+describe("speaker markers (main's prefilter)", () => {
+  it("forward every stand-in speaker the real buffs.json uses", async () => {
+    const buffs = (await readQuestFileFromDisk("buffs")) as {
+      buffs: Array<{ standIns?: Array<{ speaker: string }> }>;
+    };
+    // Vacuous until the data has standIns; it guards later edits of either side.
+    for (const b of buffs.buffs) {
+      for (const s of b.standIns ?? []) {
+        expect(QUEST_LOG_SPEAKER_MARKERS).toContain(`] ${s.speaker}: `);
+      }
+    }
+  });
+
+  it("forwards NPC speech but not chat", () => {
+    expect(
+      isQuestLogMarker("2026/01/02 03:04:05 1 abcdef12 [INFO Client 1] Hinekora: The cycle ..."),
+    ).toBe(true);
+    expect(
+      isQuestLogMarker("2026/01/02 03:04:05 1 abcdef12 [INFO Client 1] #Hinekora: hi"),
+    ).toBe(false);
+  });
+});
 
 describe("compareVersions", () => {
   it("orders letter suffixes and numeric parts", () => {

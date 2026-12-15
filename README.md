@@ -60,6 +60,13 @@ character, which buffs were collected, which were missed, and where to get the r
 - **Missed buffs** are shown with where they're still reachable.
 - **Per character:** follows whoever is playing, or pick one from the header.
 
+Since the PoE2 1.0 release, the game log no longer records most quest rewards; only
+passive skill points are still logged. Grinding Gear Games' API holds the complete
+record of each character's rewards, but access is limited to applications registered
+with GGG, and this tool does not use it. Buffs that the log cannot confirm are
+therefore marked as unconfirmed. For a complete overview, one can optionally see the
+character's page on [poe.ninja](https://poe.ninja) by logging in.
+
 **Setup and settings:** [Quest tracker guide](./guides/quest-tracker.md).
 
 ## Smaller changes

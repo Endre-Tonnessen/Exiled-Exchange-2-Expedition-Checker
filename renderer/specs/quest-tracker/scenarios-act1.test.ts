@@ -4,12 +4,16 @@
 
 import { beforeAll, describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import {
+  EARLY_ACCESS_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
 import { indexQuestData } from "@/web/quest-tracker/data/index";
 import { buildView } from "@/web/quest-tracker/view/build";
+import { buffConfirm } from "@/web/quest-tracker/view/rows";
 import type { QuestData } from "@/web/quest-tracker/data/types";
 import { loadQuestDataFromDisk } from "./support/disk-data";
-import { receiveBuff, walkAct } from "./support/walk";
+import { nonTownAreas, receiveBuff, walkAct } from "./support/walk";
 
 let data: QuestData;
 beforeAll(async () => {
@@ -17,7 +21,9 @@ beforeAll(async () => {
 });
 
 const NAME = "Testa";
-const start = () => new ScenarioLog().launch().levelUp(NAME, "Witch", 1);
+// The default version is early access (4.x era); 1.0 cases pass "1.0.0".
+const start = (version?: string) =>
+  new ScenarioLog().launch(version).levelUp(NAME, "Witch", 1);
 const replay = (s: ScenarioLog) => {
   const e = new QuestEngine(data);
   e.applyLines(s.lines());
@@ -72,6 +78,8 @@ describe("Act 1 scenarios (real data)", () => {
     expect(e.unassigned(NAME)).toEqual([]);
   });
 
+  // Early-access log: a reward line always came when the buff was taken, so a walked
+  // zone with no line is a sure miss (DESIGN_1_0 §5.1, controller's ruling).
   it("missed buff after entering Act 2", () => {
     const missed = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
     const area2 = Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
@@ -82,6 +90,31 @@ describe("Act 1 scenarios (real data)", () => {
     for (const b of act1Buffs().filter((x) => x.id !== missed.id)) {
       expect(e.buffStatus(NAME, b.id)).toBe("collected");
     }
+  });
+
+  describe("on a 1.0 log", () => {
+    const buff = () => data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
+    const area2 = () => Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0];
+
+    it("a skipped buff in a walked zone is unconfirmed after entering Act 2", () => {
+      const s = walkAct(start("1.0.0"), data, data.route[0].act, { skipBuffs: [buff().id] });
+      s.enter(area2());
+      expect(replay(s).buffStatus(NAME, buff().id)).toBe("unconfirmed");
+    });
+
+    it("its zone never entered, town visited: missed after entering Act 2", () => {
+      const b = buff();
+      const town = b.areas.find((a) => data.areas[a]?.town)!;
+      expect(town).toBeDefined(); // the buff lists a town as a landing zone
+      const s = walkAct(start("1.0.0"), data, data.route[0].act, {
+        skipBuffs: [b.id],
+        skipAreas: nonTownAreas(data, b),
+      });
+      s.enter(area2());
+      const e = replay(s);
+      expect(e.characters().get(NAME)!.visited.has(town)).toBe(true);
+      expect(e.buffStatus(NAME, b.id)).toBe("missed");
+    });
   });
 
   it("skipped zones move the marker straight ahead", () => {
@@ -121,5 +154,66 @@ describe("Act 1 scenarios (real data)", () => {
       start().enter(z[0].area).enter(z[1].area).enter(z[2].area).relog().enter(z[2].area),
     );
     expect(idx(e)).toBe(2);
+  });
+
+  // 1.0 log (DESIGN_1_0 §5): no reward line for text buffs, so only a points line or a
+  // stand-in line proves a buff; every other buff in a walked zone is unconfirmed.
+  it("a clean 1.0 walk: points and stand-ins collect, the rest is unconfirmed", () => {
+    let s = new ScenarioLog().launch("1.0.0").levelUp(NAME, "Witch", 1);
+    for (const act of data.acts.slice(0, 1))
+      s = walkAct(s, data, act.id, { era: "1.0" });
+    // Entering the next act ends the walk away from every buff zone (a buff is "here"
+    // while the character stands in one of its areas).
+    s.enter(Object.entries(data.areas).find(([, a]) => a.act === data.acts[1].id)![0]);
+    const e = replay(s);
+    const actBuffs = data.buffs.filter((b) => b.act === data.acts[0].id);
+    const status = (st: string) =>
+      actBuffs.filter((b) => e.buffStatus(NAME, b.id) === st).map((b) => b.id);
+    expect(status("collected")).toHaveLength(6);
+    expect(status("unconfirmed")).toHaveLength(1);
+    expect(status("collected").length + status("unconfirmed").length).toBe(actBuffs.length);
+    // A points buff is never unconfirmed: its line always comes when it is taken.
+    for (const id of status("unconfirmed")) {
+      expect(actBuffs.find((b) => b.id === id)!.points).toBeUndefined();
+    }
+    expect(e.unassigned(NAME)).toEqual([]);
+  });
+
+  // Before 1.0 a stand-in line and the reward line both come. Beira's reward came 9 to
+  // 939 s after her line (the item is used later), so only that order is measured.
+  describe("pre-1.0: a stand-in line and its own reward line", () => {
+    const beira = () => data.buffs.find((b) => b.id === "res-cold-beira")!;
+    const lineThenReward = () => {
+      const b = beira();
+      const si = b.standIns![0];
+      return start(EARLY_ACCESS_TEST_VERSION)
+        .enter(zones()[0].area)
+        .enter(si.area)
+        .npc(si.speaker, si.text + "Rot!")
+        .enter(zones()[2].area)
+        .receive(NAME, b.texts![0].text);
+    };
+
+    it("collects the buff once, with no unassigned reward", () => {
+      const e = replay(lineThenReward());
+      expect(e.buffStatus(NAME, beira().id)).toBe("collected");
+      expect(e.unassigned(NAME)).toEqual([]);
+      expect(e.snapshot().characters[0].unassigned).toEqual([]);
+      const t = e.totals(NAME);
+      expect(t[beira().act][beira().kind].collected).toBe(beira().amount);
+      // The reward line now holds it: proof from the log itself, not inferred.
+      expect(buffConfirm(e, NAME, beira().id)).toBe("log");
+    });
+
+    it("gives the same state for a replay split anywhere", () => {
+      const lines = lineThenReward().lines();
+      const all = replay(lineThenReward());
+      for (let cut = 1; cut < lines.length; cut++) {
+        const e = new QuestEngine(data);
+        e.applyLines(lines.slice(0, cut));
+        e.applyLines(lines.slice(cut));
+        expect(e.snapshot()).toEqual(all.snapshot());
+      }
+    });
   });
 });

@@ -4,7 +4,10 @@
 
 import { describe, expect, it } from "vitest";
 import { QuestEngine } from "@/web/quest-tracker/engine/engine";
-import { ScenarioLog } from "@/web/quest-tracker/dev/scenario";
+import {
+  EARLY_ACCESS_TEST_VERSION,
+  ScenarioLog,
+} from "@/web/quest-tracker/dev/scenario";
 import { classifyUnparsed } from "@/web/quest-tracker/log/marker-check";
 import { isCampaignLike } from "@/web/quest-tracker/engine/drift";
 import { miniData } from "./support/mini-data";
@@ -30,11 +33,11 @@ describe("totals", () => {
 
   it("sums collected, so-far and campaign per act and overall", () => {
     const t = e.totals("Testa");
-    expect(t.a1["cold-res"]).toEqual({ collected: 10, soFar: 10, campaign: 10 });
-    expect(t.a1.passive).toEqual({ collected: 2, soFar: 4, campaign: 4 });
+    expect(t.a1["cold-res"]).toEqual({ collected: 10, unconfirmed: 0, soFar: 10, campaign: 10 });
+    expect(t.a1.passive).toEqual({ collected: 2, unconfirmed: 0, soFar: 4, campaign: 4 });
     expect(t.all.passive).toEqual(t.a1.passive);
     expect(t.all["cold-res"].collected).toBe(10);
-    expect(t.a2.passive).toEqual({ collected: 0, soFar: 0, campaign: 0 });
+    expect(t.a2.passive).toEqual({ collected: 0, unconfirmed: 0, soFar: 0, campaign: 0 });
   });
 
   it("choice counts once", () => {
@@ -44,7 +47,7 @@ describe("totals", () => {
     const picked = engineFor((s) =>
       base(s).enter("G1_4").receive("Testa", "+5 to Intelligence"),
     ).totals("Testa").a1;
-    expect(picked.intelligence).toEqual({ collected: 5, soFar: 5, campaign: 5 });
+    expect(picked.intelligence).toEqual({ collected: 5, unconfirmed: 0, soFar: 5, campaign: 5 });
     expect(picked.strength.campaign).toBe(0);
   });
 
@@ -113,7 +116,7 @@ describe("drift", () => {
         .enter("G1_town")
         .points(2),
     );
-    expect(e.drift()["9.9.9"].unattributedPoints).toBe(1);
+    expect(e.drift()[EARLY_ACCESS_TEST_VERSION].unattributedPoints).toBe(1);
     const held = new QuestEngine(miniData());
     const s = new ScenarioLog().launch("1.0").enter("G1_1").points(2).launch("1.0");
     held.applyLines(s.lines());

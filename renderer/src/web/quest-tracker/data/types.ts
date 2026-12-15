@@ -26,6 +26,16 @@ export interface AreaDef {
   waypoint?: boolean;
 }
 
+// An NPC line that stands in for a reward line the log never shows (no `points`
+// line to prove the buff). `text` is a prefix of the line; "" means any line of that
+// speaker. `area` is the code it must be said in; `measured` names the log evidence.
+export interface StandIn {
+  speaker: string;
+  text: string;
+  area: string;
+  measured: string;
+}
+
 export type BuffKind = string; // "passive" | "weapon-set" | "cold-res" | "spirit" | "life" | ...
 
 export interface BuffDef {
@@ -37,6 +47,8 @@ export interface BuffDef {
   amount: number;
   texts?: { text: string; verified: "measured" | "source" }[]; // stripped, as parseLine gives
   points?: { pool: "passive" | "weapon-set"; amount: number }; // exactly one of texts / points
+  standIns?: StandIn[]; // never with `points`: those lines already prove the buff
+  landsIn?: string[]; // non-campaign codes (e.g. G_Endgame_Town) where its points line may land
   choiceGroup?: string;
   irreversible?: boolean;
   quest?: string;

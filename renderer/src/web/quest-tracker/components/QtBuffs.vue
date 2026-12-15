@@ -10,6 +10,9 @@
         <span class="font-semibold">{{ act.name }}</span>
         <span class="ml-auto text-xs text-gray-300">
           {{ t(":act_summary", [act.collected, act.total]) }}
+          <template v-if="act.unconfirmed">
+            · {{ t(":act_unconfirmed", [act.unconfirmed]) }}</template
+          >
           <template v-if="act.missed">
             · {{ t(":act_missed", [act.missed]) }}</template
           >
@@ -41,6 +44,17 @@
             <div class="text-xs text-gray-500">
               {{ b.where }} · {{ b.source }}
             </div>
+            <div v-if="b.oneOf" class="text-xs text-gray-400">
+              {{ t(":pick_unknown") }}
+            </div>
+            <div
+              v-if="labels.note(b.status)"
+              class="text-xs text-gray-400"
+              :title="labels.note(b.status)?.hint"
+            >
+              {{ labels.note(b.status)?.label }} ·
+              {{ labels.note(b.status)?.hint }}
+            </div>
             <div
               v-if="b.goBack"
               class="text-xs"
@@ -52,8 +66,8 @@
           <span
             v-if="b.confirm"
             class="text-xs text-gray-500"
-            :title="t(b.confirm === 'log' ? ':confirm_log' : ':confirm_hand')"
-            >{{ t(b.confirm === "log" ? ":badge_log" : ":badge_hand") }}</span
+            :title="t(`:confirm_${b.confirm}`)"
+            >{{ t(`:badge_${b.confirm}`) }}</span
           >
         </div>
       </template>
@@ -79,6 +93,17 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <div class="px-2 pt-1 text-xs text-gray-400">
+      {{ t(":limits_notice") }}
+      <a
+        href="https://poe.ninja"
+        target="_blank"
+        rel="noopener"
+        class="underline"
+        >poe.ninja</a
+      >
     </div>
   </div>
 </template>
