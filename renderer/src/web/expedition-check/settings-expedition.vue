@@ -165,7 +165,7 @@
 
       <template v-if="trackRunes">
         <div class="font-medium mt-1">{{ t(":rune_display") }}</div>
-        <PreviewPicker v-model="runeDisplay" :options="runeOptions">
+        <PreviewPicker v-model="runeDisplay" :options="runeOptions" :columns="1">
           <template #preview="{ value }">
             <div
               v-for="(sample, i) in PREVIEW_ROWS.slice(0, 2)"
