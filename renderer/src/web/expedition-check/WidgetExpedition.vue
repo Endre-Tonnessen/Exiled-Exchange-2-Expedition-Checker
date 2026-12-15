@@ -130,6 +130,7 @@ import type { WidgetManager } from "../overlay/interfaces";
 import type { ExpeditionWidget } from "../overlay/widgets";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
+import { openWidgetSettings, settingsToOpenOnAdd } from "./open-on-add";
 import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsing";
 import { buildPriceIndex, resolvePrice } from "./price-match";
 import { DEFAULT_REGION } from "./region";
@@ -204,6 +205,15 @@ function positionRightOfRegion(region: {
 // points rather than by wrapping setup, so the hooks and template bindings below stay
 // at the top level of the script exactly as before.
 const isOnlyCopy = keepOneCopy(props.config, wm);
+
+// A widget just added from the menu opens its settings, where the region box is
+// (open-on-add.ts). Read here, before the init below clears wmFlags. nextTick,
+// not onMounted: a second copy is removed on the next microtask and may never
+// mount, yet must still open the older copy's settings.
+const settingsOnAdd = settingsToOpenOnAdd(wm.widgets.value, props.config);
+if (settingsOnAdd !== null) {
+  nextTick(() => openWidgetSettings(wm, settingsOnAdd));
+}
 
 const freshlyCreated = isOnlyCopy && props.config.wmFlags[0] === "uninitialized";
 if (freshlyCreated) {
