@@ -7,7 +7,7 @@ assumes the gilded/succession-rune mechanic it describes. Measured accuracy live
 
 | # | Feature | Status (2026-12-15) |
 | --- | --- | --- |
-| 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and per-slot gilding; the weakest part (CLAUDE.md). |
+| 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and per-slot gilding; the weakest part (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
 | 3 | Glossary tooltip | **Built in part.** `runeTitle()` shows name, rating and rationale from `rune-ratings.json`'s `why`; no verified effect-text table was compiled. |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |
@@ -68,7 +68,7 @@ dropped, so a detector that breaks on an odd panel costs the rune hints and noth
 
 **Identity lives in the renderer.** It needs the OCR text and no pixels, and the
 renderer already has the text; in main it would have made vision wait for OCR. The two
-results are joined by vertical position (`row-join.ts`, CLAUDE.md).
+results are joined by vertical position (`row-join.ts`, `README.md` here).
 
 **dHash and template matching were not ported.** Identity from the recipe table
 measured far better (37/52 vs 3/52 on the playground's fixtures; not re-run here,

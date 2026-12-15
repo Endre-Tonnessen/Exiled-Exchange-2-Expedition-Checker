@@ -184,9 +184,9 @@ code rather than in generated data, costs nothing at merge time.
 ### 5. Documentation
 
 - **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (fork sections added; "How to develop" replaced), and fork-only
-  docs — `CLAUDE.md`, `ROADMAP.md`, `notes/expedition/*.md`, this file.
-- **The Expedition docs live in `notes/expedition/`**, moved there 2026-09-19 when
-  the fork root grew to twelve markdown files. `notes/` is fork-only (tracked here, absent upstream);
+  docs — `CLAUDE.md`, `ROADMAP.md`, `guides/`, `notes/**`, this file. `notes/README.md` indexes them all.
+- **The fork's docs live in `notes/`** (Expedition ones in `notes/expedition/`, moved there 2026-09-19 when
+  the fork root grew to twelve markdown files). `notes/` is fork-only (tracked here, absent upstream);
   upstream's own docs live in `docs/`, which this fork does not add to (one fork
   note in `docs/ocr-guide.md`, row 14). Keeping the
   two separate is what makes the divergence in this section easy to state.

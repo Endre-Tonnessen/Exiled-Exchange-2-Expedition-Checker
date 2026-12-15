@@ -58,7 +58,7 @@ client log gives a usable "new map" signal, which our mechanic doc says does not
   crown on the relic's fixed-rune tile, and two crowns from "Double or Nothing".
 - How we do it today / what we lack: `main/src/vision/expedition-runes/panel-detector.ts:120-160`
   uses gold hue 20–32 and gold saturation ≥ 100, plus a both-edges cage rule. It scores
-  87/87 on our fixtures, yet in play gilding works only "sometimes" (CLAUDE.md). Three
+  87/87 on our fixtures, yet in play gilding works only "sometimes" (`notes/expedition/README.md`). Three
   divergences are worth measuring:
   - Our hue floor of 20 would miss their measured gold at 12–19.
   - Our saturation floor of 100 sits below their neighbour-glow band, and our notes
