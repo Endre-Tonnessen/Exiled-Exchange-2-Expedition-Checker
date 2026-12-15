@@ -10,7 +10,8 @@ upstream.
 
 ## Cutting a release
 
-1. Work collects on a feature branch. When it's ready, open **one release PR into
+1. Work collects on the release candidate branch, `release/<version>` (CLAUDE.md
+   "Branches"). When it's ready, open **one release PR into
    `main`**. `ci.yml` checks it (typecheck, lint, `main` tests, bundle). Merge it with
    a **merge commit**: `gh pr merge <n> --merge`, never squash.
 2. GitHub → **Actions → Release → Run workflow** on `main`, with `fork_build`:
