@@ -431,8 +431,8 @@ itself (e.g. after a patch, before upstream's data update lands).
   joins the two; `--push` copies the output into the repo. The `.index.bin` files are
   built from the ndjson by the Vite plugin (§21).
 - Kvan develops `dataParser` in a private repo and syncs it here now and then
-  (`dataParser/README.md`, `copymain.sh`), so the public copy may lag what he runs.
-  The data itself arrives as his "data update" commits, through our upstream merges.
+  (`dataParser/README.md`, `copymain.sh`), so the public copy may lag what Kvan runs.
+  The data itself arrives as Kvan's "data update" commits, through our upstream merges.
 - `pathofexile-dat` can also take `"patch": "<version>"` and download from GGG's patch
   servers instead of reading a Steam install. Its README only shows PoE1; **not verified
   for PoE2.** That route would let it run in the DevVM.
