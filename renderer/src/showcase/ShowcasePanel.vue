@@ -60,7 +60,11 @@ onMounted(async () => {
       },
       "quest-tracker-showcase",
     );
-    session.replay(DEV_SCENARIOS.find((s) => s.id === "showcase")!.build(data));
+    // ?scenario= picks the dev scenario (readme-images.mjs passes it per image).
+    const id = new URLSearchParams(location.search).get("scenario") ?? "showcase";
+    const scenario = DEV_SCENARIOS.find((s) => s.id === id);
+    if (!scenario) throw new Error(`unknown scenario ${id}`);
+    session.replay(scenario.build(data));
     view.value = buildView(session.engine, session.index, {
       selected: null,
       forgotten: [],

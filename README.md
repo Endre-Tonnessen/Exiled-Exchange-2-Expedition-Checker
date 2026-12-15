@@ -58,9 +58,10 @@ zone and marked `?` until you correct them. Grinding Gear Games' API holds the c
 record, but only applications registered with GGG may use it, and this tool does not.
 For a full check, log in and link you account to [poe.ninja](https://poe.ninja) and open your character's page.
 
-| | |
-| --- | --- |
-| ![Quest tracker with a missed buff](./docs/reference-images/QuestTracker.png) | ![Quest tracker with nothing missed](./docs/reference-images/QuestTracker2.png) |
+<p align="center">
+  <img src="./docs/reference-images/QuestTracker.png" alt="Quest tracker with a missed buff">
+  <img src="./docs/reference-images/QuestTracker2.png" alt="Quest tracker with nothing missed">
+</p>
 
 - **One screen, opened with the overlay:** what you missed and where to go back for it,
   the next buff on your way, then every buff by act.

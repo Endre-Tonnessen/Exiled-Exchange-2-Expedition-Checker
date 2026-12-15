@@ -152,4 +152,15 @@ export const DEV_SCENARIOS: DevScenario[] = [
       return s.levelUp(HERO, "Witch", 22).lines();
     },
   },
+  {
+    // README image 2: a finished Act 1 at a believable level (clean-act1 stays at level 1),
+    // so the panel shows "Nothing missed" and Act 2 ahead.
+    id: "showcase-clean",
+    title: "README showcase (clean Act 1 done)",
+    build(d) {
+      const s = new ScenarioLog().launch(d.gameVersion).levelUp(HERO, "Witch", 1);
+      walkFirstAct(s, d, HERO);
+      return s.levelUp(HERO, "Witch", 12).lines();
+    },
+  },
 ];
