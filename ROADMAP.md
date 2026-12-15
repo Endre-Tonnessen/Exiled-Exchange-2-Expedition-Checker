@@ -452,8 +452,9 @@ conflict at every sync and cut against §21.
 ## 23. Price check: stat-group presets
 
 **What:** for mods where buyers accept alternatives, add a switched-off search row that
-matches them: spell, attack and other skill levels (the item's own or a broader version),
-flat attack damage and "extra damage as" (any mix, as a sum). Presets are a data file, not
+matches them: spell levels on wands and staves (the item's element or all Spell), flat
+attack damage on gloves, rings and quivers, and "extra damage as" on wands and staves (any
+mix, as a sum). Only mods magic and rare items can roll count. Presets are a data file, not
 code. Owner's request, 2026-12-15; preset list approved 2026-12-16.
 
 **Key findings:** logged out, trade accepts `count` groups but refuses weighted sums; a

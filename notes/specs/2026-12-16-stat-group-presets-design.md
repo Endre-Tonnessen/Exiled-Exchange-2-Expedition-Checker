@@ -17,31 +17,41 @@ alternatives, so the search misses comparable items and the price is off:
 
 ## The presets (owner-approved, 2026-12-16)
 
-| # | Preset | Items | Members | Search |
-|---|---|---|---|---|
-| 1 | Spell levels | wand, staff, focus, ring, amulet | the item's specific spell level, all Spell, the matching element Skills, all Skills | any one, each ≥ item value |
-| 2 | Attack levels | gloves, amulet, bow, quiver | Melee *or* Projectile (whichever the item has), all Attack, all Skills | any one, each ≥ item value |
-| 3 | Minion / Curse / Mark / Trap levels | sceptre, staff, wand, amulet, gloves, quiver | that one, all Skills | any one, each ≥ item value |
-| 4 | Flat attack damage | gloves, ring, quiver | Adds # to # fire / cold / lightning / physical / chaos damage to Attacks | weighted sum of averages |
-| 5 | Extra damage as | wand, staff | Gain #% of Damage as Extra fire / cold / lightning | weighted sum |
+**Only mods that magic and rare items can roll count** (owner, 2026-12-16): the price check
+restricts every search to the item's own class, so a member that can't roll on that class
+never matches. Membership comes from poe2db's per-class mod lists (normal + desecrated).
 
-**Every preset row starts switched off** (owner, 2026-12-15; #5 explicitly, 2026-12-16).
-Left out on purpose: martial weapons' local flat damage (the DPS filters cover it),
-"#% increased Fire/Cold/... Damage" on rings (build-specific, no broader version),
-resistances/attributes/life/mana/ES (trade's pseudo totals already do it).
+| # | Preset | Items | Trigger → members | Search |
+|---|---|---|---|---|
+| 1 | Spell levels | wand, staff | the item's Fire / Cold / Lightning / Chaos / Physical Spell level → that one, all Spell | any one, each ≥ item value |
+| 2 | Flat attack damage | gloves, ring, quiver | Adds # to # fire / cold / lightning / physical damage to Attacks | weighted sum of averages |
+| 3 | Extra damage as | wand, staff | Gain #% of Damage as Extra fire / cold / lightning | weighted sum |
+
+**Every preset row starts switched off** (owner, 2026-12-15; #3 explicitly, 2026-12-16).
+
+Ruled out by the class lists (2026-12-16):
+- **Other skill levels.** Every class rolls only one kind outside wands and staves:
+  Melee on gloves, maces, quarterstaves, talismans; Projectile on bows, crossbows,
+  quivers; Minion on sceptres; Spell on foci. Spears and amulets roll several, but each is
+  a different build (melee vs projectile; melee/minion/projectile/spell/trap), so there is
+  no alternative a buyer would accept. "+all Skills", "+all Attack Skills" and
+  "+Fire/Cold/Chaos Skills" (e.g. the unique Fireflower) never roll on magic or rare items.
+- **An item with "+all Spell" levels** gets no group: a fire-spell wand is no substitute
+  for it.
+- **Chaos damage to attacks:** not rollable on gloves, rings or quivers.
+- Martial weapons' local flat damage (the DPS filters cover it); "#% increased
+  Fire/Cold/... Damage" on rings (build-specific, no broader version);
+  resistances/attributes/life/mana/ES (trade's pseudo totals already do it).
 
 ## Facts that shape the design
 
 **Mod families (poe2db item-class pages, fetched 2026-12-16).** Mods in one family exclude
 each other on an item.
-- Skill levels are one family (`IncreaseSocketedGemLevel`) on every class checked: Wands,
-  Staves, Foci, Sceptres, Amulets, Rings, Gloves, Quivers, Bows. So an item carries at most
-  one, and "fire spell ≥ 2 **or** all spell ≥ 2" is exact: a `count` group, min 1, each
-  member's min = the item's value.
-- "+all Skills", "+Fire/Cold/Chaos Skills" and "+all Attack Skills" appear on those pages
-  outside the craftable families, most likely from uniques or corruptions. They stay in
-  the groups because a buyer would accept them. **Assumed, not verified:** that "+Fire
-  Skills" also raises fire *spells* (they carry the fire tag).
+Classes checked: Wands, Staves, Foci, Sceptres, Amulets, Rings, Gloves (str, dex, int),
+Quivers, Bows, Crossbows, Spears, One- and Two-Hand Maces, Quarterstaves, Talismans.
+- Skill levels are one family (`IncreaseSocketedGemLevel`) on every class. So an item
+  carries at most one, and "fire spell ≥ 2 **or** all spell ≥ 2" is exact: a `count`
+  group, min 1, each member's min = the item's value. It works logged out.
 - Flat attack damage and "Gain #% as Extra X" are one family **per element**, so they
   coexist and add up: a sum is the right comparison.
 
@@ -79,9 +89,8 @@ Presets are data, so adding or changing one edits no code:
   "label": "Fire spell levels (or all spell / all skills)",
   "search": "any",
   "triggers": ["# to Level of all Fire Spell Skills"],
-  "members": ["# to Level of all Fire Spell Skills", "# to Level of all Spell Skills",
-              "# to Level of all Fire Skills", "# to Level of all Skills"],
-  "categories": ["Wand", "Staff", "Focus", "Ring", "Amulet"] }
+  "members": ["# to Level of all Fire Spell Skills", "# to Level of all Spell Skills"],
+  "categories": ["Wand", "Staff"] }
 ```
 
 - `search`: `"any"` (count, min 1, each member ≥ item value) or `"sum"` (weight group,
@@ -113,7 +122,8 @@ file plus two hooks: one `LOCAL_DIVERGENCE.md` row.
 
 ## Open
 
-- Verify that "+Fire Skills"-type mods raise spells of that element.
+- Re-check the class lists on poe2db after a game patch (a new mod family or a new class
+  can add a member).
 - Whether level presets ("any", which work in the app's own search) should later default on.
 - Read upstream issue #654.
 
