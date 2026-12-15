@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
+<style>
+  body { background:#0b0b0d; font-family: system-ui, sans-serif; margin:0; padding:20px; }
+  .widget-default-style { border-radius:.25rem; background:#111827; box-shadow:0 1px 3px 0 rgba(0,0,0,.75); }
+  .col-title { color:#fff; font-size:14px; font-weight:600; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<div class="flex gap-8 items-start">
+
+<!-- ======================= TODAY (reconstructed from the template) ======================= -->
+<div>
+<div class="col-title">TODAY</div>
+<div class="bg-gray-800 text-gray-100 rounded p-2" style="width:460px">
+<div class="flex flex-col gap-4 p-2 max-w-md text-sm">
+  <div class="flex items-center gap-2"><span>Scan Runeshape panel</span><span class="bg-gray-900 rounded px-2">Shift + M</span></div>
+  <div class="flex flex-col gap-1">
+    <div class="text-gray-500 text-xs">Drag the green box (shown over the game while this is open) to position it, or enter exact fractions of the game window below. Click Save when done.</div>
+    <ul class="text-gray-500 text-xs list-disc pl-4">
+      <li>Draw the box loosely around the Combinations panel's reward column; extra room is fine.</li>
+      <li>Keep plain, dark or bright background to the right of the panel inside the box - busy scenery there hides the panel's edge from rune tracking.</li>
+      <li>Prices but no rune rows? The box is probably too wide - shrink it toward the panel.</li>
+    </ul>
+    <div class="text-xs text-gray-500">OCR: 4 lines, 312 ms</div>
+    <div class="grid grid-cols-4 gap-2 text-xs text-gray-500">
+      <label class="flex flex-col">x<span class="bg-gray-900 rounded px-1 text-gray-100">0.26</span></label>
+      <label class="flex flex-col">y<span class="bg-gray-900 rounded px-1 text-gray-100">0.22</span></label>
+      <label class="flex flex-col">width<span class="bg-gray-900 rounded px-1 text-gray-100">0.24</span></label>
+      <label class="flex flex-col">height<span class="bg-gray-900 rounded px-1 text-gray-100">0.52</span></label>
+    </div>
+  </div>
+  <div class="border-t border-gray-700 pt-3 flex flex-col gap-2">
+    <div>☐ Watch for the panel automatically (experimental)</div>
+    <div class="text-gray-500 text-xs">Shows the widget on its own whenever the Runeshape Combinations panel opens, with no hotkey press. Off by default because PoE2 gives no way to ask whether the panel is open - the only way to know is to keep re-scanning the capture region, which costs one screenshot and one OCR pass every interval for as long as the game is running. With this off, scanning happens only when you press the scan hotkey (and briefly after, so the results clear themselves once you close the panel). Scanning pauses while the game isn't in focus, so results stay on screen while you're in here.</div>
+    <div>Scan every (seconds) <span class="bg-gray-900 rounded px-2">3</span></div>
+    <div class="text-gray-500 text-xs">After a hotkey scan, how often results are refreshed and checked for the panel having closed.</div>
+  </div>
+  <div>☐ Show raw OCR text (debug)</div>
+  <div>☑ Color-code prices by rank (green = highest, red = lowest)</div>
+  <div>☑ Show full names (uncapped width, for debugging misreads)</div>
+  <div class="border-t border-gray-700 pt-3 flex flex-col gap-2">
+    <div>☑ Track succession runes (experimental)</div>
+    <div class="text-gray-500 text-xs">Names the runes on each reward row and flags which ones are worth propagating, so you can weigh a better reward now against a better rune for the rest of the chain. Leaves price checking completely unchanged - with this off, no rune analysis runs at all.</div>
+    <div class="text-xs text-gray-500">Show</div>
+    <div class="bg-gray-900 rounded px-1 py-0.5">Only runes worth reacting to (one line) ▾</div>
+    <div class="mt-1 rounded bg-gray-900 p-2 flex flex-col gap-2">
+      <div class="text-xs text-gray-500">Preview (sample data):</div>
+      <div class="row-slot" data-mode="summary" data-names="full" data-i="0"></div>
+      <div class="row-slot" data-mode="summary" data-names="full" data-i="1"></div>
+      <div class="row-slot" data-mode="summary" data-names="full" data-i="2"></div>
+      <div class="text-gray-500 text-xs">Row 1: a gilded great rune. Row 2: a gilded trap, alongside a second gilded rune - a row can have more than one. Row 3: a great rune that is NOT gilded, so it won't propagate and is dimmed.</div>
+    </div>
+    <div class="text-gray-500 text-xs">Only gilded runes propagate, so they get the loud marker; a notable rune elsewhere in the row is shown dimmed. The two-line modes are more informative but can overlap on a panel with many choices.</div>
+    <div class="text-gray-500 text-xs">Ratings are opinion, not game data, and most runes are deliberately unrated. They live in data/expedition/rune-ratings.json, which an installed build packs inside the app, so changing them needs a rebuild.</div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ======================= PROPOSED ======================= -->
+<div>
+<div class="col-title">PROPOSED</div>
+<div class="bg-gray-800 text-gray-100 rounded p-2" style="width:560px">
+<div class="flex flex-col gap-5 p-2 text-sm">
+
+  <!-- 1. Setup -->
+  <section class="flex flex-col gap-2">
+    <h3 class="text-base font-semibold text-white">Setup</h3>
+    <div class="flex items-center gap-2"><span class="w-32">Scan hotkey</span><span class="bg-gray-900 rounded px-2">Shift + M</span></div>
+    <div class="flex items-center gap-2"><span class="w-32">Scan region</span>
+      <button class="rounded bg-green-700 text-white px-3 py-0.5">Place region</button>
+      <span class="text-gray-300 text-xs">drag the green box over the reward column</span></div>
+    <div class="flex items-center gap-2 text-xs"><span class="w-32 text-sm">Status</span><span class="text-green-400">● OCR working - 4 lines, 312 ms</span></div>
+    <details class="text-xs text-gray-300"><summary class="cursor-pointer text-gray-300">Region tips and exact values</summary>
+      <ul class="list-disc pl-4 mt-1"><li>Loose is fine; keep plain background right of the panel.</li><li>Prices but no runes? Shrink the box toward the panel.</li></ul></details>
+  </section>
+
+  <!-- 2. Display -->
+  <section class="flex flex-col gap-3 border-t border-gray-600 pt-4">
+    <h3 class="text-base font-semibold text-white">Display</h3>
+
+    <div class="flex flex-col gap-1.5">
+      <div class="font-medium">Reward names</div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="pick sel" data-label="Hidden" data-sub="default" data-names="hidden"></div>
+        <div class="pick" data-label="Short" data-sub="cut to fit" data-names="short"></div>
+        <div class="pick" data-label="Full" data-sub="check misreads" data-names="full"></div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <div class="font-medium">Price colours</div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="pickc sel" data-label="By rank" data-sub="green highest, red lowest" data-color="1"></div>
+        <div class="pickc" data-label="Plain" data-sub="all white" data-color="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Scanning -->
+  <section class="flex flex-col gap-2 border-t border-gray-600 pt-4">
+    <h3 class="text-base font-semibold text-white">Scanning</h3>
+    <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded border border-gray-400"></span>Show automatically when the panel opens <span class="text-amber-400 text-xs border border-amber-500 rounded px-1">experimental</span></div>
+    <div class="text-gray-300 text-xs pl-6">No hotkey needed, but scans the screen all the time while the game runs.</div>
+    <div class="flex items-center gap-2"><span class="w-32">Scan every</span><span class="bg-gray-900 rounded px-2">3</span> seconds</div>
+  </section>
+
+  <!-- 4. Runes -->
+  <section class="flex flex-col gap-2 border-t border-gray-600 pt-4">
+    <h3 class="text-base font-semibold text-white">Succession runes <span class="text-amber-400 text-xs border border-amber-500 rounded px-1 font-normal align-middle">experimental</span></h3>
+    <div class="flex items-center gap-2"><span class="inline-flex items-center justify-center w-4 h-4 rounded bg-green-600 text-xs">✓</span>Track runes</div>
+    <div class="text-gray-300 text-xs pl-6">Names each row's runes and flags the ones that carry forward. Prices are unaffected.</div>
+    <div class="font-medium mt-1">Show</div>
+    <div class="grid grid-cols-3 gap-2">
+      <div class="pickr sel" data-label="Worth reacting to" data-sub="one line" data-mode="summary"></div>
+      <div class="pickr" data-label="Gilded runes" data-sub="two lines" data-mode="caged"></div>
+      <div class="pickr" data-label="All runes" data-sub="two lines" data-mode="all"></div>
+    </div>
+    <div class="text-xs text-gray-300 flex flex-wrap gap-x-4 gap-y-1 mt-1">
+      <span><span class="text-green-200 bg-green-800 px-1 rounded font-bold">★name</span> gilded, great</span>
+      <span><span class="text-red-200 bg-red-800 px-1 rounded font-bold">⚠name</span> gilded, trap</span>
+      <span><span class="text-green-400 opacity-60">★name</span> notable, won't carry forward</span>
+    </div>
+  </section>
+
+  <!-- 5. Troubleshooting -->
+  <details class="border-t border-gray-600 pt-4" open>
+    <summary class="text-base font-semibold text-white cursor-pointer">Troubleshooting</summary>
+    <div class="flex flex-col gap-2 mt-2">
+      <div class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded border border-gray-400"></span>Show the text OCR read</div>
+      <div class="widget-default-style p-2 text-sm text-gray-500 w-64">1x Ancient Rune of Witchcraft<br>1x Rune of Wisdom</div>
+      <div class="text-gray-300 text-xs">Rune ratings are opinion and need a rebuild to change.</div>
+    </div>
+  </details>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const R={great:"text-green-400",poor:"text-orange-400",trap:"text-red-400",unrated:"text-gray-600"};
+const MK={great:"★",trap:"⚠"};const U="underline underline-offset-2 decoration-yellow-500";
+const notable=r=>r.rating==="trap"||r.rating==="great";
+function mc(r){if(!r.g)return `${R[r.rating]} opacity-60 text-xs`;if(r.rating==="trap")return"text-red-200 bg-red-800 px-1 rounded font-bold";if(r.rating==="great")return"text-green-200 bg-green-800 px-1 rounded font-bold";return `${R[r.rating]} font-semibold`;}
+function rc(r){if(r.g&&notable(r))return mc(r)+" "+U;if(r.g)return `${R[r.rating]} ${U} font-semibold`;return R[r.rating];}
+function hl(rs){const n=rs.filter(notable);if(!n.length)return[];const g=n.filter(r=>r.g);if(g.length)return g;return[n[0]];}
+const ROWS=[
+ {name:"ancient rune of witchcraft",price:"3.8 exalted",pc:"text-red-400",runes:[{id:"arcane",rating:"unrated"},{id:"bloodletting",rating:"unrated"},{id:"opulent",rating:"great",g:true}]},
+ {name:"rune of wisdom",price:"51 exalted",pc:"text-green-400",runes:[{id:"ward",rating:"unrated"},{id:"wisdom",rating:"poor",g:true},{id:"oath",rating:"trap",g:true}]},
+ {name:"rune of reach",price:"13 exalted",pc:"text-yellow-400",runes:[{id:"arcane",rating:"unrated"},{id:"opulent",rating:"great"},{id:"vision",rating:"unrated"}]},
+];
+function row(r,{names="hidden",mode=null,color=true,small=false}){
+  const pc=color?r.pc:"text-gray-100";
+  let h=`<div class="flex items-baseline gap-2 min-w-0">`;
+  h+=`<span class="shrink-0 ${small?'text-sm':'text-lg'} font-semibold ${pc}">${r.price}</span>`;
+  if(names!=="hidden"){const nm=`1x ${r.name}`;h+=`<span class="${names==="short"?"truncate":""} min-w-0 text-xs text-gray-500">${nm}</span>`;}
+  if(mode)for(const m of hl(r.runes))h+=`<span class="shrink-0 text-xs ${mc(m)}">${(MK[m.rating]||"")+m.id}</span>`;
+  h+=`</div>`;
+  if(mode&&mode!=="summary"){const list=mode==="caged"?(r.runes.filter(x=>x.g).length?r.runes.filter(x=>x.g):r.runes):r.runes;
+    h+=`<div class="flex gap-1.5 text-xs leading-tight">`+list.map(x=>`<span class="${rc(x)}">${x.id}${MK[x.rating]||""}</span>`).join("")+`</div>`;}
+  return h;
+}
+function card(el,opts,n){
+  const sel=el.classList.contains("sel");
+  el.className=`rounded p-1.5 flex flex-col gap-1 cursor-pointer ${sel?"ring-2 ring-sky-400 bg-gray-700":"bg-gray-700/40 ring-1 ring-gray-600"}`;
+  let h=`<div class="text-xs"><span class="${sel?"text-white font-semibold":"text-gray-200"}">${sel?"● ":"○ "}${el.dataset.label}</span> <span class="text-gray-400">${el.dataset.sub}</span></div>`;
+  for(let i=0;i<n;i++)h+=`<div class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden">${row(ROWS[i],{...opts,small:true})}</div>`;
+  el.innerHTML=h;
+}
+document.querySelectorAll(".row-slot").forEach(el=>{el.className="whitespace-nowrap";el.innerHTML=`<div class="widget-default-style px-3 py-1.5">${row(ROWS[+el.dataset.i],{names:"full",mode:"summary"})}</div>`;});
+document.querySelectorAll(".pick").forEach(el=>card(el,{names:el.dataset.names},2));
+document.querySelectorAll(".pickc").forEach(el=>card(el,{color:el.dataset.color==="1"},3));
+document.querySelectorAll(".pickr").forEach(el=>card(el,{mode:el.dataset.mode},2));
+</script>
+</body>
+</html>

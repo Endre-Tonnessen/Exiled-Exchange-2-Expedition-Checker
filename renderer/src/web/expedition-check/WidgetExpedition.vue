@@ -68,6 +68,7 @@
             <ExpeditionRow
               :row="row"
               :mode="config.runeDisplay"
+              :names="config.rewardNames"
               :price-class="priceColorClass(row)"
             />
           </div>
@@ -148,7 +149,7 @@ import {
   type ResolvedRune,
 } from "./rune-value";
 import ExpeditionRow from "./ExpeditionRow.vue";
-import { rowHighlights, markerText } from "./rune-display";
+import { migrateRewardNames, rowsWidth } from "./reward-names";
 import { followRegion, regionKey } from "./region-follow";
 
 // Only the categories that can actually appear as Runeshape Combinations costs -
@@ -213,7 +214,7 @@ if (freshlyCreated) {
   props.config.pollIntervalMs = DEFAULT_POLL_INTERVAL_MS;
   props.config.showRawOcr = false;
   props.config.colorCodeValues = true;
-  props.config.uncapNameWidth = true;
+  props.config.rewardNames = "hidden";
   props.config.trackRunes = false;
   props.config.runeDisplay = "summary";
   props.config.continuousScan = false;
@@ -224,9 +225,9 @@ if (freshlyCreated) {
 if (props.config.colorCodeValues === undefined) {
   props.config.colorCodeValues = true;
 }
-if (props.config.uncapNameWidth === undefined) {
-  props.config.uncapNameWidth = true;
-}
+// Unlike the backfills around it, this one also changes an existing widget: names
+// are hidden for everyone, whatever the old uncapNameWidth checkbox held (owner).
+migrateRewardNames(props.config);
 // Rune tracking defaults OFF, including for existing widgets: it is a new,
 // second layer on top of pricing that already works, and an upgrade should not
 // silently start doing extra per-frame image analysis for someone who never
@@ -376,28 +377,16 @@ watch(
 // computed from window.innerWidth/innerHeight, not a CSS-relative ancestor).
 const regionHeightVh = computed(() => `${(props.config.region?.height ?? 0) * 100}vh`);
 
-// uncapNameWidth (on by default) grows this to fit the longest currently-visible
-// row so the full name always has room to render, using a `ch`-based
-// per-character estimate (see git history for the original width computation
-// this replaced). Turned off, it's a fixed compact width and the name is
-// allowed to truncate within it (see the row markup).
-const containerWidth = computed(() => {
-  if (!props.config.uncapNameWidth) return "16rem";
-  const longest = rows.value.reduce((max, r) => {
-    // The inline rune markers share the price line, so they have to be counted
-    // or they wrap - which would silently undo the whole point of the one-line
-    // summary mode by making rows two lines tall again anyway. Plural: a row
-    // can carry more than one gilded rune.
-    const markerLen = rowHighlights(r.runes).reduce(
-      (n, rune) => n + markerText(rune).length + 1,
-      0,
-    );
-    const len =
-      `${r.quantity}x ${r.displayName}`.length + r.priceText.length + markerLen;
-    return Math.max(max, len);
-  }, 20);
-  return `${longest + 6}ch`;
-});
+// Fits the longest currently-visible row, using a `ch`-based per-character
+// estimate; "short" names use a fixed compact width and truncate within it
+// (see reward-names.ts and the row markup).
+const containerWidth = computed(() =>
+  rowsWidth(
+    rows.value,
+    props.config.rewardNames,
+    props.config.trackRunes ? props.config.runeDisplay : null,
+  ),
+);
 
 function rowStyle(row: DisplayRow) {
   return {
