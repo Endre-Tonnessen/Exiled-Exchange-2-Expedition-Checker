@@ -5,11 +5,13 @@
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { QuestEngine } from "../engine/engine";
-import { isStandInKey } from "../engine/buffs";
+import { isStandInKey, type BuffStatus } from "../engine/buffs";
 import type { QuestIndex } from "../data/index";
 import type { BuffDef, RouteObjective } from "../data/types";
 import type {
+  BuffLabel,
   BuffRow,
+  StatusVm,
   CompactVm,
   Confirm,
   ObjectiveRow,
@@ -66,6 +68,137 @@ export function buffRow(
         ? areaName(index, buff.areas[0])
         : null,
     oneOf: null,
+    ids: [buff.id],
+    also: [],
+    options: null,
+    act: index.data.acts.find((a) => a.id === buff.act)?.name ?? buff.act,
+  };
+}
+
+const label = (b: BuffDef): BuffLabel => ({
+  text: b.texts?.[0]?.text ?? null,
+  kind: b.kind,
+  amount: b.amount,
+});
+
+/** One status for a row standing for several buffs. Taking any option takes the
+ * group; it is missed only when every option is (same rule as the totals). */
+function unitStatus(ss: BuffStatus[]): BuffStatus {
+  if (ss.includes("collected")) return "collected";
+  if (ss.includes("unconfirmed")) return "unconfirmed";
+  if (ss.includes("here")) return "here";
+  if (ss.every((s) => s === "missed")) return "missed";
+  return "ahead";
+}
+
+/** A choice group as one row, labelled by its pick (else its first option), with every
+ * option listed so a click can pick one: it must never pick on its own (DESIGN_UI §5.3). */
+function choiceRow(
+  engine: QuestEngine,
+  index: QuestIndex,
+  name: string,
+  group: string,
+): BuffRow {
+  const opts = index.data.buffs.filter((o) => o.choiceGroup === group);
+  const rows = opts.map((o) => buffRow(engine, index, name, o));
+  const ov = engine.overrides()[name];
+  const pick = engine.choicePick(name, group);
+  const options = opts.map((o) => {
+    const hand = ov?.items[`buff:${o.id}`]?.done;
+    return { ...label(o), id: o.id, picked: hand === true || (hand !== false && pick === o.id) };
+  });
+  const status = unitStatus(rows.map((r) => r.status));
+  const shown = rows.find((r) => options.find((o) => o.picked)?.id === r.id) ?? rows[0];
+  return {
+    ...shown,
+    status,
+    confirm: rows.find((r) => r.confirm !== null)?.confirm ?? null,
+    goBack: status === "missed" ? rows[0].goBack : null,
+    oneOf: engine.groupPickUnknown(name, group) ? opts.map(label) : null,
+    ids: opts.map((o) => o.id),
+    options,
+  };
+}
+
+const sameAreas = (a: string[], b: string[]) =>
+  a.length === b.length && a.every((x) => b.includes(x));
+
+/**
+ * The one screen's rows for `buffs` (one act's, in play order): a choice group is one
+ * row at its first option's place; two points buffs of one quest (same source and
+ * areas, e.g. +2 passives and +2 weapon-set) merge into one row — only while their
+ * statuses agree, so merging never hides a miss (DESIGN_UI §5.3).
+ */
+export function actRows(
+  engine: QuestEngine,
+  index: QuestIndex,
+  name: string,
+  buffs: BuffDef[],
+): BuffRow[] {
+  const out: { row: BuffRow; def: BuffDef }[] = [];
+  const shown = new Set<string>();
+  for (const b of buffs) {
+    const g = b.choiceGroup;
+    if (g !== undefined) {
+      if (shown.has(g)) continue;
+      shown.add(g);
+      out.push({ row: choiceRow(engine, index, name, g), def: b });
+      continue;
+    }
+    const row = buffRow(engine, index, name, b);
+    const prev = out[out.length - 1];
+    if (
+      prev &&
+      prev.row.options === null &&
+      prev.row.also.length === 0 &&
+      prev.def.points &&
+      b.points &&
+      prev.def.source === b.source &&
+      sameAreas(prev.def.areas, b.areas) &&
+      prev.row.status === row.status
+    ) {
+      prev.row = { ...prev.row, ids: [...prev.row.ids, b.id], also: [label(b)] };
+      continue;
+    }
+    out.push({ row, def: b });
+  }
+  return out.map((x) => x.row);
+}
+
+/** Missed and Next from the rows (DESIGN_UI §5.2). Next is the row the character is at,
+ * else the first ahead row in route order: the earliest route position of its areas.
+ * The rows after it start from its position, so a buff passed by stays in the list
+ * but is not offered as "next". */
+export function statusVm(rows: BuffRow[], index: QuestIndex): StatusVm {
+  const edgeAt = new Map<string, number>();
+  for (const e of index.edges)
+    edgeAt.set(e.area, Math.min(edgeAt.get(e.area) ?? Infinity, e.index));
+  const areasOf = new Map(index.data.buffs.map((b) => [b.id, b.areas]));
+  const pos = (r: BuffRow) =>
+    Math.min(
+      Infinity,
+      ...r.ids.flatMap((id) => (areasOf.get(id) ?? []).map((a) => edgeAt.get(a) ?? Infinity)),
+    );
+  const byRoute = rows
+    .map((r, i) => ({ r, i, p: pos(r) }))
+    .sort((a, b) => a.p - b.p || a.i - b.i);
+  const missed = rows.filter((r) => r.status === "missed");
+  const next =
+    rows.find((r) => r.status === "here") ??
+    byRoute.find((x) => x.r.status === "ahead")?.r ??
+    null;
+  if (next === null)
+    return { missed, next: null, after: [], moreInAct: 0, campaignDone: true };
+  const from = pos(next);
+  const rest = byRoute
+    .filter((x) => x.r !== next && x.r.status === "ahead" && x.p >= from)
+    .map((x) => x.r);
+  return {
+    missed,
+    next,
+    after: rest.slice(0, 2),
+    moreInAct: rest.slice(2).filter((r) => r.act === next.act).length,
+    campaignDone: false,
   };
 }
 

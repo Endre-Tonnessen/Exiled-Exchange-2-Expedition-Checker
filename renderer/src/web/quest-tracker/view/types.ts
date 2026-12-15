@@ -65,12 +65,31 @@ export interface BuffRow {
   // A choice group a stand-in proved with the pick unknown, shown as this one row:
   // every option of the group, in data order. Null for every other row.
   oneOf: BuffLabel[] | null;
+  ids: string[]; // every buff id this row stands for (flip and pick targets)
+  also: BuffLabel[]; // labels merged after this one (a passive/weapon-set pair)
+  options: BuffOption[] | null; // a choice group: every option in data order
+  act: string; // acts.json display name of the buff's act
+}
+
+export interface BuffOption extends BuffLabel {
+  id: string;
+  picked: boolean;
+}
+
+/** The status block on top of the screen (DESIGN_UI §5.2). */
+export interface StatusVm {
+  missed: BuffRow[]; // status "missed" only, in play order
+  next: BuffRow | null; // the "here" row, else the first "ahead" row in route order
+  after: BuffRow[]; // up to 2 "ahead" rows after `next`, route order
+  moreInAct: number; // further "ahead" rows in next's act beyond `after`
+  campaignDone: boolean; // no row is "here" or "ahead"
 }
 
 export interface BuffActVm {
   id: string;
   name: string;
   collected: number;
+  done: number; // rows collected or unconfirmed (assumed taken)
   total: number;
   unconfirmed: number;
   missed: number;
@@ -126,6 +145,7 @@ export interface QuestView {
   banner: { log: string; data: string } | null;
   totals: TotalChip[];
   compact: CompactVm;
+  status: StatusVm;
   buffActs: BuffActVm[];
   route: { act: string | null; zones: RouteZoneVm[] };
   quests: QuestRow[];

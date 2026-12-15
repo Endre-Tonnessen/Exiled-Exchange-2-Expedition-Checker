@@ -135,7 +135,10 @@ describe("Act 5 scenarios (real data)", () => {
     s.enter("G6_town");
     const e = replay(s);
     expect(e.buffStatus(NAME, thraxP.id)).toBe("missed");
-    expect(view(e).buffActs.find((a) => a.id === ACT5)!.missed).toBe(2);
+    // Thrax's passive and weapon-set points share a quest and a status: one row, one miss.
+    const a5 = view(e).buffActs.find((a) => a.id === ACT5)!;
+    expect(a5.missed).toBe(1);
+    expect(a5.rows.find((r) => r.status === "missed")!.ids).toHaveLength(2);
   });
 
   it("Act 5 quests: points close Pleasure and Pain, entering G6_town closes nothing", () => {

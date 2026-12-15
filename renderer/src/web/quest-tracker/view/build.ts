@@ -14,12 +14,13 @@ import {
   versionBanner,
 } from "./header";
 import {
-  buffRows,
+  actRows,
   markerIndex,
   nextObjective,
   objectiveRow,
   passesFilters,
   questRows,
+  statusVm,
   unassignedRows,
 } from "./rows";
 import type {
@@ -29,28 +30,6 @@ import type {
   RouteZoneVm,
   ViewInput,
 } from "./types";
-
-/** A choice group counts once, as in the totals: collected if its pick is,
- * missed if no option was taken and every one is missed, unconfirmed if
- * none was taken and one could still have been (the log can't tell). */
-function actCounts(rows: BuffRow[], buffs: BuffDef[]) {
-  // By id, not position: a pick-unknown group is one row for several buffs.
-  const groupOf = new Map(buffs.map((b) => [b.id, b.choiceGroup]));
-  const unit = new Map<string, BuffRow[]>();
-  for (const r of rows) {
-    const g = groupOf.get(r.id) ?? `\0${r.id}`;
-    unit.set(g, [...(unit.get(g) ?? []), r]);
-  }
-  let collected = 0;
-  let missed = 0;
-  let unconfirmed = 0;
-  for (const group of unit.values()) {
-    if (group.some((r) => r.status === "collected")) collected++;
-    else if (group.every((r) => r.status === "missed")) missed++;
-    else if (group.some((r) => r.status === "unconfirmed")) unconfirmed++;
-  }
-  return { collected, total: unit.size, unconfirmed, missed };
-}
 
 /** Missed rows for the compact list. Like actCounts, a choice group is one unit:
  * taking one option leaves the others "not taken", not missed. */
@@ -76,9 +55,25 @@ function buffActs(
   return index.data.acts.flatMap((a) => {
     const buffs = index.data.buffs.filter((b) => b.act === a.id);
     if (buffs.length === 0) return [];
-    const rows = buffRows(engine, index, name, buffs);
-    const n = actCounts(rows, buffs);
-    return [{ id: a.id, name: a.name, ...n, finished: n.collected === n.total, rows }];
+    // Each row is one unit: a choice group or a merged points pair counts once.
+    const rows = actRows(engine, index, name, buffs);
+    const count = (s: BuffRow["status"]) => rows.filter((r) => r.status === s).length;
+    const collected = count("collected");
+    const unconfirmed = count("unconfirmed");
+    const done = collected + unconfirmed;
+    return [
+      {
+        id: a.id,
+        name: a.name,
+        collected,
+        done,
+        total: rows.length,
+        unconfirmed,
+        missed: count("missed"),
+        finished: done === rows.length,
+        rows,
+      },
+    ];
   });
 }
 
@@ -155,6 +150,7 @@ export function buildView(
       character: null,
       totals: [],
       compact: { next: null, missed: [], coming: null },
+      status: { missed: [], next: null, after: [], moreInAct: 0, campaignDone: false },
       buffActs: [],
       route: { act: null, zones: [] },
       quests: [],
@@ -175,6 +171,7 @@ export function buildView(
       missed: missedRows(allRows, index.data.buffs),
       coming: comingBuff(allRows, index),
     },
+    status: statusVm(allRows, index),
     buffActs: acts,
     route: {
       act:
