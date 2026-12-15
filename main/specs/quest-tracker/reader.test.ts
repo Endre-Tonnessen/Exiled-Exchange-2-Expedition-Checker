@@ -7,7 +7,17 @@ import { promises as fs } from "fs";
 import os from "os";
 import path from "path";
 import { QuestLogReader } from "../../src/quest-tracker/QuestLogReader";
-import type { QuestLogStatus } from "../../../ipc/quest-log";
+import { isQuestLogMarker, type QuestLogStatus } from "../../../ipc/quest-log";
+
+describe("isQuestLogMarker speaker lines", () => {
+  const prefix = "2026/01/02 03:04:05 1 abcdef12 [INFO Client 1234]";
+  it("forwards a stand-in speaker line, not chat or other speakers", () => {
+    expect(isQuestLogMarker(`${prefix} Hinekora: The cycle ...`)).toBe(true);
+    expect(isQuestLogMarker(`${prefix} Ignagduk, the Bog Witch: Hello`)).toBe(true);
+    expect(isQuestLogMarker(`${prefix} #Hinekora: hi`)).toBe(false);
+    expect(isQuestLogMarker(`${prefix} Some Merchant: Hello`)).toBe(false);
+  });
+});
 
 const m = (n: number, who = "Testa") =>
   `2026/01/02 03:04:05 ${100000 + n} abcdef12 [INFO Client 1234] : ${who} is now level ${n}`;

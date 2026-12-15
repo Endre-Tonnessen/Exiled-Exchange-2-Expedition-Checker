@@ -24,30 +24,32 @@ beforeAll(async () => {
   view = buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: false, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 });
 
 describe("README showcase scenario (real data)", () => {
   it("follows the invented character into the second act", () => {
     expect(view.character).toBe("Testa");
-    expect(view.route.act).toBe(data.acts[1].name);
+    expect(view.header.act).toBe(data.acts[1].name);
   });
 
   it("shows no version banner: the log claims the data's game version", () => {
     expect(view.banner).toBeNull();
   });
 
-  it("has a zone here and zones ahead on the route", () => {
-    const states = view.route.zones.map((z) => z.state);
-    expect(states).toContain("here");
-    expect(states).toContain("ahead");
+  it("shows a next buff and more ahead of it", () => {
+    expect(view.status.next).not.toBeNull();
+    expect(view.status.after.length).toBeGreaterThan(0);
+    expect(view.status.campaignDone).toBe(false);
   });
 
   it("missed at least one buff, all of them in the first act", () => {
-    expect(view.compact.missed.length).toBeGreaterThanOrEqual(1);
+    expect(view.status.missed.length).toBeGreaterThanOrEqual(1);
+    const skipped = data.buffs.find((b) => b.kind === "spirit" && b.act === data.acts[0].id)!;
+    expect(view.status.missed.map((m) => m.id)).toContain(skipped.id);
     const actOf = new Map(data.buffs.map((b) => [b.id, b.act]));
-    for (const m of view.compact.missed) expect(actOf.get(m.id)).toBe(data.acts[0].id);
+    for (const m of view.status.missed) expect(actOf.get(m.id)).toBe(data.acts[0].id);
   });
 
   it("collected buffs in both acts, with the second act unfinished", () => {

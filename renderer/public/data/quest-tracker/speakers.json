@@ -1,9 +1,9 @@
 {
   "_source": {
-    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"npcs\" plus every npc signal speaker in the Act 1-4 quests.",
-    "date": "2026-12-09",
-    "game_version": "4.5.3",
-    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) is free to reuse.",
+    "origin": "ExilePact2 apps/quest-tracker/data/quests.json \"npcs\" plus every npc signal speaker in the Act 1-4 quests. Hinekora added for the tattoo stand-ins (measured in the owner's log).",
+    "date": "2026-12-14",
+    "game_version": "1.0.0",
+    "licence": "Data derived from ExilePact2 (https://github.com/S-Borkowski/ExilePact2) and ExileCompass (https://github.com/juddisjudd/exilecompass), both MIT licensed, \"Copyright (c) 2020\" (the LICENSE files name no holder). Quest, item and area names are game text by Grinding Gear Games; poe2db (https://poe2db.tw/us/Quest) wiki content is CC BY-NC-SA 3.0, reused by the owner's standing decision.",
     "read_before_editing": "notes/quest-tracker/SOURCES.md"
   },
   "speakers": [
@@ -45,6 +45,7 @@
     "Oswin, The Dread Warden",
     "Lythara, The Wayward Spear",
     "Una",
-    "Mortimer"
+    "Mortimer",
+    "Hinekora"
   ]
 }

@@ -33,13 +33,14 @@ function walkRouteAct(
   s: ScenarioLog,
   d: QuestData,
   name: string,
-  routeIndex: number,
-  opts: { skip?: string; zones?: number } = {},
+  actAt: number, // index into `d.route`
+  opts: { skip?: string; skipAreas?: string[]; zones?: number } = {},
 ) {
-  const act = d.route[routeIndex];
+  const act = d.route[actAt];
   const buffs = d.buffs.filter((b) => b.act === act.act);
   const seen = new Set<string>();
   for (const z of act.zones.slice(0, opts.zones ?? act.zones.length)) {
+    if (opts.skipAreas?.includes(z.area)) continue;
     s.enter(z.area);
     for (const b of buffs) {
       const key = b.choiceGroup ?? b.id;
@@ -142,10 +143,24 @@ export const DEV_SCENARIOS: DevScenario[] = [
       const missed = d.buffs.find((b) => b.kind === "spirit" && b.act === d.acts[0].id)!;
       // The data's own game version, so no "log is newer than the data" banner.
       const s = new ScenarioLog().launch(d.gameVersion).levelUp(HERO, "Witch", 1);
-      walkRouteAct(s, d, HERO, 0, { skip: missed.id });
+      // Its zones are never entered (towns aside), so it is missed on either log era;
+      // skipping only its reward line would be unconfirmed on 1.0 (DESIGN_1_0 §5.1).
+      const skipAreas = missed.areas.filter((a) => d.areas[a]?.town !== true);
+      walkRouteAct(s, d, HERO, 0, { skip: missed.id, skipAreas });
       s.levelUp(HERO, "Witch", 14);
       walkRouteAct(s, d, HERO, 1, { zones: Math.ceil(d.route[1].zones.length / 2) });
       return s.levelUp(HERO, "Witch", 22).lines();
+    },
+  },
+  {
+    // README image 2: a finished Act 1 at a believable level (clean-act1 stays at level 1),
+    // so the panel shows "Nothing missed" and Act 2 ahead.
+    id: "showcase-clean",
+    title: "README showcase (clean Act 1 done)",
+    build(d) {
+      const s = new ScenarioLog().launch(d.gameVersion).levelUp(HERO, "Witch", 1);
+      walkFirstAct(s, d, HERO);
+      return s.levelUp(HERO, "Witch", 12).lines();
     },
   },
 ];

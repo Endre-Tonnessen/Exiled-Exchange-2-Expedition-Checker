@@ -1,7 +1,7 @@
 # Releasing the fork
 
 How this fork turns into a Windows `.exe` you can download, check and run on a PC
-without Node. Design and reasoning: `notes/specs/2026-12-08-release-pipeline-design.md`.
+without Node, and why it is built this way.
 
 The app ships as **Tønna Exiled Exchange 2**, a private, unofficial fork of
 [Kvan7/Exiled-Exchange-2](https://github.com/Kvan7/Exiled-Exchange-2). It installs
@@ -10,7 +10,8 @@ upstream.
 
 ## Cutting a release
 
-1. Work collects on a feature branch. When it's ready, open **one release PR into
+1. Work collects on the release candidate branch, `release/<version>` (CLAUDE.md
+   "Branches"). When it's ready, open **one release PR into
    `main`**. `ci.yml` checks it (typecheck, lint, `main` tests, bundle). Merge it with
    a **merge commit**: `gh pr merge <n> --merge`, never squash.
 2. GitHub → **Actions → Release → Run workflow** on `main`, with `fork_build`:
@@ -60,7 +61,7 @@ If a run fails after creating a draft, delete the draft before re-running the sa
 PowerShell, with the `.exe` and `SHA256SUMS` in one folder:
 
 ```powershell
-$file = 'Tonna-Exiled-Exchange-2-Setup-0.16.3-tonna.1.exe'
+$file = 'Tonna-Exiled-Exchange-2-Setup-1.0.101-tonna.1.exe'
 $want = ((Get-Content .\SHA256SUMS | Where-Object { $_ -like "*$file" }) -split '\s+')[0]
 $got  = (Get-FileHash ".\$file" -Algorithm SHA256).Hash
 if ($want -and $got -eq $want) { 'OK' } else { 'MISMATCH - do not run it' }
@@ -124,6 +125,12 @@ hotkeys and overlay.
 | upstream's `main.yml`, `pages.yml`, `test.yml` | Deleted in the fork | `LOCAL_DIVERGENCE.md` row 8 |
 
 **Why it's built this way:**
+- **A manual trigger, not a tag push.** A stray tag can't start a build.
+- **No upstream branch on GitHub.** Upstream's workflows trigger on pushes to
+  `master` and run the copy *at the pushed commit*, so editing them couldn't stop an
+  upstream-shaped push from running them here. Upstream comes in through a
+  fetch-only remote and release-tag merges instead; cherry-picks were rejected
+  because they reappear as conflicts at the next merge.
 - **The release is split into two jobs.** Every npm package and build script runs in
   `build` with a read-only token. `release` holds the write rights and runs no npm,
   only `gh` and the attestation action.
@@ -150,11 +157,11 @@ hotkeys and overlay.
 ## Building locally (dry run)
 
 ```sh
-cd renderer && npm ci && npm run make-index-files && npm run build
+cd renderer && npm ci && npm run build
 cd ../main && npm ci --legacy-peer-deps && npm rebuild electron --ignore-scripts=false
 node build/script.mjs --prod
 npx --no -- electron-builder --win --x64 --config electron-builder.fork.yml \
-  --publish never -c.extraMetadata.version=0.16.3-tonna.0
+  --publish never -c.extraMetadata.version=1.0.101-tonna.0
 ```
 
 Output lands in `main/dist/` (gitignored). electron-builder downloads Electron and
@@ -197,10 +204,10 @@ test version keeps it from being mistaken for a release:
 cd renderer && npm run build
 cd ../main && node build/script.mjs --prod
 npx --no -- electron-builder --win --x64 --config electron-builder.fork.yml \
-  --publish never -c.extraMetadata.version=0.16.3-tonna.3-r7test
+  --publish never -c.extraMetadata.version=1.0.101-tonna.3-r7test
 ```
 
-Output is in `main/dist/`: `Tonna-Exiled-Exchange-2-0.16.3-tonna.3-r7test-portable.exe`
+Output is in `main/dist/`: `Tonna-Exiled-Exchange-2-1.0.101-tonna.3-r7test-portable.exe`
 and `...-Setup-...-r7test.exe`. Confirm `main/dist/win-unpacked/resources/opencv/`
 holds `opencv.js`, `LICENSE` and `README.md`.
 
@@ -235,7 +242,7 @@ sorts above `tonna.3` and would not be offered a downgrade.
 
 See `LOCAL_DIVERGENCE.md` → Syncing. In short:
 1. Fetch the `upstream` remote and merge an upstream **release tag**
-   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current feature branch.
+   (`upstream/vX.Y.Z`) on a `sync/<tag>` branch into the current release branch.
 2. Keep upstream's workflow files deleted (`git rm` on a modify/delete conflict),
    and delete any new one.
 3. Ship it with the next release PR.

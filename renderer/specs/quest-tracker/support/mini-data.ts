@@ -1,13 +1,8 @@
 // A tiny hand-made campaign for engine tests: two acts, a six-zone route, one
-// choice group, two point rewards and three quests. Invented names only.
+// choice group and two point rewards. Invented names only.
 // Origin: own test data. Read notes/quest-tracker/SOURCES.md before updating.
 
-import type {
-  BuffDef,
-  QuestData,
-  QuestDef,
-  RouteZone,
-} from "@/web/quest-tracker/data/types";
+import type { BuffDef, QuestData, RouteZone } from "@/web/quest-tracker/data/types";
 
 const ROUTE_AREAS = ["G1_1", "G1_town", "G1_2", "G1_3", "G1_4", "G1_5"];
 
@@ -74,49 +69,6 @@ export function miniData(): QuestData {
     }),
   ];
 
-  const quest = (q: Partial<QuestDef> & Pick<QuestDef, "id">): QuestDef => ({
-    name: q.id,
-    act: "a1",
-    giver: null,
-    zones: [],
-    rewards: [],
-    worth: "worth",
-    steps: [],
-    unlock: [],
-    done: [],
-    window_closes: [],
-    detection: "auto",
-    ...q,
-  });
-  const quests: QuestDef[] = [
-    quest({
-      id: "q-auto",
-      unlock: [{ kind: "area", code: "G1_1" }],
-      steps: [
-        { id: "s1", title: "Go to town", signals: [{ kind: "area", code: "G1_town" }] },
-      ],
-      done: [{ kind: "area", code: "G1_2" }],
-    }),
-    quest({
-      id: "q-partial",
-      detection: "partial",
-      unlock: [{ kind: "quest", id: "q-auto", status: "done" }],
-      steps: [
-        {
-          id: "s1",
-          title: "Talk to Una",
-          signals: [{ kind: "npc", speaker: "Una", area: "G1_3" }],
-        },
-      ],
-      window_closes: [{ kind: "area", code: "G1_5" }],
-    }),
-    quest({
-      id: "q-reward",
-      done: [{ kind: "reward", text: "+30 to Spirit" }],
-      buffs: ["spirit"],
-    }),
-  ];
-
   return {
     acts: [
       { id: "a1", name: "Act 1", kind: "act" },
@@ -133,9 +85,65 @@ export function miniData(): QuestData {
       G2_town: { name: "Town 2", act: "a2", town: true },
     },
     buffs,
-    quests,
     route: [{ act: "a1", zones }],
     speakers: ["Una"],
     gameVersion: "4.5.3",
   };
+}
+
+/**
+ * miniData plus the 1.0 shapes: a stand-in buff, a choice group proven by a stand-in
+ * on one option, and a points buff that may land outside the campaign. All in a new
+ * act 2 zone, with an act 3 to move past it, so miniData's own counts stay as they are.
+ */
+export function standInData(): QuestData {
+  const d = miniData();
+  d.acts.push({ id: "a3", name: "Act 3", kind: "act" });
+  d.areas.G2_2 = { name: "Zone B", act: "a2" };
+  d.areas.G3_1 = { name: "Zone C", act: "a3" };
+  d.speakers.push("The Old Sage", "Ancestor");
+  const b = (x: Partial<BuffDef> & Pick<BuffDef, "id" | "areas">): BuffDef => ({
+    act: "a2",
+    source: "test",
+    kind: "passive",
+    amount: 0,
+    ...x,
+  });
+  d.buffs.push(
+    b({
+      id: "si-sage",
+      areas: ["G2_1"],
+      kind: "spirit",
+      amount: 20,
+      texts: [{ text: "+20 to Spirit", verified: "source" }],
+      standIns: [
+        { speaker: "The Old Sage", text: "We will meet again", area: "G2_1", measured: "test" },
+      ],
+    }),
+    b({
+      id: "tat-a",
+      areas: ["G2_2"],
+      kind: "dexterity",
+      amount: 4,
+      choiceGroup: "tat",
+      texts: [{ text: "+4 to Dexterity", verified: "source" }],
+      standIns: [{ speaker: "Ancestor", text: "", area: "G2_2", measured: "test" }],
+    }),
+    b({
+      id: "tat-b",
+      areas: ["G2_2"],
+      kind: "dexterity",
+      amount: 4,
+      choiceGroup: "tat",
+      texts: [{ text: "+4% to Dexterity", verified: "source" }],
+    }),
+    b({
+      id: "pts-end",
+      areas: ["G2_town"],
+      amount: 1,
+      points: { pool: "passive", amount: 1 },
+      landsIn: ["G_Endgame_Town"],
+    }),
+  );
+  return d;
 }

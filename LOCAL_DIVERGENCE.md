@@ -44,10 +44,10 @@ Then, when upstream publishes a release:
 
 ```sh
 git fetch upstream
-git switch -c sync/vX.Y.Z <current feature branch>
+git switch -c sync/vX.Y.Z <current release branch>
 git merge upstream/vX.Y.Z                      # resolve with the ledger below
 git diff --name-status HEAD^1 HEAD -- .github/workflows
-gh pr create --base <current feature branch>
+gh pr create --base <current release branch>
 ```
 
 - **Merge release tags, not upstream's `master` tip**, so each fork release is
@@ -61,10 +61,6 @@ gh pr create --base <current feature branch>
   last upstream commit merged in. Several commands below rely on that.
 - **Merge, never rebase.** The divergence is ~23 commits; a rebase re-resolves
   every conflict every time, a merge resolves each one once and remembers it.
-- After any merge that touched `renderer/public/data/`, run
-  `cd renderer && npm run make-index-files`. The `*.index.bin` files are
-  gitignored and rebuilt from the `.ndjson`, so they are never a conflict — but a
-  stale index silently breaks mod recognition, which looks like a parser bug.
 
 ## Where a conflict can happen at all
 
@@ -183,10 +179,10 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 5. Documentation
 
-- **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (fork sections added; "How to develop" replaced), and local-only
-  docs — `CLAUDE.md`, `ROADMAP.md`, `notes/expedition/*.md`, this file.
-- **The Expedition docs live in `notes/expedition/`**, moved there 2026-09-19 when
-  the fork root grew to twelve markdown files. `notes/` is a local-only directory;
+- **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (fork sections added; "How to develop" replaced), and fork-only
+  docs — `CLAUDE.md`, `ROADMAP.md`, `guides/`, `notes/**`, this file. `notes/README.md` indexes them all.
+- **The fork's docs live in `notes/`** (Expedition ones in `notes/expedition/`, moved there 2026-09-19 when
+  the fork root grew to twelve markdown files). `notes/` is fork-only (tracked here, absent upstream);
   upstream's own docs live in `docs/`, which this fork does not add to (one fork
   note in `docs/ocr-guide.md`, row 14). Keeping the
   two separate is what makes the divergence in this section easy to state.
@@ -301,8 +297,9 @@ code rather than in generated data, costs nothing at merge time.
   `ipc/quest-log.ts` and their specs, plus additive hooks into upstream files:
   `ipc/types.ts` (the `questTracker` field of `HostConfig`, two IPC events),
   `main/src/main.ts` (the service, restarted in the `update-host-config` handler),
-  `renderer/src/web/Config.ts` (`getConfigForHost` sends the field, and its widget loop
-  has a `quest-tracker` case for the two `trigger-event` hotkeys),
+  `renderer/src/web/Config.ts` (`getConfigForHost` sends the field: the one `enabled`
+  line that tells main to read the log; the widget has no hotkeys since the one-screen
+  UI),
   `renderer/src/web/overlay/widget-registry.ts` (registers `WidgetQuestTracker`),
   `renderer/src/web/overlay/keep-one-copy.ts` (a fork file in upstream's folder, shared
   with expedition-check),
@@ -310,7 +307,7 @@ code rather than in generated data, costs nothing at merge time.
   `renderer/public/data/en/app_i18n.json` (the `quest_tracker` block). Later phases add
   more files to this row.
 - **Why it exists:** a quest tracker built from the game's Client.txt. See
-  `notes/quest-tracker/DESIGN.md`.
+  `notes/quest-tracker/DESIGN.md` (and `DESIGN_1_0.md`, `DESIGN_UI.md`).
 - **Drop it when:** never; it's a fork feature.
 - **Careful:** the `HostConfig` field must stay optional-read in main
   (`cfg.questTracker?.enabled === true`), so an older renderer that doesn't send it
@@ -321,7 +318,7 @@ code rather than in generated data, costs nothing at merge time.
 - **Files:** `renderer/src/web/overlay/Widget.vue` (one `@mousedown` on the widget
   box, an import, one name in setup's return), calling the fork file
   `renderer/src/web/overlay/background-drag.ts`.
-- **Why it exists:** ROADMAP §16. See `notes/specs/2026-12-09-drag-widgets-design.md`.
+- **Why it exists:** ROADMAP §16 (design and manual checks).
 - **Drop it when:** upstream ships its own way to drag widgets.
 - **Careful:** on a conflict in `Widget.vue`, re-add the handler on upstream's widget
   box; it must stay off in Move mode and for `move-handles="none"`.

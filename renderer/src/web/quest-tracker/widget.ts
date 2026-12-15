@@ -5,19 +5,10 @@
 
 import type { Anchor, Widget } from "@/web/overlay/widgets";
 import type { CharacterOverrides } from "./engine/state";
-import type { ViewId } from "./view/types";
 
 export interface QuestTrackerWidget extends Widget {
   anchor: Anchor;
-  defaultView: ViewId;
-  guideTab: "route" | "quests" | "buffs";
-  showOptional: boolean;
-  showLeague: boolean;
   collapseFinished: boolean;
-  /** Off: shown only while the overlay is open (the `invisible-on-blur` flag). */
-  alwaysShow: boolean;
-  cycleViewKey: string | null;
-  tickNextKey: string | null;
   selected: string | null;
   known: string[];
   forgotten: string[];
@@ -25,36 +16,32 @@ export interface QuestTrackerWidget extends Widget {
   dev: boolean;
 }
 
-/** The window-manager flags for the setting. Off hides the widget while the overlay is
- * inactive, like upstream's Library and Stopwatch widgets do. */
-export function visibilityFlags(alwaysShow: boolean): string[] {
-  return alwaysShow ? [] : ["invisible-on-blur"];
+// Fields of the three-view build (Compact/Buffs/Guide, always-show, two hotkeys) that the
+// one screen dropped (DESIGN_UI §5.4, §5.7).
+interface RemovedFields {
+  defaultView?: unknown;
+  guideTab?: unknown;
+  showOptional?: unknown;
+  showLeague?: unknown;
+  alwaysShow?: unknown;
+  cycleViewKey?: unknown;
+  tickNextKey?: unknown;
 }
 
-/** The panel's background. Opaque (null: keep the stock `widget-default-style` colour)
- * while the overlay is open; see-through only when the widget is shown over the game
- * without it, so the game stays visible behind. Only the background is alpha: text and
- * borders keep full strength. rgb is Tailwind gray-900, the stock colour. */
-export function panelBackground(
-  overlayActive: boolean,
-  alwaysShow: boolean,
-): string | null {
-  return !overlayActive && alwaysShow ? "rgba(26, 32, 44, 0.7)" : null;
-}
-
-/** Fills each field that is `undefined`, so configs saved by older versions load.
+/** Fills each field that is `undefined`, so configs saved by older versions load, and
+ * deletes the removed ones so they leave the saved config on its next save.
  * Mutates in place, like the other widgets' defaults, because the config is reactive. */
 export function fillDefaults(w: QuestTrackerWidget): void {
+  const old = w as QuestTrackerWidget & RemovedFields;
+  delete old.defaultView;
+  delete old.guideTab;
+  delete old.showOptional;
+  delete old.showLeague;
+  delete old.alwaysShow;
+  delete old.cycleViewKey;
+  delete old.tickNextKey;
   w.anchor ??= { pos: "tl", x: 5, y: 10 };
-  w.defaultView ??= "compact";
-  w.guideTab ??= "route";
-  w.showOptional ??= true;
-  w.showLeague ??= false;
   w.collapseFinished ??= true;
-  w.alwaysShow ??= false;
-  // `null` is a real value for the hotkeys (unbound), so only `undefined` is filled.
-  if (w.cycleViewKey === undefined) w.cycleViewKey = null;
-  if (w.tickNextKey === undefined) w.tickNextKey = null;
   if (w.selected === undefined) w.selected = null;
   w.known ??= [];
   w.forgotten ??= [];

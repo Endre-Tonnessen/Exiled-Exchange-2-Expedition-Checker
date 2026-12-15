@@ -17,8 +17,26 @@ export const QUEST_LOG_MARKERS: readonly string[] = [
   "User agent: PoE",
 ];
 
+/**
+ * NPC speaker prefixes whose lines stand in for a missed reward line (the data's
+ * `standIns[].speaker`; RESEARCH_1_0 section 6 measured which speakers do). The
+ * leading "] " and trailing ": " keep chat out: player chat is logged as
+ * "#Name: " / "@Name: ", never "] Name: ". renderer/specs/quest-tracker/data.test.ts
+ * keeps this list in step with buffs.json.
+ */
+export const QUEST_LOG_SPEAKER_MARKERS: readonly string[] = [
+  "] The King in the Mists: ",
+  "] Beira of the Rotten Pack: ",
+  "] BlackJaw: ",
+  "] Ignagduk, the Bog Witch: ",
+  "] Hinekora: ",
+];
+
 export function isQuestLogMarker(line: string): boolean {
   for (const marker of QUEST_LOG_MARKERS) {
+    if (line.includes(marker)) return true;
+  }
+  for (const marker of QUEST_LOG_SPEAKER_MARKERS) {
     if (line.includes(marker)) return true;
   }
   return false;

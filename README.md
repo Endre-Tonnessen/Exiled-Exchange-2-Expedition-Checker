@@ -18,26 +18,27 @@ community PoE2 tools into one tool for my own use.
 | --- | --- |
 | [Expedition price check](#expedition-price-check) | Prices every row of the Expedition reward panel, on a hotkey. |
 | [Rune detection](#rune-detection-experimental) (experimental) | Names each row's runes and flags the good and dangerous ones. |
-| [Campaign quest tracker](#campaign-quest-tracker) | Tracks each character's permanent campaign buffs from the game log: collected, missed, and where to get the rest. |
+| [Campaign quest tracker](#campaign-quest-tracker) | Tracks each character's permanent campaign buffs from the game log: collected, missed, and where to get the rest. Incomplete by necessity: since 1.0 the log confirms only some buffs. |
 | [Smaller changes](#smaller-changes) | Drag widgets by their background; better trade matching for some mods and magic tablets. |
 
 ## Expedition price check
 
 OCRs the reward rows of the Expedition "Runeshape Combinations" panel and shows a live
-poe.ninja price beside each one. Prices are coloured by rank among the rows on screen:
-highest green, lowest red, the rest yellow.
+poe.ninja price beside each one. Only the price shows by default; the reward's name is
+optional (the **Reward names** setting). Prices are coloured by rank among the rows on
+screen: highest green, lowest red, the rest yellow.
 
 | | | |
 | --- | --- | --- |
 | ![Expedition Price Check example 1](./docs/reference-images/ExpeditionPriceCheck1.png) | ![Expedition Price Check example 2](./docs/reference-images/ExpeditionPriceCheck2.png) | ![Expedition Price Check example 3](./docs/reference-images/ExpeditionPriceCheck3.png) |
 
 **Setup and settings:** [Expedition price check guide](./guides/expedition-price-check.md).
-The widget's region must be calibrated once.
+Adding the widget opens its settings, where you place the capture region.
 
 ## Rune detection (experimental)
 
 Names the runes in each reward row and warns about good or dangerous ones. Off by
-default: turn on **Track succession runes** in the Expedition widget's settings.
+default: turn on **Track runes** in the Expedition widget's settings.
 
 | | |
 | --- | --- |
@@ -47,17 +48,22 @@ default: turn on **Track succession runes** in the Expedition widget's settings.
 
 ## Campaign quest tracker
 
-PoE2 barely signals which side quests give permanent buffs: resistances, spirit, passive
-points, life, charm slots. The tracker reads the game's `Client.txt` and shows, per
-character, which buffs were collected, which were missed, and where to get the rest.
+Shows, per character, which permanent campaign buffs (resistances, spirit, passive
+points, life, charm slots) you collected, which you missed, and where to get the rest.
 
-| Buffs | Full guide |
-| --- | --- |
-| ![Quest tracker, Buffs view](./docs/reference-images/QuestTrackerBuffs.png) | ![Quest tracker, Full guide view](./docs/reference-images/QuestTrackerGuide.png) |
+**It cannot be complete.** Since 1.0 the game log confirms only passive points and a few
+buffs; the rest are assumed taken and marked `?`. For the full record, link your account
+on [poe.ninja](https://poe.ninja) and open your character's page.
 
-- **Three views,** with different detail levels: **Compact**, **Buffs** and **Full guide**
-  (route, quests and buffs).
-- **Missed buffs** are shown with where they're still reachable.
+<p align="center">
+  <img src="./docs/reference-images/QuestTrackerMissed.png" alt="Quest tracker with a missed buff">
+  <img src="./docs/reference-images/QuestTrackerClean.png" alt="Quest tracker with nothing missed">
+</p>
+
+- **One screen, opened with the overlay:** what you missed and where to go back for it,
+  the next buff on your way, then every buff by act.
+- **Done buffs fade out** in green, so what is left stands out. A `?` marks a buff
+  assumed taken; click any buff to correct it.
 - **Per character:** follows whoever is playing, or pick one from the header.
 
 **Setup and settings:** [Quest tracker guide](./guides/quest-tracker.md).

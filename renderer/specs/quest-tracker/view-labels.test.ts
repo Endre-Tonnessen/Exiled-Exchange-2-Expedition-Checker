@@ -20,4 +20,20 @@ describe("labels", () => {
       "+3 Testa points",
     );
   });
+  it("names every option of a choice row with no pick, the pick once there is one", () => {
+    const row = {
+      text: "Mira Vale",
+      amount: 3,
+      kind: "testa",
+      options: [
+        { id: "a", picked: false, text: "Mira Vale", amount: 3, kind: "testa" },
+        { id: "b", picked: false, text: null, amount: 2, kind: "testa" },
+      ],
+    };
+    expect(buffText(row, lookup, (o) => `one of: ${o}`)).toBe(
+      "one of: Mira Vale / +2 Testa points",
+    );
+    row.options[0].picked = true;
+    expect(buffText(row, lookup, (o) => `one of: ${o}`)).toBe("Mira Vale");
+  });
 });

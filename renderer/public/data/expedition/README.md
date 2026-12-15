@@ -65,7 +65,11 @@ changed recipes deserve a look before committing: identity resolution trusts thi
 file completely. Then run the renderer tests.
 
 RuneshapePriceChecker's and RuneHelper's copies are cross-checks, not second
-sources: all of them come from poe2db.
+sources: all of them come from poe2db. Checked 2026-12-10 against RuneHelper's
+`resources/combinations.json` (generated 2026-09-24): both have 322 entries and 260
+names, the same (quantity, ordered runes) per name, and RuneHelper's `level` equals our
+`tier`'s lower bound for all 322. So the table has no scraping error RuneHelper doesn't
+share; whether poe2db itself is right is not settled.
 
 ## `rune-ratings.json` — opinion, and meant to be edited
 

@@ -2,7 +2,7 @@
 // Origin: own code (DESIGN.md §7).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
-import type { BuffDef, QuestData, QuestDef } from "./types";
+import type { BuffDef, QuestData, StandIn } from "./types";
 
 export interface RouteEdge {
   index: number;
@@ -20,8 +20,8 @@ export interface QuestIndex {
   firstArea: string | null; // edges[0].area
   buffsByText: Map<string, BuffDef[]>;
   pointBuffs: BuffDef[];
-  questById: Map<string, QuestDef>;
   speakers: ReadonlySet<string>;
+  standInsBySpeaker: Map<string, { buff: BuffDef; standIn: StandIn }[]>;
 }
 
 export function indexQuestData(d: QuestData): QuestIndex {
@@ -39,8 +39,14 @@ export function indexQuestData(d: QuestData): QuestIndex {
 
   const buffsByText = new Map<string, BuffDef[]>();
   const pointBuffs: BuffDef[] = [];
+  const standInsBySpeaker = new Map<string, { buff: BuffDef; standIn: StandIn }[]>();
   for (const b of d.buffs) {
     if (b.points) pointBuffs.push(b);
+    for (const standIn of b.standIns ?? []) {
+      const list = standInsBySpeaker.get(standIn.speaker);
+      if (list) list.push({ buff: b, standIn });
+      else standInsBySpeaker.set(standIn.speaker, [{ buff: b, standIn }]);
+    }
     for (const t of b.texts ?? []) {
       const list = buffsByText.get(t.text);
       if (list) list.push(b);
@@ -57,7 +63,7 @@ export function indexQuestData(d: QuestData): QuestIndex {
     firstArea: edges[0]?.area ?? null,
     buffsByText,
     pointBuffs,
-    questById: new Map(d.quests.map((q) => [q.id, q])),
     speakers: new Set(d.speakers),
+    standInsBySpeaker,
   };
 }

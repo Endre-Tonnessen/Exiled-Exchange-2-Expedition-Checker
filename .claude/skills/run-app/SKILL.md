@@ -24,8 +24,8 @@ Use `127.0.0.1`-style rules from the machine notes only where stated here.
   cannot work. Reuse the running one, or wait.
 - Installs (see CLAUDE.md "Layout and commands"; do not run them unless
   missing):
-  - renderer missing: no `renderer/node_modules`, or no generated index files
-    (run `npm ci` then `npm run make-index-files`).
+  - renderer missing: no `renderer/node_modules` (run `npm ci`; the dev
+    server generates the `*.index.bin` files itself).
   - main missing: no `main/node_modules/electron/dist/electron.exe` (run
     `npm ci --legacy-peer-deps` then `npm rebuild electron --ignore-scripts=false`).
 

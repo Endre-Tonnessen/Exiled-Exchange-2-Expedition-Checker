@@ -15,7 +15,6 @@ Two parts, run in two shells, both of which stay running:
 # Shell 1, from the repo root
 cd renderer
 npm ci
-npm run make-index-files
 npm run dev
 ```
 

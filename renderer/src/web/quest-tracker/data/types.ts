@@ -1,6 +1,7 @@
 // Shapes of the quest-tracker data files (`public/data/quest-tracker/*.json`) and
 // of the merged `QuestData` the engine reads.
-// Origin: DESIGN.md §7; quest and status shapes follow ExilePact2 (MIT).
+// Origin: DESIGN.md §7. The quest and status shapes (after ExilePact2, MIT) went with
+// the Guide and quests.json (DESIGN_UI §5.4; last at tag archive/quest-guide).
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 export interface SourceBlock {
@@ -26,6 +27,16 @@ export interface AreaDef {
   waypoint?: boolean;
 }
 
+// An NPC line that stands in for a reward line the log never shows (no `points`
+// line to prove the buff). `text` is a prefix of the line; "" means any line of that
+// speaker. `area` is the code it must be said in; `measured` names the log evidence.
+export interface StandIn {
+  speaker: string;
+  text: string;
+  area: string;
+  measured: string;
+}
+
 export type BuffKind = string; // "passive" | "weapon-set" | "cold-res" | "spirit" | "life" | ...
 
 export interface BuffDef {
@@ -37,55 +48,12 @@ export interface BuffDef {
   amount: number;
   texts?: { text: string; verified: "measured" | "source" }[]; // stripped, as parseLine gives
   points?: { pool: "passive" | "weapon-set"; amount: number }; // exactly one of texts / points
+  standIns?: StandIn[]; // never with `points`: those lines already prove the buff
+  landsIn?: string[]; // non-campaign codes (e.g. G_Endgame_Town) where its points line may land
   choiceGroup?: string;
   irreversible?: boolean;
-  quest?: string;
+  quest?: string; // the quest that grants it; pairs points twins (validate-data), nothing else reads it
   note?: string;
-}
-
-export type QuestStatus =
-  | "locked"
-  | "available"
-  | "in_progress"
-  | "done"
-  | "skipped"
-  | "unknown";
-
-export type Signal =
-  | { kind: "area"; code: string }
-  | { kind: "npc"; speaker: string; area?: string; line?: string }
-  | { kind: "level_up"; level: number; area: string }
-  | { kind: "quest"; id: string; status: QuestStatus }
-  | { kind: "points"; type: "passive" | "weapon-set"; area?: string }
-  | { kind: "reward"; text: string; area?: string };
-
-export interface QuestStep {
-  id: string;
-  title: string;
-  text?: string;
-  tip?: string;
-  signals: Signal[];
-}
-
-export interface QuestDef {
-  id: string;
-  name: string;
-  act: string;
-  giver: string | null;
-  zones: string[];
-  rewards: { category: string; text: string }[];
-  buffs?: string[];
-  poe2db_type?: "Normal" | "Optional" | string;
-  worth: string;
-  worth_reason?: string;
-  steps: QuestStep[];
-  unlock: Signal[];
-  start?: Signal[];
-  done: Signal[];
-  window_closes: Signal[];
-  detection: "auto" | "partial" | "manual";
-  notes?: string;
-  source_url?: string;
 }
 
 export interface RouteObjective {
@@ -94,7 +62,7 @@ export interface RouteObjective {
   optional?: boolean;
   league?: boolean;
   notes?: string;
-  quests?: string[];
+  quests?: string[]; // ids from the removed quests.json; nothing reads them now
   buffs?: string[];
 }
 
@@ -108,7 +76,6 @@ export interface QuestData {
   acts: ActDef[];
   areas: Record<string, AreaDef>;
   buffs: BuffDef[];
-  quests: QuestDef[];
   route: { act: string; zones: RouteZone[] }[];
   speakers: string[];
   gameVersion: string; // lowest _source.game_version across files
@@ -118,6 +85,5 @@ export type QuestDataFile =
   | "acts"
   | "areas"
   | "buffs"
-  | "quests"
   | "route"
   | "speakers";
