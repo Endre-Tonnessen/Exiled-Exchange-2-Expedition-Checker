@@ -1,77 +1,145 @@
 <template>
-  <div class="flex flex-col gap-4 p-2 max-w-md">
-    <HotkeysGeneric :hotkeys="hotkeys" />
+  <div class="flex flex-col gap-5 p-2 max-w-xl text-sm">
+    <SettingsSection :title="t(':section_setup')">
+      <HotkeysGeneric :hotkeys="hotkeys" />
 
-    <div class="flex flex-col gap-1">
-      <div class="text-gray-500 text-xs">{{ t(":region_notice") }}</div>
-      <ul class="text-gray-500 text-xs list-disc pl-4">
-        <li>{{ t(":setup_tip_1") }}</li>
-        <li>{{ t(":setup_tip_2") }}</li>
-        <li>{{ t(":setup_tip_3") }}</li>
-      </ul>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="rounded bg-green-700 hover:bg-green-600 text-white px-3 py-0.5"
+          @click="resetRegion"
+        >
+          {{ t(":reset_region") }}
+        </button>
+        <span class="text-gray-300 text-xs">{{ t(":region_hint") }}</span>
+      </div>
+
+      <!-- Green when it works, red when it failed, light grey before the first
+           scan: the colour answers "is this set up right?" without reading. -->
       <div
         class="text-xs"
-        :class="statusLine.key === 'ocr_status_failed' ? 'text-red-400' : 'text-gray-500'"
+        :class="statusClass"
         style="overflow-wrap: anywhere"
       >
-        {{ t(":" + statusLine.key, statusLine.arg === undefined ? [] : [statusLine.arg]) }}
+        ● {{ t(":" + statusLine.key, statusLine.arg === undefined ? [] : [statusLine.arg]) }}
       </div>
-      <div class="grid grid-cols-4 gap-2">
-        <label class="flex flex-col text-xs text-gray-500">
-          x
-          <input
-            type="number"
-            step="0.01"
-            min="0"
-            max="1"
-            v-model.number="regionX"
-            class="bg-gray-900 rounded px-1"
-          />
-        </label>
-        <label class="flex flex-col text-xs text-gray-500">
-          y
-          <input
-            type="number"
-            step="0.01"
-            min="0"
-            max="1"
-            v-model.number="regionY"
-            class="bg-gray-900 rounded px-1"
-          />
-        </label>
-        <label class="flex flex-col text-xs text-gray-500">
-          width
-          <input
-            type="number"
-            step="0.01"
-            min="0"
-            max="1"
-            v-model.number="regionWidth"
-            class="bg-gray-900 rounded px-1"
-          />
-        </label>
-        <label class="flex flex-col text-xs text-gray-500">
-          height
-          <input
-            type="number"
-            step="0.01"
-            min="0"
-            max="1"
-            v-model.number="regionHeight"
-            class="bg-gray-900 rounded px-1"
-          />
-        </label>
+
+      <details class="text-xs text-gray-300">
+        <summary class="cursor-pointer text-gray-300">{{ t(":region_details") }}</summary>
+        <ul class="list-disc pl-4 mt-1 flex flex-col gap-0.5">
+          <li>{{ t(":setup_tip_1") }}</li>
+          <li>{{ t(":setup_tip_2") }}</li>
+        </ul>
+        <div class="grid grid-cols-4 gap-2 mt-2">
+          <label class="flex flex-col text-xs text-gray-300">
+            x
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="1"
+              v-model.number="regionX"
+              class="bg-gray-900 rounded px-1"
+            />
+          </label>
+          <label class="flex flex-col text-xs text-gray-300">
+            y
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="1"
+              v-model.number="regionY"
+              class="bg-gray-900 rounded px-1"
+            />
+          </label>
+          <label class="flex flex-col text-xs text-gray-300">
+            width
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="1"
+              v-model.number="regionWidth"
+              class="bg-gray-900 rounded px-1"
+            />
+          </label>
+          <label class="flex flex-col text-xs text-gray-300">
+            height
+            <input
+              type="number"
+              step="0.01"
+              min="0"
+              max="1"
+              v-model.number="regionHeight"
+              class="bg-gray-900 rounded px-1"
+            />
+          </label>
+        </div>
+      </details>
+    </SettingsSection>
+
+    <!-- Every option below is a card with a rendered example, drawn by
+         ExpeditionRow, the component the widget itself uses - so a preview
+         cannot drift from what appears in game. Only the data is fake.
+         The names and colour cards carry no runes: those settings are about the
+         price line alone. -->
+    <SettingsSection :title="t(':section_display')">
+      <div class="flex flex-col gap-1.5">
+        <div class="font-medium">{{ t(":reward_names") }}</div>
+        <PreviewPicker v-model="rewardNames" :options="nameOptions">
+          <template #preview="{ value }">
+            <div
+              v-for="(sample, i) in PREVIEW_ROWS.slice(0, 2)"
+              :key="i"
+              class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden"
+            >
+              <ExpeditionRow
+                :row="noRunes(sample.row)"
+                mode="summary"
+                :names="asNames(value)"
+                :price-class="sample.priceClass"
+              />
+            </div>
+          </template>
+        </PreviewPicker>
       </div>
-    </div>
 
-    <!-- Its own section rather than another checkbox in the list below: this
-         one changes how much work the app does while you play, which is a
-         different kind of decision from the display options. -->
-    <div class="border-t border-gray-700 pt-3 flex flex-col gap-2">
-      <UiCheckbox v-model="continuousScan">{{ t(":continuous_scan") }}</UiCheckbox>
-      <div class="text-gray-500 text-xs">{{ t(":continuous_scan_notice") }}</div>
+      <div class="flex flex-col gap-1.5">
+        <div class="font-medium">{{ t(":price_colors") }}</div>
+        <PreviewPicker v-model="colorCodeValues" :options="colorOptions">
+          <template #preview="{ value }">
+            <div
+              v-for="(sample, i) in PREVIEW_ROWS"
+              :key="i"
+              class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden"
+            >
+              <ExpeditionRow
+                :row="noRunes(sample.row)"
+                mode="summary"
+                names="hidden"
+                :price-class="value ? sample.priceClass : 'text-gray-100'"
+              />
+            </div>
+          </template>
+        </PreviewPicker>
+      </div>
+    </SettingsSection>
 
-      <label class="flex items-center gap-2 text-sm">
+    <!-- Its own section rather than another checkbox among the display options:
+         this one changes how much work the app does while you play, which is a
+         different kind of decision. -->
+    <SettingsSection :title="t(':section_scanning')">
+      <UiCheckbox v-model="continuousScan">
+        {{ t(":continuous_scan") }}
+        <span
+          class="ml-1 text-amber-400 text-xs border border-amber-500 rounded px-1 align-middle"
+          >{{ t(":experimental") }}</span
+        >
+      </UiCheckbox>
+      <div class="text-gray-300 text-xs pl-5">{{ t(":continuous_scan_notice") }}</div>
+
+      <label class="flex items-center gap-2">
         <span>{{ t(":poll_interval") }}</span>
         <input
           type="number"
@@ -81,63 +149,55 @@
           v-model.number="pollIntervalSeconds"
           class="bg-gray-900 rounded px-1 w-20"
         />
+        <span>{{ t(":seconds") }}</span>
       </label>
-      <div class="text-gray-500 text-xs">
-        {{ continuousScan ? t(":poll_interval_notice_continuous") : t(":poll_interval_notice_hotkey") }}
-      </div>
-    </div>
+    </SettingsSection>
 
-    <UiCheckbox v-model="showRawOcr">{{ t(":show_raw_ocr") }}</UiCheckbox>
-    <UiCheckbox v-model="colorCodeValues">{{ t(":color_code_values") }}</UiCheckbox>
-    <label class="flex flex-col gap-1 text-sm">
-      <span>{{ t(":reward_names") }}</span>
-      <select v-model="rewardNames" class="bg-gray-900 rounded px-1 py-0.5">
-        <option value="hidden">{{ t(":reward_names_hidden") }}</option>
-        <option value="short">{{ t(":reward_names_short") }}</option>
-        <option value="full">{{ t(":reward_names_full") }}</option>
-      </select>
-    </label>
-
-    <!-- The rune layer is its own section, not another checkbox in the list
-         above: it is a separate feature that happens to share this capture,
-         and the settings should say so. Off leaves the price checking exactly
-         as it was. -->
-    <div class="border-t border-gray-700 pt-3 flex flex-col gap-2">
+    <!-- The rune layer is its own section, not another checkbox above: it is a
+         separate feature that happens to share this capture, and the settings
+         should say so. Off leaves the price checking exactly as it was. -->
+    <SettingsSection :title="t(':section_runes')" :experimental="t(':experimental')">
       <UiCheckbox v-model="trackRunes">{{ t(":track_runes") }}</UiCheckbox>
-      <div class="text-gray-500 text-xs">{{ t(":track_runes_notice") }}</div>
+      <div class="text-gray-300 text-xs pl-5">{{ t(":track_runes_notice") }}</div>
 
-      <div v-if="trackRunes" class="flex flex-col gap-1">
-        <div class="text-xs text-gray-500">{{ t(":rune_display") }}</div>
-        <select v-model="runeDisplay" class="bg-gray-900 rounded px-1 py-0.5 text-sm">
-          <option value="summary">{{ t(":rune_display_summary") }}</option>
-          <option value="caged">{{ t(":rune_display_caged") }}</option>
-          <option value="all">{{ t(":rune_display_all") }}</option>
-        </select>
+      <template v-if="trackRunes">
+        <div class="font-medium mt-1">{{ t(":rune_display") }}</div>
+        <PreviewPicker v-model="runeDisplay" :options="runeOptions">
+          <template #preview="{ value }">
+            <div
+              v-for="(sample, i) in PREVIEW_ROWS.slice(0, 2)"
+              :key="i"
+              class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden"
+            >
+              <ExpeditionRow
+                :row="sample.row"
+                :mode="asMode(value)"
+                :names="rewardNames"
+                :price-class="sample.priceClass"
+              />
+            </div>
+          </template>
+        </PreviewPicker>
 
-        <!-- Rendered by ExpeditionRow, the same component the widget itself
-             uses, against fixed sample rows - so what's previewed here cannot
-             drift from what actually appears in game. Only the data is fake. -->
-        <div class="mt-1 rounded bg-gray-900 p-2 flex flex-col gap-2">
-          <div class="text-xs text-gray-500">{{ t(":rune_preview") }}</div>
-          <div
-            v-for="(sample, i) in PREVIEW_ROWS"
-            :key="i"
-            class="whitespace-nowrap overflow-x-auto"
-          >
-            <ExpeditionRow
-              :row="sample.row"
-              :mode="runeDisplay"
-              :names="rewardNames"
-              :price-class="sample.priceClass"
-            />
-          </div>
-          <div class="text-gray-500 text-xs">{{ t(":rune_preview_legend") }}</div>
+        <div class="text-xs text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
+          <span v-for="item in legend" :key="item.label">
+            <span :class="item.rune ? markerClass(item.rune) : ''">{{ item.rune ? markerText(item.rune) : "" }}</span>
+            {{ item.label }}
+          </span>
         </div>
+      </template>
+    </SettingsSection>
 
-        <div class="text-gray-500 text-xs">{{ t(":rune_display_notice") }}</div>
-        <div class="text-gray-500 text-xs">{{ t(":rune_ratings_notice") }}</div>
+    <!-- Collapsed: these are for diagnosing a misread, not for setting up. -->
+    <details class="border-t border-gray-600 pt-4">
+      <summary class="text-base font-semibold text-white cursor-pointer">
+        {{ t(":section_troubleshooting") }}
+      </summary>
+      <div class="flex flex-col gap-2 mt-2">
+        <UiCheckbox v-model="showRawOcr">{{ t(":show_raw_ocr") }}</UiCheckbox>
+        <div class="text-gray-300 text-xs">{{ t(":rune_ratings_notice") }}</div>
       </div>
-    </div>
+    </details>
   </div>
 
   <!-- Teleported to <body>: needs to sit over the actual game, not inside the
@@ -196,8 +256,12 @@ import { ocrStatus, ocrStatusLine } from "./scan-status";
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
 import UiCheckbox from "../ui/UiCheckbox.vue";
 import ExpeditionRow from "./ExpeditionRow.vue";
-import type { ResolvedRune } from "./rune-value";
-import type { ExpeditionRowData } from "./rune-display";
+import SettingsSection from "./SettingsSection.vue";
+import PreviewPicker from "./PreviewPicker.vue";
+import { PREVIEW_ROWS } from "./settings-preview";
+import { markerClass, markerText } from "./rune-display";
+import type { ExpeditionRowData, RuneDisplayMode } from "./rune-display";
+import type { RewardNames } from "./reward-names";
 
 const props = defineProps(configProp<ExpeditionWidget>());
 
@@ -222,6 +286,13 @@ watch(overlayActive, (active) => {
 onBeforeUnmount(() => settingsHider.restore());
 const { t } = useI18nNs("expedition_check");
 const statusLine = computed(() => ocrStatusLine(ocrStatus.value));
+const statusClass = computed(() =>
+  statusLine.value.key === "ocr_status_failed"
+    ? "text-red-400"
+    : statusLine.value.key === "ocr_status_ok"
+      ? "text-green-400"
+      : "text-gray-300",
+);
 
 // Every widget instance gets a real region at creation time (see WidgetExpedition.vue's
 // "uninitialized" init), so this should never actually be null here - the fallback is
@@ -274,68 +345,54 @@ const rewardNames = configModelValue(() => props.configWidget, "rewardNames");
 const trackRunes = configModelValue(() => props.configWidget, "trackRunes");
 const runeDisplay = configModelValue(() => props.configWidget, "runeDisplay");
 
-// Sample rows for the live preview above. Built from real captures so the
-// preview shows situations that actually occur, and chosen to cover the three
-// cases that are easy to confuse:
-//   1. a gilded great rune  -> loudest positive signal
-//   2. a gilded trap        -> loudest negative signal, and note it carries a
-//                              SECOND gilded rune: a row can have more than one
-//   3. a great rune that is NOT gilded -> dimmed, because it will not propagate
-// Only the data is fake; the rendering is the widget's own component.
-function rune(
-  index: number,
-  runeId: string | null,
-  rating: ResolvedRune["rating"],
-  carriesForward = false,
-): ResolvedRune {
-  return { index, runeId, rating, why: null, carriesForward, tier: "none" };
-}
+// The sample rows live in settings-preview.ts. The names and colour cards are
+// about the price line only, so they show the rows without runes.
+const noRunes = (row: ExpeditionRowData): ExpeditionRowData => ({ ...row, runes: [] });
 
-const PREVIEW_ROWS: Array<{ row: ExpeditionRowData; priceClass: string }> = [
+// PreviewPicker hands its slot a plain string | boolean; narrow it here rather
+// than casting inside the template.
+const asNames = (v: string | boolean) => v as RewardNames;
+const asMode = (v: string | boolean) => v as RuneDisplayMode;
+
+const nameOptions = computed(() => [
+  { value: "hidden", label: t(":reward_names_hidden"), sub: t(":reward_names_hidden_sub") },
+  { value: "short", label: t(":reward_names_short"), sub: t(":reward_names_short_sub") },
+  { value: "full", label: t(":reward_names_full"), sub: t(":reward_names_full_sub") },
+]);
+const colorOptions = computed(() => [
+  { value: true, label: t(":colors_rank"), sub: t(":colors_rank_sub") },
+  { value: false, label: t(":colors_plain"), sub: t(":colors_plain_sub") },
+]);
+const runeOptions = computed(() => [
+  { value: "summary", label: t(":rune_display_summary"), sub: t(":rune_display_summary_sub") },
+  { value: "caged", label: t(":rune_display_caged"), sub: t(":rune_display_caged_sub") },
+  { value: "all", label: t(":rune_display_all"), sub: t(":rune_display_all_sub") },
+]);
+
+// The marker legend is drawn with the real marker classes, from the sample
+// runes, so it cannot disagree with the rows above it.
+const sampleRunes = PREVIEW_ROWS.flatMap((s) => s.row.runes);
+const legend = computed(() => [
   {
-    priceClass: "text-red-400",
-    row: {
-      quantity: 1,
-      displayName: "ancient rune of witchcraft",
-      priceText: "3.8 exalted",
-      runes: [
-        rune(0, "arcane", "unrated"),
-        rune(1, "bloodletting", "unrated"),
-        rune(2, "celestial", "unrated"),
-        rune(3, "opulent", "great", true),
-      ],
-    },
+    label: t(":legend_great"),
+    rune: sampleRunes.find((r) => r.rating === "great" && r.carriesForward),
   },
   {
-    priceClass: "text-green-400",
-    row: {
-      quantity: 1,
-      displayName: "rune of wisdom",
-      priceText: "51 exalted",
-      runes: [
-        rune(0, "time", "unrated"),
-        rune(1, "ward", "unrated"),
-        rune(2, "wisdom", "poor", true),
-        rune(3, "sky", "unrated"),
-        rune(4, "oath", "trap", true),
-      ],
-    },
+    label: t(":legend_trap"),
+    rune: sampleRunes.find((r) => r.rating === "trap" && r.carriesForward),
   },
   {
-    priceClass: "text-yellow-400",
-    row: {
-      quantity: 1,
-      displayName: "rune of reach",
-      priceText: "13 exalted",
-      runes: [
-        rune(0, "arcane", "unrated"),
-        rune(1, "momentum", "unrated"),
-        rune(2, "opulent", "great"),
-        rune(3, "vision", "unrated"),
-      ],
-    },
+    label: t(":legend_dim"),
+    rune: sampleRunes.find((r) => r.rating === "great" && !r.carriesForward),
   },
-];
+]);
+
+// Back to the default box rather than a "place" step: the green box is already
+// on screen while this tab is open, so what is missing is a way back from a
+// bad drag.
+function resetRegion() {
+  props.configWidget.region = { ...DEFAULT_REGION };
+}
 
 // Percentages resolve against the fixed-positioned element's viewport directly, so no
 // pixel math against window.innerWidth/innerHeight is needed here.
