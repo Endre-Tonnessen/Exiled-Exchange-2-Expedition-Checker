@@ -125,8 +125,8 @@ Explorer or the Start menu.
 **Test baseline:** all tests pass; the rune-detection suite uses the vendored
 official OpenCV in `main/vendor/opencv/` (README there), so it no longer skips
 (`EE2_CV_BIN_DIR` overrides). Counts are left out on purpose: the earlier
-baseline (one failing `augment.test.ts` test) and its counts were stale within days
-(audit rows I-49 to I-52). A failing test is now news. The app loads that same
+baseline (one failing `augment.test.ts` test) and its counts were stale within days.
+A failing test is now news. The app loads that same
 vendored OpenCV (`main/src/vision/opencv-path.ts`: `resources/opencv` when packaged,
 `main/vendor/opencv` in dev), lazily on the first rune detection. There is no manual
 `cv-ocr.zip` step: Heist gem OCR, its only user, is removed in this fork.
@@ -135,15 +135,23 @@ vendored OpenCV (`main/src/vision/opencv-path.ts`: `resources/opencv` when packa
 
 Two separate features sharing one screenshot. All Expedition docs live in
 `notes/expedition/`. In reading order: `EXPEDITION_LEAGUE_MECHANIC.md` (the game),
-`EXPEDITION_CHECK.md` (the price check), `EXPEDITION_RUNE_TRACKING.md` (scoping),
-`EXPEDITION_RUNE_PORT_PLAN.md` (what was built and what wasn't). Alongside them,
+`EXPEDITION_CHECK.md` (the price check), `EXPEDITION_RUNE_TRACKING.md` (the rune
+layer: why it's shaped this way, what's open). Alongside them,
 `EXPEDITION_STRATEGY.md` is player-facing game knowledge rather than a spec — it
-constrains no code, but records what the mechanic actually rewards.
-`REVIEW.md` (design review, test status), `FINDINGS.md` (open bugs and risks) and
-`main/specs/fixtures/README.md` (measured scores, replay numbers) hold the measurements.
+constrains no code, but records what the mechanic actually rewards. `AUDIT.md` holds
+the sourced evidence for the game facts and the in-game check list.
+`FINDINGS.md` (open bugs and risks) and `main/specs/fixtures/README.md` (measured
+scores, replay numbers) hold the measurements. The quest tracker's docs are in
+`notes/quest-tracker/` (`DESIGN.md` first); player guides for both widgets are in
+`guides/`.
 
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
+
+**Plans and specs** (superpowers or otherwise) go in `notes/plans/` and
+`notes/specs/`, not `docs/superpowers/` (`docs/` is upstream's user docs). They are
+working papers: once the work is merged, move anything still useful into the living
+doc it belongs in and delete them; git keeps the history.
 
 `notes/EXTERNAL_RESOURCES.md` lists the outside data, binaries and tools that need
 updating over time (poe2db, OpenCV, poe.ninja, upstream, ...) and where each procedure is.
@@ -220,7 +228,7 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   scaling: it was tried and removed (rows found 270 to 195, FINDINGS R33).
 - `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
   being bundled, meant to stay editable in an installed build. **It does not**
-  (audit I-41): `renderer/dist` is packed inside `app.asar`
+  (docs audit, 2026-12-10): `renderer/dist` is packed inside `app.asar`
   (`main/electron-builder.yml`), so an installed build has no loose file to edit.
   An override in the user data folder is on the ROADMAP §18 list. It's opinion;
   most runes are deliberately `unrated`.

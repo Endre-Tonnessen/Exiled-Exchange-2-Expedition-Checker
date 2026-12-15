@@ -2,8 +2,8 @@
 
 Where the quest tracker's data and logic come from, so an agent can update it after
 a game patch without re-deriving the list. The patch procedure itself is
-`DESIGN.md` §13; the technical comparison of the tools below is
-`PRIOR_ART_TECHNICAL.md`. This file only says what to diff and which of our files
+`DESIGN.md` §13; the measured log facts are §15 there.
+This file only says what to diff and which of our files
 each source feeds.
 
 > **Safety rule.** The clones in `external/` are read-only (CLAUDE.md, "Third-party
@@ -17,7 +17,7 @@ each source feeds.
 ## Sources
 
 Licences: the owner treats all analysed tools as MIT, code usable as examples with
-the notice kept (decided 2026-12-08, `PRIOR_ART_TECHNICAL.md` §4).
+the notice kept (decided 2026-12-08, `DESIGN.md` §15).
 
 | Source | Repo | Local clone | Analysed at |
 | --- | --- | --- | --- |

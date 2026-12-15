@@ -22,7 +22,7 @@
 //     them in from what the detector currently reports would make this file
 //     agree with the code by construction and measure nothing.
 //   - `runeId` is NOT graded here. Identity is resolved in the renderer from the
-//     reward text, never from pixels (see EXPEDITION_RUNE_PORT_PLAN.md); it is
+//     reward text, never from pixels (see EXPEDITION_RUNE_TRACKING.md); it is
 //     kept in the fixtures for the renderer-side tests.
 
 import { describe, it, expect, afterAll, vi } from "vitest";

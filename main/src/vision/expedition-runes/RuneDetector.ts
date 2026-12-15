@@ -5,7 +5,7 @@
 // Naming a rune happens in the renderer (rune-identity.ts), which already has
 // the OCR text and needs no pixels. Splitting it that way is what keeps the two
 // layers independent: this one never has to wait for OCR to finish, and OCR
-// never has to wait for this. See EXPEDITION_RUNE_PORT_PLAN.md.
+// never has to wait for this. See EXPEDITION_RUNE_TRACKING.md.
 //
 // Runs inside the vision worker thread (link-worker.ts), unlike the Windows OCR
 // call which is a subprocess spawned from the main thread. That is the other

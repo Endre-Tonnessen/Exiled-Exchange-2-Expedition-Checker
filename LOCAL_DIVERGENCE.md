@@ -183,10 +183,10 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 5. Documentation
 
-- **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (fork sections added; "How to develop" replaced), and local-only
+- **Files:** `README.md` (fully rewritten), `DEVELOPING.md` (fork sections added; "How to develop" replaced), and fork-only
   docs — `CLAUDE.md`, `ROADMAP.md`, `notes/expedition/*.md`, this file.
 - **The Expedition docs live in `notes/expedition/`**, moved there 2026-09-19 when
-  the fork root grew to twelve markdown files. `notes/` is a local-only directory;
+  the fork root grew to twelve markdown files. `notes/` is fork-only (tracked here, absent upstream);
   upstream's own docs live in `docs/`, which this fork does not add to (one fork
   note in `docs/ocr-guide.md`, row 14). Keeping the
   two separate is what makes the divergence in this section easy to state.
@@ -311,7 +311,7 @@ code rather than in generated data, costs nothing at merge time.
   `renderer/public/data/en/app_i18n.json` (the `quest_tracker` block). Later phases add
   more files to this row.
 - **Why it exists:** a quest tracker built from the game's Client.txt. See
-  `notes/quest-tracker/DESIGN.md`.
+  `notes/quest-tracker/DESIGN.md` (and `DESIGN_1_0.md`, `DESIGN_UI.md`).
 - **Drop it when:** never; it's a fork feature.
 - **Careful:** the `HostConfig` field must stay optional-read in main
   (`cfg.questTracker?.enabled === true`), so an older renderer that doesn't send it
@@ -322,7 +322,7 @@ code rather than in generated data, costs nothing at merge time.
 - **Files:** `renderer/src/web/overlay/Widget.vue` (one `@mousedown` on the widget
   box, an import, one name in setup's return), calling the fork file
   `renderer/src/web/overlay/background-drag.ts`.
-- **Why it exists:** ROADMAP §16. See `notes/specs/2026-12-09-drag-widgets-design.md`.
+- **Why it exists:** ROADMAP §16 (design and manual checks).
 - **Drop it when:** upstream ships its own way to drag widgets.
 - **Careful:** on a conflict in `Widget.vue`, re-add the handler on upstream's widget
   box; it must stay off in Move mode and for `move-handles="none"`.

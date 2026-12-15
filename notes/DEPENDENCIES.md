@@ -56,26 +56,15 @@ was in `optionalDependencies` upstream and shipped in every `app.asar` (253 pack
 (upstream's `postinstall`, patching electron-builder's Linux AppImage launcher) never runs
 here: install scripts are off, and the patch is Linux-only.
 
-## Upstream v0.16.5 sync (2026-12-11)
+## Upstream syncs
 
-Every lockfile entry that changed between `upstream/v0.16.3` and `upstream/v0.16.5` was
-checked before installing. All versions were at least 7 days old; the youngest were both
-`undici` versions, at exactly 7 days. Only `electron` and `electron-overlay-window` declare
-install scripts; the allowlist stays `electron` alone. Publishers are unchanged on the
-direct bumps.
-
-- **main:** `electron` 40.10.2 → 40.10.6, `electron-overlay-window` 4.0.2 → 5.0.1 (JS and
-  C diffed; the Windows prebuild has the same size and DLL imports), electron-builder
-  26.8.1 → 26.18.0 with its tree (dev only; `7zip-bin` and `app-builder-bin` gone, so
-  the `winCodeSign` download is no longer needed), `patch-package` 8.0.1 added, and
-  `@electron/get` 5 bringing `undici` 7 and `env-paths` 3.
-- **renderer:** `prettier` 3.4.2 → 3.10.1, `prettier-plugin-tailwindcss` 0.8.1 added (both dev).
-- The fork's own entries (vitest's tree, the eslint move) kept their pinned versions: the
-  lockfile was regenerated from upstream's plus ours, and every resulting change is on the
-  list above.
-- After `npm ci`: `npm audit signatures` all verified (main 611 packages, renderer 372);
-  `npm audit --omit=dev` unchanged (main 0, renderer 8). The full audit: main 33 (all dev
-  tooling), renderer 29 (8 of them the shipped ones below).
+- **v1.0.101 (#92, 2026-12-13):** no dependency change; only `main/package.json`'s version.
+- **v0.16.5 (2026-12-11):** every changed lockfile entry was checked before installing (all
+  at least 7 days old; publishers unchanged on the direct bumps). It brought `electron`
+  40.10.6, `electron-overlay-window` 5.0.1 (JS and C diffed; the Windows prebuild has the
+  same size and DLL imports) and electron-builder 26.18.0 (dev only; no more `winCodeSign`
+  download). After `npm ci`, `npm audit signatures` all verified and `npm audit
+  --omit=dev` was unchanged (main 0, renderer 8).
 
 ## renderer: ships (bundled by Vite)
 
