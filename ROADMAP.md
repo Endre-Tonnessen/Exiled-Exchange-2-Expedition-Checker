@@ -404,10 +404,11 @@ and the sync procedure for the owner, then work that makes each sync cheaper.
 **Aim (owner, 2026-12-15): stay in line with what upstream does**, keeping the fork's
 own changes. Where upstream changed how something works (the index files, its build,
 its tooling), find out what it chose and why, then follow it unless a fork feature needs
-otherwise; record any reason to differ in `LOCAL_DIVERGENCE.md`. The index files are the
+otherwise; record any reason to differ in `LOCAL_DIVERGENCE.md`. The index files were the
 first case (FINDINGS R42).
 
-**Status:** not started. Part 1 (the walkthrough) needs nothing; Part 2 starts with the
+**Status:** index files aligned 2026-12-15 (the manual step and npm script are gone, as
+upstream did). The walkthrough (Part 1) needs nothing; Part 2 starts with the
 owner's pick of ledger rows. An upstream PR is public and carries the owner's name: the
 owner decides on each one and opens it.
 

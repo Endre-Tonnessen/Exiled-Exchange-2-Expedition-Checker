@@ -72,7 +72,7 @@ An Electron app in two npm packages, `main/` (node/Electron) and `renderer/`
 
 ```shell
 # install (both packages; .npmrc sets ignore-scripts=true)
-cd renderer && npm ci && npm run make-index-files
+cd renderer && npm ci
 cd main && npm ci --legacy-peer-deps && npm rebuild electron --ignore-scripts=false
 
 # renderer
