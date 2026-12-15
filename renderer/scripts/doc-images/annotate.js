@@ -63,17 +63,6 @@
       });
       const lx = side === "left" ? tx - 30 : side === "right" ? tx + 8 : tx - 8;
       const ly = side === "top" ? ty - 8 : side === "bottom" ? ty + 30 : ty + 10;
-      // A dark pill behind the number: over a busy game screenshot a bare red number is
-      // hard to read (owner, 2026-12-15).
-      add("rect", {
-        x: lx - 6,
-        y: ly - 28,
-        width: 40,
-        height: 38,
-        rx: 8,
-        fill: "#000",
-        "fill-opacity": 0.65,
-      });
       add(
         "text",
         {
