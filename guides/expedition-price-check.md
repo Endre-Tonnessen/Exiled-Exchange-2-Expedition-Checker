@@ -41,7 +41,7 @@ In the widget's settings panel (**Edit**, per step 2).
 | Watch for the panel automatically (experimental) | Off | Shows the widget whenever the panel opens, without a keypress. Scans every interval for the whole session. |
 | Scan every (seconds) | 3 | Interval between scans while watching for the panel. Clamped to 1–30 s. |
 | Color-code prices by rank | On | Colours prices by rank among the rows on screen. A single row, or rows tied at one value, show green. |
-| Show full names (uncapped width) | On | Lets the widget widen to show the full recognised name, so a misread is visible. Off gives a narrower widget. |
+| Reward names | Hidden | Hidden shows the price alone. Short adds the recognised name, cut to fit a narrow widget. Full widens the widget to show the whole name, so a misread is visible. |
 | Show raw OCR text (debug) | Off | Lists every recognised line below the parsed rows, to diagnose a layout or matching problem. |
 | Track succession runes (experimental) | Off | Turns on rune detection. While off, no rune analysis runs at all. |
 | Show (rune detail) | Only runes worth reacting to | How much rune information is shown with the price. |

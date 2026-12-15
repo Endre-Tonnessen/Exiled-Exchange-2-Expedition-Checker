@@ -89,7 +89,14 @@
 
     <UiCheckbox v-model="showRawOcr">{{ t(":show_raw_ocr") }}</UiCheckbox>
     <UiCheckbox v-model="colorCodeValues">{{ t(":color_code_values") }}</UiCheckbox>
-    <UiCheckbox v-model="uncapNameWidth">{{ t(":uncap_name_width") }}</UiCheckbox>
+    <label class="flex flex-col gap-1 text-sm">
+      <span>{{ t(":reward_names") }}</span>
+      <select v-model="rewardNames" class="bg-gray-900 rounded px-1 py-0.5">
+        <option value="hidden">{{ t(":reward_names_hidden") }}</option>
+        <option value="short">{{ t(":reward_names_short") }}</option>
+        <option value="full">{{ t(":reward_names_full") }}</option>
+      </select>
+    </label>
 
     <!-- The rune layer is its own section, not another checkbox in the list
          above: it is a separate feature that happens to share this capture,
@@ -120,6 +127,7 @@
             <ExpeditionRow
               :row="sample.row"
               :mode="runeDisplay"
+              :names="rewardNames"
               :price-class="sample.priceClass"
             />
           </div>
@@ -262,7 +270,7 @@ const pollIntervalSeconds = computed<number>({
 const continuousScan = configModelValue(() => props.configWidget, "continuousScan");
 const showRawOcr = configModelValue(() => props.configWidget, "showRawOcr");
 const colorCodeValues = configModelValue(() => props.configWidget, "colorCodeValues");
-const uncapNameWidth = configModelValue(() => props.configWidget, "uncapNameWidth");
+const rewardNames = configModelValue(() => props.configWidget, "rewardNames");
 const trackRunes = configModelValue(() => props.configWidget, "trackRunes");
 const runeDisplay = configModelValue(() => props.configWidget, "runeDisplay");
 

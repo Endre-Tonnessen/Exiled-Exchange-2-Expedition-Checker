@@ -7,7 +7,11 @@
        keep them lined up. -->
   <div class="flex items-baseline gap-2">
     <span class="shrink-0 text-lg font-semibold" :class="priceClass">{{ row.priceText }}</span>
-    <span class="truncate min-w-0 text-sm text-gray-500">{{ row.quantity }}x {{ row.displayName }}</span>
+    <!-- Off by default (reward-names.ts): only needed to spot a misread. "short"
+         and "full" share this markup; the widget's width is what differs. -->
+    <span v-if="names !== 'hidden'" class="truncate min-w-0 text-sm text-gray-500"
+      >{{ row.quantity }}x {{ row.displayName }}</span
+    >
     <!-- Named inline, on the price's own line, so this costs no extra height -
          the thing that lets a panel with many choices stay legible. Sits beside
          the price because that is the number it argues with: a gilded trap
@@ -57,10 +61,12 @@ import {
   type RuneDisplayMode,
   type ExpeditionRowData,
 } from "./rune-display";
+import type { RewardNames } from "./reward-names";
 
 const props = defineProps<{
   row: ExpeditionRowData;
   mode: RuneDisplayMode;
+  names: RewardNames;
   /** Already-resolved colour for the price, so this component stays free of
    * ranking logic - the widget computes it from the live panel, the preview
    * passes a fixed one. */

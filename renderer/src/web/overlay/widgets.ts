@@ -113,10 +113,12 @@ export interface ExpeditionWidget extends Widget {
    * (highest = green, lowest = red, anything between = yellow) - unresolved ("?")
    * rows are never colored by this, regardless of setting */
   colorCodeValues: boolean;
-  /** lets the name grow the widget wide enough to show in full instead of
-   * truncating, so what OCR actually recognized is always checkable - on by
-   * default; turn off for a more compact widget once names aren't needed */
-  uncapNameWidth: boolean;
+  /** whether each row names its reward after the price: "hidden" (default) shows
+   * the price alone, "short" truncates the name in a compact width, "full" grows
+   * the widget to show it whole. Names are only for spotting a misread, so they
+   * stay off unless troubleshooting. Replaces the old uncapNameWidth (see
+   * expedition-check/reward-names.ts). */
+  rewardNames: "hidden" | "short" | "full";
   /** Master switch for the succession-rune layer: which reward row carries the
    * more valuable long-term modifier, not just the higher-priced item. OFF by
    * default, and gated at the request itself - with this off, no detection work
