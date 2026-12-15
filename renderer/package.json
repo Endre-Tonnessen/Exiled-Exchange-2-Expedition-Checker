@@ -12,7 +12,8 @@
     "build": "vue-tsc --noEmit && vite build",
     "make-index-files": "node src/assets/make-index-files.mjs",
     "test": "vitest",
-    "readme-images": "node scripts/readme-images.mjs"
+    "readme-images": "node scripts/readme-images.mjs",
+    "doc-images": "node scripts/doc-images/render.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.x.x",
