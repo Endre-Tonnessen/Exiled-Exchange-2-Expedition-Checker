@@ -852,6 +852,12 @@ owner's language choice.
 Raised by the owner after the v0.16.5 sync (2026-12-11). Two parts: a walkthrough for
 the owner, then work that makes each sync cheaper.
 
+**The aim (owner, 2026-12-15): stay in line with what upstream does**, keeping the fork's
+own changes and improvements. Where upstream has changed how something works (the
+index files, its build, its tooling), find out what it chose and why, then follow it
+unless a fork feature needs otherwise; record any reason to differ in
+`LOCAL_DIVERGENCE.md`. The index files are the first case (FINDINGS R42).
+
 ### Part 1: teach the owner how the index files work
 
 A session that explains, with the code open, rather than a doc to read:
