@@ -57,7 +57,6 @@ describe("loadQuestData", () => {
       acts: { _source: src("4.5.5"), acts: [] },
       areas: { _source: src("4.5.3"), areas: {} },
       buffs: { _source: src("4.5.5"), buffs: [] },
-      quests: { _source: src("4.5.5"), quests: [] },
       route: { _source: src("4.5.5"), route: [] },
       speakers: { _source: src("4.5.5"), speakers: ["Una"] },
     };
@@ -87,10 +86,9 @@ describe("indexQuestData", () => {
     expect(idx.firstArea).toBe("G1_1");
     expect(idx.edges[0].act).toBe("a1");
   });
-  it("indexes buffs, quests and speakers", () => {
+  it("indexes buffs and speakers", () => {
     expect(idx.buffsByText.get("+10% to Cold Resistance")?.[0].id).toBe("cold");
     expect(idx.pointBuffs.map((b) => b.id)).toEqual(["pts-a", "pts-b"]);
-    expect(idx.questById.get("q-auto")?.name).toBeTruthy();
     expect(idx.speakers.has("Una")).toBe(true);
     expect(idx.actOrder.get("a2")).toBe(1);
   });

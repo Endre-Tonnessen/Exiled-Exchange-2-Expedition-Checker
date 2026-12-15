@@ -11,23 +11,13 @@ const index = indexQuestData(miniData());
 const lookup = () => null;
 
 describe("undoLabel", () => {
-  it("names the objective for a tick and an untick", () => {
+  it("names the buff for a hand 'taken' and 'not taken'", () => {
     expect(
-      undoLabel(index, { kind: "tick", id: "o-G1_1", done: true }, lookup),
-    ).toEqual({ key: "undo_tick", args: ["Do G1_1"] });
+      undoLabel(index, { kind: "buff", id: "cold", done: true }, lookup),
+    ).toEqual({ key: "undo_buff_done", args: ["+10% to Cold Resistance"] });
     expect(
-      undoLabel(index, { kind: "tick", id: "o-G1_1", done: false }, lookup),
-    ).toEqual({ key: "undo_untick", args: ["Do G1_1"] });
-  });
-
-  it("names the quest for a toggle", () => {
-    const q = index.questById.get("q-auto")!;
-    expect(
-      undoLabel(index, { kind: "quest", id: "q-auto", done: true }, lookup),
-    ).toEqual({ key: "undo_quest_done", args: [q.name] });
-    expect(
-      undoLabel(index, { kind: "quest", id: "q-auto", done: false }, lookup),
-    ).toEqual({ key: "undo_quest_open", args: [q.name] });
+      undoLabel(index, { kind: "buff", id: "cold", done: false }, lookup),
+    ).toEqual({ key: "undo_buff_open", args: ["+10% to Cold Resistance"] });
   });
 
   it("names the reward and the buff for an assignment", () => {
@@ -59,19 +49,9 @@ describe("undoLabel", () => {
     expect(r.args[0]).toBe(r.args[1]);
   });
 
-  it("uses the ids when the data no longer has them", () => {
+  it("uses the id when the data no longer has it", () => {
     expect(
-      undoLabel(index, { kind: "tick", id: "gone", done: true }, lookup).args,
+      undoLabel(index, { kind: "buff", id: "gone", done: true }, lookup).args,
     ).toEqual(["gone"]);
-    expect(
-      undoLabel(index, { kind: "quest", id: "gone", done: true }, lookup).args,
-    ).toEqual(["gone"]);
-  });
-
-  it("gives the step count for a jump", () => {
-    expect(undoLabel(index, { kind: "jump", count: 3 }, lookup)).toEqual({
-      key: "undo_jump",
-      args: ["3"],
-    });
   });
 });

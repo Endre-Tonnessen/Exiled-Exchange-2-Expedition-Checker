@@ -29,7 +29,6 @@ const replay = (s: ScenarioLog) => {
   e.applyLines(s.lines());
   return e;
 };
-const idx = (e: QuestEngine) => e.characters().get(NAME)?.routeIndex;
 
 const act1Buffs = () => data.buffs.filter((b) => b.act === data.route[0].act);
 const zones = () => data.route[0].zones;
@@ -44,16 +43,12 @@ describe("Act 1 scenarios (real data)", () => {
     const v = buildView(e, indexQuestData(data), {
       selected: null,
       forgotten: [],
-      settings: { showOptional: true, showLeague: true, collapseFinished: false },
+      settings: { collapseFinished: false },
     });
     expect(v.buffActs[0].collected).toBe(v.buffActs[0].total);
     expect(v.buffActs[0].total).toBeGreaterThan(0);
     expect(v.buffActs[0].missed).toBe(0);
-    expect(v.compact.missed).toEqual([]);
-    expect(idx(e)).toBe(zones().length - 1);
-    const firstQuest = data.route[0].zones[0].objectives.flatMap((o) => o.quests ?? [])[0];
-    expect(firstQuest).toBeDefined();
-    expect(e.questStatus(NAME, firstQuest)).toBe("done");
+    expect(v.status.missed).toEqual([]);
     for (const d of Object.values(e.snapshot().drift)) {
       expect(d.unknownCodes).toEqual({});
       expect(d.unmatchedTexts).toEqual({});
@@ -117,43 +112,14 @@ describe("Act 1 scenarios (real data)", () => {
     });
   });
 
-  it("skipped zones move the marker straight ahead", () => {
-    const z = zones();
-    const e = replay(start().enter(z[0].area).enter(z[3].area));
-    expect(idx(e)).toBe(3);
-  });
-
-  it("a town revisit does not move the marker back", () => {
-    const z = zones();
-    const e = replay(
-      start().enter(z[0].area).enter(z[1].area).enter(z[2].area).enter(z[1].area),
-    );
-    expect(idx(e)).toBe(2);
-  });
-
-  it("backtracking to an earlier zone moves the marker back to it", () => {
-    const z = zones();
-    const e = replay(start().enter(z[0].area).enter(z[1].area).enter(z[2].area).enter(z[0].area));
-    expect(idx(e)).toBe(0);
-  });
-
-  it("an unknown area code leaves the marker alone and counts as drift", () => {
+  it("an unknown area code counts as drift", () => {
     const z = zones();
     const e = replay(start().enter(z[0].area).enter(z[1].area).enter("G1_999"));
-    expect(idx(e)).toBe(1);
     const unknown = Object.values(e.snapshot().drift).reduce(
       (n, d) => n + (d.unknownCodes.G1_999 ?? 0),
       0,
     );
     expect(unknown).toBe(1);
-  });
-
-  it("relog mid-zone keeps the marker", () => {
-    const z = zones();
-    const e = replay(
-      start().enter(z[0].area).enter(z[1].area).enter(z[2].area).relog().enter(z[2].area),
-    );
-    expect(idx(e)).toBe(2);
   });
 
   // 1.0 log (DESIGN_1_0 §5): no reward line for text buffs, so only a points line or a

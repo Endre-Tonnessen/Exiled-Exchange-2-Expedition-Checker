@@ -74,7 +74,7 @@ Built in Phases 2 and 4a (Acts 1-4 on real data, game 4.5.3), rechecked for game
 | `acts.json` | poe2db |
 | `areas.json` | measured log lines, poe2db, XileHUD zone registry |
 | `buffs.json` | ExileCompass `rewards.json`, ExilePact2 categories, measured texts |
-| `quests.json` | ExilePact2 `quests.json`, poe2db |
+| ~~`quests.json`~~ | Removed with the Guide (DESIGN_UI §5.4); last present at tag `archive/quest-guide`, fed by ExilePact2 `quests.json` and poe2db |
 | `route.json` | ExileCompass act files, re-keyed to area codes |
 | `speakers.json` | ExilePact2 NPC allowlist, measured speakers |
 
@@ -150,25 +150,22 @@ plans were deleted). Format and rules: `DESIGN.md` §8, §9, §12, §13.
 
 **Convert** with a throwaway script in the session scratchpad that reads the clones.
 Never run anything inside `external/`, and don't commit the script.
-- **Quests** from ExilePact2 `apps/quest-tracker/data/quests.json` (that act's quests,
-  and `areas` for its codes), keeping the fields in `QuestDef`. Drop `screen` signals (a
-  step left with none keeps `signals: []`) and the `evidence`, `fetched` and `remarks`
-  fields. `act` becomes `"act<n>"`.
+- **Quests:** none since the one-screen UI (no `quests.json`). Each buff's `quest`
+  id still names its quest (it pairs points twins); take it from ExilePact2's quest ids.
+  The old quest procedure is in tag `archive/quest-guide`.
 - **Buffs** from ExileCompass `src/lib/data/rewards.json` and ExilePact2's reward
   categories. Points buffs use `points`; text buffs use `texts`, written as `parseLine`
   yields them (markup stripped), e.g. `+10% to Cold Resistance`.
 - **Route** from ExileCompass `src/lib/data/campaign/act<n>.json`. Re-key each zone from
   its name to an area code via the `areas` names, and keep ExileCompass's zone and
-  objective ids. Link objectives to quest or buff ids where the text names them. A
+  objective ids. Link objectives to buff ids where the text names them. A
   `(Town)` / `(End of Act)` suffix maps to `G<n>_town`; a `(Return)` zone is a second
   edge with the same code; `A → B` becomes one edge per code. A name that maps to no
   code is left out and listed under "Open items" above. Don't guess codes.
-- **Speakers:** every `npc` signal's `speaker`, plus ExilePact2's `npcs` list.
-- **poe2db cross-check** (<https://poe2db.tw/us/Quest>): the quest list must match.
-  Add a quest only poe2db has with `detection: "manual"`, no signals and its poe2db
-  `source_url`; keep ExilePact2 boss-reward "quests" with a `notes` saying so. Store
-  `poe2db_type`. Prefer poe2db's reward wording with item level. Report every mismatch
-  rather than resolving it silently.
+- **Speakers:** every stand-in `speaker` in `buffs.json`, plus ExilePact2's `npcs` list.
+- **poe2db cross-check** (<https://poe2db.tw/us/Quest>): rewards and areas. Prefer
+  poe2db's reward wording with item level. Report every mismatch rather than resolving
+  it silently.
 - Every file keeps `_source` (origin URLs, date, `game_version`, licence notice,
   `read_before_editing` pointing here).
 
@@ -197,7 +194,7 @@ measurement:
    files first. Diff the files above against the commits in the table.
 2. Snapshot the poe2db quest, area and reward pages for each act, privately (`own/`).
 3. Recheck each act in full, not as a patch: areas (every zone a buff can be taken in,
-   or "missed" turns false), buffs, quests, route. Report every source mismatch.
+   or "missed" turns false), buffs, route. Report every source mismatch.
 4. Run the local replay (`EE2_QT_LOG=<log path>`, `real-log.local.test.ts`) on the newest log; it must show 0 parser failures, 0
    unknown campaign codes and 0 unattributed points lines. Its per-act counts of
    collected, unconfirmed, missed and stand-ins fired show what a patch changed.

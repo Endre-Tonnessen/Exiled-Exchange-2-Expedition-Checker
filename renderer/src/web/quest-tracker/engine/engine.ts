@@ -1,10 +1,10 @@
 // The quest engine: routes log events to per-character records (DESIGN.md §6).
 // Origin: own code; attribution rules from DESIGN §6 and DECISIONS.md
 // Phase 2, decisions 3, 4, 5, 7 (bare "Decision N" below means that list).
-// Status, buffs, route and drift are added through `applyToCharacter`.
+// Buffs and drift are added through `applyToCharacter`.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
-import type { QuestData, QuestStatus } from "../data/types";
+import type { QuestData } from "../data/types";
 import { indexQuestData, type QuestIndex } from "../data/index";
 import { parseLine } from "../log/parse-line";
 import type { QuestLogEvent } from "../log/events";
@@ -15,8 +15,6 @@ import {
   type ItemKey,
   type ItemOverrides,
 } from "./state";
-import { applyEvidence, compileSignals, type CompiledSignal } from "./evidence";
-import { firedSteps, questStatus } from "./status";
 import {
   applyBuffEvent,
   buffStatus,
@@ -24,7 +22,6 @@ import {
   groupPickUnknown,
   type BuffStatus,
 } from "./buffs";
-import { matchArea } from "./route";
 import { DriftTracker, type Drift } from "./drift";
 import {
   computeTotals,
@@ -42,11 +39,9 @@ export interface CharacterSnapshot {
   area: string | null;
   campaignArea: string | null;
   visitedOtherThanFirst: boolean;
-  evidence: [string, string[]][];
   collected: [string, string][];
   choice: [string, string | null][];
   unassigned: CharacterState["unassigned"];
-  routeIndex: number | null;
   visited: string[];
   furthestAct: number;
   provenGroups: string[];
@@ -61,7 +56,6 @@ export interface EngineSnapshot {
   queued: number;
   version: string | null;
   excludedReceived: number;
-  quests: Record<string, Record<string, QuestStatus>>;
   buffs: Record<string, Record<string, BuffStatus>>;
   choices: Record<string, Record<string, string | null>>;
   unassigned: Record<string, CharacterState["unassigned"]>;
@@ -88,19 +82,8 @@ export class QuestEngine {
   private driftTracker = new DriftTracker();
   private overridesByName: Record<string, CharacterOverrides> = {};
 
-  // Live-only (Decision 10): never in snapshot(), cleared on the next area event.
-  private offers = new Map<
-    string,
-    { from: number; to: number; objectives: string[] }
-  >();
-
-  private undoJumps = new Map<string, [ItemKey, ItemOverrides | undefined][]>();
-
-  private readonly compiled: Map<string, CompiledSignal[]>;
-
   constructor(data: QuestData) {
     this.index = indexQuestData(data);
-    this.compiled = new Map(data.quests.map((q) => [q.id, compileSignals(q)]));
   }
 
   /** Parses with the data's speakers; unparsed system-shaped lines count as
@@ -132,7 +115,7 @@ export class QuestEngine {
       case "received":
       case "lost":
       case "level":
-        this.applyNamed(ev, live);
+        this.applyNamed(ev);
         return;
       case "area":
       case "points":
@@ -156,8 +139,6 @@ export class QuestEngine {
     this.version = null;
     this.excludedReceived = 0;
     this.driftTracker.clear();
-    this.offers = new Map();
-    this.undoJumps = new Map();
   }
 
   characters(): ReadonlyMap<string, CharacterState> {
@@ -185,30 +166,6 @@ export class QuestEngine {
 
   overrides(): Record<string, CharacterOverrides> {
     return this.overridesByName;
-  }
-
-  questStatus(name: string, questId: string): QuestStatus {
-    const ch = this.chars.get(name);
-    if (!ch) return "locked";
-    return questStatus(
-      ch,
-      this.overridesByName[name],
-      this.index,
-      this.compiled,
-      questId,
-    );
-  }
-
-  firedSteps(name: string, questId: string): string[] {
-    const ch = this.chars.get(name);
-    if (!ch) return [];
-    return firedSteps(
-      ch,
-      this.overridesByName[name],
-      this.index,
-      this.compiled,
-      questId,
-    );
   }
 
   setItemOverride(
@@ -338,13 +295,9 @@ export class QuestEngine {
         area: c.area,
         campaignArea: c.campaignArea,
         visitedOtherThanFirst: c.visitedOtherThanFirst,
-        evidence: [...c.evidence]
-          .map(([k, v]): [string, string[]] => [k, [...v].sort()])
-          .sort(byName),
         collected: [...c.collected].sort(byName),
         choice: [...c.choice].sort(byName),
         unassigned: c.unassigned.map((u) => ({ ...u })),
-        routeIndex: c.routeIndex,
         visited: [...c.visited].sort(),
         furthestAct: c.furthestAct,
         provenGroups: [...c.provenGroups].sort(),
@@ -376,17 +329,6 @@ export class QuestEngine {
       unassigned: Object.fromEntries(
         characters.map((c) => [c.name, this.unassigned(c.name)]),
       ),
-      quests: Object.fromEntries(
-        characters.map((c) => [
-          c.name,
-          Object.fromEntries(
-            this.index.data.quests.map((q) => [
-              q.id,
-              this.questStatus(c.name, q.id),
-            ]),
-          ),
-        ]),
-      ),
     };
   }
 
@@ -405,20 +347,20 @@ export class QuestEngine {
     this.queue = [];
   }
 
-  private applyNamed(ev: NamedEvent, live: boolean): void {
+  private applyNamed(ev: NamedEvent): void {
     if (this.excluded.has(ev.name)) {
       if (ev.kind === "received") this.excludedReceived++;
       return;
     }
     if (this.held) {
-      this.nameActive(ev, live);
+      this.nameActive(ev);
       return;
     }
     // Decision 4: a different name gets its own record; the active one stays.
-    this.applyToCharacter(this.getOrCreate(ev.name), ev, live);
+    this.applyToCharacter(this.getOrCreate(ev.name), ev);
   }
 
-  private nameActive(ev: NamedEvent, live: boolean): void {
+  private nameActive(ev: NamedEvent): void {
     const existing = this.chars.get(ev.name);
     if (
       this.maybeNew &&
@@ -436,8 +378,8 @@ export class QuestEngine {
     this.maybeNew = false;
     const queued = this.queue;
     this.queue = [];
-    for (const q of queued) this.applyToCharacter(ch, q, live);
-    this.applyToCharacter(ch, ev, live);
+    for (const q of queued) this.applyToCharacter(ch, q);
+    this.applyToCharacter(ch, ev);
   }
 
   private applyNameless(ev: QuestLogEvent, live: boolean): void {
@@ -454,7 +396,7 @@ export class QuestEngine {
     }
     const target = pinned ?? this.activeName;
     const ch = target === null ? undefined : this.chars.get(target);
-    if (ch) this.applyToCharacter(ch, ev, live);
+    if (ch) this.applyToCharacter(ch, ev);
   }
 
   /** Same name reused: the old record moves to "<name> (earlier[ n])".
@@ -478,86 +420,9 @@ export class QuestEngine {
     return ch;
   }
 
-  /** Moves the marker; a live forward jump of more than one edge makes an
-   * offer for the skipped, unticked, non-optional objectives (Decision 10). */
-  private updateRoute(ch: CharacterState, code: string, live: boolean): void {
-    this.offers.delete(ch.name);
-    const to = matchArea(this.index, ch.routeIndex, code);
-    if (to === null) return;
-    // Undo lives until the marker moves; a hideout portal doesn't end it.
-    this.undoJumps.delete(ch.name);
-    const from = ch.routeIndex;
-    ch.routeIndex = to;
-    if (!live || from === null || to - from <= 1) return;
-    const objectives: string[] = [];
-    for (const e of this.index.edges.slice(from + 1, to)) {
-      const zone = this.zoneOf(e.zoneId);
-      for (const o of zone?.objectives ?? [])
-        if (!o.optional && !this.routeObjectiveDone(ch.name, o.id))
-          objectives.push(o.id);
-    }
-    if (objectives.length > 0)
-      this.offers.set(ch.name, { from, to, objectives });
-  }
-
-  private zoneOf(zoneId: string) {
-    for (const r of this.index.data.route)
-      for (const z of r.zones) if (z.id === zoneId) return z;
-    return undefined;
-  }
-
-  /** The live-only jump-ahead offer; null when none. */
-  jumpOffer(
-    name: string,
-  ): { from: number; to: number; objectives: string[] } | null {
-    return this.offers.get(name) ?? null;
-  }
-
-  /** Ticks the offered objectives; `undoJump` restores the earlier overrides. */
-  acceptJump(name: string): void {
-    const offer = this.offers.get(name);
-    if (!offer) return;
-    const items = (this.overridesByName[name] ??= { items: {}, assign: {} })
-      .items;
-    const prev = offer.objectives.map(
-      (id): [ItemKey, ItemOverrides | undefined] => {
-        const key: ItemKey = `route:${id}`;
-        const old = items[key];
-        return [key, old && { ...old, ticks: [...old.ticks] }];
-      },
-    );
-    for (const id of offer.objectives)
-      this.setItemOverride(name, `route:${id}`, { done: true });
-    this.undoJumps.set(name, prev);
-    this.offers.delete(name);
-  }
-
-  undoJump(name: string): void {
-    const prev = this.undoJumps.get(name);
-    const co = this.overridesByName[name];
-    if (!prev || !co) return;
-    const undone = new Set(prev.map(([k]) => k));
-    co.items = Object.fromEntries(
-      Object.entries(co.items).filter(([k]) => !undone.has(k as ItemKey)),
-    );
-    for (const [key, old] of prev) if (old) co.items[key] = old;
-    this.undoJumps.delete(name);
-  }
-
-  /** Override only: the log doesn't tick objectives in Phase 2. */
-  routeObjectiveDone(name: string, objectiveId: string): boolean {
-    return (
-      this.overridesByName[name]?.items[`route:${objectiveId}`]?.done === true
-    );
-  }
-
-  /** The per-character update hook. Tasks 4-7 add evidence, buffs, route and
-   * totals here; routing above never touches a record's fields. */
-  private applyToCharacter(
-    ch: CharacterState,
-    ev: QuestLogEvent,
-    live: boolean,
-  ): void {
+  /** The per-character update hook: area, level and buffs; routing above never
+   * touches a record's fields. */
+  private applyToCharacter(ch: CharacterState, ev: QuestLogEvent): void {
     // The version in force when the event is applied (held events: when a name
     // arrives, normally under the same version since a launch is also a boundary).
     ch.earlyAccess = this.version !== null && isEarlyAccess(this.version);
@@ -567,7 +432,6 @@ export class QuestEngine {
         ch.level = ev.level;
         break;
       case "area": {
-        this.updateRoute(ch, ev.code, live);
         ch.area = ev.code;
         const act = this.index.areaAct(ev.code);
         if (act !== null) {
@@ -594,6 +458,5 @@ export class QuestEngine {
       this.driftTracker.unmatchedText(this.version, out.text);
     else if (out?.drift === "unassigned-points")
       this.driftTracker.unattributed(this.version);
-    applyEvidence(ch, ev, this.compiled);
   }
 }

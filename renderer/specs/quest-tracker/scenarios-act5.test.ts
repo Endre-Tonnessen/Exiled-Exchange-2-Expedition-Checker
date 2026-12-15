@@ -35,7 +35,7 @@ const view = (e: QuestEngine) =>
   buildView(e, indexQuestData(data), {
     selected: null,
     forgotten: [],
-    settings: { showOptional: true, showLeague: true, collapseFinished: false },
+    settings: { collapseFinished: false },
   });
 const act5Buffs = () => data.buffs.filter((b) => b.act === ACT5);
 const textBuff = (kind: string): BuffDef =>
@@ -135,24 +135,10 @@ describe("Act 5 scenarios (real data)", () => {
     s.enter("G6_town");
     const e = replay(s);
     expect(e.buffStatus(NAME, thraxP.id)).toBe("missed");
-    expect(view(e).buffActs.find((a) => a.id === ACT5)!.missed).toBe(2);
-  });
-
-  it("Act 5 quests: points close Pleasure and Pain, entering G6_town closes nothing", () => {
-    const e = replay(walkTo5());
-    const status = (id: string) => e.questStatus(NAME, id);
-    expect(status("pleasure-and-pain")).toBe("done");
-    // Not a done signal: the area entry would mark skipped quests done (ExilePact2).
-    expect(status("the-siege-of-oriath")).not.toBe("done");
-    expect(status("the-blighted")).not.toBe("done");
-    expect(status("restoring-the-supply")).not.toBe("done");
-  });
-
-  it("a passive pair in town does not mark Dear Veronica done; one in the arena does", () => {
-    const pair = (code: string) =>
-      start().enter(code).points(2, "Passive").points(2, "Weapon Set Passive");
-    expect(replay(pair("G5_town")).questStatus(NAME, "dear-veronica")).not.toBe("done");
-    expect(replay(pair("G5_6")).questStatus(NAME, "dear-veronica")).toBe("done");
+    // Thrax's passive and weapon-set points share a quest and a status: one row, one miss.
+    const a5 = view(e).buffActs.find((a) => a.id === ACT5)!;
+    expect(a5.missed).toBe(1);
+    expect(a5.rows.find((r) => r.status === "missed")!.ids).toHaveLength(2);
   });
 
   it("the optional Crypt and Den sit right after the zones they are entered from", () => {
