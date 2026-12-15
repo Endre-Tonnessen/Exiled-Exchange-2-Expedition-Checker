@@ -76,7 +76,7 @@ export const images = [
       around: [BOX, section("Setup"), byText("button", "save"), byText("button", "cancel")],
       // Starts at the Setup heading, below the title bar: the game HUD (FPS counter, buff
       // icons) sits at the very top of the reference screenshot.
-      pad: { l: 12, t: 0, r: 15, b: 10 },
+      pad: { l: 12, t: -3, r: 15, b: 10 },
     },
   },
   {
@@ -102,6 +102,11 @@ export const images = [
       await ctx.page.eval(`${byText("button", "Track runes")}.scrollIntoView({block:'center'})`);
       await ctx.page.click(byText("button", "Track runes"));
       await ctx.page.waitFor("[...document.querySelectorAll('section')].some(s=>/gilded runes/i.test(s.innerText))");
+      // The three stacked cards are taller than the settings window's 38rem cap, and a crop
+      // of the section would run into the Save/Cancel footer. Lift the cap for this image.
+      await ctx.page.eval(
+        `document.head.insertAdjacentHTML('beforeend','<style>[class*=_window_]{max-height:60rem !important}</style>')`,
+      );
       await scrollSectionToTop(ctx, section("Succession runes"));
     },
     marks: [],
