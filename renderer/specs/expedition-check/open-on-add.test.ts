@@ -40,4 +40,12 @@ describe("openWidgetSettings", () => {
     openWidgetSettings(wm as never, 7);
     expect(calls).toEqual(["flag 2 settings::widget=7 true", "show 2"]);
   });
+
+  it("leaves an already open settings window alone", () => {
+    const settings = { ...w(2, "settings"), wmWants: "show" };
+    const wm = { widgets: { value: [settings] }, setFlag: vi.fn(), show: vi.fn() };
+    openWidgetSettings(wm as never, 7);
+    expect(wm.setFlag).not.toHaveBeenCalled();
+    expect(wm.show).not.toHaveBeenCalled();
+  });
 });
