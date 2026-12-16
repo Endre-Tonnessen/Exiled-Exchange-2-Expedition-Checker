@@ -99,24 +99,27 @@ code rather than in generated data, costs nothing at merge time.
   mod. The trade-fallback half has not been run in the app against the live
   endpoint.
 
-### 2. Every magic item gets the Magic rarity chip
+### 2. Every magic item gets a "Rarity: Magic" row, on
 
-- **Files:** `renderer/src/web/price-check/filters/create-item-filters.ts` (one
-  import, one call); new `magic-rarity-chip.ts` beside it and its spec.
-- **Commit:** `git log --grep=§24` (replaced the tablet-only stat switch of
-  `49c9a080`; `create-stat-filters.ts` is upstream's again)
+- **Files:** `renderer/src/web/price-check/filters/create-presets.ts` (one import;
+  upstream's `createPresets` renamed `createPresetsUpstream` under a 6-line wrapper
+  of the old name); new `magic-rarity-row.ts` beside it and its spec.
+  `create-item-filters.ts` and `create-stat-filters.ts` are upstream's.
+- **Commit:** `git log --grep=§24` (the row replaced the §24 chip, which had replaced
+  the tablet-only stat switch of `49c9a080`)
 - **Why it exists:** a magic item searches `rarity: nonunique`, so rares dilute a
-  magic-vs-magic price. Upstream sets the clickable Magic chip only on the exact
-  preset and not for tablets, waystones or magic-only categories. The fork sets it,
-  off, for every magic item on every preset it gets (ROADMAP §24).
-- **Drop it when:** upstream sets `filters.rarity` to magic for every magic item
-  (then the call is a no-op), or ships a general rarity picker (C16's badge).
-- **Careful:** the call must stay *after* upstream's rarity if/else chain, or
-  upstream overwrites it. It leaves an already-magic chip alone (magic jewels stay
-  on). Upstream's hidden low-ilvl `item.rarity_magic` row in `finalFilterTweaks` is
-  left as is on purpose: a duplicate control, same search.
-- **Status:** unit-tested (`magic-rarity-chip.test.ts`); not checked in the app or
-  game.
+  magic-vs-magic price. Upstream offers magic-only as a chip on the exact preset and a
+  hidden row at low ilvl. The fork shows one control, a row first in the modifier
+  list, on, for every magic item on every preset (ROADMAP §24).
+- **Drop it when:** upstream offers a magic-only control, on, for every magic item in
+  the modifier list, or ships a general rarity picker (C16's badge).
+- **Careful:** a conflict on the wrapper lands on the function header: keep upstream's
+  new signature on `createPresetsUpstream` and the wrapper. The fork reuses upstream's
+  low-ilvl `item.rarity_magic` row from `finalFilterTweaks` and turns upstream's Magic
+  chip into `nonunique` in the built presets (data, not upstream code): if upstream
+  renames that trade id or changes the chip's meaning, the spec fails.
+- **Status:** unit-tested (`magic-rarity-row.test.ts`); browser-mode render checked;
+  not checked in game.
 
 ### 3. Expedition Price Check
 

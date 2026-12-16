@@ -473,7 +473,8 @@ works in the app.
 result. The "Rarity: Magic" switch exists only when the item level is at least 4 below the
 category's max useful level, and then sits under **Hidden** ("Item has too low an item level
 to roll all mods"); above that there is no switch at all. Show it in the main row for every
-modifiable magic item, **off by default** (owner, 2026-12-15).
+modifiable magic item, off by default (owner, 2026-12-15); changed to **on by default**
+(owner, 2026-12-16).
 
 **Why it's hidden:** upstream (`create-stat-filters.ts`, `finalFilterTweaks`), with no
 recorded reason: removed 2025-09-13 (`9b7d89fa`), restored the next day (`f18150c1`), cut
@@ -481,18 +482,25 @@ off moved by 3 (`0cfe20a4`). Presumably a high-ilvl magic item is valued as a cr
 base, where rares compete. That doesn't hold for items priced on their mods, like a +3
 fire spell skills wand.
 
-**How it was built:** not as a stat switch but on the clickable **Magic** rarity chip that
-upstream already shows on the Base Item tab (`filters.rarity`, `FiltersBlock.vue`).
-`magic-rarity-chip.ts` sets it, off, for every magic item (any category, corrupted too) on
-every preset the item gets (flasks, tablets and unidentified items only get Base Item); one
-call in `createFilters`. That widens the owner's "modifiable" above to every magic item. The fork's earlier tablet-only stat switch is gone.
-Upstream's hidden low-ilvl switch stays as a harmless duplicate (owner, 2026-12-16).
+**How it was built:** first as the clickable **Magic** chip at the top (#119), then, the same
+day, as a **"Rarity: Magic" row, first in the modifier list, on by default** for every magic
+item (any category, corrupted and unidentified too) on every preset it gets (owner,
+2026-12-16: their attention is on the list, never the top of the UI; compared in
+browser-mode renders). No chip at all, upstream's included: two controls for one search can
+disagree. Upstream's hidden low-ilvl row is reused, so there is never a duplicate. No memory
+and no setting: every check starts on. Tablets and waystones therefore search magic only by
+default, although upstream includes rares there on purpose (`4eafcdc5b`); one click restores
+that. `magic-rarity-row.ts`, hooked by a wrapper in `create-presets.ts`;
 `LOCAL_DIVERGENCE.md` row 2.
+
+**Later, maybe:** a settings tab with per-category defaults (on for some categories, off
+for others), once the always-on proof of concept has been used for a while.
 
 **Overlaps** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`, C16) for
 magic items; C16 would extend the same chip to rare and normal items.
 
-**Status:** built 2026-12-16, not released. Unit-tested; not checked in the app or game.
+**Status:** row built 2026-12-16, not released. Unit-tested and seen in browser mode; not
+checked in game.
 
 ## 25. Harden the local server before anyone signs in through the builtin browser
 

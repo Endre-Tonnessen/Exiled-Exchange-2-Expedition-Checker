@@ -11,6 +11,7 @@ import { ItemCategory, ItemRarity, ParsedItem } from "@/parser";
 import type { FilterPreset } from "./interfaces";
 import { createUniquePresets, PRESET_UNIQUES } from "./create-unique-filters";
 import { hasCraftingValue, likelyFinishedItem } from "./common";
+import { applyMagicRarityRow } from "./magic-rarity-row";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V"];
 
@@ -19,7 +20,17 @@ type CreatePresetsOptions = Omit<CreateFiltersOptions, "exact"> & {
   defaultAllSelected: boolean;
 };
 
+// fork, ROADMAP §24: upstream's function below, renamed; every caller gets the row
 export function createPresets(
+  item: ParsedItem,
+  opts: CreatePresetsOptions,
+): { presets: FilterPreset[]; active: string } {
+  const result = createPresetsUpstream(item, opts);
+  applyMagicRarityRow(item, result.presets);
+  return result;
+}
+
+function createPresetsUpstream(
   item: ParsedItem,
   opts: CreatePresetsOptions,
 ): { presets: FilterPreset[]; active: string } {
