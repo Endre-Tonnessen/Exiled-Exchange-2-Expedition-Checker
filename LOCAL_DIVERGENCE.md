@@ -99,21 +99,24 @@ code rather than in generated data, costs nothing at merge time.
   mod. The trade-fallback half has not been run in the app against the live
   endpoint.
 
-### 2. Magic tablets can be narrowed to magic-only
+### 2. Every magic item gets the Magic rarity chip
 
-- **Files:** `renderer/src/web/price-check/filters/create-stat-filters.ts`
-- **Commit:** `49c9a080` (merged as `ec9dea66`)
-- **Why it exists:** upstream deliberately searches `rarity: nonunique` for magic
-  tablets and offers no way to narrow it, so a magic-vs-magic comparison is
-  diluted by rares. This adds the opt-in `item.rarity_magic` chip.
-- **Drop it when:** upstream exposes tablet rarity in the UI, makes the rarity
-  chip in `FiltersBlock.vue` interactive, or removes the `ItemCategory.Tablet`
-  carve-out in `create-item-filters.ts`.
-- **Careful:** the placement is load-bearing, not incidental — it must stay
-  *after* the `enableAllFilters()` calls at the end of `createExactStatFilters`,
-  or `defaultAllSelected` will silently lock tablet searches to magic. If
-  upstream restructures that function's tail, re-check the ordering.
-- **Status:** typechecks and lints; behaviour in game not verified by me.
+- **Files:** `renderer/src/web/price-check/filters/create-item-filters.ts` (one
+  import, one call); new `magic-rarity-chip.ts` beside it and its spec.
+- **Commit:** `git log --grep=§24` (replaced the tablet-only stat switch of
+  `49c9a080`; `create-stat-filters.ts` is upstream's again)
+- **Why it exists:** a magic item searches `rarity: nonunique`, so rares dilute a
+  magic-vs-magic price. Upstream sets the clickable Magic chip only on the exact
+  preset and not for tablets, waystones or magic-only categories. The fork sets it,
+  off, for every magic item on both presets (ROADMAP §24).
+- **Drop it when:** upstream sets `filters.rarity` to magic for every magic item
+  (then the call is a no-op), or ships a general rarity picker (C16's badge).
+- **Careful:** the call must stay *after* upstream's rarity if/else chain, or
+  upstream overwrites it. It leaves an already-magic chip alone (magic jewels stay
+  on). Upstream's hidden low-ilvl `item.rarity_magic` row in `finalFilterTweaks` is
+  left as is on purpose: a duplicate control, same search.
+- **Status:** unit-tested (`magic-rarity-chip.test.ts`); not checked in the app or
+  game.
 
 ### 3. Expedition Price Check
 
