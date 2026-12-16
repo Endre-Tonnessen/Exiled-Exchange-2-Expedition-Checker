@@ -6,6 +6,7 @@ import { ItemRarity, ParsedItem } from "@/parser/ParsedItem";
 import { createPresets } from "@/web/price-check/filters/create-presets";
 import type { FilterPreset } from "@/web/price-check/filters/interfaces";
 import { applyMagicRarityRow } from "@/web/price-check/filters/magic-rarity-row";
+import { apiToSatisfySearch } from "@/web/price-check/trade/common";
 import { createTradeRequest } from "@/web/price-check/trade/pathofexile-trade";
 import {
   createTestCreateOptions,
@@ -136,6 +137,19 @@ it("leaves an unset rarity filter unset (createFilters returned early)", () => {
   applyMagicRarityRow(it, [preset]);
   expect(preset.filters.rarity).toBeUndefined();
   expectRowOnTop(preset);
+});
+
+it("a magic bulk-exchange item (tradeTag) gets no row and stays on bulk", () => {
+  // e.g. Expedition Logbook, the one tradeTag item in the data that might be magic
+  const base = item(ItemRarity.Magic, ItemCategory.Currency);
+  const it = {
+    ...base,
+    info: { ...base.info, tradeTag: "expedition-logbook" },
+  };
+  for (const p of presetsFor(it)) {
+    expect(rows(p)).toHaveLength(0);
+    expect(apiToSatisfySearch(it, p.stats, p.filters)).toBe("bulk");
+  }
 });
 
 describe("other rarities get no row", () => {

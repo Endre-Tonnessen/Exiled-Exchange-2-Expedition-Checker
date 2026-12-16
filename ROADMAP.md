@@ -490,8 +490,10 @@ browser-mode renders). No chip at all, upstream's included: two controls for one
 disagree. Upstream's hidden low-ilvl row is reused, so there is never a duplicate. No memory
 and no setting: every check starts on. Tablets and waystones therefore search magic only by
 default, although upstream includes rares there on purpose (`4eafcdc5b`); one click restores
-that. `magic-rarity-row.ts`, hooked by a wrapper in `create-presets.ts`;
-`LOCAL_DIVERGENCE.md` row 2.
+that. The "N of M stats" counter counts the row, so a magic item never reads "none
+selected". Bulk-exchange items (`tradeTag`, e.g. Expedition Logbook) get no row: it would
+send them to the normal trade search. Built in `magic-rarity-row.ts`, hooked by a wrapper
+in `create-presets.ts` (`LOCAL_DIVERGENCE.md` row 2).
 
 **Later, maybe:** a settings tab with per-category defaults (on for some categories, off
 for others), once the always-on proof of concept has been used for a while.

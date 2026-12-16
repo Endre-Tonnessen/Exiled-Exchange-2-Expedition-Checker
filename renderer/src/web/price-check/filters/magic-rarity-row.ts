@@ -18,8 +18,12 @@ import { ParsedItem, ItemRarity } from "@/parser";
 //   reused, so no item shows two.
 // - Set after enableAllFilters(), so "default all selected" has no say in it.
 // createTradeRequest turns the enabled row into `rarity: magic`.
+//
+// Not for bulk-exchange items (tradeTag): any enabled stat sends a check to the normal
+// trade search instead (apiToSatisfySearch), and the exchange has no rarity anyway.
+// Expedition Logbook is the one such item that might be magic (unverified).
 export function applyMagicRarityRow(item: ParsedItem, presets: FilterPreset[]) {
-  if (item.rarity !== ItemRarity.Magic) return;
+  if (item.rarity !== ItemRarity.Magic || item.info.tradeTag) return;
   for (const preset of presets) {
     if (preset.filters.rarity?.value === "magic") {
       preset.filters.rarity = { value: "nonunique", disabled: false };
