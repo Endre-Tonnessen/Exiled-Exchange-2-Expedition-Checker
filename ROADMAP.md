@@ -484,7 +484,8 @@ fire spell skills wand.
 **How it was built:** not as a stat switch but on the clickable **Magic** rarity chip that
 upstream already shows on the Base Item tab (`filters.rarity`, `FiltersBlock.vue`).
 `magic-rarity-chip.ts` sets it, off, for every magic item (any category, corrupted too) on
-both tabs; one call in `createFilters`. The fork's earlier tablet-only stat switch is gone.
+every preset the item gets (flasks, tablets and unidentified items only get Base Item); one
+call in `createFilters`. That widens the owner's "modifiable" above to every magic item. The fork's earlier tablet-only stat switch is gone.
 Upstream's hidden low-ilvl switch stays as a harmless duplicate (owner, 2026-12-16).
 `LOCAL_DIVERGENCE.md` row 2.
 

@@ -108,7 +108,7 @@ code rather than in generated data, costs nothing at merge time.
 - **Why it exists:** a magic item searches `rarity: nonunique`, so rares dilute a
   magic-vs-magic price. Upstream sets the clickable Magic chip only on the exact
   preset and not for tablets, waystones or magic-only categories. The fork sets it,
-  off, for every magic item on both presets (ROADMAP §24).
+  off, for every magic item on every preset it gets (ROADMAP §24).
 - **Drop it when:** upstream sets `filters.rarity` to magic for every magic item
   (then the call is a no-op), or ships a general rarity picker (C16's badge).
 - **Careful:** the call must stay *after* upstream's rarity if/else chain, or
