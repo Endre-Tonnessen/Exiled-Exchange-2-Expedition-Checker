@@ -481,13 +481,18 @@ off moved by 3 (`0cfe20a4`). Presumably a high-ilvl magic item is valued as a cr
 base, where rares compete. That doesn't hold for items priced on their mods, like a +3
 fire spell skills wand.
 
-**Where:** the same function; the magic-tablet chip just above it (`LOCAL_DIVERGENCE.md`
-row 2) becomes a special case of the general rule, so fold it in and update that row.
+**How it was built:** not as a stat switch but on the clickable **Magic** rarity chip that
+upstream already shows on the Base Item tab (`filters.rarity`, `FiltersBlock.vue`).
+`magic-rarity-chip.ts` sets it, off, for every magic item (any category, corrupted too) on
+every preset the item gets (flasks, tablets and unidentified items only get Base Item); one
+call in `createFilters`. That widens the owner's "modifiable" above to every magic item. The fork's earlier tablet-only stat switch is gone.
+Upstream's hidden low-ilvl switch stays as a harmless duplicate (owner, 2026-12-16).
+`LOCAL_DIVERGENCE.md` row 2.
 
-**Not the same as** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`,
-C16): that only covers the Base Item tab's badge.
+**Overlaps** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`, C16) for
+magic items; C16 would extend the same chip to rare and normal items.
 
-**Status:** ready to build.
+**Status:** built 2026-12-16, not released. Unit-tested; not checked in the app or game.
 
 ## 25. Harden the local server before anyone signs in through the builtin browser
 

@@ -12,6 +12,7 @@ import {
   WEAPON,
 } from "@/parser/meta";
 import { maxUsefulItemLevel } from "./common";
+import { applyMagicRarityChip } from "./magic-rarity-chip";
 
 export const SPECIAL_SUPPORT_GEM = [
   "Empower Support",
@@ -357,6 +358,7 @@ export function createFilters(
       disabled: false,
     };
   }
+  applyMagicRarityChip(item, filters); // fork, ROADMAP §24
 
   if (item.isMirrored) {
     filters.mirrored = { disabled: false };

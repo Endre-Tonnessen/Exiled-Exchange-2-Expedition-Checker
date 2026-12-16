@@ -234,8 +234,9 @@ recipe-table refresh (§6) ← RS; a second price source
 - Sources: [BR](braseidon-exiled-exchange-2.md#filter-and-search-tweaks). Max Req.
   Level, every resistance searchable, granted-skill implicits, fractured fill, small-roll
   exact search, chat-linked items, a clickable rarity badge.
-- Pros: small commits, each with its own spec; the rarity badge would retire our ledger
-  row 2.
+- Pros: small commits, each with its own spec. The rarity badge is half done: ROADMAP
+  §24 (2026-12-16) shows the existing Magic chip for every magic item; the badge would
+  add rare and normal.
 - Cons: twelve files also changed upstream since their base, so expect manual conflict
   resolution; each needs a ledger row and a check in game.
 - Open: which ones the owner actually wants.
