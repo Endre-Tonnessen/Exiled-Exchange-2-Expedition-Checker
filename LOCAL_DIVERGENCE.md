@@ -17,8 +17,8 @@ Upstream comes in **one release tag at a time**, through a PR. There is no
 upstream mirror branch on GitHub (the old `master` mirror was deleted on
 2026-12-08): a pushed mirror ran upstream's workflows in this repo.
 
-**Last merged upstream tag: `v1.0.101`** (as `upstream/v1.0.101`; merged 2026-12-14,
-app changes only, see row 16).
+**Last merged upstream tag: `v1.0.103`** (as `upstream/v1.0.103`, after
+`upstream/v1.0.102`; merged 2026-12-17, app changes only, see row 16).
 Found with `git tag --merged HEAD 'upstream/*' | sort -V | tail -1` (the highest
 tag that is an ancestor of the branch; `git merge-base --is-ancestor` agrees).
 Update this line in the same commit as each sync merge.
@@ -107,7 +107,7 @@ code rather than in generated data, costs nothing at merge time.
   `49c9a080`; `create-stat-filters.ts` is upstream's again)
 - **Why it exists:** a magic item searches `rarity: nonunique`, so rares dilute a
   magic-vs-magic price. Upstream sets the clickable Magic chip only on the exact
-  preset and not for tablets, waystones or magic-only categories. The fork sets it,
+  preset (on since v1.0.102) and not for tablets, waystones or magic-only categories. The fork sets it,
   off, for every magic item on every preset it gets (ROADMAP §24).
 - **Drop it when:** upstream sets `filters.rarity` to magic for every magic item
   (then the call is a no-op), or ships a general rarity picker (C16's badge).

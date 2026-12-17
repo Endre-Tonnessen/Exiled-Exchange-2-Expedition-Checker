@@ -1,5 +1,6 @@
 // Fork test (ROADMAP §24, LOCAL_DIVERGENCE row 2): every magic item shows the
-// "Magic" rarity chip, off by default, on both presets.
+// "Magic" rarity chip on both presets: off by default, unless upstream's exact
+// preset turned it on.
 import { ItemCategory } from "@/parser";
 import { ItemRarity, ParsedItem } from "@/parser/ParsedItem";
 import { createFilters } from "@/web/price-check/filters/create-item-filters";
@@ -28,26 +29,31 @@ function filtersFor(it: ParsedItem, exact: boolean) {
 }
 
 describe.each([false, true])("exact preset: %s", (exact) => {
+  // Since upstream v1.0.102 ("show base item more") the exact preset turns the
+  // chip on for craftable magic gear (not consumables or magic-only items); the
+  // fork leaves a chip upstream set alone.
   it.each([
-    ["wand", item(ItemRarity.Magic, ItemCategory.Wand)],
+    ["wand", item(ItemRarity.Magic, ItemCategory.Wand), true],
     [
       "low-ilvl wand",
       item(ItemRarity.Magic, ItemCategory.Wand, { itemLevel: 40 }),
+      true,
     ],
-    ["tablet", item(ItemRarity.Magic, ItemCategory.Tablet)],
-    ["waystone", item(ItemRarity.Magic, ItemCategory.Map)],
-    ["flask", item(ItemRarity.Magic, ItemCategory.Flask)],
-    ["charm", item(ItemRarity.Magic, ItemCategory.Charm)],
+    ["tablet", item(ItemRarity.Magic, ItemCategory.Tablet), false],
+    ["waystone", item(ItemRarity.Magic, ItemCategory.Map), false],
+    ["flask", item(ItemRarity.Magic, ItemCategory.Flask), false],
+    ["charm", item(ItemRarity.Magic, ItemCategory.Charm), false],
     [
       "corrupted wand",
       item(ItemRarity.Magic, ItemCategory.Wand, {
         isCorrupted: { twice: false },
       }),
+      true,
     ],
-  ])("a magic %s gets the chip, off", (_, it) => {
+  ])("a magic %s gets the chip", (_, it, onWhenExact) => {
     expect(filtersFor(it, exact).rarity).toEqual({
       value: "magic",
-      disabled: true,
+      disabled: !(exact && onWhenExact),
     });
   });
 
