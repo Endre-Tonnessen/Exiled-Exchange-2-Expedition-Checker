@@ -33,8 +33,10 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19, after the border-aware
-row stack and the stray-line filter): rows 309/359 (+8 phantom), cell counts 256, tier 121/123, cage
+Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19, after the floor-free
+bands and the left-frame fix, FINDINGS R45/R46): rows 346/359 (+10 phantom), cell counts 296, tier 121/123,
+cage 171/180. All 10 phantoms are real rows the truth leaves out (R48). Before those two changes, after the
+border-aware row stack and the stray-line filter: rows 309/359 (+8 phantom), cell counts 256, tier 121/123, cage
 171/180. Before those two changes: rows 275, cell counts 222, phantoms 4. The four new phantoms are each
 a cut-off row at the bottom of an RH capture that the truth leaves out (as RH 2560 test04 already had). Cell counts read 201 while rows paired
 with truth by index; in-order pairing (below) gives 222 with the detector unchanged. The last addition,
@@ -354,7 +356,11 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Current TOTAL (2026-12-19, after the stray-line filter; `rune-replay-baseline.json` is authoritative):
+Current TOTAL (2026-12-19, after the floor-free bands and the left-frame fix, FINDINGS R45/R46;
+`rune-replay-baseline.json` is authoritative): truthRows 359; matched 322; joined 290; countRight 273;
+runesRight 307/308 (`runesRightJoined` 278); gildRight 174/206; textUnique 302 (textWrong 0); runesWrong 0;
+gildFalsePos 0; phantomStrips 9. Those two moved joined 251 -> 290, countRight 233 -> 273 and nothing else.
+Before them, after the stray-line filter:
 truthRows 359; matched 322; joined 251; countRight 233; runesRight 307/308 (`runesRightJoined` 243); gildRight
 174/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 9. The stray-line filter
 (a dark line with a body of 1-2px is not a row border; FINDINGS R43) moved joined 239 -> 251, countRight
