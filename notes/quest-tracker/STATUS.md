@@ -19,3 +19,9 @@ names most rewards, so buffs show collected, here, unconfirmed (zone visited, no
 missed or ahead, with 7 measured stand-in lines and a limits notice linking poe.ninja
 ([DESIGN_1_0.md](DESIGN_1_0.md), decisions in DECISIONS.md "Phase
 1.0").
+
+**Open: replay upstream's full 1.0 campaign log (owner, 2026-12-19).** Upstream v1.0.104
+replaced `renderer/specs/web/FullCampaign.txt` with a complete PoE2 1.0 campaign
+`Client.txt` (the old Early Access one is now `FullCampaignEA.txt`), used by its
+`client-log.test.ts`. Replay it through the tracker: check every act and quest comes out
+right, and note what it shows could be improved.
