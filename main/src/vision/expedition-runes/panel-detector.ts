@@ -201,6 +201,23 @@ function rowDarkFraction(
  * horizontal lines (a row bar's own top/bottom border) and pairing consecutive
  * ones into plausible row heights.
  */
+/** The columns the row-line test reads: [xMin, xMax). */
+function rowScanSpan(
+  cols: number,
+  geometry: PanelGeometry,
+  scanFromX: number,
+): { xMin: number; xMax: number } {
+  // The right end keeps its own margin whatever scanFromX is, so the scanned span is
+  // [scanFromX, cols - margin) and the row-height rule (fractions of the width scanned
+  // from scanFromX) describes it. Before, xMax mirrored the raised xMin and the span
+  // was [0.30, 0.70]. Measured 2026-12-10 both ways: identical on the 15 loose crops
+  // and on the 49 snapshots, so the span that matches its comment was kept.
+  return {
+    xMin: Math.max(scanFromX, Math.round(cols * geometry.marginXFraction)),
+    xMax: cols - Math.round(cols * geometry.marginXFraction),
+  };
+}
+
 export function detectRowBands(
   grayMat: any,
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
@@ -208,13 +225,7 @@ export function detectRowBands(
 ): RowBand[] {
   const rows: number = grayMat.rows;
   const cols: number = grayMat.cols;
-  const xMin = Math.max(scanFromX, Math.round(cols * geometry.marginXFraction));
-  // The right end keeps its own margin whatever scanFromX is, so the scanned span is
-  // [scanFromX, cols - margin) and the row-height rule below (fractions of the width
-  // scanned from scanFromX) describes it. Before, xMax mirrored the raised xMin and the
-  // span was [0.30, 0.70]. Measured 2026-12-10 both ways: identical on the 15 loose
-  // crops and on the 49 snapshots, so the span that matches its comment was kept.
-  const xMax = cols - Math.round(cols * geometry.marginXFraction);
+  const { xMin, xMax } = rowScanSpan(cols, geometry, scanFromX);
   const minLineGapPx = Math.max(1, Math.round(rows * geometry.minLineGapFraction));
   // Fractions of WIDTH - see the constant's own doc comment for why.
   const minRowHeightPx = Math.round((cols - scanFromX) * geometry.minRowHeightFraction);
@@ -265,8 +276,18 @@ export function detectRowBands(
  * independently of each other; letting row detection depend on OCR would make a
  * row vanish from the rune layer whenever the text layer had a bad frame, which
  * is exactly the coupling this feature's design rules out.
+ *
+ * `isBorderBetween(y0, y1)`, when given, also counts two bands as touching when
+ * every pixel row between them is border: that is what "consecutive rows" means,
+ * whatever the border's thickness. The pixel gap alone assumed the 4px border of
+ * the captures above, but borders scale with the panel (measured 2026-12-19: about
+ * 0.015 of the panel's width, 10px at 2560 and 16px at 4K), and at 2560 a 9px
+ * border failed the 8px limit, so 3 of 10 rows were kept (RH 2560 test00).
  */
-export function keepContiguousRowStack(bands: RowBand[]): RowBand[] {
+export function keepContiguousRowStack(
+  bands: RowBand[],
+  isBorderBetween?: (y0: number, y1: number) => boolean,
+): RowBand[] {
   if (bands.length < 2) return bands;
   const medianHeight = median(bands.map((b) => b.bottom - b.top));
   const maxGap = Math.max(6, Math.round(medianHeight * 0.15));
@@ -274,7 +295,9 @@ export function keepContiguousRowStack(bands: RowBand[]): RowBand[] {
   const runs: RowBand[][] = [];
   let current: RowBand[] = [bands[0]];
   for (let i = 1; i < bands.length; i++) {
-    if (bands[i].top - bands[i - 1].bottom <= maxGap) current.push(bands[i]);
+    const gapTop = bands[i - 1].bottom;
+    const gapBottom = bands[i].top;
+    if (gapBottom - gapTop <= maxGap || isBorderBetween?.(gapTop, gapBottom)) current.push(bands[i]);
     else {
       runs.push(current);
       current = [bands[i]];
@@ -806,6 +829,22 @@ export function classifyRowCells(
   });
 }
 
+/**
+ * A pixel row between two bands counts as border when at least this share of it is dark.
+ * Measured on the 4K Saga capture: rows inside a 16px bar border read 0.66-1.00 (the
+ * border's bevel dips in the middle), parchment and reward-text rows 0.00-0.21. Well
+ * inside that gap, so the bands that the stack joins are the ones a border separates.
+ */
+const BORDER_ROW_DARK_FRACTION = 0.3;
+/**
+ * ...and a border is at most this thick, as a fraction of the scanned width. Real bar
+ * borders measure 0.015-0.016 (RH 2560, own 4K). Dark gaps that are NOT a row border
+ * start at 0.037 (the 17px furniture gap of full_uncropped_3rows) and the empty area
+ * under the reward list spans 0.3 or more; with no cap, or a cap of 0.04, each joined
+ * a phantom band onto an own capture.
+ */
+const BORDER_MAX_WIDTH_FRACTION = 0.025;
+
 /** How far the gold-profile strip reaches beyond the outer cells, as a fraction of cell width. */
 const STRIP_REACH_FRACTION = 0.12;
 
@@ -993,7 +1032,18 @@ export function detectPanel(
     // rows of full_uncropped_5rows into 4 px slivers. The row-line test therefore
     // skips the region where the locator would have looked for that edge.
     const scanFromX = narrowed && left === 0 ? Math.floor(gray.cols * PANEL_LEFT_SEARCH_TO) : 0;
-    const bands = keepContiguousRowStack(detectRowBands(gray, geometry, scanFromX));
+    const { xMin, xMax } = rowScanSpan(gray.cols, geometry, scanFromX);
+    const maxBorderPx = Math.round((gray.cols - scanFromX) * BORDER_MAX_WIDTH_FRACTION);
+    const isBorderBetween = (y0: number, y1: number): boolean => {
+      if (y1 - y0 > maxBorderPx) return false;
+      for (let y = y0; y < y1; y++) {
+        if (rowDarkFraction(gray, y, xMin, xMax, geometry.darkLuminance) < BORDER_ROW_DARK_FRACTION) {
+          return false;
+        }
+      }
+      return true;
+    };
+    const bands = keepContiguousRowStack(detectRowBands(gray, geometry, scanFromX), isBorderBetween);
     return bands.map((band) => {
       const cells = detectCellsInRow(gray, hsv, band.top, band.bottom, geometry, thresholds);
       const row: DetectedRow = { ...band, cells };

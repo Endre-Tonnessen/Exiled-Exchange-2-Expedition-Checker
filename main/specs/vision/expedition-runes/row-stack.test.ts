@@ -93,4 +93,18 @@ describe("keepContiguousRowStack", () => {
     const tall = stack(0, 4, 240, 30); // 30px gaps, but 240px rows
     expect(keepContiguousRowStack(tall)).toHaveLength(4);
   });
+
+  it("joins bands across a border of any thickness when told what is border", () => {
+    // RH 2560 test00: 55px rows behind ~10px borders, one gap measured 9px against
+    // the 8px pixel limit. Border all the way across: one stack.
+    const rows = stack(20, 4, 55, 9);
+    expect(keepContiguousRowStack(rows)).toHaveLength(1);
+    expect(keepContiguousRowStack(rows, () => true)).toEqual(rows);
+  });
+
+  it("still breaks at a gap that is not all border", () => {
+    // A rejected slice (parchment, text) between two runs is not a border.
+    const rows = [...stack(0, 2, 55, 4), ...stack(200, 3, 55, 4)];
+    expect(keepContiguousRowStack(rows, () => false)).toHaveLength(3);
+  });
 });

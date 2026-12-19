@@ -33,8 +33,9 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19): rows 275/359
-(+4 phantom), cell counts 222, tier 103/105, cage 153/162. Cell counts read 201 while rows paired
+Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19, after the border-aware
+row stack): rows 302/359 (+4 phantom), cell counts 248, tier 103/105, cage 153/162. Before that change:
+rows 275, cell counts 222. Cell counts read 201 while rows paired
 with truth by index; in-order pairing (below) gives 222 with the detector unchanged. The last addition,
 `full_live_images/runeshape-4k-sagas` (own 4K capture, wrapped Saga rows), scores rows 5/8, cell
 counts 5/8, tier 18/18, cage 18/18 (FINDINGS R43). The 2026-09-17 block above is the original
@@ -352,9 +353,13 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Current TOTAL (2026-12-11, after the shared row splitter and the B11/B12 truth fills; `rune-replay-baseline.json`
-is authoritative): truthRows 351; matched 314; joined 207; countRight 190; runesRight 299/300 (`runesRightJoined`
-199); gildRight 138/170; textUnique 294 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 10.
+Current TOTAL (2026-12-19, after the border-aware row stack; `rune-replay-baseline.json` is authoritative):
+truthRows 359; matched 322; joined 239; countRight 221; runesRight 307/308 (`runesRightJoined` 231); gildRight
+156/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 10. The row stack moved
+joined 212 -> 239 and countRight 195 -> 221 and nothing else (detector suite: rows 275 -> 302, cell counts
+222 -> 248, phantoms 4 unchanged; RH 2560 test00/05/07, RH 3840 test01, RS 1440p-3). Its rule: bands
+separated only by border-dark rows are consecutive, whatever the border's thickness (borders measure
+0.015-0.016 of the width, 10-16px at 2560-4K, where the old 4px-based gap limit split the stack).
 
 Final numbers after Task 7 (the per-group figures below are from then), TOTAL: truthRows 351; matched
 313; joined 206/313; countRight 189/206; runesRight 294/296 (`runesRightJoined` 195); gildRight 133/165;
@@ -380,8 +385,9 @@ How the numbers moved, in order (each task's own gain is in its README section a
 | Task 6 (gold profile) | gildRight 127 -> 133/165 (RS 45 -> 51); 0 of 15 count-mismatched rows shifted |
 | Task 7 (locator) | no baseline moved; cost below |
 
-Joined stays at 206 of 313: the rest is vision recall (for example RH 2560 test00 has 3 strips for about
-9 text rows), which neither name-first nor the locator changes.
+Joined stayed at 206 of 313 through Task 7: the rest was vision recall, which neither name-first nor the
+locator changed. The border-aware row stack (2026-12-19, above) took part of it back; RH 2560 test00 went
+from 3 strips to 7 for its 10 rows.
 
 Detector cost (I-6), last measured with the locator on: about 5.7 ms median on the 472x520 capture, 20.6-21.7 ms on the
 largest (1018x1099). The Task 6 profile added about 0.4 ms, the locator 0.5-0.6 ms. Throwaway
