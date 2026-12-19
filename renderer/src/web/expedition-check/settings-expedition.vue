@@ -437,7 +437,7 @@ const corners: Array<{
 
 const MIN_REGION_SIZE = 0.02;
 
-// The dim-everything-else spotlight (see regionOverlayStyle) is only useful
+// The dim-everything-else spotlight (see regionPreviewStyle) is only useful
 // while actively dragging the box - it needs to stay visible (so the box's
 // position is still checkable at a glance) for as long as this settings tab is
 // open, but darkening the entire game behind it the whole time, even just to
