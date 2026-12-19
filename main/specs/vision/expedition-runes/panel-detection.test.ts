@@ -13,9 +13,11 @@
 //   UPDATE_RUNE_BASELINE=1 npx vitest run ...   # re-record after an improvement
 //
 // Grading rules, carried over from ocr-playground/tests/panel-pipeline.browser-test.mjs:
-//   - Rows and cells line up BY INDEX. A count mismatch is reported as its own
-//     number and the rows that do line up are still graded, because partial
-//     signal is what you want while iterating.
+//   - Rows are paired with truth rows IN ORDER, not by index (see `pairRows`), so
+//     one missed or phantom row does not shift every row after it. Cells within a
+//     paired row line up by index. A count mismatch is reported as its own number
+//     and the paired rows are still graded, because partial signal is what you
+//     want while iterating.
 //   - Only what the dictation actually says is graded. A cell whose border
 //     colour was never named has no `tier` key and is skipped for that check -
 //     five of the 95 cells are in that state (all of them caged), and filling
@@ -124,14 +126,43 @@ const binDir = findCvBinDir();
 const fixtures = loadAllGroundTruth();
 const results = new Map<string, Scorecard>();
 
-// Rows still pair with truth BY INDEX (truth stores no row positions), so one
-// missed row shifts every later row. `rowsFound` caps at the truth count: counting
-// every detected row let a fixture that over-detected (7 found vs 6 truth) hide a
-// miss elsewhere in the total. The end-to-end score (names, quantities, cages
-// joined as the renderer does it) is the replay test's job, not this suite's.
+/**
+ * Pairs detected rows with truth rows, keeping both in order (truth stores no row
+ * positions, so order is all there is). Idea: the best in-order pairing is the one
+ * with the most rows whose cell count matches, then the most pairs. Pairing by index
+ * instead let one missed or phantom row shift every row after it: on the 4K Saga
+ * capture three missed top rows paired Medved with Olroth and each ordinary row with a
+ * Saga row, so the cell-count score said little and a fix that added a phantom row at
+ * the top would have read as a regression.
+ */
+function pairRows(got: number[], want: number[]): Array<[number, number]> {
+  // score[i][j]: best for got[i..] against want[j..], as matches * BIG + pairs
+  const BIG = 1000;
+  const score = Array.from({ length: got.length + 1 }, () => new Array<number>(want.length + 1).fill(0));
+  for (let i = got.length - 1; i >= 0; i--) {
+    for (let j = want.length - 1; j >= 0; j--) {
+      const pair = score[i + 1][j + 1] + 1 + (got[i] === want[j] ? BIG : 0);
+      score[i][j] = Math.max(pair, score[i + 1][j], score[i][j + 1]);
+    }
+  }
+  const pairs: Array<[number, number]> = [];
+  let i = 0;
+  let j = 0;
+  while (i < got.length && j < want.length) {
+    if (score[i][j] === score[i + 1][j + 1] + 1 + (got[i] === want[j] ? BIG : 0)) pairs.push([i++, j++]);
+    else if (score[i][j] === score[i + 1][j]) i++;
+    else j++;
+  }
+  return pairs;
+}
+
+// `rowsFound` caps at the truth count: counting every detected row let a fixture that
+// over-detected (7 found vs 6 truth) hide a miss elsewhere in the total. The end-to-end
+// score (names, quantities, cages joined to the text by position, as the renderer does
+// it) is the replay test's job, not this suite's.
 function grade(
   truth: GroundTruth,
-  detected: { rows: { cells: { tier?: unknown; carriesForward?: unknown }[] }[] },
+  detected: { rows: Array<{ cells: Array<{ tier?: unknown; carriesForward?: unknown }> }> },
 ): Scorecard {
   const score: Scorecard = {
     rowsDetected: detected.rows.length,
@@ -145,10 +176,13 @@ function grade(
     cageGraded: 0,
   };
 
-  const rowN = Math.min(detected.rows.length, truth.rows.length);
-  for (let r = 0; r < rowN; r++) {
-    const got = detected.rows[r];
-    const want = truth.rows[r];
+  const pairs = pairRows(
+    detected.rows.map((r) => r.cells.length),
+    truth.rows.map((r) => r.cells.length),
+  );
+  for (const [g, t] of pairs) {
+    const got = detected.rows[g];
+    const want = truth.rows[t];
     if (got.cells.length === want.cells.length) score.cellCountExact++;
 
     const cellN = Math.min(got.cells.length, want.cells.length);
@@ -285,6 +319,19 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
     const score = grade(truth as GroundTruth, detected);
     expect(score.rowsFound).toBe(6);
     expect(score.rowsPhantom).toBe(1);
+  });
+
+  it("pairs rows in order, so a phantom or missed row does not shift the rest", () => {
+    // phantom 0-cell row on top, then truth 6,6,3 with the middle 6 missed
+    expect(pairRows([0, 6, 3], [6, 6, 3])).toEqual([
+      [0, 0],
+      [1, 1],
+      [2, 2],
+    ]);
+    const counts = (got: number[], want: number[]) =>
+      pairRows(got, want).filter(([g, t]) => got[g] === want[t]).length;
+    expect(counts([0, 6, 6, 3], [6, 6, 3])).toBe(3); // by index: 0
+    expect(counts([6, 3], [6, 6, 6, 3])).toBe(2); // by index: 1
   });
 
   // Task 3 replays these instead of re-running OpenCV (renderer specs cannot load

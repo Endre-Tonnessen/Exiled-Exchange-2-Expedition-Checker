@@ -34,10 +34,10 @@ the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
 Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19): rows 275/359
-(+4 phantom), cell counts 201, tier 103/105, cage 153/162. The last addition,
-`full_live_images/runeshape-4k-sagas` (own 4K capture, wrapped Saga rows), scored rows 5/8, cell
-counts 2/8, tier 18/18, cage 18/18; rows pair with truth by index, so its cell-count figure is
-partly an artefact of the three missed Saga rows (FINDINGS R43). The 2026-09-17 block above is the original
+(+4 phantom), cell counts 222, tier 103/105, cage 153/162. Cell counts read 201 while rows paired
+with truth by index; in-order pairing (below) gives 222 with the detector unchanged. The last addition,
+`full_live_images/runeshape-4k-sagas` (own 4K capture, wrapped Saga rows), scores rows 5/8, cell
+counts 5/8, tier 18/18, cage 18/18 (FINDINGS R43). The 2026-09-17 block above is the original
 11-capture scorecard, kept for the history of the two fixes below.
 
 At the time of the port these read `tier 79/82` and `cage 74/87`. Both moved on
@@ -131,9 +131,12 @@ and partly four ground-truth cells that turned out to be recording the cage (see
 - **`rewardText`** — also not graded here; this suite never runs OCR. Kept for
   the OCR and renderer-join tests.
 
-Rows and cells are matched **by index**, not by name. A count mismatch is
-reported as its own number and the rows that do line up are still graded, because
-partial signal is what you want while iterating.
+Rows are paired with truth rows **in order**: the pairing with the most rows whose
+cell count matches, then the most pairs (`pairRows` in the suite). Truth stores no
+row positions, and pairing by index let one missed or phantom row shift every row
+after it. Cells within a paired row are matched by index. A count mismatch is
+reported as its own number and the paired rows are still graded, because partial
+signal is what you want while iterating.
 
 ## Provenance
 
@@ -198,7 +201,8 @@ together with `baseline.json`. Re-record only for a deliberate detector change a
 The suite's `rows` figure is `rowsFound = min(detected, truth)`; detections beyond the truth count are
 printed as `(+N phantom)`. Measured 2026-12-10: rows 270/351 (+4 phantom), the four being RH 1280/test03,
 test05 and 2560/test02, test04 (7 detected, 6 in truth). The old figure, 274, counted them as hits.
-Rows still pair with truth by index, so the figure is a ceiling on rows actually right.
+Truth stores no row positions, so the figure is a ceiling on rows actually right; the replay test
+joins by position and is the honest count.
 
 ## OCR snapshots
 
