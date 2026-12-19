@@ -3,7 +3,8 @@
 Moved out of `ROADMAP.md` §18 on 2026-12-15 to keep that file a short plan. The section keeps its number there, with its status and the owner's decisions; this file holds the detail.
 
 **Follow-ups from the execution** (one line each; the evidence is in FINDINGS R32-R37):
-- Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling (re-add it; the code is gone).
+- Make the detector's pixel-sized constants scale-relative, then revisit reference-height scaling (re-add it; the code is gone). Started 2026-12-19: the row stack and the stray-line filter now measure borders as fractions of the width (#126, #127); still open: the line collapse (`minLineGapFraction` is a fraction of the HEIGHT, so one 16px border at 4K collapses into two lines and a sliver band; harmless so far) and a few fixed pixel values in cell finding (the 2px run merge, the 2px plate pad).
+- Row-height floor (R45): 0.08 of the width sits inside the real ordinary-row range (0.077-0.090). Lowering it is the owner's call: more rows, more phantoms, and it is tuning.
 - Locator: a busy surround still misses the right edge (3 of 5); its guard constant (100) comes from synthetic noise only.
 - Gilding thresholds were fit and scored on the same corpus; false positives on RH are unmeasured.
 - Count-mismatch slot cutting has no real-data check (no gradable gilded slot among the 15 rows).

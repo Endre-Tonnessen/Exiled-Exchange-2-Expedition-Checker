@@ -1,28 +1,43 @@
 // Row + cell segmentation for a Runeshape Combinations panel capture.
 //
-// Finds each reward row's bar, then the icon cells within it, then classifies
-// each cell's border - all from pixel structure (border lines, gaps, hue
-// coverage), with no manual cropping beyond the user's calibrated region.
+// Pipeline, in order, and the ONE idea each stage relies on:
+//   1. locatePanelColumns  Panel columns: the strongest column step (the panel's frame)
+//                          on the right marks it; surround columns outside it are cut off.
+//   2. row lines           Row borders: near-full-width DARK pixel rows with a real body
+//                          (thickness), so a 1-2px stray line is not a border.
+//   3. detectRowBands      Row bands: two consecutive border lines a plausible row height
+//                          apart (a fraction of the panel WIDTH) bound one row.
+//   4. row stack           keepContiguousRowStack: the reward list is the longest run of
+//                          bands touching each other (or separated only by border pixels);
+//                          title bar and furniture sit alone.
+//   5. detectCellsInRow    Cells: border COLUMNS in the row's icon zone, from dark runs and
+//                          gold runs, paired left to right on a fixed cell pitch; cells missed
+//                          at either end are added back only if they carry ink AND a plate.
+//   6. findCellPlate       Cell plate: the cell's top and bottom frame edges are dark rows
+//                          about one cell width apart (cells are square).
+//   7. classifyRowCells    Cage / frame: read each cell's two edge windows against the
+//                          row's own low-quantile baseline; a cage needs gold at BOTH edges.
+//   8. detectPanel         Strip gold profile: per-column gold coverage across the row's
+//                          strip, for the renderer to cut into recipe slots.
 //
-// Ported from ocr-playground/panel-detector.js. Every constant below was
-// calibrated against real captures in that project; the reasoning for each is
-// kept because most of them encode a specific failure that was actually
-// observed, not a preference. The playground's own PANEL_GEOMETRY_NOTES.md has
-// the long-form measurements.
+// Ported from ocr-playground/panel-detector.js. Every constant below was calibrated
+// against real captures there; the reasoning for each is kept because most encode a
+// failure that was actually observed, not a preference. The playground's own
+// PANEL_GEOMETRY_NOTES.md has the long-form measurements.
 //
 // Findings this detector depends on, one of them a correction:
 //   - A cell can carry TWO independent borders at once: the succession cage
 //     (always gold, marks the slot that propagates) on the outside, and the
-//     cell's own frame a few px further in. They are separate systems and a
-//     cell can have either, both, or neither - reading one ring collapses them.
+//     cell's own frame a few px further in. A cell can have either, both, or
+//     neither - reading one ring collapses them.
 //   - CORRECTED 2026-09-17. That inner frame is NOT the rune's tier colour, and
 //     it is never gold. Measured over eleven captures: the frame comes up plain
 //     brown or blue-with-rivets and is a property of the PANEL, not the rune -
 //     `oath` is blue-framed in one capture and plain in two others. The rune's
-//     tier is the colour of its GLYPH, which is fixed per rune shape and which
-//     this file does not read at all. `ClassifiedCell.tier` therefore reports
-//     the frame despite its name; EXPEDITION_LEAGUE_MECHANIC.md §5.1 has the
-//     measurement and ROADMAP item 8 the case for dropping the field.
+//     tier is the colour of its GLYPH, fixed per rune shape, which this file does
+//     not read at all. `ClassifiedCell.tier` therefore reports the frame despite
+//     its name; EXPEDITION_LEAGUE_MECHANIC.md §5.1 has the measurement and
+//     ROADMAP item 8 the case for dropping the field.
 //   - The cage is not always present. Some reward panels have no gilded cell at
 //     all, so "found none" is a legitimate result, not a detection failure.
 
@@ -72,12 +87,18 @@ export const PANEL_GEOMETRY_DEFAULTS: PanelGeometry = {
   /**
    * A gap between consecutive boundary lines outside this range is not a
    * plausible row. Measured against image WIDTH, not height - deliberately: a
-   * row spans the full crop width by construction, so row-height-over-width
-   * stays near constant (~0.12-0.16 across real captures at different UI
-   * scales) no matter how much vertical padding the crop includes. Height as
-   * the basis breaks the moment a user calibrates a tight region around just
-   * the reward rows: that shrinks total height toward one row's height and
-   * pushes a perfectly normal row past the max, yielding zero rows.
+   * row spans the full crop width by construction, so row height over width does
+   * not depend on how much vertical padding the crop includes. Height as the
+   * basis breaks the moment a user calibrates a tight region around just the
+   * reward rows: that shrinks total height toward one row's height and pushes a
+   * perfectly normal row past the max, yielding zero rows.
+   *
+   * KNOWN FLAW in the floor. Measured 2026-12-19 over all 50 fixtures, row height
+   * over panel width is 0.077-0.090 for ordinary rows and 0.146-0.156 for wrapped
+   * (tall) rows, those with 6+ runes and text on a second band. The 0.08 floor
+   * therefore sits INSIDE the ordinary range: real rows at 0.077-0.079 are lost,
+   * and EA uniques (0.073-0.074) get no rows at all. (An earlier note here said
+   * "~0.12-0.16 across real captures"; that was wrong.) The value is left as is.
    */
   minRowHeightFraction: 0.08,
   maxRowHeightFraction: 0.4,
@@ -127,6 +148,9 @@ export const DEFAULT_TIER_THRESHOLDS: TierThresholds = {
   satMin: 60,
   goldMin: 20,
   goldMax: 32,
+  // Separates parchment (measured S 35-99) from a cage line (measured S 108-140).
+  // The shared satMin of 60 let parchment through, so a plain cell read 0.10-0.30
+  // gold against 0.33-0.92 for a real cage: overlapping, so no floor could separate them.
   goldSatMin: 100,
   purpleMin: 125,
   purpleMax: 165,
@@ -142,21 +166,14 @@ export const DEFAULT_TIER_THRESHOLDS: TierThresholds = {
   // can sit outside the cell, and why reaching for it needs the both-edges rule
   // to stay safe.
   cageOuterPadFraction: 0.06,
-  // REVISED 2026-09-17. This used to be 0.28 on the reasoning that gold against
-  // gold-hued parchment is a narrower margin than blue or purple enjoy. The
-  // margin was narrow only because the gold band shared `satMin: 60` with the
-  // others, which the parchment clears: a plain cell read 0.10-0.30 gold and a
-  // real cage 0.33-0.92, overlapping, so no floor could separate them.
-  // `goldSatMin: 100` sits in the measured gap between parchment (S 35-99) and a
-  // cage line (S 108-140) and collapses a plain cell to near zero.
-  //
-  // The number is the centre of a plateau in BOTH parameters: with the
-  // both-edges rule in classifyRowCells, goldSatMin 80-120 x cageFloor 0.10-0.40
-  // scores 87/87 throughout. An earlier attempt kept a single-edge reading and
-  // pushed this to 0.52, which also scored well on these fixtures but had only
-  // ~0.09 between the worst neighbour-bleed false positive (0.47) and the
-  // weakest real cage (0.56). Do not take a good score as a stable threshold
-  // without checking what sits either side of it.
+  // The centre of a plateau in BOTH parameters: with the both-edges rule in
+  // classifyRowCells, goldSatMin 80-120 x cageFloor 0.10-0.40 scores 87/87
+  // throughout. (Revised 2026-09-17 from 0.28, once goldSatMin removed the
+  // parchment overlap above.) An earlier single-edge reading pushed this to 0.52,
+  // which also scored well on the fixtures but left only ~0.09 between the worst
+  // neighbour-bleed false positive (0.47) and the weakest real cage (0.56). Do
+  // not take a good score as a stable threshold without checking what sits
+  // either side of it.
   cageFloor: 0.25,
   cageContrast: 0.12,
 };
@@ -180,6 +197,31 @@ function median(vals: number[]): number {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
+// --- Row lines, row bands, row stack ---------------------------------------
+
+/**
+ * A pixel row between two bands counts as border when at least this share of it is dark.
+ * Separates a bar border (measured on the 4K Saga capture: rows inside a 16px border read
+ * 0.66-1.00, the bevel dipping in the middle) from parchment and reward-text rows (0.00-0.21).
+ * Also the body test of a row line in detectRowBands.
+ */
+const BORDER_ROW_DARK_FRACTION = 0.3;
+/**
+ * ...and a border is at most this thick, as a fraction of the scanned width. Separates real
+ * bar borders (measured 0.015-0.016: RH 2560, own 4K) from dark gaps that are not a row
+ * border (start at 0.037, the 17px furniture gap of full_uncropped_3rows; the empty area
+ * under the reward list spans 0.3 or more). With no cap, or a cap of 0.04, each joined a
+ * phantom band onto an own capture.
+ */
+const BORDER_MAX_WIDTH_FRACTION = 0.025;
+/**
+ * A line candidate whose border body is thinner than this fraction of the width is a stray
+ * line, not a row border (see detectRowBands). Separates real borders (measured 0.014 or
+ * more, 5th percentile, median 0.016) from stray lines (1-2px, 0.0010-0.0020), with nothing
+ * between.
+ */
+const STRAY_LINE_MAX_BODY_FRACTION = 0.006;
+
 /** Fraction of pixels in image row `y`, restricted to [xMin, xMax), darker than `darkLuminance`. */
 function rowDarkFraction(
   grayMat: any,
@@ -196,11 +238,6 @@ function rowDarkFraction(
   return dark / (xMax - xMin);
 }
 
-/**
- * Finds each reward row's vertical span by locating near-full-width dark
- * horizontal lines (a row bar's own top/bottom border) and pairing consecutive
- * ones into plausible row heights.
- */
 /** The columns the row-line test reads: [xMin, xMax). */
 function rowScanSpan(
   cols: number,
@@ -218,9 +255,10 @@ function rowScanSpan(
   };
 }
 
-/** A line candidate whose border body is thinner than this fraction of the width is a stray line, not a row border (see detectRowBands). */
-const STRAY_LINE_MAX_BODY_FRACTION = 0.006;
-
+/**
+ * Idea: a row is the space between two consecutive near-full-width dark lines (the row
+ * bar's own top and bottom border) that are a plausible row height apart.
+ */
 export function detectRowBands(
   grayMat: any,
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
@@ -230,20 +268,19 @@ export function detectRowBands(
   const cols: number = grayMat.cols;
   const { xMin, xMax } = rowScanSpan(cols, geometry, scanFromX);
   const minLineGapPx = Math.max(1, Math.round(rows * geometry.minLineGapFraction));
-  // Fractions of WIDTH - see the constant's own doc comment for why.
+  // Fractions of WIDTH - see minRowHeightFraction's doc comment for why.
   const minRowHeightPx = Math.round((cols - scanFromX) * geometry.minRowHeightFraction);
   const maxRowHeightPx = Math.round((cols - scanFromX) * geometry.maxRowHeightFraction);
 
   const dark: number[] = [];
   for (let y = 0; y < rows; y++) dark.push(rowDarkFraction(grayMat, y, xMin, xMax, geometry.darkLuminance));
 
-  // A line is a row border only if it has a border's BODY. Measured 2026-12-19 over all
-  // 50 captures, the rows >= BORDER_ROW_DARK_FRACTION around each line candidate: real
-  // borders 0.014 of the width or more (5th percentile; median 0.016), stray lines 1-2px
-  // (0.0010-0.0020), nothing between. A stray line inside a wrapped Saga row (0.62 dark
-  // against the 0.6 line test) split it in two, the lower half fell under the row-height
-  // floor, and the hole cost the three rows above it (FINDINGS R43). A line touching the
-  // crop's top or bottom is kept whatever its body: there the crop has cut the border.
+  // A line is a row border only if it has a border's BODY: the rows >= BORDER_ROW_DARK_FRACTION
+  // around the line candidate, at least STRAY_LINE_MAX_BODY_FRACTION of the width. A stray
+  // line inside a wrapped Saga row (0.62 dark against the 0.6 line test) split it in two,
+  // the lower half fell under the row-height floor, and the hole cost the three rows above
+  // it (FINDINGS R43; measured 2026-12-19 over all 50 captures). A line touching the crop's
+  // top or bottom is kept whatever its body: there the crop has cut the border.
   const minBodyPx = (cols - scanFromX) * STRAY_LINE_MAX_BODY_FRACTION;
   const boundaryYs: number[] = [];
   for (let y = 0; y < rows; ) {
@@ -283,29 +320,24 @@ export function detectRowBands(
 }
 
 /**
- * Keeps only the largest CONTIGUOUS stack of row bands.
+ * Idea: the reward list is the longest run of bands that touch each other; anything
+ * else (title bar, decorative area) sits alone behind a much larger gap.
  *
- * The panel draws its reward rows as one continuous list - measured on real
- * full-panel captures, consecutive real rows are separated by exactly 4px (the
- * shared bar border) every time. Everything the detector picks up elsewhere -
- * the decorative area below the list, the title bar above it - sits alone,
- * separated by a much larger gap (17px, 158px and 224px in the same captures).
- * So the reward list is the longest run of tightly-packed bands, and anything
- * else is panel furniture.
+ * Measured on real full-panel captures, consecutive real rows are separated by exactly
+ * 4px (the shared bar border) every time, while furniture sits 17px, 158px and 224px
+ * away.
  *
- * Deliberately geometric, NOT "drop rows whose OCR text is empty" - even though
- * the spurious rows do all come back without a matched text line, and that
- * would be a simpler test. Rune detection and reward-text OCR must work
- * independently of each other; letting row detection depend on OCR would make a
- * row vanish from the rune layer whenever the text layer had a bad frame, which
- * is exactly the coupling this feature's design rules out.
+ * Deliberately geometric, NOT "drop rows whose OCR text is empty" - even though the
+ * spurious rows do all come back without a matched text line, and that would be a
+ * simpler test. Rune detection and reward-text OCR must work independently of each
+ * other; a row that vanished from the rune layer whenever the text layer had a bad
+ * frame is exactly the coupling this feature's design rules out.
  *
- * `isBorderBetween(y0, y1)`, when given, also counts two bands as touching when
- * every pixel row between them is border: that is what "consecutive rows" means,
- * whatever the border's thickness. The pixel gap alone assumed the 4px border of
- * the captures above, but borders scale with the panel (measured 2026-12-19: about
- * 0.015 of the panel's width, 10px at 2560 and 16px at 4K), and at 2560 a 9px
- * border failed the 8px limit, so 3 of 10 rows were kept (RH 2560 test00).
+ * `isBorderBetween(y0, y1)`, when given, also counts two bands as touching when every
+ * pixel row between them is border, whatever the border's thickness. The 4px pixel gap
+ * alone assumed the captures above, but borders scale with the panel (measured
+ * 2026-12-19: about 0.015 of the panel's width, 10px at 2560 and 16px at 4K), and at
+ * 2560 a 9px border failed the 8px limit, so 3 of 10 rows were kept (RH 2560 test00).
  */
 export function keepContiguousRowStack(
   bands: RowBand[],
@@ -333,25 +365,21 @@ export function keepContiguousRowStack(
   return best;
 }
 
+// --- Cells -------------------------------------------------------------------
+
 /**
- * The parchment plate INSIDE a cell's frame - the part that actually holds the
- * glyph - measured rather than assumed.
+ * Idea: the plate is bounded by the cell's own top and bottom frame edges, which are dark
+ * rows about one cell width apart (cells are roughly square) - found by scanning rows the
+ * way cell borders are found by scanning columns.
  *
- * A cell's x/width come from real border-line detection and are precise, but
- * its y/height are `rowTop` plus a fixed fraction of row height, which consults
- * no pixel at all. So the glyph sits at a different vertical offset and scale
- * in every crop and the aspect ratio wanders (22x23 next to 40x23 within one
- * row, measured).
+ * A cell's x/width come from real border-line detection and are precise, but its y/height
+ * are `rowTop` plus a fixed fraction of row height, which consults no pixel at all. So the
+ * glyph sat at a different vertical offset and scale in every crop and the aspect ratio
+ * wandered (22x23 next to 40x23 within one row, measured). The squareness prior picks the
+ * frame out from the row bevel, the shadow under the icons, and the reward text below.
  *
- * Found by scanning ROWS the same way cell borders are found by scanning
- * columns: the cell's own top and bottom frame edges are dark horizontal runs
- * across its width. Candidate pairs are scored on a strong prior - cells are
- * roughly SQUARE, so the two edges should sit about one cell width apart -
- * which picks the frame out from the row bevel, the shadow under the icons, and
- * the reward text below.
- *
- * Returns null when no convincing pair is found, so the caller can fall back to
- * the unrefined rect rather than trust a bad guess.
+ * Returns null when no convincing pair is found, so the caller can fall back to the
+ * unrefined rect rather than trust a bad guess.
  */
 export function findCellPlate(
   grayMat: any,
@@ -368,8 +396,7 @@ export function findCellPlate(
   // every row look like a frame edge - so rows are measured over the middle of
   // the cell only. The RETURNED plate is the full cell minus just the frame's
   // thickness: insetting the result by the scan margin too produced a 22x31
-  // plate inside a 38px cell, an arbitrary inner slice with the wrong aspect,
-  // which is the very thing this function exists to prevent.
+  // plate inside a 38px cell, an arbitrary inner slice with the wrong aspect.
   const scanInset = Math.max(1, Math.round(cell.w * 0.2));
   const framePad = Math.max(2, Math.round(cell.w * 0.08));
   const scanFrom = Math.max(0, cell.x + scanInset);
@@ -417,20 +444,19 @@ export function findCellPlate(
 }
 
 /**
- * Within one row's icon zone, finds border columns and pairs them into cell
- * rectangles left to right, stopping at the first gap wide enough to mean
+ * Idea: border columns (dark runs UNION gold runs) in the row's icon zone, paired left to
+ * right into cells on a fixed pitch, stopping at the first gap wide enough to mean
  * "icons ended".
  *
- * Two independent border-column signals, unioned: near-full-height DARK runs (a
- * plain cell's thin border) and near-full-height GOLD-hued runs (a caged cell's
- * own thick frame). Gold needs its own signal rather than a looser dark
- * threshold, because gold is genuinely BRIGHT - it fails a dark test outright,
- * which is exactly why a caged cell's border used to vanish from detection
- * entirely. A pitch-arithmetic-only fix (assume a missing line always leaves one
- * clean multiple-of-pitch gap) was tried first and found unreliable against real
- * pixels: a caged cell's own content can register a short noisy dark run near
- * its true border rather than leaving an obviously oversized gap, and pitch
- * arithmetic cannot tell that from a genuine cell.
+ * The two signals: near-full-height DARK runs (a plain cell's thin border) and
+ * near-full-height GOLD-hued runs (a caged cell's own thick frame). Gold needs its own
+ * signal rather than a looser dark threshold, because gold is genuinely BRIGHT - it fails
+ * a dark test outright, which is why a caged cell's border used to vanish from detection
+ * entirely. A pitch-arithmetic-only fix (assume a missing line always leaves one clean
+ * multiple-of-pitch gap) was tried first and found unreliable against real pixels: a
+ * caged cell's own content can register a short noisy dark run near its true border
+ * rather than leaving an obviously oversized gap, and pitch arithmetic cannot tell that
+ * from a genuine cell.
  *
  * @returns cells in full-image pixel coordinates
  */
@@ -474,19 +500,14 @@ export function detectCellsInRow(
     );
   }
 
-  // The parchment this UI is drawn on is a warm beige/brown - inside the SAME
-  // gold hue band as a genuine border, just at lower saturation and coverage.
-  // An absolute floor alone collided (measured, back when this scan shared
-  // `satMin` with the other bands: background columns often read 0.3-0.6 gold
-  // coverage, a true gold border column 0.65-0.95), so it also has to stand out
-  // from this row's OWN median gold coverage, the background's local baseline.
-  //
-  // "just at lower saturation" is now acted on rather than worked around: this
-  // scan takes `goldSatMin` (100), which sits in the measured gap between
-  // parchment (S 35-99) and a real gold line (S 108-140), so the background
-  // barely registers. Verified as a no-op on the fixtures - same 17 rows, same
-  // 17 exact cell counts - so the contrast check below is kept as the belt to
-  // this braces rather than retuned on evidence that no longer exists.
+  // The parchment is a warm beige/brown inside the SAME gold hue band as a genuine
+  // border, just at lower saturation and coverage. Back when this scan shared `satMin`
+  // with the other bands, background columns often read 0.3-0.6 gold coverage against
+  // 0.65-0.95 for a true gold border column, so an absolute floor alone collided and a
+  // column also has to stand out from this row's OWN median gold coverage. Since the
+  // scan takes `goldSatMin` the background barely registers; verified a no-op on the
+  // fixtures (same 17 rows, same 17 exact cell counts), so the contrast check is kept
+  // as a second guard rather than retuned on evidence that no longer exists.
   const goldBaseline = thresholds ? median(goldCoverages) : 0;
 
   const borderCols: number[] = [];
@@ -516,14 +537,13 @@ export function detectCellsInRow(
     }
   }
 
-  // A caged cell's border is not one clean run of hit columns: it is a dark
-  // inner bevel, then a small transitional gap where neither dark nor gold
-  // clears its threshold, then the gold ring itself - a ~3px dip that splits
-  // what is structurally ONE border into two rawLines entries. The collapse
-  // above cannot bridge that without risking merging two genuinely adjacent
-  // plain borders, so fix it with a fact that holds regardless of colour: two
-  // REAL cell boundaries can never be closer than about a cell's minimum width,
-  // since a cell has positive width by definition.
+  // A caged cell's border is not one clean run of hit columns: it is a dark inner
+  // bevel, then a ~3px transitional gap where neither dark nor gold clears its
+  // threshold, then the gold ring - which splits what is structurally ONE border into
+  // two rawLines entries. The collapse above cannot bridge that without risking
+  // merging two genuinely adjacent plain borders, so use a fact that holds regardless
+  // of colour: two REAL cell boundaries are never closer than about a cell's minimum
+  // width.
   const lines: number[] = [];
   for (const x of rawLines) {
     if (lines.length > 0 && x - lines[lines.length - 1] < minCellWidthPx) {
@@ -551,12 +571,11 @@ export function detectCellsInRow(
     const w = lines[i + 1] - left;
     if (w < minCellWidthPx) continue; // not a real cell gap
 
-    // A gap that is a clean MULTIPLE of the pitch is not the end of the strip -
-    // it is N cells whose shared borders went undetected (a caged cell's border
-    // is bright, and two ADJACENT caged cells hide three lines between them).
-    // Measured: an opulent-row capture had a 79px gap against a 39px pitch -
-    // exactly 2 cells - and the strip-end check below fired on it and discarded
-    // every remaining cell in the row.
+    // A gap that is a clean MULTIPLE of the pitch is not the end of the strip - it is
+    // N cells whose shared borders went undetected (a caged cell's border is bright,
+    // and two ADJACENT caged cells hide three lines between them). Measured: an
+    // opulent-row capture had a 79px gap against a 39px pitch - exactly 2 cells - and
+    // the strip-end check below fired on it and discarded every remaining cell.
     const multiple = pitch > 0 ? Math.round(w / pitch) : 1;
     if (multiple >= 2 && Math.abs(w - multiple * pitch) <= pitch * 0.35) {
       for (let k = 0; k < multiple; k++) {
@@ -574,18 +593,17 @@ export function detectCellsInRow(
     cells.push({ x: left, y: zoneTop, w, h: zoneHeight });
   }
 
-  // marginXFraction keeps the panel's decorative outer FRAME out of the
-  // border-line search, which is right for a full screenshot - but a tightly
-  // calibrated region has no frame, and its first cell starts almost
-  // immediately. Measured across every single-row capture: the first cell's
-  // left border sits at x~3-5 while the margin starts the scan at x=14, so that
-  // border is never seen and the FIRST cell is silently dropped - the whole
-  // "detected 3, expected 4" off-by-one, not a trailing-edge problem.
+  // marginXFraction keeps the panel's decorative outer FRAME out of the border-line
+  // search, which is right for a full screenshot - but a tightly calibrated region has
+  // no frame, and its first cell starts almost immediately. Measured across every
+  // single-row capture: the first cell's left border sits at x~3-5 while the margin
+  // starts the scan at x=14, so that border is never seen and the FIRST cell is
+  // silently dropped (the "detected 3, expected 4" off-by-one).
   //
-  // Rather than shrink the margin (letting the frame back in on full captures),
-  // extend outward from the cells actually found: the pitch is known and
-  // stable, so step one cell further out at each end and keep it only if that
-  // span carries comparable INK to the cells already found.
+  // Rather than shrink the margin (letting the frame back in on full captures), extend
+  // outward from the cells actually found: the pitch is known and stable, so step one
+  // cell further out at each end and keep it only if that span carries comparable INK
+  // to the cells already found, and a plate.
   const columnDark = (x: number): number => {
     if (x < 0 || x >= cols) return 0;
     if (x >= xMin && x < xMax) return darkFractions[x - xMin];
@@ -606,11 +624,10 @@ export function detectCellsInRow(
   };
   if (cells.length > 0 && pitch > 0) {
     const inkFloor = median(cells.map((c) => meanDarkOver(c.x, c.x + c.w))) * 0.6;
-    // Ink alone is too weak a test at the trailing end, because a row's reward
-    // text sits beside the icons and is full of ink - measured, this walked two
-    // phantom cells straight into the text of a 5-icon row and reported 7. A
-    // real cell is a framed box, so require the candidate to yield a PLATE.
-    // Text has no frame and produces none.
+    // Ink alone is too weak a test at the trailing end, because a row's reward text
+    // sits beside the icons and is full of ink - measured, this walked two phantom
+    // cells straight into the text of a 5-icon row and reported 7. A real cell is a
+    // framed box, so the candidate must also yield a PLATE; text has no frame.
     const extend = (candidate: CellRect): CellRect | null => {
       if (meanDarkOver(candidate.x, candidate.x + candidate.w) < inkFloor) return null;
       const plate = findCellPlate(grayMat, candidate, rowTop, rowBottom, geometry);
@@ -647,6 +664,8 @@ export function detectCellsInRow(
   return cells;
 }
 
+// --- Cell classification (cage and frame) -------------------------------------
+
 export interface ClassifiedCell {
   cell: CellRect;
   profile: HueBandColumnProfile;
@@ -666,15 +685,14 @@ export interface ClassifiedCell {
 }
 
 /**
- * Samples ONLY the leftmost (or rightmost) columns of a cell, not a full
+ * Idea: sample ONLY the leftmost (or rightmost) columns of a cell, not a full
  * top+bottom+left+right box ring.
  *
- * Found necessary, not stylistic: a cell's X bounds come from the same precise
- * per-column border detection that defines the cell, so x=0 / x=w-1 sit exactly
- * on the real border - but its Y bounds come from the cruder row-band
- * calculation, so a full ring's top and bottom rows are frequently 1-2px off
- * the true border and pull the average back toward plain background. Confirmed
- * by raw pixel dump: the left/right edge columns read a clean, strong border
+ * A cell's X bounds come from the same precise per-column border detection that defines
+ * the cell, so its left and right edge columns sit exactly on the real border - but its
+ * Y bounds come from the cruder row-band calculation, so a full ring's top and bottom
+ * rows are frequently 1-2px off the true border and pull the average back toward plain
+ * background. Confirmed by raw pixel dump: the edge columns read a clean, strong border
  * hue; the top/bottom rows did not.
  */
 function edgeWindowColumnProfile(
@@ -691,20 +709,18 @@ function edgeWindowColumnProfile(
 }
 
 /**
- * Classifies every cell in a detected row against that SAME row's own median
- * border reading - no separate background sample needed.
+ * Idea: judge every cell against that SAME row's own low-quantile border reading, so no
+ * separate background sample is needed and a whole-row tint cancels out.
  *
- * A single averaged hue against an absolute range cannot tell "this border is
- * genuinely tiered" from "ambient lighting or a whole-row hover tint pushed a
- * plain border into the same hue range". The game really does tint an entire
- * row gold while the cursor is over it, which would flag every cell in a
- * hovered row. The fix is CONTRAST against a local baseline: this row's median
- * hue-band coverage across its own cells. Most cells in a real row are plain,
- * so the median approximates "what a plain border reads as in THIS capture" -
- * and critically it moves WITH the hover tint, so a uniformly shifted row still
- * reports "none" for every cell instead of flipping them all on.
+ * A single averaged hue against an absolute range cannot tell "this border is genuinely
+ * tiered" from "ambient lighting or a whole-row hover tint pushed a plain border into the
+ * same hue range". The game really does tint an entire row gold while the cursor is over
+ * it, which would flag every cell in a hovered row. The fix is CONTRAST against a local
+ * baseline: most cells in a real row are plain, so the baseline approximates "what a
+ * plain border reads as in THIS capture", and it moves WITH the hover tint, so a
+ * uniformly shifted row still reports "none" for every cell.
  *
- * A row with only one cell has no meaningful median and falls back to an
+ * A row with only one cell has no meaningful baseline and falls back to an
  * absolute-floor-only check.
  *
  * `cropBgra(rect)` must return an owned BGRA Mat for that rect; this function
@@ -752,10 +768,10 @@ export function classifyRowCells(
     const rightProfile = edgeWindowColumnProfile(cropBgra, right, thresholds);
     return {
       cell,
-      // Tier reads one edge, as before; the cage needs both (see `cageGold`).
+      // Tier reads one edge; the cage needs both (see `cageGold`).
       profile: atImageEdge ? rightProfile : leftProfile,
-      // A CAGE ENCLOSES. It has a bar at both of this cell's edges, so the
-      // weaker of the two is the honest reading.
+      // A CAGE ENCLOSES: it has a bar at both of this cell's edges, so the weaker
+      // of the two is the honest reading.
       //
       // Found necessary 2026-09-17, and it is what makes the outward reach above
       // safe. That reach reads into the 2px gutter between cells, so a caged
@@ -773,21 +789,17 @@ export function classifyRowCells(
     };
   });
 
-  // The baseline is a LOW QUANTILE, not the median.
-  //
-  // `median` here returns the upper of the two middle values, so a row where
-  // half the cells are caged took its baseline FROM the cages: measured on a
-  // 4-cell row with 2 caged cells, ambient came out equal to the cage reading,
-  // contrast went to 0, and both cages were rejected. Every 2-cell row was
-  // degenerate the same way, and strictly worse than a 1-cell row, which at
-  // least falls through to the absolute floor. That matters because a row can
-  // carry more than one gilded rune (EXPEDITION_LEAGUE_MECHANIC.md §4) - no
-  // fixture has one yet, which is why the suite could not see this.
-  //
-  // The 25th percentile keeps the original intent - "what does a plain border
-  // read as in THIS capture", which is what makes the check survive a whole-row
-  // hover tint - while staying plain until more than a quarter of the row is
-  // caged.
+  // The baseline is the 25th percentile, not the median. `median` returns the
+  // upper of the two middle values, so a row where half the cells are caged took
+  // its baseline FROM the cages: measured on a 4-cell row with 2 caged cells,
+  // ambient came out equal to the cage reading, contrast went to 0, and both cages
+  // were rejected. Every 2-cell row was degenerate the same way, and strictly worse
+  // than a 1-cell row, which at least falls through to the absolute floor. That
+  // matters because a row can carry more than one gilded rune
+  // (EXPEDITION_LEAGUE_MECHANIC.md §4) - no fixture has one yet, which is why the
+  // suite could not see this. The 25th percentile keeps "what a plain border reads
+  // as in THIS capture" (and so survives a whole-row hover tint) while staying plain
+  // until more than a quarter of the row is caged.
   const bandFloorLevel = (values: number[]) => {
     const sorted = [...values].sort((a, b) => a - b);
     return sorted[Math.floor((sorted.length - 1) * 0.25)];
@@ -811,32 +823,23 @@ export function classifyRowCells(
     qualifies(s.cageGold, "gold", thresholds.cageFloor, thresholds.cageContrast);
 
   return samples.map((s) => {
-    // Gold in the edge window means the cage, full stop. There is no positional
-    // test here any more, and no gold `tier`.
-    //
-    // RETRACTED 2026-09-17, by measurement. Both used to exist to separate "the
-    // cage's gold" from "the rune's OWN gold frame", on the strength of an
-    // opulent rune being gold-tiered AND caged. Scanning a caged opulent cell
-    // column by column shows it has no gold frame to separate: outside-in it
-    // reads cage gold (H~20-24, S~110-120, V~170-200), then the SAME dark brown
-    // frame every other cell has (H~11-15, S~95-110, V~135), then parchment. A
-    // caged `protective` cell one fixture over has the identical structure. The
-    // gold that was read as opulent's "tier" is its GLYPH, which is drawn in
-    // gold ink on the plate - a different thing in a different place, and the
-    // reason the fallback looked right. See EXPEDITION_LEAGUE_MECHANIC.md §5.1.
-    //
-    // The positional gate cost real cages: it rejected gold peaks at window
-    // offsets 5-7, which is simply where the cage line lands when cell
-    // splitting puts the cell's left edge a pixel or three inside it.
+    // Gold in the edge window means the cage, full stop: no positional test, no gold
+    // `tier`. RETRACTED 2026-09-17, by measurement. Both existed to separate "the
+    // cage's gold" from "the rune's OWN gold frame", on the strength of an opulent
+    // rune being gold-tiered AND caged. Scanning a caged opulent cell column by
+    // column shows it has no gold frame to separate: outside-in it reads cage gold
+    // (H~20-24, S~110-120, V~170-200), then the SAME dark brown frame every other
+    // cell has (H~11-15, S~95-110, V~135), then parchment. A caged `protective`
+    // cell one fixture over has the identical structure. The gold that was read as
+    // opulent's "tier" is its GLYPH, drawn in gold ink on the plate. The positional
+    // gate also cost real cages: it rejected gold peaks at window offsets 5-7, which
+    // is where the cage line lands when cell splitting puts the cell's left edge a
+    // pixel or three inside it. See EXPEDITION_LEAGUE_MECHANIC.md §5.1.
     const carriesForward = isCage(s);
 
-    // Tier is the rune's OWN frame colour. Only blue and purple can be that -
-    // gold belongs to the cage - so nothing here can return "gold".
-    //
-    // Note that this is NOT the rune's tier in the game's sense: the frame is
-    // per-panel state (the same rune is blue-framed in one capture and plain in
-    // another), while the tier is carried by the glyph's ink colour and is
-    // fixed per rune shape. Same doc, same section.
+    // Tier is the rune's OWN frame colour. Only blue and purple can be that - gold
+    // belongs to the cage - so nothing here can return "gold". Not the rune's tier in
+    // the game's sense (see ClassifiedCell.tier).
     let tier: ClassifiedCell["tier"] = "none";
     let bestContrast = -Infinity;
     for (const band of ["blue", "purple"] as const) {
@@ -852,28 +855,14 @@ export function classifyRowCells(
   });
 }
 
-/**
- * A pixel row between two bands counts as border when at least this share of it is dark.
- * Measured on the 4K Saga capture: rows inside a 16px bar border read 0.66-1.00 (the
- * border's bevel dips in the middle), parchment and reward-text rows 0.00-0.21. Well
- * inside that gap, so the bands that the stack joins are the ones a border separates.
- */
-const BORDER_ROW_DARK_FRACTION = 0.3;
-/**
- * ...and a border is at most this thick, as a fraction of the scanned width. Real bar
- * borders measure 0.015-0.016 (RH 2560, own 4K). Dark gaps that are NOT a row border
- * start at 0.037 (the 17px furniture gap of full_uncropped_3rows) and the empty area
- * under the reward list spans 0.3 or more; with no cap, or a cap of 0.04, each joined
- * a phantom band onto an own capture.
- */
-const BORDER_MAX_WIDTH_FRACTION = 0.025;
+// --- Panel locator -----------------------------------------------------------
 
 /** How far the gold-profile strip reaches beyond the outer cells, as a fraction of cell width. */
 const STRIP_REACH_FRACTION = 0.12;
 
-// Panel locator: the strongest column step in the crop (the idea is RuneHelper's
-// PanelPreparation.cpp), taken as the panel's frame. Measured 2026-12-10 over all 49
-// fixtures, span 3 and contrast 30:
+// Idea: the strongest column step in the crop is the panel's frame (the idea is
+// RuneHelper's PanelPreparation.cpp). Measured 2026-12-10 over all 49 fixtures, span 3
+// and contrast 30:
 //  - RIGHT edge, searched from 0.55 of the width: on tight crops the strongest step is
 //    the panel's own frame at 0.92-1.00 (share of rows 0.28-0.91). With 20% of the width
 //    padded each side, dark and bright noise put it within 4 px of the true edge in every
@@ -976,8 +965,11 @@ function outerUniformShare(data: Uint8Array, rows: number, cols: number, x: numb
 }
 
 /**
- * The panel's column range inside the crop: [0, cols) when the crop already ends at
- * the panel or no edge is convincing, otherwise the frame columns found.
+ * Idea: a surround on the right (uniform strip behind a strong column step) means the
+ * crop is loose, so the step is the panel's frame; a tight crop is never narrowed.
+ *
+ * Returns the panel's column range inside the crop: [0, cols) when the crop already ends
+ * at the panel or no edge is convincing, otherwise the frame columns found.
  */
 export function locatePanelColumns(grayMat: any): { left: number; right: number } {
   const rows: number = grayMat.rows;
@@ -1003,6 +995,8 @@ export function locatePanelColumns(grayMat: any): { left: number; right: number 
   return { left: leftOk ? l.x : 0, right: r.x };
 }
 
+// --- Whole panel -------------------------------------------------------------
+
 export interface DetectedRow extends RowBand {
   cells: CellRect[];
   /**
@@ -1014,19 +1008,19 @@ export interface DetectedRow extends RowBand {
 }
 
 /**
- * Image -> rows -> cells, in full-image pixel coordinates.
+ * Idea: run the stages above in order on the panel's own columns, then shift x back so
+ * every coordinate returned is still a column of the full crop.
  *
- * `thresholds` enables the gold-column border signal during cell splitting;
- * passing null falls back to dark-lines-only, which is still correct for a row
- * with no caged cells.
+ * Image -> rows -> cells, in full-image pixel coordinates. `thresholds` enables the
+ * gold-column border signal during cell splitting and the strip gold profile; passing
+ * null falls back to dark-lines-only, which is still correct for a row with no caged
+ * cells.
  */
 export function detectPanel(
   bgraMat: any,
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
   thresholds: TierThresholds | null = null,
 ): DetectedRow[] {
-  // Narrow to the panel's frame first, detect inside it, then shift x back so every
-  // coordinate returned is still a column of the full crop.
   const full = toGrayMat(bgraMat);
   let left: number;
   let right: number;

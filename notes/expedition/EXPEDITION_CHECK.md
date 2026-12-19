@@ -103,7 +103,7 @@ letters `I`/`O`, specifically in the leading quantity-prefix token — `"1x"` co
 as `"IX"`, `"10x"` as `"IOX"` — never elsewhere in a line, and never for other digits
 (`2x`, `3x`, `5x` etc. read correctly). `ocr-text-repair.ts`'s `normalizeQuantityPrefix()`
 (called from `WindowsOcr.ts`) fixes this with a line-start-anchored regex before any line reaches the renderer's
-`parsing.ts`. This matters more than it might look: `parsing.ts`'s
+`parsing.ts`. This matters more than it might look: `row-text.ts`'s
 `MULTIPLIER_PATTERN` requires actual digits, so without this fix a real `"10x"` reward
 would silently lose its quantity (or worse, fail to parse as a known item at all) —
 confirmed directly: unnormalized `parseLine("IOX Chaos Orb")` returns
@@ -111,12 +111,12 @@ confirmed directly: unnormalized `parseLine("IOX Chaos Orb")` returns
 normalized `parseLine("10x Chaos Orb")` returns the correct `{quantity: 10,
 name: "chaos orb"}`.
 
-`parsing.ts` still contains several Tesseract-specific tolerances (`DIGIT_FOLD_MAP`
-reversing 0→o/1→l/5→s/8→b, `TRAILING_BARE_STACK_COUNT`'s `[\dlioOSB]` letter-for-digit
-class) that don't correspond to anything Windows OCR actually produces. They're
-harmless dead tolerance, not wrong — left in place rather than stripped out, since
-removing them buys nothing and a future engine swap might reintroduce a need for
-similar tolerance.
+Two letter-for-digit tolerances date from Tesseract. `DIGIT_FOLD_MAP` (`row-text.ts`:
+0→o, 1→l, 5→s, 8→b) is live, not dead: `digitFold` (`parsing.ts`) uses it for price
+lookups of names that contain digits (`price-match.ts`), and `row-text.ts` uses it to
+fold misread letters such as "0RB" back to "ORB". `TRAILING_BARE_STACK_COUNT`'s
+`[\dlioOSB]` class (`parsing.ts`) matches nothing Windows OCR has been seen to produce;
+it is kept as harmless tolerance for a future engine swap.
 
 ## Non-obvious constraints for future work
 
