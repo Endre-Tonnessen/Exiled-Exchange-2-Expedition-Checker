@@ -18,7 +18,7 @@ upstream mirror branch on GitHub (the old `master` mirror was deleted on
 2026-12-08): a pushed mirror ran upstream's workflows in this repo.
 
 **Last merged upstream tag: `v1.0.101`** (as `upstream/v1.0.101`; merged 2026-12-14,
-app changes only, see row 16).
+app changes only, the rule row 16 then had).
 Found with `git tag --merged HEAD 'upstream/*' | sort -V | tail -1` (the highest
 tag that is an ancestor of the branch; `git merge-base --is-ancestor` agrees).
 Update this line in the same commit as each sync merge.
@@ -61,6 +61,24 @@ gh pr create --base <current release branch>
   last upstream commit merged in. Several commands below rely on that.
 - **Merge, never rebase.** The divergence is ~23 commits; a rebase re-resolves
   every conflict every time, a merge resolves each one once and remembers it.
+
+The `sync-upstream` skill (`.claude/skills/sync-upstream/`) runs this whole
+procedure, including the review below.
+
+### Reviewing a sync
+
+The owner decides what comes in; the agent does the rest (owner, 2026-12-19).
+
+- **The agent settles** every conflict a ledger row covers, runs the impact and
+  security review, verifies, and opens the sync PR. It never merges it.
+- **The PR body is the review**, in this order: *Decisions for you* (only what no
+  rule settles, or "None"); *Upstream changes* per tag; *Where it hits this project*
+  (upstream change, fork area or ledger row, effect); *Security* (dependencies and
+  lockfiles, workflows, `main/` code, new endpoints, install scripts); *Conflicts and
+  resolution*; *Verified / Not verified*.
+- **The owner** reads it, says what not to take (by default everything comes in),
+  and merges with `gh pr merge --merge`. Leaving something out means reverting it in
+  its own commit on the sync branch, with a ledger row so the next sync keeps it out.
 
 ## Where a conflict can happen at all
 
@@ -388,19 +406,21 @@ code rather than in generated data, costs nothing at merge time.
   from `optionalDependencies` to `devDependencies`, as in `main`; that doesn't change
   the app (Vite bundles only imports) but keeps `npm audit --omit=dev` honest.
 
-### 16. Syncs take upstream's app changes only
+### 16. Non-app files mirror upstream unless the fork has its own content
 
-- **Files:** `docs/` (upstream's VitePress site), `.github/ISSUE_TEMPLATE/`,
-  `versionCheck.py`, plus `README.md` (row 5).
-- **Why it exists:** owner's decision (2026-12-14): a sync brings in the app —
-  `main/`, `renderer/` code and data, version fields — and nothing that serves
-  upstream's own project (its docs site, issue forms, release tooling). From the
-  v1.0.101 merge on, these files are resolved to the fork's side even without a
-  conflict (`git checkout HEAD -- <files>` before committing the merge).
+- **Files kept ours:** `README.md` and `DEVELOPING.md` (row 5), `.gitignore` (row 7),
+  `docs/ocr-guide.md` (row 14's fork note). Everything else upstream owns outside
+  `main/` and `renderer/` (its `docs/` site, `.github/ISSUE_TEMPLATE/`,
+  `versionCheck.py`, ...) is upstream's file, unchanged; workflows follow row 8.
+- **Why it exists:** owner's decision (2026-12-19), replacing the 2026-12-14 rule
+  "syncs take app changes only". Keeping a stale copy of an upstream file the fork
+  doesn't use (issues are off on the repo; the docs site isn't published) bought a
+  conflict at every sync and nothing else. Mirroring makes those merges clean.
 - **Drop it when:** never; it's a scope rule, not a workaround.
-- **Careful:** a tag merge records the files as resolved, so a later upstream edit
-  to the same lines comes back as a conflict; keep ours again. Before committing a
-  sync, `git diff --cached --name-only HEAD` should list only app paths.
+- **Careful:** a kept file conflicts when upstream edits near the fork's content:
+  re-apply the fork's content on upstream's new version (README: keep ours wholesale,
+  row 5). A new fork edit to an upstream-owned file joins the kept list here, in the
+  same commit. Fork-only files are not affected.
 
 ## When a conflict hits
 
