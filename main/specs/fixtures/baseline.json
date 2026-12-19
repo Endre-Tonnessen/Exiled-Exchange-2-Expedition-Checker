@@ -335,6 +335,14 @@
     "tierCorrect": 25,
     "cageCorrect": 25
   },
+  "full_live_images/runeshape-4k-sagas.json": {
+    "rowsDetected": 5,
+    "rowsFound": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 2,
+    "tierCorrect": 18,
+    "cageCorrect": 18
+  },
   "More_complex_test_1/full_uncropped_3rows.json": {
     "rowsDetected": 3,
     "rowsFound": 3,

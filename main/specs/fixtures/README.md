@@ -33,8 +33,11 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (49 captures, 351 truth rows, after the refactor; equals `baseline.json`): rows 270/351
-(+4 phantom), cell counts 199, tier 85/87, cage 135/144. The 2026-09-17 block above is the original
+Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19): rows 275/359
+(+4 phantom), cell counts 201, tier 103/105, cage 153/162. The last addition,
+`full_live_images/runeshape-4k-sagas` (own 4K capture, wrapped Saga rows), scored rows 5/8, cell
+counts 2/8, tier 18/18, cage 18/18; rows pair with truth by index, so its cell-count figure is
+partly an artefact of the three missed Saga rows (FINDINGS R43). The 2026-09-17 block above is the original
 11-capture scorecard, kept for the history of the two fixes below.
 
 At the time of the port these read `tier 79/82` and `cage 74/87`. Both moved on
@@ -174,8 +177,8 @@ PNGs. They ship OCR output but no truth, so row text is read from the image and 
 from the recipe table as for RuneHelper (`ground-truth/external/exile-appraiser/`); cage and tier
 are omitted, clipped and "Undiscovered" rows are left out. The captures include the tab strip,
 a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands (icons above,
-text below). Each such row is recorded as one row: an assumption, not verified in game
-(`notes/expedition/FINDINGS.md` D3). Measured on import: rows 10/36, cell counts 6/36
+text below). Each such row is recorded as one row, which an own 4K capture later confirmed in game
+(`full_live_images/runeshape-4k-sagas.png`, 2026-12-19; `notes/expedition/FINDINGS.md` D3, R43). Measured on import: rows 10/36, cell counts 6/36
 (runes 5/10 and 5/10, uniques 0/11 and 0/11, currency 3/10 and 0/10, gems 2/5 and 1/5), so with
 everything in the suite: rows 274/351 detected, cell counts 199/351, tier 85/87, cage 135/144. Since the phantom split (see Vision snapshots) the same run reads rows 270/351 (+4 phantom).
 
@@ -185,7 +188,7 @@ this work has already made once.
 
 ## Vision snapshots
 
-`vision/<image path>.vision.json` holds the detector's own output for every image (49 files), so
+`vision/<image path>.vision.json` holds the detector's own output for every image (50 files), so
 renderer tests, which cannot load OpenCV, can replay the vision step. Same layout as `ocr/`.
 Schema (`schema: 1`): `image`, `width`, `height`, `region` (the fractions the suite passes) and
 `result` (`RuneDetectionResult` without `elapsed`, so the file is deterministic). The suite compares
@@ -200,11 +203,11 @@ Rows still pair with truth by index, so the figure is a ceiling on rows actually
 ## OCR snapshots
 
 `ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
-(49 files, `external/` ones included), so a test can replay the OCR step without Windows or the
-game. Over the 49 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
-`ocr-baseline.json`) matches 313 of 351 truth rows, exact quantity on 311, 38 missed, 46
-phantom lines, 0 truth rows unparsable. This scores parsing only: production also resolves
-names to prices, which can rescue near-misses, so 313/351 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
+(50 files, `external/` ones included), so a test can replay the OCR step without Windows or the
+game. Over the 50 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
+`ocr-baseline.json`) matches 322 of 359 truth rows, exact quantity on 320, 37 missed, 45
+phantom lines, 0 truth rows unparsable (summed from `ocr-baseline.json`, 2026-12-19). This scores parsing only: production also resolves
+names to prices, which can rescue near-misses, so 322/359 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
 baseline records scores, not answers. Regenerate from the repo root, on Windows only:
 `node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
 (`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
