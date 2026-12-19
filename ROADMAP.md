@@ -484,6 +484,12 @@ fire spell skills wand.
 **Where:** the same function; the magic-tablet chip just above it (`LOCAL_DIVERGENCE.md`
 row 2) becomes a special case of the general rule, so fold it in and update that row.
 
+**Waystones too (found 2026-12-19):** since upstream v1.0.102 a waystone (Map) gets only
+the exact preset, like a tablet, and both are in `CONSUMABLE_CRAFTABLE_ITEM`, which
+upstream's new exact-preset Magic chip skips. So a magic waystone may have the gap the
+tablet switch (`49c9a080`) closed. Check whether it matters for waystone prices before
+extending the switch.
+
 **Not the same as** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`,
 C16): that only covers the Base Item tab's badge.
 
