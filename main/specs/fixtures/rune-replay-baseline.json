@@ -19,7 +19,7 @@
   "EA": {
     "truthRows": 36,
     "joined": 34,
-    "countRight": 25,
+    "countRight": 33,
     "runesRight": 32,
     "runesRightJoined": 30,
     "gildGraded": 0,
@@ -121,7 +121,7 @@
   "TOTAL": {
     "truthRows": 359,
     "joined": 290,
-    "countRight": 265,
+    "countRight": 273,
     "runesRight": 307,
     "runesRightJoined": 278,
     "gildGraded": 206,

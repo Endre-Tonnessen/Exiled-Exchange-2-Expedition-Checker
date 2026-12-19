@@ -27,7 +27,7 @@
     "rowsDetected": 10,
     "rowsFound": 10,
     "rowsPhantom": 0,
-    "cellCountExact": 4,
+    "cellCountExact": 9,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -35,7 +35,7 @@
     "rowsDetected": 7,
     "rowsFound": 5,
     "rowsPhantom": 2,
-    "cellCountExact": 2,
+    "cellCountExact": 5,
     "tierCorrect": 0,
     "cageCorrect": 0
   },

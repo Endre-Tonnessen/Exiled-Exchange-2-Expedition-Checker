@@ -557,14 +557,30 @@ export function detectCellsInRow(
 
   // Collapse adjacent border-column runs to their centre (each real border line
   // is a few px thick).
+  // A run that starts at the scan start AND is dark all the way to the crop's left edge
+  // is the panel's FRAME, not a cell border (a crop wider than the panel keeps the frame
+  // wider than marginXFraction). Measured on runeshape-gems-en-06: columns 0-38 100% dark,
+  // the run's centre merged with the first real border into a bogus first cell, so 3-icon
+  // rows read 4; currency-en-05 and uniques-en-04 the same. Its end bounds the outward
+  // extension below. A thin border never reaches the crop edge, so a tight crop is spared.
   const rawLines: number[] = [];
+  let frameEnd = 0;
+  const darkToLeftEdge = (from: number): boolean => {
+    for (let x = from - 1; x >= 0; x--) {
+      let dark = 0;
+      for (let y = zoneTop; y < zoneBottom; y++) if (data[y * cols + x] < geometry.darkLuminance) dark++;
+      if (dark / zoneHeight < geometry.cellBorderColumnCoverage) return false;
+    }
+    return true;
+  };
   let runStart: number | null = null;
   for (let i = 0; i < borderCols.length; i++) {
     if (runStart === null) runStart = borderCols[i];
     const isLast = i === borderCols.length - 1;
     const gapToNext = isLast ? Infinity : borderCols[i + 1] - borderCols[i];
     if (gapToNext > 2) {
-      rawLines.push(Math.round((runStart + borderCols[i]) / 2));
+      if (runStart === xMin && darkToLeftEdge(xMin)) frameEnd = borderCols[i] + 1;
+      else rawLines.push(Math.round((runStart + borderCols[i]) / 2));
       runStart = null;
     }
   }
@@ -667,7 +683,7 @@ export function detectCellsInRow(
     };
     for (let added = 0; added < 2; added++) {
       const prevX = cells[0].x - pitch;
-      if (prevX < 0) break;
+      if (prevX < Math.max(0, frameEnd)) break;
       const cell = extend({
         x: Math.round(prevX),
         y: zoneTop,

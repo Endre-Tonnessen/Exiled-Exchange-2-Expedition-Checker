@@ -9,6 +9,7 @@
 
 import { describe, it, expect } from "vitest";
 import {
+  detectCellsInRow,
   detectRowBands,
   keepContiguousRowStack,
   type RowBand,
@@ -177,5 +178,36 @@ describe("detectRowBands floor-free bands (R45)", () => {
     // measured 0.061-0.063, real borders 0.012-0.021.
     const img = gray([[100, 115], [189, 249]]);
     expect(detectRowBands(img)).toEqual([]);
+  });
+});
+
+// R45 (first cell): on a crop wider than the panel the dark frame left of the row bar
+// reaches the scan start. Measured on runeshape-gems-en-06 (736 wide): columns 0-38 are
+// 100% dark, the bar starts at 39, and the frame's run centre was read as a cell border, so
+// rows of 3 icons read 4 (a 49px "cell" from the frame to the first border). A border run
+// that is dark all the way to the crop's left edge is the frame, never a cell border.
+describe("detectCellsInRow frame at the left edge (R45)", () => {
+  const cols = 400;
+  const rows = 60;
+  /** Parchment (200); dark (20) columns [from, to) over the full height. */
+  function gray(spans: Array<[number, number]>) {
+    const data = new Uint8Array(rows * cols).fill(200);
+    for (const [from, to] of spans) {
+      for (let y = 0; y < rows; y++) data.fill(20, y * cols + from, y * cols + to);
+    }
+    return { rows, cols, data };
+  }
+  const borders: Array<[number, number]> = [[50, 52], [90, 92], [130, 132], [170, 172]];
+
+  it("does not report the frame as a cell", () => {
+    // Frame over x 0-39 (the scan starts at 12); three cells between the 4 borders.
+    const cells = detectCellsInRow(gray([[0, 40], ...borders]), null, 0, rows);
+    expect(cells.map((c) => c.x)).toEqual([51, 91, 131]);
+  });
+
+  it("keeps a first border that is not the frame (a tight crop)", () => {
+    // Same row without the frame: the border at 14 does not reach the crop's edge.
+    const cells = detectCellsInRow(gray([[14, 16], [50, 52], [90, 92], [130, 132]]), null, 0, rows);
+    expect(cells.length).toBe(3);
   });
 });
