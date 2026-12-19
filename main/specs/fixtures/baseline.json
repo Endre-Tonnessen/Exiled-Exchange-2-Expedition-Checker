@@ -123,7 +123,7 @@
     "rowsDetected": 10,
     "rowsFound": 10,
     "rowsPhantom": 0,
-    "cellCountExact": 9,
+    "cellCountExact": 10,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -139,7 +139,7 @@
     "rowsDetected": 4,
     "rowsFound": 4,
     "rowsPhantom": 0,
-    "cellCountExact": 1,
+    "cellCountExact": 4,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -211,7 +211,7 @@
     "rowsDetected": 5,
     "rowsFound": 5,
     "rowsPhantom": 0,
-    "cellCountExact": 1,
+    "cellCountExact": 4,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -259,7 +259,7 @@
     "rowsDetected": 2,
     "rowsFound": 2,
     "rowsPhantom": 0,
-    "cellCountExact": 0,
+    "cellCountExact": 2,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -283,7 +283,7 @@
     "rowsDetected": 3,
     "rowsFound": 3,
     "rowsPhantom": 0,
-    "cellCountExact": 0,
+    "cellCountExact": 3,
     "tierCorrect": 0,
     "cageCorrect": 13
   },
@@ -291,7 +291,7 @@
     "rowsDetected": 5,
     "rowsFound": 5,
     "rowsPhantom": 0,
-    "cellCountExact": 4,
+    "cellCountExact": 5,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -299,7 +299,7 @@
     "rowsDetected": 4,
     "rowsFound": 4,
     "rowsPhantom": 0,
-    "cellCountExact": 1,
+    "cellCountExact": 2,
     "tierCorrect": 0,
     "cageCorrect": 6
   },
@@ -307,7 +307,7 @@
     "rowsDetected": 4,
     "rowsFound": 4,
     "rowsPhantom": 0,
-    "cellCountExact": 3,
+    "cellCountExact": 4,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -315,7 +315,7 @@
     "rowsDetected": 6,
     "rowsFound": 6,
     "rowsPhantom": 0,
-    "cellCountExact": 4,
+    "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -323,7 +323,7 @@
     "rowsDetected": 6,
     "rowsFound": 6,
     "rowsPhantom": 0,
-    "cellCountExact": 5,
+    "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 29
   },
@@ -339,7 +339,7 @@
     "rowsDetected": 5,
     "rowsFound": 5,
     "rowsPhantom": 0,
-    "cellCountExact": 2,
+    "cellCountExact": 5,
     "tierCorrect": 18,
     "cageCorrect": 18
   },
