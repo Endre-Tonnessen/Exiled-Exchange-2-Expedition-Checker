@@ -17,8 +17,8 @@ Upstream comes in **one release tag at a time**, through a PR. There is no
 upstream mirror branch on GitHub (the old `master` mirror was deleted on
 2026-12-08): a pushed mirror ran upstream's workflows in this repo.
 
-**Last merged upstream tag: `v1.0.101`** (as `upstream/v1.0.101`; merged 2026-12-14,
-app changes only, the rule row 16 then had).
+**Last merged upstream tag: `v1.0.104`** (as `upstream/v1.0.104`, after `v1.0.102` and
+`v1.0.103`; merged 2026-12-19, non-app files mirrored per row 16).
 Found with `git tag --merged HEAD 'upstream/*' | sort -V | tail -1` (the highest
 tag that is an ancestor of the branch; `git merge-base --is-ancestor` agrees).
 Update this line in the same commit as each sync merge.
