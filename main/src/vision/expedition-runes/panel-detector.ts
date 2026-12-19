@@ -6,7 +6,8 @@
 //   2. row lines           Row borders: near-full-width DARK pixel rows with a real body
 //                          (thickness), so a 1-2px stray line is not a border.
 //   3. detectRowBands      Row bands: two consecutive border lines a plausible row height
-//                          apart (a fraction of the panel WIDTH) bound one row.
+//                          apart (a fraction of the panel WIDTH; the floor is lifted between
+//                          two real borders) bound one row.
 //   4. row stack           keepContiguousRowStack: the reward list is the longest run of
 //                          bands touching each other (or separated only by border pixels);
 //                          title bar and furniture sit alone.
@@ -93,11 +94,12 @@ export const PANEL_GEOMETRY_DEFAULTS: PanelGeometry = {
    * reward rows: that shrinks total height toward one row's height and pushes a
    * perfectly normal row past the max, yielding zero rows.
    *
-   * KNOWN FLAW in the floor. Measured 2026-12-19 over all 50 fixtures, row height
-   * over panel width is 0.077-0.090 for ordinary rows and 0.146-0.156 for wrapped
-   * (tall) rows, those with 6+ runes and text on a second band. The 0.08 floor
-   * therefore sits INSIDE the ordinary range: real rows at 0.077-0.079 are lost,
-   * and EA uniques (0.073-0.074) get no rows at all. (An earlier note here said
+   * Measured 2026-12-19 over all 50 fixtures, row height over panel width is
+   * 0.073-0.090 for ordinary rows and 0.146-0.156 for wrapped (tall) rows, those with
+   * 6+ runes and text on a second band. The 0.08 floor therefore sits INSIDE the
+   * ordinary range, so it now applies only to a band with a crop-edge line or a line
+   * that is not border-sized; between two real borders a band is kept under it if it
+   * is not all border (R45, see detectRowBands). (An earlier note here said
    * "~0.12-0.16 across real captures"; that was wrong.) The value is left as is.
    */
   minRowHeightFraction: 0.08,
@@ -282,7 +284,9 @@ export function detectRowBands(
   // it (FINDINGS R43; measured 2026-12-19 over all 50 captures). A line touching the crop's
   // top or bottom is kept whatever its body: there the crop has cut the border.
   const minBodyPx = (cols - scanFromX) * STRAY_LINE_MAX_BODY_FRACTION;
-  const boundaryYs: number[] = [];
+  // Each kept y remembers its candidate's body extent and crop-edge flag: the band rule
+  // below needs them (R45).
+  const boundaryYs: Array<{ y: number; body: number; atCropEdge: boolean }> = [];
   for (let y = 0; y < rows; ) {
     if (dark[y] < geometry.rowLineDarkFraction) {
       y++;
@@ -296,25 +300,53 @@ export function detectRowBands(
     while (bodyEnd < rows && dark[bodyEnd] >= BORDER_ROW_DARK_FRACTION) bodyEnd++;
     const atCropEdge = bodyTop === 0 || bodyEnd === rows;
     if (atCropEdge || bodyEnd - bodyTop >= minBodyPx) {
-      for (let k = y; k < end; k++) boundaryYs.push(k);
+      for (let k = y; k < end; k++) boundaryYs.push({ y: k, body: bodyEnd - bodyTop, atCropEdge });
     }
     y = end;
   }
 
   // Collapse runs of adjacent dark rows (a border has real thickness) into one
-  // representative y each.
-  const collapsed: number[] = [];
-  for (const y of boundaryYs) {
-    if (collapsed.length > 0 && y - collapsed[collapsed.length - 1] <= minLineGapPx) continue;
-    collapsed.push(y);
+  // representative y each. A representative is the first y of its run, so it is a y of
+  // exactly one candidate and takes that candidate's info as is; a y skipped here, even one
+  // of another candidate within minLineGapPx, adds nothing, so no merge rule is needed.
+  const collapsed: Array<{ y: number; body: number; atCropEdge: boolean }> = [];
+  for (const b of boundaryYs) {
+    if (collapsed.length > 0 && b.y - collapsed[collapsed.length - 1].y <= minLineGapPx) continue;
+    collapsed.push(b);
   }
 
+  // A band between two real borders is not held to the floor (R45). Real rows measure
+  // 0.059-0.090 of the width, so the 0.08 floor dropped some (EA uniques 0/11). The floor
+  // did a second job, though: a thick border collapses to several lines a few px apart,
+  // and those slivers were all under it. Measured 2026-12-19 over all 50 fixtures and 15
+  // loose crops: 696 sub-floor bands lay between two non-edge lines; 693 were all-border
+  // slivers inside one thick border (h/w 0.004-0.078), 57 were real rows (h/w 0.059-0.080,
+  // none all-border), and the other 3 sat between "lines" with 0.061-0.063 bodies, a
+  // half-dark gradient area, not a border (real borders measure 0.012-0.021). So the floor
+  // is lifted only when both lines are away from the crop edge and border-sized, and the
+  // band then still has to contain a non-border pixel row. Everything else keeps [min, max].
+  const maxBodyPx = (cols - scanFromX) * BORDER_MAX_WIDTH_FRACTION;
+  const isBorderLine = (l: { body: number; atCropEdge: boolean }) =>
+    !l.atCropEdge && l.body >= minBodyPx && l.body <= maxBodyPx;
   const bands: RowBand[] = [];
   for (let i = 0; i < collapsed.length - 1; i++) {
-    const top = collapsed[i];
-    const bottom = collapsed[i + 1];
+    const top = collapsed[i].y;
+    const bottom = collapsed[i + 1].y;
     const h = bottom - top;
-    if (h >= minRowHeightPx && h <= maxRowHeightPx) bands.push({ top, bottom });
+    if (h > maxRowHeightPx) continue;
+    if (h >= minRowHeightPx) {
+      bands.push({ top, bottom });
+      continue;
+    }
+    if (!isBorderLine(collapsed[i]) || !isBorderLine(collapsed[i + 1])) continue;
+    let allBorder = true;
+    for (let y = top + 1; y < bottom; y++) {
+      if (dark[y] < BORDER_ROW_DARK_FRACTION) {
+        allBorder = false;
+        break;
+      }
+    }
+    if (!allBorder) bands.push({ top, bottom });
   }
   return bands;
 }
@@ -525,14 +557,30 @@ export function detectCellsInRow(
 
   // Collapse adjacent border-column runs to their centre (each real border line
   // is a few px thick).
+  // A run that starts at the scan start AND is dark all the way to the crop's left edge
+  // is the panel's FRAME, not a cell border (a crop wider than the panel keeps the frame
+  // wider than marginXFraction). Measured on runeshape-gems-en-06: columns 0-38 100% dark,
+  // the run's centre merged with the first real border into a bogus first cell, so 3-icon
+  // rows read 4; currency-en-05 and uniques-en-04 the same. Its end bounds the outward
+  // extension below. A thin border never reaches the crop edge, so a tight crop is spared.
   const rawLines: number[] = [];
+  let frameEnd = 0;
+  const darkToLeftEdge = (from: number): boolean => {
+    for (let x = from - 1; x >= 0; x--) {
+      let dark = 0;
+      for (let y = zoneTop; y < zoneBottom; y++) if (data[y * cols + x] < geometry.darkLuminance) dark++;
+      if (dark / zoneHeight < geometry.cellBorderColumnCoverage) return false;
+    }
+    return true;
+  };
   let runStart: number | null = null;
   for (let i = 0; i < borderCols.length; i++) {
     if (runStart === null) runStart = borderCols[i];
     const isLast = i === borderCols.length - 1;
     const gapToNext = isLast ? Infinity : borderCols[i + 1] - borderCols[i];
     if (gapToNext > 2) {
-      rawLines.push(Math.round((runStart + borderCols[i]) / 2));
+      if (runStart === xMin && darkToLeftEdge(xMin)) frameEnd = borderCols[i] + 1;
+      else rawLines.push(Math.round((runStart + borderCols[i]) / 2));
       runStart = null;
     }
   }
@@ -635,7 +683,7 @@ export function detectCellsInRow(
     };
     for (let added = 0; added < 2; added++) {
       const prevX = cells[0].x - pitch;
-      if (prevX < 0) break;
+      if (prevX < Math.max(0, frameEnd)) break;
       const cell = extend({
         x: Math.round(prevX),
         y: zoneTop,

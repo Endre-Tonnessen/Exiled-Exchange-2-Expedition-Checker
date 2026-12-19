@@ -33,8 +33,18 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19, after the border-aware
-row stack and the stray-line filter): rows 309/359 (+8 phantom), cell counts 256, tier 121/123, cage
+Current suite (50 captures, 353 graded truth rows and 18 optional ones; equals `baseline.json`, 2026-12-19,
+after FINDINGS R48): rows 346/353 (+0 phantom), cell counts 295, optional rows found 10/18 (reported, not
+gated), tier 121/123, cage 171/180. R48 changed the grading, not the detector: the previous line was
+rows 346/359 (+10 phantom), cell counts 296, tier 121/123, cage 171/180, where the 10 phantoms were real rows
+the truth left out and 6 of the 13 misses were top rows the capture cuts. Those 18 rows are now `partial` or
+`undiscovered` (6 RS top rows marked, 8 RH bottom rows and 4 EA "Undiscovered" rows added, 1 of the EA ones
+also partial; every marking checked on the image). Cell counts lost 1 because the EA gems capture's undiscovered rows no
+longer pair with its graded rows, which had hidden a 4-cell read of a 3-icon row. The 7 remaining misses
+(2 own, EA uniques-04, RH 1920 test01, 2560 test00 and test06, RS 1440p-4's last row) are whole rows by the
+image (a cut border is not a cut row). Before R48, after the floor-free
+bands and the left-frame fix, FINDINGS R45/R46: rows 346/359 (+10 phantom). Before those two changes, after the
+border-aware row stack and the stray-line filter: rows 309/359 (+8 phantom), cell counts 256, tier 121/123, cage
 171/180. Before those two changes: rows 275, cell counts 222, phantoms 4. The four new phantoms are each
 a cut-off row at the bottom of an RH capture that the truth leaves out (as RH 2560 test04 already had). Cell counts read 201 while rows paired
 with truth by index; in-order pairing (below) gives 222 with the detector unchanged. The last addition,
@@ -131,7 +141,24 @@ and partly four ground-truth cells that turned out to be recording the cage (see
   because it is the most valuable thing in a dictation.
 
 - **`rewardText`** — also not graded here; this suite never runs OCR. Kept for
-  the OCR and renderer-join tests.
+  the OCR and renderer-join tests. May be omitted on an optional row (below).
+
+- **`partial`** — `"top"` or `"bottom"`: the crop cuts this row's content (its
+  text, icons or succession cage), so the row is **optional**. Mark a row only
+  after looking at the image: a row whose content is whole and only a border is
+  cut is a normal row, and the detector missing it is a real miss.
+- **`undiscovered`** — `true` for the game's "Undiscovered" rows (scribbled icons,
+  no reward). Also optional.
+
+  Optional rows keep their place in the file (truth rows are paired in order) and
+  may have `cells` with empty objects (just the icon count) and no `rewardText`;
+  they are how a detected row that the truth would otherwise lack is accounted
+  for. Both suites treat them alike: detected is neither a hit nor a phantom,
+  missed is not a miss, no cell count, tier, cage or rune grading, and they are not
+  in `rows N/M` (M counts graded rows only). The detector suite prints how many
+  were found as `opt n/m`. Before this (R48) the truth files disagreed: Runeshape's
+  included clipped rows (so they counted as misses), RuneHelper's and Exile
+  Appraiser's left them out (so a detection counted as a phantom).
 
 Rows are paired with truth rows **in order**: the pairing with the most rows whose
 cell count matches, then the most pairs (`pairRows` in the suite). Truth stores no
@@ -327,7 +354,13 @@ Columns, each with a fixed denominator so later changes compare fairly:
 - `gildGraded`: every truth slot with a defined `carriesForward`, over matched rows, joined or not.
   `gildRight`: the slot's predicted value equals truth; a missing strip or cell counts as wrong.
   Only the own and RS fixtures carry gilding truth.
-- `phantomStrips`: strips with at least one cell that no eligible text row claimed.
+- `phantomStrips`: strips with at least one cell that no eligible text row claimed, except those
+  above the first or below the last claimed strip that the truth's optional rows account for: truth has
+  no positions and a clipped row's text is cut, so this goes by order, up to the number of optional
+  truth rows before its first graded row and after its last (`excusedStrips`). Optional rows between
+  graded rows excuse nothing. Optional rows (see Schema) are also left out of `truthRows`, `matched`,
+  the join, count, rune and gilding grading; an OCR line for one is still matched to it, so it does
+  not take a graded row's place.
 - `textUnique`: matched rows where the reward text alone leaves exactly one recipe (name, level and
   quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
   the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
@@ -354,7 +387,17 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Current TOTAL (2026-12-19, after the stray-line filter; `rune-replay-baseline.json` is authoritative):
+Current TOTAL (2026-12-19, after FINDINGS R48; `rune-replay-baseline.json` is authoritative): truthRows 353;
+matched 316; joined 290; countRight 273; runesRight 301/302 (`runesRightJoined` 278); gildRight 174/186;
+textUnique 296 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. R48 changed the grading, not
+the detector: the 6 RS top rows (cage cut by the capture) are optional and no longer count (truthRows 359 ->
+353, gildGraded 206 -> 186), and 8 of the 9 phantom strips sat where the truth has an optional
+row (RH bottom rows, EA undiscovered rows). joined, countRight and gildRight are unchanged: the optional rows
+never joined or were never right. Before R48 (after the floor-free bands and the left-frame fix, R45/R46):
+truthRows 359; matched 322; joined 290; countRight 273; runesRight 307/308 (`runesRightJoined` 278); gildRight
+174/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 9. Those two moved joined
+251 -> 290, countRight 233 -> 273 and nothing else.
+Before them, after the stray-line filter:
 truthRows 359; matched 322; joined 251; countRight 233; runesRight 307/308 (`runesRightJoined` 243); gildRight
 174/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 9. The stray-line filter
 (a dark line with a body of 1-2px is not a row border; FINDINGS R43) moved joined 239 -> 251, countRight

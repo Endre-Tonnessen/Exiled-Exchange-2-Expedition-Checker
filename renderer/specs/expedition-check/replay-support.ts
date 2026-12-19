@@ -50,9 +50,26 @@ export interface TruthCell {
   tier?: string;
 }
 
+export interface TruthRow {
+  rewardText?: string;
+  cells?: TruthCell[];
+  /** The crop cuts the row: optional, see main/specs/fixtures/README.md (Schema). */
+  partial?: "top" | "bottom";
+  /** The game's "Undiscovered" row: optional too. */
+  undiscovered?: true;
+}
+
 export interface TruthFile {
   image: string;
-  rows?: { rewardText?: string; cells?: TruthCell[] }[];
+  rows?: TruthRow[];
+}
+
+/**
+ * Same rule as isOptionalRow in main/specs/support/fixtures.ts (a copy: the renderer
+ * specs read the truth as plain JSON and import nothing from main's spec support).
+ */
+export function isOptionalTruthRow(row: TruthRow): boolean {
+  return row.partial !== undefined || row.undiscovered === true;
 }
 
 export interface OcrWord {
