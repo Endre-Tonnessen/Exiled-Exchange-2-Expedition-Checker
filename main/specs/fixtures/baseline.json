@@ -34,8 +34,8 @@
   "external/exile-appraiser/runeshape-gems-en-06.json": {
     "rowsDetected": 7,
     "rowsFound": 5,
-    "rowsPhantom": 2,
-    "cellCountExact": 5,
+    "rowsPhantom": 0,
+    "cellCountExact": 4,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -82,7 +82,7 @@
   "external/runehelper/1280/test03.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 2,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -98,7 +98,7 @@
   "external/runehelper/1280/test05.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -130,7 +130,7 @@
   "external/runehelper/1920/test02.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -138,7 +138,7 @@
   "external/runehelper/1920/test03.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -154,7 +154,7 @@
   "external/runehelper/1920/test05.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 5,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -202,7 +202,7 @@
   "external/runehelper/2560/test02.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -210,7 +210,7 @@
   "external/runehelper/2560/test03.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -218,7 +218,7 @@
   "external/runehelper/2560/test04.json": {
     "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 1,
+    "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0

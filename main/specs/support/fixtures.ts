@@ -65,9 +65,32 @@ export interface GroundTruthCell {
 }
 
 export interface GroundTruthRow {
-  /** Not graded by the detector suite - kept for the OCR and renderer-join tests. */
-  rewardText: string;
+  /**
+   * Not graded by the detector suite - kept for the OCR and renderer-join tests. Omitted on a
+   * row that only marks a detected-but-ungraded row (an optional row whose text is cut off or
+   * is "Undiscovered"); the replay suites then do not count it.
+   */
+  rewardText?: string;
+  /** `[]` is allowed on an optional row whose icons are not worth counting. */
   cells: GroundTruthCell[];
+  /**
+   * The crop cuts this row's content (its text, icons or succession cage), so the row is
+   * OPTIONAL: found, it is neither a hit nor a phantom; missed, it is not a miss. Which edge
+   * is cut: "top" or "bottom". Rows are optional because a half-seen row cannot be graded
+   * fairly - the truth files used to disagree (some counted such rows as misses, some left
+   * them out so a detection read as a phantom), see FINDINGS R48.
+   */
+  partial?: "top" | "bottom";
+  /**
+   * The game shows this row as "Undiscovered" (scribbled icons, no reward). Optional like
+   * `partial`: the detector may or may not return it, and neither is wrong.
+   */
+  undiscovered?: true;
+}
+
+/** Optional rows are not graded: found is not a hit or a phantom, missed is not a miss. */
+export function isOptionalRow(row: GroundTruthRow): boolean {
+  return row.partial !== undefined || row.undiscovered === true;
 }
 
 export interface GroundTruth {
