@@ -128,18 +128,18 @@
     "cageCorrect": 0
   },
   "external/runehelper/1920/test02.json": {
-    "rowsDetected": 6,
+    "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 0,
+    "rowsPhantom": 1,
     "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/runehelper/1920/test03.json": {
-    "rowsDetected": 4,
-    "rowsFound": 4,
-    "rowsPhantom": 0,
-    "cellCountExact": 4,
+    "rowsDetected": 7,
+    "rowsFound": 6,
+    "rowsPhantom": 1,
+    "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -152,9 +152,9 @@
     "cageCorrect": 0
   },
   "external/runehelper/1920/test05.json": {
-    "rowsDetected": 6,
+    "rowsDetected": 7,
     "rowsFound": 6,
-    "rowsPhantom": 0,
+    "rowsPhantom": 1,
     "cellCountExact": 5,
     "tierCorrect": 0,
     "cageCorrect": 0
@@ -208,10 +208,10 @@
     "cageCorrect": 0
   },
   "external/runehelper/2560/test03.json": {
-    "rowsDetected": 5,
-    "rowsFound": 5,
-    "rowsPhantom": 0,
-    "cellCountExact": 4,
+    "rowsDetected": 7,
+    "rowsFound": 6,
+    "rowsPhantom": 1,
+    "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -248,10 +248,10 @@
     "cageCorrect": 0
   },
   "external/runehelper/3840/test00.json": {
-    "rowsDetected": 5,
-    "rowsFound": 5,
+    "rowsDetected": 6,
+    "rowsFound": 6,
     "rowsPhantom": 0,
-    "cellCountExact": 5,
+    "cellCountExact": 6,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -336,12 +336,12 @@
     "cageCorrect": 25
   },
   "full_live_images/runeshape-4k-sagas.json": {
-    "rowsDetected": 5,
-    "rowsFound": 5,
+    "rowsDetected": 8,
+    "rowsFound": 8,
     "rowsPhantom": 0,
-    "cellCountExact": 5,
-    "tierCorrect": 18,
-    "cageCorrect": 18
+    "cellCountExact": 8,
+    "tierCorrect": 36,
+    "cageCorrect": 36
   },
   "More_complex_test_1/full_uncropped_3rows.json": {
     "rowsDetected": 3,

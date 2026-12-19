@@ -218,6 +218,9 @@ function rowScanSpan(
   };
 }
 
+/** A line candidate whose border body is thinner than this fraction of the width is a stray line, not a row border (see detectRowBands). */
+const STRAY_LINE_MAX_BODY_FRACTION = 0.006;
+
 export function detectRowBands(
   grayMat: any,
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
@@ -231,14 +234,34 @@ export function detectRowBands(
   const minRowHeightPx = Math.round((cols - scanFromX) * geometry.minRowHeightFraction);
   const maxRowHeightPx = Math.round((cols - scanFromX) * geometry.maxRowHeightFraction);
 
+  const dark: number[] = [];
+  for (let y = 0; y < rows; y++) dark.push(rowDarkFraction(grayMat, y, xMin, xMax, geometry.darkLuminance));
+
+  // A line is a row border only if it has a border's BODY. Measured 2026-12-19 over all
+  // 50 captures, the rows >= BORDER_ROW_DARK_FRACTION around each line candidate: real
+  // borders 0.014 of the width or more (5th percentile; median 0.016), stray lines 1-2px
+  // (0.0010-0.0020), nothing between. A stray line inside a wrapped Saga row (0.62 dark
+  // against the 0.6 line test) split it in two, the lower half fell under the row-height
+  // floor, and the hole cost the three rows above it (FINDINGS R43). A line touching the
+  // crop's top or bottom is kept whatever its body: there the crop has cut the border.
+  const minBodyPx = (cols - scanFromX) * STRAY_LINE_MAX_BODY_FRACTION;
   const boundaryYs: number[] = [];
-  for (let y = 0; y < rows; y++) {
-    if (
-      rowDarkFraction(grayMat, y, xMin, xMax, geometry.darkLuminance) >=
-      geometry.rowLineDarkFraction
-    ) {
-      boundaryYs.push(y);
+  for (let y = 0; y < rows; ) {
+    if (dark[y] < geometry.rowLineDarkFraction) {
+      y++;
+      continue;
     }
+    let end = y;
+    while (end < rows && dark[end] >= geometry.rowLineDarkFraction) end++;
+    let bodyTop = y;
+    let bodyEnd = end;
+    while (bodyTop > 0 && dark[bodyTop - 1] >= BORDER_ROW_DARK_FRACTION) bodyTop--;
+    while (bodyEnd < rows && dark[bodyEnd] >= BORDER_ROW_DARK_FRACTION) bodyEnd++;
+    const atCropEdge = bodyTop === 0 || bodyEnd === rows;
+    if (atCropEdge || bodyEnd - bodyTop >= minBodyPx) {
+      for (let k = y; k < end; k++) boundaryYs.push(k);
+    }
+    y = end;
   }
 
   // Collapse runs of adjacent dark rows (a border has real thickness) into one

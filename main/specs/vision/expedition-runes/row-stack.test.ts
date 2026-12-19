@@ -9,6 +9,7 @@
 
 import { describe, it, expect } from "vitest";
 import {
+  detectRowBands,
   keepContiguousRowStack,
   type RowBand,
 } from "../../../src/vision/expedition-runes/panel-detector";
@@ -106,5 +107,29 @@ describe("keepContiguousRowStack", () => {
     // A rejected slice (parchment, text) between two runs is not a border.
     const rows = [...stack(0, 2, 55, 4), ...stack(200, 3, 55, 4)];
     expect(keepContiguousRowStack(rows, () => false)).toHaveLength(3);
+  });
+});
+
+// detectRowBands reads only rows, cols and data, so a plain object stands in for a Mat.
+describe("detectRowBands stray-line filter", () => {
+  const cols = 400; // a border body must be >= 0.006 x 400 = 2.4px
+  /** Parchment (200) with full-width dark (20) rows at the given ys. */
+  function gray(rows: number, darkYs: number[]) {
+    const data = new Uint8Array(rows * cols).fill(200);
+    for (const y of darkYs) data.fill(20, y * cols, (y + 1) * cols);
+    return { rows, cols, data };
+  }
+  const range = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => from + i);
+
+  it("does not split a row at a 1px line, as inside a wrapped Saga row (R43)", () => {
+    // 8px borders at 10 and 130. Without the filter the 1px line at 75 cuts the row
+    // into two bands, both over the 32px floor.
+    const img = gray(150, [...range(10, 18), 75, ...range(130, 138)]);
+    expect(detectRowBands(img)).toHaveLength(1);
+  });
+
+  it("keeps a thin line at the crop's edge, where the crop cut the border", () => {
+    const img = gray(150, [0, ...range(130, 138)]);
+    expect(detectRowBands(img)).toEqual([{ top: 0, bottom: 130 }]);
   });
 });
