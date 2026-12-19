@@ -65,7 +65,7 @@ Kinds: **bug** (our code is wrong), **risk** (could bite), **gap** (missing test
 
 | # | Finding | Status |
 |---|---|---|
-| G1 | Hovered row, HDR, a real 4K capture: in none of the five tools | open: own captures |
+| G1 | Hovered row, HDR, a real 4K capture: in none of the five tools (one own 4K capture since #124). Own 4K captures are also the real overfitting check (R45-R48 were shaped on this corpus). Wanted, each with dictated truth: the tight region used in play, with a list scrolled so rows are cut at top and bottom (R47); a hovered row; HDR if used; gilded cells (G2); undiscovered rows; several tabs; wrapped 6+-rune rows. Pasted screenshots don't serve: one measured at about 0.84 scale (resampled) | open: own captures (owner, later) |
 | G2 | Gilding truth exists only for RS captures (1080p-1, 1440p-2, 1440p-6) and our 11; the RH, EA and other RS captures have none | open: owner offered to look at images |
 | G3 | `initCv` and the `detectExpeditionRunes` diagnostic branch in `link-worker.ts` have no vitest coverage (the rune tests mock `wasm-bindings`); a reviewer smoke test in a Node worker covered them once. A permanent test needs a `createWorkerBody(engines)` export without `Comlink.expose` | open (opencv-review M8) |
 | G4 | Task 5-6 test hygiene, grouped: a null `parseLine` counts as a rune disagreement (latent; no corpus entry hits it); the PA rune-path rows are weak evidence (PA's already-normalised input); `record-ocr-snapshots.mjs` leaves a partial snapshot set when one image fails (it exits 1) and reports `"undefined"` for a missing `engineLanguage` | open (Minors, deferred) |
