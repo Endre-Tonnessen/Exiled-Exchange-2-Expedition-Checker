@@ -15,7 +15,7 @@ import type { ExpeditionCaptureRegion } from "@/web/overlay/widgets";
 // nearer the middle of that band than the old narrower region managed.
 //
 // The extra width also means OCR now sees the glyph column, which produces junk
-// text lines. That was already anticipated: parsing.ts's LEADING_NOISE exists
+// text lines. That was already anticipated: row-text.ts's LEADING_NOISE exists
 // for exactly this, and such lines carry no quantity or "Skill Level N:" marker,
 // so they read as weak evidence and cannot make the widget think a panel is open.
 export const DEFAULT_REGION: ExpeditionCaptureRegion = {

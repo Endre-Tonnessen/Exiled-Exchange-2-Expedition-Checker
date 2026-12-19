@@ -1,0 +1,228 @@
+{
+  "notes": "Own capture, 2026-12-19: the panel area cropped by hand from a 4K fullscreen screenshot, roughly the calibrated capture region used in play (1022x1100, unscaled). The first own capture of the WRAPPED layout (FINDINGS D3): each of the four boss-Saga rows holds six runes on one band and its reward text on a second band below, with no runes beside the text. Also the first own 4K capture. Reward names dictated by the owner; each resolves to exactly one recipe (Artificer's Orb by its quantity), so runeId comes from the recipe table (as truth-from-recipes.ts does), cross-checked against the image: vision is second in every row, and the purple time glyph and the grey wisdom cell sit exactly where the table puts them. Owner-dictated pixel facts: no cell in any row is gilded, cell 2 (vision) has a blue frame in every row, every other frame is plain (purple ink is not a frame). The cut-off ninth row at the bottom (2x Artificer's Orb) is left out.",
+  "image": "full_live_images/runeshape-4k-sagas.png",
+  "region": null,
+  "screenHeight": 2160,
+  "rows": [
+    {
+      "rewardText": "1x Olroth's Saga",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "tempest"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "time"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "celestial"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "power"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Vorana's Saga",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "moon"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "bond"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "time"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "toxic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Uhtred's Saga",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "stone"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "arcane"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "time"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Medved's Saga",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rage"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "bloodletting"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "moon"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "time"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "wisdom"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Artificer's Orb",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "stone"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Greater Robust Rune",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rage"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rage"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Greater Resolve Rune",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "tidal"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "earth"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Greater Adept Rune",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "moon"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "lightning"
+        }
+      ]
+    }
+  ]
+}

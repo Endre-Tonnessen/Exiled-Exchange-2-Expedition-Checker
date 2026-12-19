@@ -13,9 +13,11 @@
 //   UPDATE_RUNE_BASELINE=1 npx vitest run ...   # re-record after an improvement
 //
 // Grading rules, carried over from ocr-playground/tests/panel-pipeline.browser-test.mjs:
-//   - Rows and cells line up BY INDEX. A count mismatch is reported as its own
-//     number and the rows that do line up are still graded, because partial
-//     signal is what you want while iterating.
+//   - Rows are paired with truth rows IN ORDER, not by index (see `pairRows`), so
+//     one missed or phantom row does not shift every row after it. Cells within a
+//     paired row line up by index. A count mismatch is reported as its own number
+//     and the paired rows are still graded, because partial signal is what you
+//     want while iterating.
 //   - Only what the dictation actually says is graded. A cell whose border
 //     colour was never named has no `tier` key and is skipped for that check -
 //     five of the 95 cells are in that state (all of them caged), and filling
@@ -34,6 +36,7 @@ import {
   loadAllGroundTruth,
   loadFixtureImage,
   FIXTURES_DIR,
+  isOptionalRow,
   type GroundTruth,
 } from "../../support/fixtures";
 
@@ -71,6 +74,7 @@ const UPDATING = process.env.UPDATE_RUNE_BASELINE === "1";
 interface Scorecard {
   /** every row the detector returned, extras included (kept in the baseline for continuity) */
   rowsDetected: number;
+  /** graded truth rows only: optional rows (partial or undiscovered) are not counted */
   rowsExpected: number;
   /** min(detected, expected): rows that can pair with a truth row; extra detections do not raise it */
   rowsFound: number;
@@ -84,11 +88,14 @@ interface Scorecard {
   /** every cell that lines up is graded for the succession cage */
   cageCorrect: number;
   cageGraded: number;
+  /** optional truth rows the detector returned a row for, and how many there are. Reported only. */
+  optionalFound: number;
+  optionalTotal: number;
 }
 
 type Baseline = Record<
   string,
-  Omit<Scorecard, "rowsExpected" | "tierGraded" | "cageGraded" | "rowsFound" | "rowsPhantom"> & {
+  Omit<Scorecard, "rowsExpected" | "tierGraded" | "cageGraded" | "rowsFound" | "rowsPhantom" | "optionalFound" | "optionalTotal"> & {
     rowsFound?: number; // absent in baselines recorded before the phantom split
     rowsPhantom?: number;
   }
@@ -124,31 +131,97 @@ const binDir = findCvBinDir();
 const fixtures = loadAllGroundTruth();
 const results = new Map<string, Scorecard>();
 
-// Rows still pair with truth BY INDEX (truth stores no row positions), so one
-// missed row shifts every later row. `rowsFound` caps at the truth count: counting
-// every detected row let a fixture that over-detected (7 found vs 6 truth) hide a
-// miss elsewhere in the total. The end-to-end score (names, quantities, cages
-// joined as the renderer does it) is the replay test's job, not this suite's.
+/**
+ * Pairs detected rows with truth rows, keeping both in order (truth stores no row
+ * positions, so order is all there is). Idea: the best in-order pairing is the one
+ * with the most rows whose cell count matches, then the most pairs. Pairing by index
+ * instead let one missed or phantom row shift every row after it: on the 4K Saga
+ * capture three missed top rows paired Medved with Olroth and each ordinary row with a
+ * Saga row, so the cell-count score said little and a fix that added a phantom row at
+ * the top would have read as a regression.
+ *
+ * Optional truth rows (see `isOptionalRow`) take part in the pairing like any other,
+ * which keeps the order intact; `grade` then sets the pairs with them aside.
+ */
+const WILD = -1;
+
+function pairRows(
+  got: number[],
+  want: number[],
+  /** truth rows that are optional: a pair with one is worth half a pair with a graded row */
+  optional: boolean[] = [],
+): Array<[number, number]> {
+  // score[i][j]: best for got[i..] against want[j..], as matches * BIG + pairs. Pairs are
+  // counted in halves so a tie goes to the graded row: with one detection and truth
+  // [optional top row, graded row] of the same cell count, pairing it with the optional
+  // one would read as a miss of the graded row (truth has no positions to tell them apart).
+  const BIG = 1000;
+  const worth = (j: number) => (optional[j] ? 1 : 2);
+  // WILD (-1) in `want` matches any cell count: the scribbled icons of an "Undiscovered" row
+  // are counted unreliably by the detector (3 found of 6 on the Exile Appraiser gems capture),
+  // and without this its two detections paired with graded rows of the same count, shifting
+  // the alignment and reading as a phantom.
+  const same = (i: number, j: number) => got[i] === want[j] || want[j] === WILD;
+  const score = Array.from({ length: got.length + 1 }, () => new Array<number>(want.length + 1).fill(0));
+  for (let i = got.length - 1; i >= 0; i--) {
+    for (let j = want.length - 1; j >= 0; j--) {
+      const pair = score[i + 1][j + 1] + worth(j) + (same(i, j) ? BIG : 0);
+      score[i][j] = Math.max(pair, score[i + 1][j], score[i][j + 1]);
+    }
+  }
+  const pairs: Array<[number, number]> = [];
+  let i = 0;
+  let j = 0;
+  while (i < got.length && j < want.length) {
+    if (score[i][j] === score[i + 1][j + 1] + worth(j) + (same(i, j) ? BIG : 0)) pairs.push([i++, j++]);
+    else if (score[i][j] === score[i + 1][j]) i++;
+    else j++;
+  }
+  return pairs;
+}
+
+// Optional truth rows (a row the crop cuts, or an "Undiscovered" one) cannot be graded
+// fairly, so `grade` leaves them out of both sides: a detection paired with one is not a
+// hit and not a phantom, an unpaired one is not a miss, and neither gets a cell count, tier
+// or cage grade. They are reported on their own (`optionalFound`), never gated. Before
+// this the truth files disagreed about such rows (FINDINGS R48) and the totals mixed
+// grading choices with detector changes.
+//
+// `rowsFound` caps at the graded truth count: counting every detected row let a fixture that
+// over-detected (7 found vs 6 truth) hide a miss elsewhere in the total. The end-to-end
+// score (names, quantities, cages joined to the text by position, as the renderer does
+// it) is the replay test's job, not this suite's.
 function grade(
   truth: GroundTruth,
-  detected: { rows: { cells: { tier?: unknown; carriesForward?: unknown }[] }[] },
+  detected: { rows: Array<{ cells: Array<{ tier?: unknown; carriesForward?: unknown }> }> },
 ): Scorecard {
+  const optional = truth.rows.map(isOptionalRow);
+  const pairs = pairRows(
+    detected.rows.map((r) => r.cells.length),
+    truth.rows.map((r) => (r.undiscovered ? WILD : r.cells.length)),
+    optional,
+  );
+  const optionalFound = pairs.filter(([, t]) => optional[t]).length;
+  const gradedExpected = optional.filter((o) => !o).length;
+  const gradedDetected = detected.rows.length - optionalFound;
   const score: Scorecard = {
     rowsDetected: detected.rows.length,
-    rowsExpected: truth.rows.length,
-    rowsFound: Math.min(detected.rows.length, truth.rows.length),
-    rowsPhantom: Math.max(0, detected.rows.length - truth.rows.length),
+    rowsExpected: gradedExpected,
+    rowsFound: Math.min(gradedDetected, gradedExpected),
+    rowsPhantom: Math.max(0, gradedDetected - gradedExpected),
     cellCountExact: 0,
     tierCorrect: 0,
     tierGraded: 0,
     cageCorrect: 0,
     cageGraded: 0,
+    optionalFound,
+    optionalTotal: optional.length - gradedExpected,
   };
 
-  const rowN = Math.min(detected.rows.length, truth.rows.length);
-  for (let r = 0; r < rowN; r++) {
-    const got = detected.rows[r];
-    const want = truth.rows[r];
+  for (const [g, t] of pairs) {
+    if (optional[t]) continue;
+    const got = detected.rows[g];
+    const want = truth.rows[t];
     if (got.cells.length === want.cells.length) score.cellCountExact++;
 
     const cellN = Math.min(got.cells.length, want.cells.length);
@@ -253,6 +326,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
         console.log(
           `  ${name}: no baseline yet - rows ${score.rowsFound}/${score.rowsExpected} (+${score.rowsPhantom} phantom), ` +
             `cell counts ${score.cellCountExact}/${score.rowsExpected}, ` +
+            `opt ${score.optionalFound}/${score.optionalTotal}, ` +
             `tier ${score.tierCorrect}/${score.tierGraded}, cage ${score.cageCorrect}/${score.cageGraded}`,
         );
         return;
@@ -285,6 +359,56 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
     const score = grade(truth as GroundTruth, detected);
     expect(score.rowsFound).toBe(6);
     expect(score.rowsPhantom).toBe(1);
+  });
+
+  describe("optional truth rows", () => {
+    const cell = { tier: "none" as const, carriesForward: false };
+    const full = { rewardText: "x", cells: [cell] };
+    const mk = (rows: GroundTruth["rows"]) =>
+      ({ notes: "", image: "x.bmp", region: null, rows }) as GroundTruth;
+    const det = (n: number) => ({ rows: Array(n).fill({ cells: [cell] }) });
+
+    it("a detection paired with an optional row is neither a hit nor a phantom", () => {
+      const score = grade(mk([full, full, { cells: [cell], partial: "bottom" }]), det(3));
+      expect(score.rowsExpected).toBe(2);
+      expect(score.rowsFound).toBe(2);
+      expect(score.rowsPhantom).toBe(0);
+      expect(score.optionalFound).toBe(1);
+      expect(score.optionalTotal).toBe(1);
+      expect(score.cellCountExact).toBe(2);
+    });
+
+    it("an undetected optional row is not a miss, and is not graded when found", () => {
+      const top = { cells: [{ tier: "blue" as const, carriesForward: true }], partial: "top" as const };
+      const score = grade(mk([top, full]), det(1));
+      expect(score.rowsExpected).toBe(1);
+      expect(score.rowsFound).toBe(1);
+      expect(score.optionalFound).toBe(0);
+      // the only detection paired with the graded row, so nothing was held against the top row
+      expect(score.tierGraded).toBe(1);
+      const both = grade(mk([top, full]), det(2));
+      expect(both.optionalFound).toBe(1);
+      expect(both.tierGraded).toBe(1); // the optional row's own cells are skipped
+      expect(both.cageGraded).toBe(1);
+    });
+
+    it("an extra detection beyond the optional rows is still a phantom", () => {
+      const score = grade(mk([full, { cells: [], undiscovered: true }]), det(3));
+      expect(score.rowsPhantom).toBeGreaterThanOrEqual(1);
+    });
+  });
+
+  it("pairs rows in order, so a phantom or missed row does not shift the rest", () => {
+    // phantom 0-cell row on top, then truth 6,6,3 with the middle 6 missed
+    expect(pairRows([0, 6, 3], [6, 6, 3])).toEqual([
+      [0, 0],
+      [1, 1],
+      [2, 2],
+    ]);
+    const counts = (got: number[], want: number[]) =>
+      pairRows(got, want).filter(([g, t]) => got[g] === want[t]).length;
+    expect(counts([0, 6, 6, 3], [6, 6, 3])).toBe(3); // by index: 0
+    expect(counts([6, 3], [6, 6, 6, 3])).toBe(2); // by index: 1
   });
 
   // Task 3 replays these instead of re-running OpenCV (renderer specs cannot load
@@ -388,12 +512,14 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
   afterAll(() => {
     if (results.size === 0) return;
 
-    const total = { rows: 0, phantom: 0, rowsExp: 0, cellExact: 0, tierOk: 0, tierN: 0, cageOk: 0, cageN: 0 };
+    const total = { rows: 0, phantom: 0, rowsExp: 0, optFound: 0, optTotal: 0, cellExact: 0, tierOk: 0, tierN: 0, cageOk: 0, cageN: 0 };
     const lines: string[] = [];
     for (const [name, s] of results) {
       total.rows += s.rowsFound;
       total.phantom += s.rowsPhantom;
       total.rowsExp += s.rowsExpected;
+      total.optFound += s.optionalFound;
+      total.optTotal += s.optionalTotal;
       total.cellExact += s.cellCountExact;
       total.tierOk += s.tierCorrect;
       total.tierN += s.tierGraded;
@@ -402,6 +528,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
       lines.push(
         `  ${name.padEnd(52)} rows ${s.rowsFound}/${s.rowsExpected}${s.rowsPhantom ? ` (+${s.rowsPhantom})` : ""}  ` +
           `cellcount ${s.cellCountExact}/${s.rowsExpected}  ` +
+          (s.optionalTotal ? `opt ${s.optionalFound}/${s.optionalTotal}  ` : "") +
           `tier ${s.tierCorrect}/${s.tierGraded}  cage ${s.cageCorrect}/${s.cageGraded}`,
       );
     }
@@ -411,6 +538,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
         lines.join("\n") +
         `\n  ${"TOTAL".padEnd(52)} rows ${total.rows}/${total.rowsExp} (+${total.phantom} phantom)  ` +
         `cellcount ${total.cellExact}/${total.rowsExp}  ` +
+        `opt ${total.optFound}/${total.optTotal}  ` +
         `tier ${total.tierOk}/${total.tierN} (${pct(total.tierOk, total.tierN)})  ` +
         `cage ${total.cageOk}/${total.cageN} (${pct(total.cageOk, total.cageN)})\n`,
     );

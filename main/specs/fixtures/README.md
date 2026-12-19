@@ -33,8 +33,23 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (49 captures, 351 truth rows, after the refactor; equals `baseline.json`): rows 270/351
-(+4 phantom), cell counts 199, tier 85/87, cage 135/144. The 2026-09-17 block above is the original
+Current suite (50 captures, 353 graded truth rows and 18 optional ones; equals `baseline.json`, 2026-12-19,
+after FINDINGS R48): rows 346/353 (+0 phantom), cell counts 295, optional rows found 10/18 (reported, not
+gated), tier 121/123, cage 171/180. R48 changed the grading, not the detector: the previous line was
+rows 346/359 (+10 phantom), cell counts 296, tier 121/123, cage 171/180, where the 10 phantoms were real rows
+the truth left out and 6 of the 13 misses were top rows the capture cuts. Those 18 rows are now `partial` or
+`undiscovered` (6 RS top rows marked, 8 RH bottom rows and 4 EA "Undiscovered" rows added, 1 of the EA ones
+also partial; every marking checked on the image). Cell counts lost 1 because the EA gems capture's undiscovered rows no
+longer pair with its graded rows, which had hidden a 4-cell read of a 3-icon row. The 7 remaining misses
+(2 own, EA uniques-04, RH 1920 test01, 2560 test00 and test06, RS 1440p-4's last row) are whole rows by the
+image (a cut border is not a cut row). Before R48, after the floor-free
+bands and the left-frame fix, FINDINGS R45/R46: rows 346/359 (+10 phantom). Before those two changes, after the
+border-aware row stack and the stray-line filter: rows 309/359 (+8 phantom), cell counts 256, tier 121/123, cage
+171/180. Before those two changes: rows 275, cell counts 222, phantoms 4. The four new phantoms are each
+a cut-off row at the bottom of an RH capture that the truth leaves out (as RH 2560 test04 already had). Cell counts read 201 while rows paired
+with truth by index; in-order pairing (below) gives 222 with the detector unchanged. The last addition,
+`full_live_images/runeshape-4k-sagas` (own 4K capture, wrapped Saga rows), scores rows 5/8, cell
+counts 5/8, tier 18/18, cage 18/18 (FINDINGS R43). The 2026-09-17 block above is the original
 11-capture scorecard, kept for the history of the two fixes below.
 
 At the time of the port these read `tier 79/82` and `cage 74/87`. Both moved on
@@ -126,11 +141,31 @@ and partly four ground-truth cells that turned out to be recording the cage (see
   because it is the most valuable thing in a dictation.
 
 - **`rewardText`** — also not graded here; this suite never runs OCR. Kept for
-  the OCR and renderer-join tests.
+  the OCR and renderer-join tests. May be omitted on an optional row (below).
 
-Rows and cells are matched **by index**, not by name. A count mismatch is
-reported as its own number and the rows that do line up are still graded, because
-partial signal is what you want while iterating.
+- **`partial`** — `"top"` or `"bottom"`: the crop cuts this row's content (its
+  text, icons or succession cage), so the row is **optional**. Mark a row only
+  after looking at the image: a row whose content is whole and only a border is
+  cut is a normal row, and the detector missing it is a real miss.
+- **`undiscovered`** — `true` for the game's "Undiscovered" rows (scribbled icons,
+  no reward). Also optional.
+
+  Optional rows keep their place in the file (truth rows are paired in order) and
+  may have `cells` with empty objects (just the icon count) and no `rewardText`;
+  they are how a detected row that the truth would otherwise lack is accounted
+  for. Both suites treat them alike: detected is neither a hit nor a phantom,
+  missed is not a miss, no cell count, tier, cage or rune grading, and they are not
+  in `rows N/M` (M counts graded rows only). The detector suite prints how many
+  were found as `opt n/m`. Before this (R48) the truth files disagreed: Runeshape's
+  included clipped rows (so they counted as misses), RuneHelper's and Exile
+  Appraiser's left them out (so a detection counted as a phantom).
+
+Rows are paired with truth rows **in order**: the pairing with the most rows whose
+cell count matches, then the most pairs (`pairRows` in the suite). Truth stores no
+row positions, and pairing by index let one missed or phantom row shift every row
+after it. Cells within a paired row are matched by index. A count mismatch is
+reported as its own number and the paired rows are still graded, because partial
+signal is what you want while iterating.
 
 ## Provenance
 
@@ -174,8 +209,8 @@ PNGs. They ship OCR output but no truth, so row text is read from the image and 
 from the recipe table as for RuneHelper (`ground-truth/external/exile-appraiser/`); cage and tier
 are omitted, clipped and "Undiscovered" rows are left out. The captures include the tab strip,
 a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands (icons above,
-text below). Each such row is recorded as one row: an assumption, not verified in game
-(`notes/expedition/FINDINGS.md` D3). Measured on import: rows 10/36, cell counts 6/36
+text below). Each such row is recorded as one row, which an own 4K capture later confirmed in game
+(`full_live_images/runeshape-4k-sagas.png`, 2026-12-19; `notes/expedition/FINDINGS.md` D3, R43). Measured on import: rows 10/36, cell counts 6/36
 (runes 5/10 and 5/10, uniques 0/11 and 0/11, currency 3/10 and 0/10, gems 2/5 and 1/5), so with
 everything in the suite: rows 274/351 detected, cell counts 199/351, tier 85/87, cage 135/144. Since the phantom split (see Vision snapshots) the same run reads rows 270/351 (+4 phantom).
 
@@ -185,7 +220,7 @@ this work has already made once.
 
 ## Vision snapshots
 
-`vision/<image path>.vision.json` holds the detector's own output for every image (49 files), so
+`vision/<image path>.vision.json` holds the detector's own output for every image (50 files), so
 renderer tests, which cannot load OpenCV, can replay the vision step. Same layout as `ocr/`.
 Schema (`schema: 1`): `image`, `width`, `height`, `region` (the fractions the suite passes) and
 `result` (`RuneDetectionResult` without `elapsed`, so the file is deterministic). The suite compares
@@ -195,16 +230,17 @@ together with `baseline.json`. Re-record only for a deliberate detector change a
 The suite's `rows` figure is `rowsFound = min(detected, truth)`; detections beyond the truth count are
 printed as `(+N phantom)`. Measured 2026-12-10: rows 270/351 (+4 phantom), the four being RH 1280/test03,
 test05 and 2560/test02, test04 (7 detected, 6 in truth). The old figure, 274, counted them as hits.
-Rows still pair with truth by index, so the figure is a ceiling on rows actually right.
+Truth stores no row positions, so the figure is a ceiling on rows actually right; the replay test
+joins by position and is the honest count.
 
 ## OCR snapshots
 
 `ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
-(49 files, `external/` ones included), so a test can replay the OCR step without Windows or the
-game. Over the 49 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
-`ocr-baseline.json`) matches 313 of 351 truth rows, exact quantity on 311, 38 missed, 46
-phantom lines, 0 truth rows unparsable. This scores parsing only: production also resolves
-names to prices, which can rescue near-misses, so 313/351 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
+(50 files, `external/` ones included), so a test can replay the OCR step without Windows or the
+game. Over the 50 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
+`ocr-baseline.json`) matches 322 of 359 truth rows, exact quantity on 320, 37 missed, 45
+phantom lines, 0 truth rows unparsable (summed from `ocr-baseline.json`, 2026-12-19). This scores parsing only: production also resolves
+names to prices, which can rescue near-misses, so 322/359 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
 baseline records scores, not answers. Regenerate from the repo root, on Windows only:
 `node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
 (`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
@@ -318,7 +354,13 @@ Columns, each with a fixed denominator so later changes compare fairly:
 - `gildGraded`: every truth slot with a defined `carriesForward`, over matched rows, joined or not.
   `gildRight`: the slot's predicted value equals truth; a missing strip or cell counts as wrong.
   Only the own and RS fixtures carry gilding truth.
-- `phantomStrips`: strips with at least one cell that no eligible text row claimed.
+- `phantomStrips`: strips with at least one cell that no eligible text row claimed, except those
+  above the first or below the last claimed strip that the truth's optional rows account for: truth has
+  no positions and a clipped row's text is cut, so this goes by order, up to the number of optional
+  truth rows before its first graded row and after its last (`excusedStrips`). Optional rows between
+  graded rows excuse nothing. Optional rows (see Schema) are also left out of `truthRows`, `matched`,
+  the join, count, rune and gilding grading; an OCR line for one is still matched to it, so it does
+  not take a graded row's place.
 - `textUnique`: matched rows where the reward text alone leaves exactly one recipe (name, level and
   quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
   the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
@@ -345,9 +387,26 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Current TOTAL (2026-12-11, after the shared row splitter and the B11/B12 truth fills; `rune-replay-baseline.json`
-is authoritative): truthRows 351; matched 314; joined 207; countRight 190; runesRight 299/300 (`runesRightJoined`
-199); gildRight 138/170; textUnique 294 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 10.
+Current TOTAL (2026-12-19, after FINDINGS R48; `rune-replay-baseline.json` is authoritative): truthRows 353;
+matched 316; joined 290; countRight 273; runesRight 301/302 (`runesRightJoined` 278); gildRight 174/186;
+textUnique 296 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. R48 changed the grading, not
+the detector: the 6 RS top rows (cage cut by the capture) are optional and no longer count (truthRows 359 ->
+353, gildGraded 206 -> 186), and 8 of the 9 phantom strips sat where the truth has an optional
+row (RH bottom rows, EA undiscovered rows). joined, countRight and gildRight are unchanged: the optional rows
+never joined or were never right. Before R48 (after the floor-free bands and the left-frame fix, R45/R46):
+truthRows 359; matched 322; joined 290; countRight 273; runesRight 307/308 (`runesRightJoined` 278); gildRight
+174/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 9. Those two moved joined
+251 -> 290, countRight 233 -> 273 and nothing else.
+Before them, after the stray-line filter:
+truthRows 359; matched 322; joined 251; countRight 233; runesRight 307/308 (`runesRightJoined` 243); gildRight
+174/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 9. The stray-line filter
+(a dark line with a body of 1-2px is not a row border; FINDINGS R43) moved joined 239 -> 251, countRight
+221 -> 233, gildRight 156 -> 174 and phantomStrips 10 -> 9, and found all four wrapped Saga rows of the own 4K
+capture (RH 1920 test02/03/05, 2560 test03 and 3840 test00 also gained). Before it, the row stack moved
+joined 212 -> 239 and countRight 195 -> 221 and nothing else (detector suite: rows 275 -> 302, cell counts
+222 -> 248, phantoms 4 unchanged; RH 2560 test00/05/07, RH 3840 test01, RS 1440p-3). Its rule: bands
+separated only by border-dark rows are consecutive, whatever the border's thickness (borders measure
+0.015-0.016 of the width, 10-16px at 2560-4K, where the old 4px-based gap limit split the stack).
 
 Final numbers after Task 7 (the per-group figures below are from then), TOTAL: truthRows 351; matched
 313; joined 206/313; countRight 189/206; runesRight 294/296 (`runesRightJoined` 195); gildRight 133/165;
@@ -373,8 +432,9 @@ How the numbers moved, in order (each task's own gain is in its README section a
 | Task 6 (gold profile) | gildRight 127 -> 133/165 (RS 45 -> 51); 0 of 15 count-mismatched rows shifted |
 | Task 7 (locator) | no baseline moved; cost below |
 
-Joined stays at 206 of 313: the rest is vision recall (for example RH 2560 test00 has 3 strips for about
-9 text rows), which neither name-first nor the locator changes.
+Joined stayed at 206 of 313 through Task 7: the rest was vision recall, which neither name-first nor the
+locator changed. The border-aware row stack (2026-12-19, above) took part of it back; RH 2560 test00 went
+from 3 strips to 7 for its 10 rows.
 
 Detector cost (I-6), last measured with the locator on: about 5.7 ms median on the 472x520 capture, 20.6-21.7 ms on the
 largest (1018x1099). The Task 6 profile added about 0.4 ms, the locator 0.5-0.6 ms. Throwaway
