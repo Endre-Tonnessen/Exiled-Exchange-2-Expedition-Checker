@@ -34,8 +34,9 @@ the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
 Current suite (50 captures, 359 truth rows; equals `baseline.json`, 2026-12-19, after the border-aware
-row stack): rows 302/359 (+4 phantom), cell counts 248, tier 103/105, cage 153/162. Before that change:
-rows 275, cell counts 222. Cell counts read 201 while rows paired
+row stack and the stray-line filter): rows 309/359 (+8 phantom), cell counts 256, tier 121/123, cage
+171/180. Before those two changes: rows 275, cell counts 222, phantoms 4. The four new phantoms are each
+a cut-off row at the bottom of an RH capture that the truth leaves out (as RH 2560 test04 already had). Cell counts read 201 while rows paired
 with truth by index; in-order pairing (below) gives 222 with the detector unchanged. The last addition,
 `full_live_images/runeshape-4k-sagas` (own 4K capture, wrapped Saga rows), scores rows 5/8, cell
 counts 5/8, tier 18/18, cage 18/18 (FINDINGS R43). The 2026-09-17 block above is the original
@@ -353,9 +354,12 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Current TOTAL (2026-12-19, after the border-aware row stack; `rune-replay-baseline.json` is authoritative):
-truthRows 359; matched 322; joined 239; countRight 221; runesRight 307/308 (`runesRightJoined` 231); gildRight
-156/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 10. The row stack moved
+Current TOTAL (2026-12-19, after the stray-line filter; `rune-replay-baseline.json` is authoritative):
+truthRows 359; matched 322; joined 251; countRight 233; runesRight 307/308 (`runesRightJoined` 243); gildRight
+174/206; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 9. The stray-line filter
+(a dark line with a body of 1-2px is not a row border; FINDINGS R43) moved joined 239 -> 251, countRight
+221 -> 233, gildRight 156 -> 174 and phantomStrips 10 -> 9, and found all four wrapped Saga rows of the own 4K
+capture (RH 1920 test02/03/05, 2560 test03 and 3840 test00 also gained). Before it, the row stack moved
 joined 212 -> 239 and countRight 195 -> 221 and nothing else (detector suite: rows 275 -> 302, cell counts
 222 -> 248, phantoms 4 unchanged; RH 2560 test00/05/07, RH 3840 test01, RS 1440p-3). Its rule: bands
 separated only by border-dark rows are consecutive, whatever the border's thickness (borders measure
