@@ -133,3 +133,49 @@ describe("detectRowBands stray-line filter", () => {
     expect(detectRowBands(img)).toEqual([{ top: 0, bottom: 130 }]);
   });
 });
+
+// R45: real rows measure 0.073-0.090 of the width, so the 0.08 floor drops some. The floor
+// is lifted only between two real, border-sized, non-edge lines. Width 1000: floor = 80px,
+// a border body must be 6..25px.
+describe("detectRowBands floor-free bands (R45)", () => {
+  const cols = 1000;
+  const rows = 300;
+  /** Parchment (200); each span [fromY, toY, half?] is painted with ink (20), every second pixel only when `half`. */
+  function gray(spans: Array<[number, number, boolean?]>) {
+    const data = new Uint8Array(rows * cols).fill(200);
+    for (const [from, to, half] of spans) {
+      for (let y = from; y < to; y++) {
+        for (let x = 0; x < cols; x += half ? 2 : 1) data[y * cols + x] = 20;
+      }
+    }
+    return { rows, cols, data };
+  }
+
+  it("keeps a row under the floor between two real borders", () => {
+    // 15px borders (0.015 of the width) around a 74px band: 77px between the lines it is
+    // measured from, 0.077 of the width, under the 80px floor.
+    const img = gray([[100, 115], [189, 204]]);
+    expect(detectRowBands(img)).toEqual([{ top: 112, bottom: 189 }]);
+  });
+
+  it("rejects a band inside one bevelled border", () => {
+    // One 16px border whose middle 3 rows are only half dark: below the 0.6 line test, so
+    // the border yields two line candidates, but still above the 0.3 body test, so the gap
+    // between them is all border. (0.62 would not split it: that passes the line test.)
+    const img = gray([[100, 106], [106, 109, true], [109, 116]]);
+    expect(detectRowBands(img)).toEqual([]);
+  });
+
+  it("keeps the floor for a crop-edge band", () => {
+    // The top line is at row 0: the crop cut that border, so its size says nothing.
+    const img = gray([[0, 15], [89, 104]]);
+    expect(detectRowBands(img)).toEqual([]);
+  });
+
+  it("keeps the floor next to a too-thick line", () => {
+    // A 60px dark block (0.06 of the width) is not a border: a half-dark gradient area
+    // measured 0.061-0.063, real borders 0.012-0.021.
+    const img = gray([[100, 115], [189, 249]]);
+    expect(detectRowBands(img)).toEqual([]);
+  });
+});

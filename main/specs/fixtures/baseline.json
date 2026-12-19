@@ -24,34 +24,34 @@
     "cageCorrect": 4
   },
   "external/exile-appraiser/runeshape-currency-en-05.json": {
-    "rowsDetected": 3,
-    "rowsFound": 3,
+    "rowsDetected": 10,
+    "rowsFound": 10,
     "rowsPhantom": 0,
-    "cellCountExact": 0,
+    "cellCountExact": 4,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/exile-appraiser/runeshape-gems-en-06.json": {
-    "rowsDetected": 2,
-    "rowsFound": 2,
-    "rowsPhantom": 0,
-    "cellCountExact": 1,
+    "rowsDetected": 7,
+    "rowsFound": 5,
+    "rowsPhantom": 2,
+    "cellCountExact": 2,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/exile-appraiser/runeshape-runes-en-03.json": {
-    "rowsDetected": 5,
-    "rowsFound": 5,
+    "rowsDetected": 10,
+    "rowsFound": 10,
     "rowsPhantom": 0,
-    "cellCountExact": 5,
+    "cellCountExact": 10,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/exile-appraiser/runeshape-uniques-en-04.json": {
-    "rowsDetected": 0,
-    "rowsFound": 0,
+    "rowsDetected": 10,
+    "rowsFound": 10,
     "rowsPhantom": 0,
-    "cellCountExact": 0,
+    "cellCountExact": 10,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -184,18 +184,18 @@
     "cageCorrect": 0
   },
   "external/runehelper/2560/test00.json": {
-    "rowsDetected": 7,
-    "rowsFound": 7,
+    "rowsDetected": 9,
+    "rowsFound": 9,
     "rowsPhantom": 0,
-    "cellCountExact": 7,
+    "cellCountExact": 9,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/runehelper/2560/test01.json": {
-    "rowsDetected": 7,
-    "rowsFound": 7,
+    "rowsDetected": 11,
+    "rowsFound": 11,
     "rowsPhantom": 0,
-    "cellCountExact": 7,
+    "cellCountExact": 11,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -224,26 +224,26 @@
     "cageCorrect": 0
   },
   "external/runehelper/2560/test05.json": {
-    "rowsDetected": 9,
-    "rowsFound": 9,
+    "rowsDetected": 11,
+    "rowsFound": 11,
     "rowsPhantom": 0,
-    "cellCountExact": 9,
+    "cellCountExact": 11,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/runehelper/2560/test06.json": {
-    "rowsDetected": 5,
-    "rowsFound": 5,
+    "rowsDetected": 7,
+    "rowsFound": 7,
     "rowsPhantom": 0,
-    "cellCountExact": 5,
+    "cellCountExact": 7,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
   "external/runehelper/2560/test07.json": {
-    "rowsDetected": 10,
-    "rowsFound": 10,
+    "rowsDetected": 11,
+    "rowsFound": 11,
     "rowsPhantom": 0,
-    "cellCountExact": 10,
+    "cellCountExact": 11,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
@@ -264,10 +264,10 @@
     "cageCorrect": 0
   },
   "external/runehelper/3840/test02.json": {
-    "rowsDetected": 10,
-    "rowsFound": 10,
+    "rowsDetected": 11,
+    "rowsFound": 11,
     "rowsPhantom": 0,
-    "cellCountExact": 9,
+    "cellCountExact": 10,
     "tierCorrect": 0,
     "cageCorrect": 0
   },
