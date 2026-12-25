@@ -408,7 +408,7 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 16. Non-app files mirror upstream unless the fork has its own content
 
-- **Files kept ours:** `README.md` and `DEVELOPING.md` (row 5), `.gitignore` (row 7),
+- **Files kept ours:** `README.md` and `DEVELOPING.md` (row 5), `LICENSE` (one added copyright line; keep every upstream line), `.gitignore` (row 7),
   `docs/ocr-guide.md` (row 14's fork note). Everything else upstream owns outside
   `main/` and `renderer/` (its `docs/` site, `.github/ISSUE_TEMPLATE/`,
   `versionCheck.py`, ...) is upstream's file, unchanged; workflows follow row 8.
