@@ -69,14 +69,15 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   play: every gilded rune in a row propagates to all later remnants in the
   chain. RuneShape 1440p-6 has rows with several gilded cells (pinned by
   `rune-replay.test.ts`); no OWN capture does yet, so add one when seen.
-- **Gilding detection is the weakest part:** replay 133/165 slots (RS 51/75).
+- **Gilding detection is the weakest part:** replay `gildRight` 174/206 slots (2026-12-19;
+  current figures in `main/specs/fixtures/README.md`).
   The thresholds were fit and scored on the same corpus, and false positives on
   RH/EA are unmeasured (`notes/expedition/FINDINGS.md` R34, R35). `null` is an
   accepted answer: correctness over coverage.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
-  sprite assets ship. Names no longer depend on vision (replay 299/300 gradable
-  rows named; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
+  sprite assets ship. Names no longer depend on vision (replay 307/308 gradable
+  rows named, 2026-12-19; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
   `rune-replay-baseline.json`).
 - **A row is only detected when its height is 8–40% of the panel's _width_.** When
   the locator finds the right edge but not the left, the "width" is the scanned width,

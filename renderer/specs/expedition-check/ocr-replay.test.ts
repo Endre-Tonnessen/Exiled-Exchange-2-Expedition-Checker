@@ -81,7 +81,10 @@ interface Case {
 function loadCases(): Case[] {
   return walk(TRUTH_DIR).map((name) => {
     const truth = loadTruth(name);
-    const texts = (truth.rows ?? []).map((r) => r.rewardText);
+    // Rows with no rewardText are optional markers (a clipped or "Undiscovered" row that
+    // only exists so the detector suites can account for it): nothing to grade here, and
+    // keeping them would make the whole fixture ungradable.
+    const texts = (truth.rows ?? []).filter((r) => r.rewardText !== undefined).map((r) => r.rewardText);
     const gradable =
       texts.length > 0 && texts.every((t) => typeof t === "string" && t);
     const lines = loadOcrSnapshot(truth.image)?.lines.map((l) => l.text) ?? null;

@@ -414,6 +414,145 @@ owner decides on each one and opens it.
 
 **Detail:** [notes/upstream/UPSTREAM_ALIGNMENT.md](notes/upstream/UPSTREAM_ALIGNMENT.md).
 
+---
+
+## 22. Where the game data comes from — investigate and teach
+
+**What:** a walkthrough for the owner of how the item and mod data in
+`renderer/public/data/<lang>/` (`items.ndjson`, `stats.ndjson`, `client_strings.js`)
+is found, fetched and built from the base game, and whether the fork could regenerate it
+itself (e.g. after a patch, before upstream's data update lands).
+
+**Known so far (2026-12-15, read-only look, nothing run):**
+- Upstream builds it with `dataParser/` (Python). `main.py --pull` runs
+  `pathofexile-dat` (npm, SnosMe's poe-dat-viewer) in `dataParser/data/vendor/`, which
+  exports the tables and `.csd` stat descriptions listed in `config.json` from a Steam
+  install; then it pulls `/api/trade2/data/*` from the 9 language sites. `NdBuilderService`
+  joins the two; `--push` copies the output into the repo. The `.index.bin` files are
+  built from the ndjson by the Vite plugin (§21).
+- Kvan develops `dataParser` in a private repo and syncs it here now and then
+  (`dataParser/README.md`, `copymain.sh`), so the public copy may lag what Kvan runs.
+  The data itself arrives as Kvan's "data update" commits, through our upstream merges.
+- `pathofexile-dat` can also take `"patch": "<version>"` and download from GGG's patch
+  servers instead of reading a Steam install. Its README only shows PoE1; **not verified
+  for PoE2.** That route would let it run in the DevVM.
+- **Trade ids** (`tradeTag`, sent as `want` in a bulk search) come only from the trade
+  site's `/api/trade2/data/static`, joined to the game's items by English name
+  (`nd_builder_service.py`). They are frozen into `items.ndjson` until the next data
+  update. At runtime the app already fetches `/data/items` and `/data/stats`
+  (`TradeData.ts`), but not `/data/static`.
+- The pull uses `cloudscraper` to get past the trade site's bot check. A plain request
+  from the DevVM gets a 403, and we don't work around that. The app's own requests go
+  through Electron (`main/src/proxy.ts`).
+- Python deps are not declared anywhere; from the imports: pandas, numpy, requests,
+  cloudscraper, murmurhash, tqdm.
+
+**The case that raised it (2026-12-25, 1.0.104 test build):** bulk search on Sanguar
+Thread and Sanguar Resin fails with "No valid exchange `want` tags were found". Divine
+Orb and Auric Gold work.
+- We send `crimson-leather` and `crimson-copper`. Sanguar Oil (`crimson-silver`) is
+  untested and probably fails too. poe.ninja lists the same three ids.
+- Upstream's data had these items as "Crimson ..." on 2026-12-13 (`9554b51e`) and as
+  "Sanguar ..." with the same ids on 2026-12-16 (`10711b22`). So upstream did refresh
+  after the rename, and `upstream/dev` still has these ids (checked 2026-12-25).
+- **Not known:** whether the site changed the ids after that, or its exchange rejects ids
+  its own list still gives. Opening `https://www.pathofexile.com/api/trade2/data/static`
+  in a browser and searching for `Sanguar` settles it.
+- Rune of Liberation has the same pattern (`rune-of-acrobatics`, its old name). Untested.
+
+**Should the fork have its own way?** Proposal, to decide when this is picked up:
+
+| Option | For | Against |
+|---|---|---|
+| Wait for upstream's data updates | no work, no divergence | broken until they update and we sync |
+| Run the whole `dataParser` ourselves | independent of upstream | needs game files, Python packages and the bot-check workaround; conflicts at every sync |
+| Small override file: item name to trade id | tiny, works at once | kept by hand, goes stale |
+| **App reads `/data/static` at runtime** and prefers its ids over the bundled ones | corrects itself after a rename; same pattern as `TradeData.ts` | one more request; small change in upstream files; useless if the site's list is itself wrong |
+
+Recommended: keep upstream's data as the base and add the runtime read, **if** the browser
+check shows the list has different ids. If it has the same ids, no data change helps:
+show "not available on bulk exchange" instead of the raw error and keep the trend price.
+Report it upstream either way. Bundled ids stay the fallback when the request fails.
+
+**Open questions to answer and teach:** how `pathofexile-dat` locates and decodes the
+game's bundles and `.datc64` tables (and where its table schema comes from); what each
+`config.json` table feeds; how the trade API data is joined to the game tables; how the
+images are found.
+
+**Status:** not started; the browser check above comes first. A trial run (patch route, tools installed outside the repo,
+nothing committed, output diffed against Kvan's latest data commit) needs the owner's
+yes on the packages. **Don't replace upstream's data files:** regenerating them would
+conflict at every sync and cut against §21.
+
+## 23. Price check: stat-group presets
+
+**What:** for mods where buyers accept alternatives, add a switched-off search row that
+matches them: spell levels on wands and staves (the item's element or all Spell), flat
+attack damage on gloves, rings and quivers, and "extra damage as" on wands and staves (any
+mix, as a sum). Only mods magic and rare items can roll count. Presets are a data file, not
+code. Owner's request, 2026-12-15; preset list approved 2026-12-16.
+
+**Key findings:** logged out, trade accepts `count` groups but refuses weighted sums; a
+*switched-off* weighted group is accepted, and the owner's signed-in browser shows it ready
+to tick. So sums travel in the Trade link only, and no login in the app is needed. Skill
+levels are one mod family per item, so "any one of" is an exact `count` search that also
+works in the app.
+
+**Status:** designed, not built. Not released before the owner has played with it.
+
+**Detail:** [notes/specs/2026-12-16-stat-group-presets-design.md](notes/specs/2026-12-16-stat-group-presets-design.md).
+
+## 24. Price check: a "Rarity: Magic" switch on every magic item
+
+**What:** on the Pseudo tab a magic item searches `rarity: nonunique`, so rares dilute the
+result. The "Rarity: Magic" switch exists only when the item level is at least 4 below the
+category's max useful level, and then sits under **Hidden** ("Item has too low an item level
+to roll all mods"); above that there is no switch at all. Show it in the main row for every
+modifiable magic item, **off by default** (owner, 2026-12-15).
+
+**Why it's hidden:** upstream (`create-stat-filters.ts`, `finalFilterTweaks`), with no
+recorded reason: removed 2025-09-13 (`9b7d89fa`), restored the next day (`f18150c1`), cut
+off moved by 3 (`0cfe20a4`). Presumably a high-ilvl magic item is valued as a crafting
+base, where rares compete. That doesn't hold for items priced on their mods, like a +3
+fire spell skills wand.
+
+**Where:** the same function; the magic-tablet chip just above it (`LOCAL_DIVERGENCE.md`
+row 2) becomes a special case of the general rule, so fold it in and update that row.
+
+**Waystones too (found 2026-12-19):** since upstream v1.0.102 a waystone (Map) gets only
+the exact preset, like a tablet, and both are in `CONSUMABLE_CRAFTABLE_ITEM`, which
+upstream's new exact-preset Magic chip skips. So a magic waystone may have the gap the
+tablet switch (`49c9a080`) closed. Check whether it matters for waystone prices before
+extending the switch.
+
+**Not the same as** braseidon's clickable rarity badge (`notes/prior-art/CANDIDATES.md`,
+C16): that only covers the Base Item tab's badge.
+
+**Status:** ready to build.
+
+## 25. Harden the local server before anyone signs in through the builtin browser
+
+**What:** upstream's "Enable builtin browser" setting lets the owner sign in to
+pathofexile.com inside the app; the session cookie then rides on every request through the
+local proxy. A read-only audit (2026-12-15) found the password itself safe (real
+`https://` page, no preload or node integration in the `<webview>`), but the proxy unsafe
+to leave signed in:
+- `main/src/proxy.ts` and `main/src/server.ts` check neither Host nor Origin, and the
+  proxy strips Origin. Any local process, and in principle a web page via DNS rebinding
+  against `127.0.0.1:<port>`, can act on the trade site as the owner. Dev mode's fixed port
+  8584 makes that easier.
+- `/uploads` and static serving join the URL onto a folder without blocking `..`; matters
+  only with `--listen` on a LAN address.
+- The cookie sits in Electron's default session on disk, probably unencrypted.
+
+**Fix (small, local):** accept `/proxy` and `/events` only with Host `127.0.0.1` or
+`localhost:<port>` and no foreign Origin; block `..`; optionally a separate session
+partition for the webview and proxy.
+
+**Status:** not needed for §23 (sums go out in the Trade link, opened in the owner's own
+browser). Do this first if the builtin browser is ever used signed in. All findings are in
+upstream's code; none are fork changes. The audit read code only.
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,

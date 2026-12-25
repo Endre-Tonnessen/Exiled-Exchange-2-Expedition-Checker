@@ -65,12 +65,11 @@ existing bridge answers it:
   `rune-combinations.json` and `rune-ratings.json`. Split it the way runes are
   split: facts (island, mods) separate from opinion (rating), so the tier list
   stays user-editable without touching the catalog.
-- **Matching** → reuse the *algorithm* in `price-match.ts`, not the prices. Its
-  exact → digit-folded → prefix → fuzzy ladder is generic string resolution, and
-  it should work **better** here: 20 entries is a far smaller closed vocabulary
-  than the price index, so the thresholds can be much looser before collisions
-  become possible. `buildPriceIndex` keys by normalised name; a rumour index keys
-  by name *and* every alias, which is the same shape.
+- **Matching** → follow `resolveRecipe` (`rune-identity.ts`) and the digit retry in
+  `price-key.ts`: match against the closed list of names, exact then fuzzy, and refuse
+  a tie. 20 entries is a far smaller vocabulary than the recipe table, so the
+  thresholds can be looser before collisions become possible. A rumour index keys by
+  name *and* every alias.
 - **Panel discrimination** → needs its own version of `looksLikeGemReward`. Stray
   world text drifting into a capture region already caused a bug once (a chest
   label appearing as a phantom row); a different screen gets a different

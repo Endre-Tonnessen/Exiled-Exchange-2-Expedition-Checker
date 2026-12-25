@@ -13,10 +13,10 @@ Read that comparison before reintroducing Tesseract or any other engine. The
 Tesseract version was never committed here; it survives only in the playground.
 (Tesseract is gone from the fork entirely: Heist gem OCR, its other user, was removed.)
 
-Provenance: the parsing/matching algorithm (quantity/name parsing, exact→prefix→fuzzy
-price matching, gem-level safety rule) is ported from a separate third-party project,
-a prior C#/.NET price-check tool (not part of this repo) — the *algorithm*, not
-its code. That project targets a different, simpler Expedition panel (fixed-width icon
+Provenance: the parsing algorithm (quantity/name parsing, gem-level safety rule) is
+ported from a separate third-party project, a prior C#/.NET price-check tool (not part
+of this repo) — the *algorithm*, not its code. Its fuzzy price matching was replaced by
+the name-first lookup below. That project targets a different, simpler Expedition panel (fixed-width icon
 column, never wraps) and does not solve the layout problem described below.
 
 ## Architecture at a glance
@@ -59,12 +59,11 @@ regardless of which path triggered it.
   see "Non-obvious constraints" below for why that matters.
 - `parsing.ts` — `normalize()`, `parseLine()` (quantity + name extraction), and
   `resolveGemKey()` (the gem-level safety rule).
-- `price-match.ts` — `buildPriceIndex()` / `resolvePrice()`, the exact → digit-folded →
-  prefix → fuzzy chain, using the already-installed `fastest-levenshtein` package.
+- `price-key.ts` — the name-first price lookup, see [How a row gets its price](#how-a-row-gets-its-price).
 - `region.ts` — the shared `DEFAULT_REGION` constant for newly-created widget instances.
 
 **Price data**: no new network code. `renderer/src/web/background/Prices.ts` gained one
-addition, `getFlatPriceEntries(types)`, which re-parses the same overview JSON blob
+addition, `getFlatPriceEntries(types?)`, which re-parses the same overview JSON blob
 `PRICES_DB` is already built from (kept in a separate `PARSED_OVERVIEWS` variable) —
 it's a pure read of already-fetched data.
 
@@ -103,7 +102,7 @@ letters `I`/`O`, specifically in the leading quantity-prefix token — `"1x"` co
 as `"IX"`, `"10x"` as `"IOX"` — never elsewhere in a line, and never for other digits
 (`2x`, `3x`, `5x` etc. read correctly). `ocr-text-repair.ts`'s `normalizeQuantityPrefix()`
 (called from `WindowsOcr.ts`) fixes this with a line-start-anchored regex before any line reaches the renderer's
-`parsing.ts`. This matters more than it might look: `parsing.ts`'s
+`parsing.ts`. This matters more than it might look: `row-text.ts`'s
 `MULTIPLIER_PATTERN` requires actual digits, so without this fix a real `"10x"` reward
 would silently lose its quantity (or worse, fail to parse as a known item at all) —
 confirmed directly: unnormalized `parseLine("IOX Chaos Orb")` returns
@@ -111,12 +110,12 @@ confirmed directly: unnormalized `parseLine("IOX Chaos Orb")` returns
 normalized `parseLine("10x Chaos Orb")` returns the correct `{quantity: 10,
 name: "chaos orb"}`.
 
-`parsing.ts` still contains several Tesseract-specific tolerances (`DIGIT_FOLD_MAP`
-reversing 0→o/1→l/5→s/8→b, `TRAILING_BARE_STACK_COUNT`'s `[\dlioOSB]` letter-for-digit
-class) that don't correspond to anything Windows OCR actually produces. They're
-harmless dead tolerance, not wrong — left in place rather than stripped out, since
-removing them buys nothing and a future engine swap might reintroduce a need for
-similar tolerance.
+Two letter-for-digit tolerances date from Tesseract. `DIGIT_FOLD_MAP` (`row-text.ts`:
+0→o, 1→l, 5→s, 8→b) is live, not dead: `digitFold` (`parsing.ts`) uses it to
+retry a name that matched no recipe (`price-key.ts`), and `row-text.ts` uses it to
+fold misread letters such as "0RB" back to "ORB". `TRAILING_BARE_STACK_COUNT`'s
+`[\dlioOSB]` class (`parsing.ts`) matches nothing Windows OCR has been seen to produce;
+it is kept as harmless tolerance for a future engine swap.
 
 ## Non-obvious constraints for future work
 
@@ -151,12 +150,38 @@ similar tolerance.
   silently never take effect until the next alt-tab. If a newly-set hotkey doesn't
   fire, check this logic before assuming it's an OCR/region problem.
 
+## How a row gets its price
+
+`price-key.ts` names the row first, then looks that name up **exactly** in every
+poe.ninja category:
+
+1. **Uncut gem:** the level on the row gives that level's price. No level, no price.
+   If OCR damaged the word "Gem" or its type, step 2 still finds the gem's name, and the
+   level still comes from the row.
+2. **Everything else:** `resolveRecipe` matches the text to a reward name in the recipe
+   table (exact, then up to 2 wrong letters, 1 in names under 8). If nothing matches, it
+   tries once more with 0, 1, 5 and 8 in the name read as o, l, s and b ("Divine 01b").
+3. **No recipe matches, or the table isn't loaded:** the parsed name, exactly as read.
+
+"?" means no price data, a generic gem, or a name that could not be settled. Never match
+OCR text loosely against the price feed: that showed other items' prices (FINDINGS R49,
+R50). Don't filter by category either: poe.ninja moves items between leagues (R44).
+
+`price-key-replay.test.ts` scores this on the recorded OCR and fails on a drop. The feed
+itself is checked on request, against the current league, from `renderer/`:
+
+```powershell
+$env:EE2_LIVE_PRICES='1'; npx --no -- vitest run price-coverage --reporter=default; Remove-Item Env:EE2_LIVE_PRICES
+```
+
+It lists the rewards without a price. `EE2_LEAGUE` picks another league.
+
 ## What's implemented vs. not
 
 **Implemented**: hotkey-triggered scan; continuous re-scan (`continuousScan`,
 `pollIntervalMs`) with auto-close once the panel is gone; drag-to-calibrate region
 (move + resize, scoped to survive Settings' save flow); quantity/name parsing and
-exact/prefix/fuzzy price matching; the gem-level "never guess" safety rule; a raw-OCR
+name-first price lookup; the gem-level "never guess" safety rule; a raw-OCR
 debug toggle (`showRawOcr`); the quantity-prefix digit-substitution fix; a sectioned
 settings screen with rendered previews, opened when the widget is added; price-only
 reward rows by default (the Reward names setting). The rune layer is described in
@@ -209,7 +234,7 @@ renderer/src/web/expedition-check/
   region.ts, region-follow.ts                       DEFAULT_REGION; the widget follows region edits by value
   parsing.ts                                        normalize / parseLine / resolveGemKey
   row-text.ts                                       one reading of a row's quantity and name (shared)
-  price-match.ts                                    buildPriceIndex / resolvePrice
+  price-key.ts                                      row text -> reward name -> exact price
   reward-names.ts                                   whether a row names its reward, and the widget width
   rune-identity.ts                                  reward text -> recipe -> rune names
   row-join.ts                                       pairs text rows with rune strips by vertical position
@@ -222,5 +247,5 @@ renderer/src/web/overlay/widget-registry.ts          registration
 renderer/src/web/settings/SettingsWindow.vue         menu routing ("expedition-check" case)
 renderer/src/web/Config.ts                          hotkey → ShortcutAction wiring
 renderer/src/web/background/Prices.ts               getFlatPriceEntries (price data reuse)
-renderer/specs/expedition-check/                    unit tests for parsing.ts / price-match.ts
+renderer/specs/expedition-check/                    unit tests, OCR replays, opt-in live price check
 ```

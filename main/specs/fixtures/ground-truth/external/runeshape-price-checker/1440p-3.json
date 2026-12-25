@@ -1,5 +1,5 @@
 {
-  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Row 9 (1x Regal Orb) runeIds adaptive, moon: the table's only quantity-1 recipe; owner-checked 2026-12-11 that the 1st icon matches every row's 1st (adaptive) and the 2nd matches rows 3-4's 2nd (moon).",
+  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Row 9 (1x Regal Orb) runeIds adaptive, moon: the table's only quantity-1 recipe; owner-checked 2026-12-11 that the 1st icon matches every row's 1st (adaptive) and the 2nd matches rows 3-4's 2nd (moon). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading).",
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/3 Raw.png (no RS truth beyond the file)",
   "image": "external/runeshape-price-checker/1440p-3.png",
   "region": null,
@@ -20,7 +20,8 @@
         {
           "runeId": "rebirth"
         }
-      ]
+      ],
+      "partial": "top"
     },
     {
       "rewardText": "2x Chaos Orb",

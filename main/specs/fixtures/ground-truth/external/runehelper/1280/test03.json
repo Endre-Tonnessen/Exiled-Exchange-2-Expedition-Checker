@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Added a trailing optional row (6 icons, partial: bottom): the capture's bottom edge cuts off its reward text, and RuneHelper's truth leaves it out.",
   "source": "RuneHelper tests/data/en/truth/1280/test03.png.txt",
   "image": "external/runehelper/1280/test03.png",
   "region": null,
@@ -181,6 +181,17 @@
           "runeId": "power"
         }
       ]
+    },
+    {
+      "cells": [
+        {},
+        {},
+        {},
+        {},
+        {},
+        {}
+      ],
+      "partial": "bottom"
     }
   ]
 }

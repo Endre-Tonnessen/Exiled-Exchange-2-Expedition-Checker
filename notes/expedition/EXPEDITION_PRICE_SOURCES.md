@@ -88,7 +88,7 @@ than reverse-engineering the API blind via endpoint-guessing.
    `Host.proxy("api.poe2scout.com/...")`.
 4. Map poe2scout's response into the *exact same* `FlatPriceEntry` shape
    (`{name, variant, primaryValue, detailsId}`) `getFlatPriceEntries()` already
-   returns. If this mapping is done correctly, `price-match.ts`,
+   returns. If this mapping is done correctly, `price-key.ts`,
    `resolveGemKey()`, and `WidgetExpedition.vue`'s row-building logic need
    **zero changes** - they only ever consume the flat shape, never poe.ninja
    specifically. This isolation already exists; the new source just needs to

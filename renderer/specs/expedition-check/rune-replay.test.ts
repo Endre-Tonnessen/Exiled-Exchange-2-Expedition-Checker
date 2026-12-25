@@ -9,6 +9,7 @@ import {
   FIXTURES,
   TRUTH_DIR,
   fixtureGroup,
+  isOptionalTruthRow,
   loadCombinationTable,
   loadOcrSnapshot,
   loadTruth,
@@ -58,7 +59,10 @@ export interface RuneReplayScore {
   gildGraded: number;
   /** Of those, slots whose predicted carriesForward equals truth (missing counts as wrong). */
   gildRight: number;
-  /** Strips with at least one cell that no eligible text row claimed. */
+  /**
+   * Strips with at least one cell that no eligible text row claimed, minus those that sit
+   * where the truth has an optional row (see `excusedStrips`).
+   */
   phantomStrips: number;
   /** OCR-matched truth rows whose text alone leaves exactly one recipe. */
   textUnique: number;
@@ -139,8 +143,12 @@ export function scoreFixture(
 ): RuneReplayDetail {
   const s: RuneReplayDetail = { ...EMPTY };
   const truthRows = truth.rows ?? [];
+  // Optional rows (partial or undiscovered) are not graded: they still take part in the
+  // text matching below, so an OCR line for a clipped row is absorbed by its own truth row
+  // instead of matching a later one, but nothing is counted for them.
+  const optional = truthRows.map(isOptionalTruthRow);
   const truthParsed = truthRows.map((r) => parseLine(r.rewardText ?? ""));
-  s.truthRows = truthParsed.filter((p) => p !== null).length;
+  s.truthRows = truthParsed.filter((p, i) => p !== null && !optional[i]).length;
 
   // The widget's text rows: repaired, non-empty lines, all of them (the title and
   // noise lines included); eligibility is "survived parseLine".
@@ -170,7 +178,7 @@ export function scoreFixture(
 
   eligibleIdx.forEach((li, k) => {
     const ti = truthOf[k];
-    if (ti < 0) return;
+    if (ti < 0 || optional[ti]) return;
     s.matched++;
     const row = truthRows[ti];
     const cells = row.cells ?? [];
@@ -214,8 +222,39 @@ export function scoreFixture(
   });
 
   const claimed = new Set(joined.filter((j) => j !== null));
-  s.phantomStrips = strips.filter((st) => st.cells.length > 0 && !claimed.has(st)).length;
+  const unclaimed = strips.filter((st) => st.cells.length > 0 && !claimed.has(st));
+  s.phantomStrips = unclaimed.length - excusedStrips(strips, claimed, optional);
   return s;
+}
+
+/**
+ * How many unclaimed strips sit where the truth has an optional row. The truth has no
+ * positions and a clipped row's text is cut or is "Undiscovered" (OCR may give nothing
+ * usable), so this goes by order: a strip above the first claimed strip is excused up to
+ * the number of optional truth rows before its first graded row, and one below the last
+ * claimed strip up to the number of optional rows after its last graded row. Optional
+ * rows between graded rows excuse nothing (none exist in the fixtures). Lenient in one
+ * case: if OCR missed the text of an edge graded row, its strip is unclaimed beside the
+ * optional one and the cap lets one of the two go unreported. Needs a claimed strip to
+ * anchor on; with none, nothing is excused.
+ */
+function excusedStrips(
+  strips: VisionSnapshot["result"]["rows"],
+  claimed: Set<unknown>,
+  optional: boolean[],
+): number {
+  const withCells = strips.filter((st) => st.cells.length > 0).sort((a, b) => a.y - b.y);
+  const first = withCells.findIndex((st) => claimed.has(st));
+  if (first < 0) return 0;
+  const last = withCells.length - 1 - [...withCells].reverse().findIndex((st) => claimed.has(st));
+  const firstGraded = optional.indexOf(false);
+  const lastGraded = optional.lastIndexOf(false);
+  if (firstGraded < 0) return 0;
+  const above = withCells.slice(0, first).length;
+  const below = withCells.slice(last + 1).length;
+  const leading = firstGraded;
+  const trailing = optional.length - 1 - lastGraded;
+  return Math.min(above, leading) + Math.min(below, trailing);
 }
 
 function add(a: RuneReplayDetail, b: RuneReplayDetail): RuneReplayDetail {
@@ -326,8 +365,9 @@ describe("gilding from the gold profile", () => {
     const vision = loadVisionSnapshot(image)!;
     const gilding: (boolean | null)[][] = [];
     const s = scoreFixture(truth, ocr.lines, vision, ocr.height, loadCombinationTable(), gilding);
-    // 40 graded slots; the rest read null (no strip joined, or a slot too weak to call).
-    expect(s.gildGraded).toBe(40);
+    // 34 graded slots (40 before row 0, cut by the capture's top, became optional); the rest
+    // read null (no strip joined, or a slot too weak to call).
+    expect(s.gildGraded).toBe(34);
     expect(s.gildRight).toBeGreaterThanOrEqual(34);
     // Review focus 5: a row with two gilded slots reports both.
     const truthTwo = (truth.rows ?? []).filter(
@@ -345,7 +385,9 @@ describe("rune replay", () => {
     const skipped: string[] = [];
     for (const name of walk(TRUTH_DIR)) {
       const truth = loadTruth(name);
-      const texts = (truth.rows ?? []).map((r) => r.rewardText);
+      // Rows without rewardText are optional markers (see ocr-replay.test.ts): not a reason
+      // to skip the fixture.
+      const texts = (truth.rows ?? []).filter((r) => r.rewardText !== undefined).map((r) => r.rewardText);
       const gradable = texts.length > 0 && texts.every((t) => typeof t === "string" && t);
       const ocr = loadOcrSnapshot(truth.image);
       const vision = loadVisionSnapshot(truth.image);

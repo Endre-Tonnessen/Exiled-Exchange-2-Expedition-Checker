@@ -142,6 +142,10 @@ doc reading order, and the easy-to-get-wrong facts, such as BGRA screenshots).
 - **The off-switch is on the request, not the display.** With `trackRunes` unset,
   `detectRunes` is false and no detection work happens at all. Keep it that way.
 
+**Test prices against the current league only,** never one named from memory or in a note:
+a finished league's feed still answers, with old data. The live price check picks the
+league itself (`notes/expedition/EXPEDITION_CHECK.md`, "How a row gets its price").
+
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
 `notes/README.md` indexes every doc in the repo and says which are living.
@@ -172,8 +176,8 @@ which advisories apply. Read it before adding, removing or bumping one.
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
 - **Branches:** all work collects on the release candidate branch,
-  `release/<upstream version>-tonna.<N>` (now `release/1.0.101-tonna.2`; owner,
-  2026-12-15). Each feature, fix or doc change gets its own branch (`feat/…`,
+  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.1`; owner,
+  2026-12-19). Each feature, fix or doc change gets its own branch (`feat/…`,
   `fix/…`, `docs/…`) off it, PR'd into it and **squash-merged**
   (`gh pr merge --squash`), one commit per PR with its reasoning in the message.
   When it's ready, **one release PR goes into `main`**, merged with a **merge

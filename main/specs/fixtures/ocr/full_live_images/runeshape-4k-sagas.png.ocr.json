@@ -1,0 +1,241 @@
+{
+ "schema": 1,
+ "image": "full_live_images/runeshape-4k-sagas.png",
+ "width": 1022,
+ "height": 1100,
+ "recordedUtc": "2026-12-19T13:39:57.663Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Olroth's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 713,
+     "y": 115,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Olroth's",
+     "x": 756,
+     "y": 109,
+     "width": 133,
+     "height": 30
+    },
+    {
+     "text": "Saga",
+     "x": 904,
+     "y": 112,
+     "width": 74,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "lx Vorana's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 701,
+     "y": 277,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Vorana's",
+     "x": 743,
+     "y": 271,
+     "width": 146,
+     "height": 30
+    },
+    {
+     "text": "Saga",
+     "x": 904,
+     "y": 274,
+     "width": 74,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "lx Uhtred's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 705,
+     "y": 439,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Uhtred's",
+     "x": 750,
+     "y": 433,
+     "width": 140,
+     "height": 31
+    },
+    {
+     "text": "Saga",
+     "x": 905,
+     "y": 436,
+     "width": 74,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "lx Medved's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 689,
+     "y": 601,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Medved's",
+     "x": 734,
+     "y": 595,
+     "width": 155,
+     "height": 30
+    },
+    {
+     "text": "Saga",
+     "x": 904,
+     "y": 598,
+     "width": 74,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "3x Artificer's Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 690,
+     "y": 689,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Artificer's",
+     "x": 737,
+     "y": 683,
+     "width": 165,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 916,
+     "y": 683,
+     "width": 61,
+     "height": 30
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Robust Rune",
+   "words": [
+    {
+     "text": "lx",
+     "x": 577,
+     "y": 784,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Greater",
+     "x": 621,
+     "y": 781,
+     "width": 127,
+     "height": 27
+    },
+    {
+     "text": "Robust",
+     "x": 763,
+     "y": 778,
+     "width": 115,
+     "height": 30
+    },
+    {
+     "text": "Rune",
+     "x": 893,
+     "y": 781,
+     "width": 83,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Resolve Rune",
+   "words": [
+    {
+     "text": "lx",
+     "x": 569,
+     "y": 879,
+     "width": 29,
+     "height": 23
+    },
+    {
+     "text": "Greater",
+     "x": 612,
+     "y": 876,
+     "width": 127,
+     "height": 27
+    },
+    {
+     "text": "Resolve",
+     "x": 754,
+     "y": 873,
+     "width": 123,
+     "height": 30
+    },
+    {
+     "text": "Rune",
+     "x": 894,
+     "y": 876,
+     "width": 83,
+     "height": 27
+    }
+   ]
+  },
+  {
+   "text": "lx Greater Adept Rune",
+   "words": [
+    {
+     "text": "lx",
+     "x": 596,
+     "y": 974,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Greater",
+     "x": 640,
+     "y": 971,
+     "width": 127,
+     "height": 27
+    },
+    {
+     "text": "Adept",
+     "x": 779,
+     "y": 968,
+     "width": 99,
+     "height": 39
+    },
+    {
+     "text": "Rune",
+     "x": 893,
+     "y": 971,
+     "width": 83,
+     "height": 27
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "notes": "RS 1440p capture, eight rows of 8,8,6,6,6,5,5,5 icons (top row clipped by the capture edge). RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded).",
+  "notes": "RS 1440p capture, eight rows of 8,8,6,6,6,5,5,5 icons (top row clipped by the capture edge). RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading).",
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/4 Raw.png (no RS truth beyond the file; 5 Raw.png is byte-identical and was skipped)",
   "image": "external/runeshape-price-checker/1440p-4.png",
   "region": null,
@@ -32,7 +32,8 @@
         {
           "runeId": "cold"
         }
-      ]
+      ],
+      "partial": "top"
     },
     {
       "rewardText": "3x Perfect Orb of Augmentation",

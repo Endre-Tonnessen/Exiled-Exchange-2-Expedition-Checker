@@ -11,11 +11,6 @@ export interface OcrStatus {
 // without a second IPC channel.
 export const ocrStatus: ShallowRef<OcrStatus | null> = shallowRef(null);
 
-// Pure so the three rules are testable without the widget:
-// - a `skipped` reply (game not in front) is no information: neither sets nor
-//   clears an error, or opening settings would hide a broken check;
-// - an error keeps the last known language so settings can still name it;
-// - the next real success clears the error.
 export type EmptyReason = "no-text" | "no-reward-rows";
 
 // Why a hotkey scan produced no rows: zero OCR lines means the region shows
@@ -56,6 +51,11 @@ export function showTooWideHint(o: {
   );
 }
 
+// Pure so the three rules are testable without the widget:
+// - a `skipped` reply (game not in front) is no information: neither sets nor
+//   clears an error, or opening settings would hide a broken check;
+// - an error keeps the last known language so settings can still name it;
+// - the next real success clears the error.
 export function nextOcrStatus(
   prev: OcrStatus | null,
   reply: { skipped?: boolean; error?: string; engineLanguage?: string },

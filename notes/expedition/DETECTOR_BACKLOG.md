@@ -29,7 +29,7 @@ Specific gaps, roughly in order of value:
 ## §3. More tests around what already exists
 
 - **`digitFold` has no direct test** (`renderer/src/web/expedition-check/parsing.ts`).
-  It's exercised only indirectly through `price-match`.
+  It's exercised only through `price-key.test.ts`.
 - **`stripTrailingStackCount`'s OCR-confusion arm is untested** — the
   `TRAILING_BARE_STACK_COUNT` regex accepts `xl`/`xI`/`xO`/`xS`/`xB` as a trailing
   stack count and nothing covers that branch.

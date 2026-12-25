@@ -79,8 +79,8 @@ async function fetchJson<T>(path: string, fallback: T, label: string): Promise<T
   } catch (e) {
     // Degrade rather than throw: without these files every rune simply reports
     // as unknown/unrated, which is a usable (if useless) state. Throwing here
-    // would take the whole widget down, including the reward pricing that has
-    // nothing to do with runes.
+    // would take the whole widget down, including the reward pricing, which
+    // still works from the parsed name alone.
     console.error(`Failed to load ${label} - runes will show as unresolved.`, e);
     return fallback;
   }
@@ -179,8 +179,9 @@ export function resolveRowRunes(
       ? slotsForStrip({ ...strip.strip, height: strip.height }, slots.length, regionAspect, cellPitch)
       : null;
   // Counts agree: gilded when the cells OR the gold profile say so, else the
-  // cells' answer. Replay gildRight (own / RS / TOTAL of 90 / 75 / 165): cells
-  // only 82 / 45 / 127, profile only 81 / 51 / 132, either 82 / 51 / 133 (README).
+  // cells' answer. Measured when the rule was chosen (Task 6, replay gildRight of
+  // own / RS / TOTAL 90 / 75 / 165 graded slots): cells only 82 / 45 / 127, profile
+  // only 81 / 51 / 132, either 82 / 51 / 133. Current totals: fixtures README.
   const gilding = (index: number): boolean | null => {
     if (!aligned) return profileSlots ? profileSlots[index].gilded : null;
     const cell = cells[index].carriesForward;
