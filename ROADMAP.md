@@ -458,6 +458,10 @@ Orb and Auric Gold work.
 - **Not known:** whether the site changed the ids after that, or its exchange rejects ids
   its own list still gives. Opening `https://www.pathofexile.com/api/trade2/data/static`
   in a browser and searching for `Sanguar` settles it.
+- **Likely answer (2026-12-26):** the site changed them later. Kalandra's data, pulled
+  2026-12-23, has `sanguar-thread`, `sanguar-resin` and `sanguar-oil`; no other shared id
+  differs from ours ([note](notes/prior-art/kalandra.md)). Not checked on the site itself.
+  Take the ids from the site's list, not from their file (AGPL).
 - Rune of Liberation has the same pattern (`rune-of-acrobatics`, its old name). Untested.
 
 **Should the fork have its own way?** Proposal, to decide when this is picked up:
