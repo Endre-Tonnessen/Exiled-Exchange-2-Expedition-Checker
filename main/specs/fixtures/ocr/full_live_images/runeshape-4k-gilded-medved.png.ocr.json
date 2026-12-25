@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "image": "full_live_images/runeshape-4k-gilded-medved.png",
+ "width": 1018,
+ "height": 1099,
+ "recordedUtc": "2026-12-25T23:19:10.690Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Medved's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 725,
+     "y": 128,
+     "width": 29,
+     "height": 24
+    },
+    {
+     "text": "Medved's",
+     "x": 768,
+     "y": 127,
+     "width": 155,
+     "height": 37
+    },
+    {
+     "text": "Saga",
+     "x": 937,
+     "y": 139,
+     "width": 74,
+     "height": 38
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Regal Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 648,
+     "y": 285,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Greater",
+     "x": 697,
+     "y": 286,
+     "width": 126,
+     "height": 33
+    },
+    {
+     "text": "Regal",
+     "x": 838,
+     "y": 295,
+     "width": 87,
+     "height": 38
+    },
+    {
+     "text": "Orb",
+     "x": 940,
+     "y": 301,
+     "width": 60,
+     "height": 30
+    }
+   ]
+  }
+ ]
+}

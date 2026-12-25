@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "image": "full_live_images/runeshape-4k-gilded-vorana.png",
+ "width": 1022,
+ "height": 1100,
+ "recordedUtc": "2026-12-25T23:19:10.690Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Vorana's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 715,
+     "y": 123,
+     "width": 29,
+     "height": 24
+    },
+    {
+     "text": "Vorana's",
+     "x": 756,
+     "y": 121,
+     "width": 146,
+     "height": 31
+    },
+    {
+     "text": "Saga",
+     "x": 916,
+     "y": 126,
+     "width": 74,
+     "height": 37
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Exalted Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 605,
+     "y": 282,
+     "width": 34,
+     "height": 27
+    },
+    {
+     "text": "Greater",
+     "x": 653,
+     "y": 281,
+     "width": 127,
+     "height": 29
+    },
+    {
+     "text": "Exalted",
+     "x": 795,
+     "y": 283,
+     "width": 117,
+     "height": 31
+    },
+    {
+     "text": "Orb",
+     "x": 926,
+     "y": 286,
+     "width": 60,
+     "height": 30
+    }
+   ]
+  }
+ ]
+}

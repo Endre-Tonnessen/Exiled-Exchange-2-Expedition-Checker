@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "image": "full_live_images/runeshape-4k-gilded-uhtred.png",
+ "width": 1009,
+ "height": 1097,
+ "recordedUtc": "2026-12-25T23:19:10.690Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "lx Uhtred's Saga",
+   "words": [
+    {
+     "text": "lx",
+     "x": 732,
+     "y": 129,
+     "width": 29,
+     "height": 24
+    },
+    {
+     "text": "Uhtred's",
+     "x": 776,
+     "y": 126,
+     "width": 139,
+     "height": 37
+    },
+    {
+     "text": "Saga",
+     "x": 930,
+     "y": 137,
+     "width": 74,
+     "height": 38
+    }
+   ]
+  },
+  {
+   "text": "3x Greater Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 630,
+     "y": 285,
+     "width": 36,
+     "height": 27
+    },
+    {
+     "text": "Greater",
+     "x": 679,
+     "y": 285,
+     "width": 129,
+     "height": 33
+    },
+    {
+     "text": "Chaos",
+     "x": 821,
+     "y": 291,
+     "width": 98,
+     "height": 34
+    },
+    {
+     "text": "Orb",
+     "x": 934,
+     "y": 299,
+     "width": 60,
+     "height": 30
+    }
+   ]
+  }
+ ]
+}

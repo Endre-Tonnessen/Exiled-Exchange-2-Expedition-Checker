@@ -33,8 +33,13 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (50 captures, 353 graded truth rows and 18 optional ones; equals `baseline.json`, 2026-12-19,
-after FINDINGS R48): rows 346/353 (+0 phantom), cell counts 295, optional rows found 10/18 (reported, not
+Current suite (53 captures, 359 graded truth rows and 18 optional ones; equals `baseline.json`, 2026-12-26):
+rows 352/359 (+0 phantom), cell counts 301, optional rows found 10/18, tier 151/153, cage 207/216. The last addition,
+`full_live_images/runeshape-4k-gilded-{uhtred,medved,vorana}` (own 4K captures: two wrapped rows, one gilded
+cell each), scores full marks here (rows 6/6, cells 6/6, tier 30/30, cage 36/36) but shows a fault in the
+renderer's slot gilding (FINDINGS R55, "Rune replay" below).
+
+Before it (50 captures, 353 graded truth rows and 18 optional ones, 2026-12-19, after FINDINGS R48): rows 346/353 (+0 phantom), cell counts 295, optional rows found 10/18 (reported, not
 gated), tier 121/123, cage 171/180. R48 changed the grading, not the detector: the previous line was
 rows 346/359 (+10 phantom), cell counts 296, tier 121/123, cage 171/180, where the 10 phantoms were real rows
 the truth left out and 6 of the 13 misses were top rows the capture cuts. Those 18 rows are now `partial` or
@@ -220,7 +225,7 @@ this work has already made once.
 
 ## Vision snapshots
 
-`vision/<image path>.vision.json` holds the detector's own output for every image (50 files), so
+`vision/<image path>.vision.json` holds the detector's own output for every image (53 files), so
 renderer tests, which cannot load OpenCV, can replay the vision step. Same layout as `ocr/`.
 Schema (`schema: 1`): `image`, `width`, `height`, `region` (the fractions the suite passes) and
 `result` (`RuneDetectionResult` without `elapsed`, so the file is deterministic). The suite compares
@@ -236,11 +241,11 @@ joins by position and is the honest count.
 ## OCR snapshots
 
 `ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
-(50 files, `external/` ones included), so a test can replay the OCR step without Windows or the
-game. Over the 50 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
-`ocr-baseline.json`) matches 322 of 359 truth rows, exact quantity on 320, 37 missed, 45
-phantom lines, 0 truth rows unparsable (summed from `ocr-baseline.json`, 2026-12-19). This scores parsing only: production also resolves
-names to prices, which can rescue near-misses, so 322/359 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
+(53 files, `external/` ones included), so a test can replay the OCR step without Windows or the
+game. Over the 53 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
+`ocr-baseline.json`) matches 328 of 365 truth rows, exact quantity on 326, 37 missed, 45
+phantom lines, 0 truth rows unparsable (summed from `ocr-baseline.json`, 2026-12-26). This scores parsing only: production also resolves
+names to prices, which can rescue near-misses, so 328/365 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
 baseline records scores, not answers. Regenerate from the repo root, on Windows only:
 `node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
 (`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
@@ -387,7 +392,13 @@ win rows back. A strip of the right extent that merely mis-split its cells is st
 the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
 truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
 
-Current TOTAL (2026-12-19, after FINDINGS R48; `rune-replay-baseline.json` is authoritative): truthRows 353;
+Current TOTAL (2026-12-26, with the three gilded 4K captures; `rune-replay-baseline.json` is authoritative):
+truthRows 359; matched 322; joined 296; countRight 279; runesRight 307/308 (`runesRightJoined` 284); gildRight
+207/222; textUnique 302 (textWrong 0); runesWrong 0; **gildFalsePos 3**; phantomStrips 1. The 3 are a known fault,
+not an accepted level: the plain Opulent cell of each Greater Orb row reads as gilded (FINDINGS R55), and
+probably most plain Opulent cells in the captures without gilding truth. The ceiling goes back to 0 with the fix.
+
+Before them (2026-12-19, after FINDINGS R48): truthRows 353;
 matched 316; joined 290; countRight 273; runesRight 301/302 (`runesRightJoined` 278); gildRight 174/186;
 textUnique 296 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. R48 changed the grading, not
 the detector: the 6 RS top rows (cage cut by the capture) are optional and no longer count (truthRows 359 ->
