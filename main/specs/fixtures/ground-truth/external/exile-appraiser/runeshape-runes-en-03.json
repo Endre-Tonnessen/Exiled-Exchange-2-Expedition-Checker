@@ -1,5 +1,5 @@
 {
-  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Runes tab. Thrud's Might is an 8-icon row drawn as two bands (icon band above, text band below); it is one row. The 11th row (Rune of Accumulation) is clipped by the bottom edge and left out",
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; frame not dictated. Third-party capture, no known region. Panel shows the Runes tab. Thrud's Might is an 8-icon row drawn as two bands (icon band above, text band below); it is one row. The 11th row (Rune of Accumulation) is clipped by the bottom edge and left out. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-runes-en-03.png (row text read from the image)",
   "image": "external/exile-appraiser/runeshape-runes-en-03.png",
   "region": null,
@@ -8,27 +8,35 @@
       "rewardText": "1x Thrud's Might",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -37,18 +45,23 @@
       "rewardText": "1x Perfect Orb of Transmutation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         }
       ]
@@ -57,18 +70,23 @@
       "rewardText": "1x Perfect Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -77,18 +95,23 @@
       "rewardText": "1x Masterwork Rune",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -97,15 +120,19 @@
       "rewardText": "1x Rune of Confrontation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -114,15 +141,19 @@
       "rewardText": "1x Rune of Reach",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "lightning"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         }
       ]
@@ -131,15 +162,19 @@
       "rewardText": "1x Rune of Consistency",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         }
       ]
@@ -148,15 +183,19 @@
       "rewardText": "1x Rune of the Blossom",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "lightning"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         }
       ]
@@ -165,15 +204,19 @@
       "rewardText": "1x Rune of the Prism",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         }
       ]
@@ -182,15 +225,19 @@
       "rewardText": "1x Rune of Foundations",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         }
       ]

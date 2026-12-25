@@ -1,0 +1,76 @@
+{
+  "notes": "Own 4K capture, December 2026: the panel area, cropped by the owner (1009x1097, unscaled: the cell pitch is 81 px as in runeshape-4k-sagas). A two-row panel of wrapped rows, six runes each, with empty parchment below, one of the first three own 4K captures with a gilded cell. Owner-confirmed 2026-12-26: reward names and amounts; in both rows cell 2 has the gold cage (the pick that carries forward) and cell 6 the blue frame. Every other frame is plain (purple, grey and gold ink is not a frame). The caged cell's own frame colour under the cage was not dictated, so its tier is omitted. runeId comes from the recipe table: each reward and amount matches exactly one recipe, cross-checked against the image.",
+  "image": "full_live_images/runeshape-4k-gilded-uhtred.png",
+  "region": null,
+  "screenHeight": 2160,
+  "rows": [
+    {
+      "rewardText": "1x Uhtred's Saga",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "ward"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "vision"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "stone"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "arcane"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "wisdom"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "time"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Greater Chaos Orb",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "oath"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "ward"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rage"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "volcanic"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "opulent"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "time"
+        }
+      ]
+    }
+  ]
+}

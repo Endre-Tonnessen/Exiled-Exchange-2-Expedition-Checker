@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange; 1x Skill: Rain of Blades: ambiguous: Skill: Rain of Blades): those rows have empty cells, one per icon counted by eye from the image, and no runeId.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Recipe lookup failed (1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange; 1x Skill: Rain of Blades: ambiguous: Skill: Rain of Blades): those rows have empty cells, one per icon counted by eye from the image, and no runeId. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1280/test04.png.txt",
   "image": "external/runehelper/1280/test04.png",
   "region": null,
@@ -9,15 +9,19 @@
       "rewardText": "1x Support: Healing Runes",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         }
       ]
@@ -25,67 +29,118 @@
     {
       "rewardText": "1x Skill: Skyfall",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Triskelion Cascade",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Refutation",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Runic Reprieve",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Leylines",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Animus Exchange",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "2x Gemcutter's Prism",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
@@ -93,21 +148,30 @@
     {
       "rewardText": "1x Skill: Rain of Blades",
       "cells": [
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Support: Runic Infusion",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -116,12 +180,15 @@
       "rewardText": "1x Support: Runic Extraction",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
