@@ -79,8 +79,8 @@ async function fetchJson<T>(path: string, fallback: T, label: string): Promise<T
   } catch (e) {
     // Degrade rather than throw: without these files every rune simply reports
     // as unknown/unrated, which is a usable (if useless) state. Throwing here
-    // would take the whole widget down, including the reward pricing that has
-    // nothing to do with runes.
+    // would take the whole widget down, including the reward pricing, which
+    // still works from the parsed name alone.
     console.error(`Failed to load ${label} - runes will show as unresolved.`, e);
     return fallback;
   }

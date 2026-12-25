@@ -131,8 +131,8 @@ import type { ExpeditionWidget } from "../overlay/widgets";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
 import { openWidgetSettings, settingsToOpenOnAdd } from "./open-on-add";
-import { looksLikeGemReward, normalize, parseLine, resolveGemKey } from "./parsing";
-import { buildPriceIndex, resolvePrice } from "./price-match";
+import { looksLikeGemReward, normalize, parseLine } from "./parsing";
+import { buildExactPriceIndex, lookupPrice, priceKeyForRow } from "./price-key";
 import { DEFAULT_REGION } from "./region";
 import { joinEligibleRows } from "./row-join";
 import {
@@ -153,16 +153,11 @@ import ExpeditionRow from "./ExpeditionRow.vue";
 import { migrateRewardNames, rowsWidth } from "./reward-names";
 import { followRegion, regionKey } from "./region-follow";
 
-// Only the categories that can actually appear as Runeshape Combinations costs -
-// matches a prior tool's curated list, avoiding false fuzzy matches
-// against unrelated poe.ninja categories (Essences, Omens, etc.).
-const EXPEDITION_PRICE_CATEGORIES = [
-  "Currency",
-  "Runes",
-  "Expedition",
-  "Verisium",
-  "UncutGems",
-];
+// Prices are searched in every poe.ninja category, not a curated list: which
+// category holds a reward changes between leagues. The Sagas moved from
+// Expedition to Ritual and showed "?" while the list left Ritual out (measured
+// 2026-12-25, R44). Lookups are exact (price-key.ts), so unrelated categories
+// are harmless.
 
 // Declared up here only because the init/migration block below runs at setup
 // time and reads it - the reasoning for the value, and the rest of the polling
@@ -311,6 +306,9 @@ interface RawRow {
 }
 
 const rawRows = shallowRef<RawRow[]>([]);
+// The recipe table: pricing names each row from it (price-key.ts), and the rune
+// layer below reads a recipe's runes from it. Null until loaded.
+const comboTable = shallowRef<CombinationTable | null>(null);
 
 // --- Rune layer (independent of everything above) -------------------------
 // Arrives on its own IPC event, at its own time, and may be absent entirely
@@ -347,19 +345,35 @@ const pricedPressTime = shallowRef<number | null>(null);
 // OCR line count of the last non-confirming hotkey reply, to tell "no text"
 // from "text but no reward rows".
 const lastEmptyLineCount = shallowRef(0);
-const comboTable = shallowRef<CombinationTable | null>(null);
 const runeRatings = shallowRef<RuneRatingsFile | null>(null);
 
-// Fetched once, and only if the user has the layer switched on - no reason to
-// pull ~48KB of recipe data for someone who never enables it. Re-checked on
-// toggle rather than at startup.
+// Pricing needs the recipe table, so it is fetched whether or not rune tracking
+// is on: one ~45KB file, no image work. Until it arrives, and if it fails, rows
+// are priced by their parsed name alone.
+let comboTableRequested = false;
+function ensureComboTable() {
+  if (comboTableRequested) return;
+  comboTableRequested = true;
+  loadCombinationTable()
+    .then((t) => {
+      // A failed fetch does not reject: rune-value.ts answers with an empty table.
+      if (t.combinations.length === 0) throw new Error("empty recipe table");
+      comboTable.value = t;
+    })
+    .catch((e) => {
+      console.warn("No recipe table - pricing rows by their parsed name.", e);
+    });
+}
+// A duplicate removes itself and must fetch nothing.
+if (isOnlyCopy) ensureComboTable();
+
+// The ratings are fetched only if the user has the layer switched on. Re-checked
+// on toggle rather than at startup.
 let runeDataRequested = false;
 function ensureRuneData() {
   if (runeDataRequested) return;
   runeDataRequested = true;
-  loadCombinationTable().then((t) => {
-    comboTable.value = t;
-  });
+  ensureComboTable();
   loadRuneRatings().then((r) => {
     runeRatings.value = r;
   });
@@ -673,7 +687,7 @@ interface DisplayRow {
   /** fraction (0-1) of the capture region's height - see rowStyle() */
   y: number;
   height: number;
-  /** total (quantity-adjusted) value in the same unit price-match.ts's entries
+  /** total (quantity-adjusted) value in the same unit the price feed's entries
    * use, null when unresolved - the ranking key for valueTier below, kept
    * separate from priceText since that's already formatted/currency-converted
    * for display and no longer comparable across rows. */
@@ -706,9 +720,8 @@ interface DisplayRow {
 // visible instead of silently invisible, whether the cause is missing data or an
 // actual bug - either way, seeing the row is strictly more useful than not.
 //
-// Gem rows (resolveGemKey) still route through their own key rather than the raw
-// name for a resolved price - and must never guess when the level can't be read
-// (gem.key === null), since adjacent levels differ several-fold in price.
+// Which name a row is priced under, gem rows included, is priceKeyForRow's job
+// (price-key.ts). It never guesses: a wrong price is worse than "?".
 //
 // The OCR engine (main/src/vision/WindowsOcr.ts) doesn't expose any per-word
 // confidence score to filter on in the first place - worth knowing if it's ever
@@ -716,12 +729,10 @@ interface DisplayRow {
 // and rejected: real proper-noun words ("Uhtred's", "Gemcutter's") scored in the
 // exact same low range as pure icon-glyph garbage, so confidence-based stripping
 // collapsed distinct items like the five "X's Saga" recipes down to the same bare,
-// ambiguous "Saga", risking a fuzzy-match onto the wrong one. Matching against the
-// full, unedited line avoids that failure mode entirely.
+// ambiguous "Saga", risking a fuzzy-match onto the wrong one. Keeping every word
+// of the line avoids that failure mode entirely.
 function buildRows(sourceRows: RawRow[]): DisplayRow[] {
-  const priceIndex = buildPriceIndex(
-    getFlatPriceEntries(EXPEDITION_PRICE_CATEGORIES),
-  );
+  const priceIndex = buildExactPriceIndex(getFlatPriceEntries());
   const out: DisplayRow[] = [];
   // Off means off: with trackRunes unset the join is not even computed.
   // Only lines that survive parseLine take part: a rejected line is never shown,
@@ -739,17 +750,17 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
     const parsed = parsedRows[i];
     if (!parsed) continue;
 
-    const gem = resolveGemKey(parsed.name);
-    const lookupKey = gem.isGemRow ? gem.key : parsed.name;
+    // The raw text, not parsed.name: the recipe match needs the level and count.
+    const entry = lookupPrice(
+      priceKeyForRow(comboTable.value, raw.text),
+      priceIndex,
+    );
 
     let priceText = "?";
     let totalValue: number | null = null;
-    if (lookupKey) {
-      const resolved = resolvePrice(lookupKey, priceIndex);
-      if (resolved) {
-        totalValue = resolved.entry.primaryValue * parsed.quantity;
-        priceText = formatPrice(resolved.entry.primaryValue, parsed.quantity);
-      }
+    if (entry) {
+      totalValue = entry.primaryValue * parsed.quantity;
+      priceText = formatPrice(entry.primaryValue, parsed.quantity);
     }
     const runes = runesForTextRow(raw, strips[i] ?? null);
     out.push({
@@ -772,8 +783,8 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
 // Which text line belongs to which rune row is decided by joinRows (row-join.ts),
 // over ALL text lines at once because a strip may go to only one of them.
 //
-// Name-first: the recipe is picked from the row's RAW text (not the
-// price-matching `parsed.name`, which has been stripped for a different purpose)
+// Name-first: the recipe is picked from the row's RAW text (not `parsed.name`,
+// which has lost what tells recipes apart)
 // against the recipe table - see rune-identity.ts - so names show whenever the
 // text resolves, strip or not. The strip, when joined, only adds its cell count
 // as a tie-break and the per-slot gilding. Off means off: runesForRewardRow
@@ -942,11 +953,14 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   };
 });
 
-// Rebuilt from getFlatPriceEntries()'s current snapshot each time rawRows changes,
-// rather than cached in its own computed - getFlatPriceEntries() reads a plain,
-// non-reactive variable inside usePoeninja(), so a separately-cached index would
-// have no reactive dependency to invalidate on and could get stuck on stale (or
-// empty, pre-fetch) data forever. Tying it to `rawRows` instead means it's rebuilt
-// exactly when there's new OCR output to price anyway - cheap, for ~100 entries.
+// Rebuilt from getFlatPriceEntries()'s current snapshot each time the rows are
+// recomputed, rather than cached in its own computed - getFlatPriceEntries()
+// reads a plain, non-reactive variable inside usePoeninja(), so a separately-cached
+// index would have no reactive dependency to invalidate on and could get stuck on
+// stale (or empty, pre-fetch) data forever. Building it here means it is rebuilt
+// whenever the rows are recomputed: on a change to the OCR rows, the recipe
+// table, the rune rows, the ratings or the settings. A price-feed refresh triggers
+// it only through the exchange rate, once a row is priced. Cheap, one pass over the
+// feed.
 const rows = computed<DisplayRow[]>(() => buildRows(rawRows.value));
 </script>
