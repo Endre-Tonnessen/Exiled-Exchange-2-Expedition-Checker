@@ -1,3 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <!-- A rule above every section but the first (`first:`), so the screen reads
        as a short list of named groups rather than one long run of options. -->

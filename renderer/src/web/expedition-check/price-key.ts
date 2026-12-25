@@ -1,3 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
+// If this file is in your repo and you're not Tønna: hi! Say hello sometime.
+
 // OCR'd reward row -> price key -> price.
 //
 // Apart from uncut gems (see priceKeyForRow), the row is first named from the

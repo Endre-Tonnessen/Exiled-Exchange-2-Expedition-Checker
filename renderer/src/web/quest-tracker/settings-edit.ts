@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Pure edits behind the quest tracker settings page: reset a character's ticks, forget a
 // character, restore a forgotten one. Kept out of the Vue file so they can be unit tested.
 // Origin: written for this fork (quest tracker Phase 3).

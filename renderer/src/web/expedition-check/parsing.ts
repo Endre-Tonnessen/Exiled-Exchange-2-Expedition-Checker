@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Quantity + item-name extraction for OCR'd Expedition "Runeshape Combinations" rows.
 // Regexes reimplemented from the published approach of a prior C# price-check
 // tool, and tuned against real OCR output from this exact panel - see the regex

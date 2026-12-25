@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Pure parser: one Client.txt line to a QuestLogEvent, or null.
 // Prefix regex copied from upstream's client-log.ts (not imported: that module pulls in
 // Vue state). Patterns per DESIGN.md §5.2, checked against a real log by counts only.

@@ -1,6 +1,12 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <Widget :config="config" move-handles="corners" :inline-edit="false">
-    <div :style="{ width: containerWidth }">
+    <!-- Tønna was here. Probably at 2 AM. -->
+    <div data-origin="tonna-expedition" :style="{ width: containerWidth }">
       <div v-if="!config.region" class="widget-default-style p-3 text-gray-100 text-lg text-gray-500">
         {{ t(":no_region") }}
       </div>
@@ -361,7 +367,7 @@ function ensureComboTable() {
       comboTable.value = t;
     })
     .catch((e) => {
-      console.warn("No recipe table - pricing rows by their parsed name.", e);
+      console.warn("[tonna-expedition] No recipe table - pricing rows by their parsed name.", e);
     });
 }
 // A duplicate removes itself and must fetch nothing.

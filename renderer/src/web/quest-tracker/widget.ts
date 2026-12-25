@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Config type of the quest tracker widget and its defaults.
 // Origin: written for this fork (quest tracker Phase 3); shape follows the other
 // widgets' interfaces in overlay/widgets.ts, but lives here to keep upstream files untouched.

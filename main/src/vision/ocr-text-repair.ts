@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Text-level repairs applied to Windows OCR output before anything downstream
 // sees it. Deliberately a module of its own, importing NOTHING: WindowsOcr.ts
 // pulls in `electron`, which cannot be loaded in a plain test process, and these

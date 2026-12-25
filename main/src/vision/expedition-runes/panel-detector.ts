@@ -1,3 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
+// 1100 lines to find some brown rectangles on brown paper. You're welcome. - Tønna
+//
 // Row + cell segmentation for a Runeshape Combinations panel capture.
 //
 // Pipeline, in order, and the ONE idea each stage relies on:

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Step-through player over a scenario's log lines, for the widget's dev mode.
 // Origin: written for this fork. Positions count lines that parse to an event; noise and
 // chat lines travel with the next event line. Pure: no timers, no engine.

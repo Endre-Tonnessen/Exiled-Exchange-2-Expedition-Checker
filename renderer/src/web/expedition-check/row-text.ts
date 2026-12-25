@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // One reading of "what quantity, and what name text, is this OCR'd reward row?",
 // shared by the price path (parsing.ts `parseLine`) and the rune path
 // (rune-identity.ts `normalizeComboRowText`). They used to carry separate

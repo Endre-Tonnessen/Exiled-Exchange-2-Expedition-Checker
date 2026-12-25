@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Turns raw file chunks into complete text lines for the quest-tracker log reader.
 // Origin: written for this fork; upstream's GameLogWatcher splits each read on its own,
 // so a line cut by a read boundary arrives as two broken halves. This carries the

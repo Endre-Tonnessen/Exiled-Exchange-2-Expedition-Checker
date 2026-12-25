@@ -1,4 +1,5 @@
 {
+  "_curatedBy": "Endre-Tonnessen (tonna-expedition)",
   "_description": "How GOOD each Ezomyte Runeshape is to PROPAGATE. This is a VALUE JUDGEMENT, not game data - unlike rune-icons/manifest.json (what a rune is) or rune-combinations/data.json (which runes make what), what follows is opinion and is meant to be edited. Seeded 2026-09-14 from community write-ups (see SOURCE.md for who said what and how much to trust it), because the project owner is not an expert in this mechanic - which is the whole reason the tool exists. Runes with no entry report 'unrated' rather than defaulting to neutral.",
   "ratings": {
     "great": "Pays the propagation slot back on every later encounter - take it over a better immediate reward.",

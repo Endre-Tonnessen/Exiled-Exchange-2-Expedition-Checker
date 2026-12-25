@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Lazy, memoised OpenCV for the vision worker. Nothing loads at init: the first
 // rune detection pays the ~130 ms. Deps are injectable so this is testable
 // without WASM; link-worker.ts wires the real initCv.

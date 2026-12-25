@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Kept apart from WindowsOcr.ts so tests can import it without Electron.
 
 // PowerShell 5.1's `ConvertTo-Json -Compress` (windows-ocr-recognize.ps1) leaves

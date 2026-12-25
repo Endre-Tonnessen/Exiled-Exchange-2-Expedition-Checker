@@ -172,6 +172,7 @@ which advisories apply. Read it before adding, removing or bumping one.
   messages, so the two cannot drift apart. The sync procedure is there too:
   upstream comes in through the `upstream` git remote, one release tag at a time;
   no upstream mirror branch lives on GitHub.
+- New source files of our own start with the same header as their neighbours.
 - Comments here explain **why**, usually citing a measurement or a failure that
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.

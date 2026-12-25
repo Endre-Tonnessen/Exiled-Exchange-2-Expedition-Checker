@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Whether a reward row names its reward, and how wide that makes the widget.
 //
 // The name after the price ("1x rune of wisdom") only matters when a read goes

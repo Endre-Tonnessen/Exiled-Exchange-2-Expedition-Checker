@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Buff totals per act and overall, and the log-vs-data version check (DESIGN §7, §13).
 // Origin: own code. Nothing here names an act, a zone or a reward.
 // Read notes/quest-tracker/SOURCES.md before updating.

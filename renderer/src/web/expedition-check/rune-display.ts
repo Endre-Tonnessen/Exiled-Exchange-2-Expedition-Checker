@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // How a row's runes are rendered. Extracted from WidgetExpedition.vue so the
 // settings panel can preview each display mode using the real markup and the
 // real rules, rather than a hand-drawn mock-up that drifts from what the widget
