@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
-// If this file is in your repo and you're not Tønna: hi! Say hello sometime.
+// If this file is in your repo and you're not Tønna: Hello! Hope you find this useful! Say hello sometime :-)
 
 // OCR'd reward row -> price key -> price.
 //

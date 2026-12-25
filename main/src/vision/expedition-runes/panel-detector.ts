@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 // tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
-// 1100 lines to find some brown rectangles on brown paper. You're welcome. - Tønna
+// 1100 lines to find some brown rectangles on brown paper. - Tønna
 //
 // Row + cell segmentation for a Runeshape Combinations panel capture.
 //
