@@ -142,6 +142,10 @@ doc reading order, and the easy-to-get-wrong facts, such as BGRA screenshots).
 - **The off-switch is on the request, not the display.** With `trackRunes` unset,
   `detectRunes` is false and no detection work happens at all. Keep it that way.
 
+**Test prices against the current league only,** never one named from memory or in a note:
+a finished league's feed still answers, with old data. The live price check picks the
+league itself (`notes/expedition/EXPEDITION_CHECK.md`, "How a row gets its price").
+
 `ROADMAP.md` holds what's planned but not built, and what has already been ruled
 out — read it before proposing work, and add to it rather than re-deriving.
 `notes/README.md` indexes every doc in the repo and says which are living.

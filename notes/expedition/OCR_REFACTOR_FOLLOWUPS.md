@@ -10,7 +10,7 @@ Moved out of `ROADMAP.md` §18 on 2026-12-15 to keep that file a short plan. The
 - Count-mismatch slot cutting has no real-data check (no gradable gilded slot among the 15 rows).
 - The 0.25 nearest-above cap rests on 4 rows.
 - Own and EA fixtures have no `screenHeight` (owner to supply); the field is unused until scaling is revisited.
-- Price-side B5 (a shared normaliser) and the two price-match behaviours R30/R31 belong together.
+- Price-side B5 (a shared normaliser) and R30 belong together.
 
 **After this plan, not scheduled:**
 - Request ids, a resident PowerShell, a gate (skip OCR when the panel isn't open), and

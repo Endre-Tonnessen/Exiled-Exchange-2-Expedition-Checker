@@ -12,7 +12,7 @@ clone unless they start with `renderer/`, `main/` or `notes/` (ours).
 A standalone Windows overlay that OCRs a calibrated region with in-process
 Windows.Media.Ocr and draws poe.ninja prices beside each row of the Expedition
 reward panel. It is the closest prior art to our price check, and very likely the
-"prior C# price-check tool" that `renderer/src/web/expedition-check/price-match.ts`
+"prior C# price-check tool" that `renderer/src/web/expedition-check/price-match.ts` (replaced by `price-key.ts`, 2026-12-25)
 says its matching ladder was ported from. Where it is ahead is around the OCR: a
 pixel gate that decides "panel open?" without OCR, per-row stabilisation across
 scans, localised clients and an Island Rumours overlay. It has no rune identity or
@@ -31,7 +31,7 @@ direct evidence for the open question in ROADMAP §5.
   fetched in parallel every 30 min; a failed fetch keeps the last good snapshot and
   retries every 30 s (PriceRepository.cs:32-45, 95-110); a user JSON can override
   prices (PriceRepository.cs:231).
-- How we do it today / what we lack: same matching ladder (`price-match.ts`) and
+- How we do it today / what we lack: same matching ladder (`price-match.ts`, since replaced by `price-key.ts`) and
   much the same cleanup (`parsing.ts`), minus Cyrillic/CJK. We OCR the crop raw
   (`main/src/vision/WindowsOcr.ts` → `windows-ocr-recognize.ps1`); `notes/expedition/EXPEDITION_CHECK.md`
   says no preprocessing is needed, but that was validated on our English test

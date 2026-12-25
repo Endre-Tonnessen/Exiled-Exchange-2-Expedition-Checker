@@ -42,7 +42,7 @@ advisor" scores runes by an untested formula, and RuneHelper's master dropped it
   poe.ninja exchange categories through the author's proxy, falling back to poe.ninja
   after three failures. A failed category is isolated, not fatal
   (`RuneHelper/price/PoeNinjaPriceProvider.cpp:28-160`).
-- How we do it today / what we lack: the same chain in `price-match.ts` / `parsing.ts`.
+- How we do it today / what we lack: the same chain in `price-match.ts` (since replaced by `price-key.ts`) / `parsing.ts`.
   We have no per-category failure isolation.
 - Proposed verdict: already-have for matching. Cross-ref C10 for failure isolation and
   keep-last-good. Skip the CNN and the nine languages.
