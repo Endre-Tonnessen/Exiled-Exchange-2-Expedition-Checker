@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Synthetic client-log scenarios for the widget's dev mode, built on ScenarioLog.
 // Origin: written for this fork from the Act 1 engine scenarios; names and lines are
 // invented. Ids (areas, buffs) come from the loaded data, never hard-coded.

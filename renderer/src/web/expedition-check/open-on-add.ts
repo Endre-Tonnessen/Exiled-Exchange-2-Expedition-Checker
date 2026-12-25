@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Adding the Expedition widget from the widget menu opens its settings, because
 // the first thing a new widget needs is its capture region placed over the
 // reward column - and the settings tab is where the green region box lives

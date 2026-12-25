@@ -1,3 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <div class="px-2 py-1 space-y-1">
     <div

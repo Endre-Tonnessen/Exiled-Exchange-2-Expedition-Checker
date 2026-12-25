@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Turns the quest engine's state into the plain QuestView the widget displays.
 // Origin: own code. Nothing here names an act, a zone or a reward: labels come
 // from the data files.

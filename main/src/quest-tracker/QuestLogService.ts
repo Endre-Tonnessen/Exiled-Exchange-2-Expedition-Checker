@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Glue between the quest tracker's log reader and the IPC: turns reader callbacks into
 // broadcasts, answers resync requests, and restarts on host-config changes.
 // Origin: written for this fork. Deliberately free of `electron` imports (log-path is

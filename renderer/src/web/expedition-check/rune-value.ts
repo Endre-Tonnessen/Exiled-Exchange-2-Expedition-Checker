@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Loading the two rune data files, and turning a rune id into a verdict.
 //
 // Both files live in `public/data/expedition/` and are fetched at runtime
@@ -81,7 +85,7 @@ async function fetchJson<T>(path: string, fallback: T, label: string): Promise<T
     // as unknown/unrated, which is a usable (if useless) state. Throwing here
     // would take the whole widget down, including the reward pricing, which
     // still works from the parsed name alone.
-    console.error(`Failed to load ${label} - runes will show as unresolved.`, e);
+    console.error(`[tonna-expedition] Failed to load ${label} - runes will show as unresolved.`, e);
     return fallback;
   }
 }

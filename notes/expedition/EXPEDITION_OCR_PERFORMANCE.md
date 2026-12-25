@@ -50,7 +50,7 @@ hotkey / poll tick
        ├─ WindowsOcr.ts: ocrExpeditionPanel()
        │    ├─ cropImageFraction()          crop to the user's region
        │    ├─ nativeImage.createFromBitmap → toPNG()
-       │    ├─ fs.writeFile(os.tmpdir()/ee2-winocr-<uuid>.png)
+       │    ├─ fs.writeFile(os.tmpdir()/tonna-expedition-ocr-<uuid>.png)
        │    ├─ spawn powershell -File windows-ocr-recognize.ps1
        │    │     └─ WinRT init → decode PNG → OcrEngine.RecognizeAsync  ← the 18 ms
        │    └─ JSON.parse(stdout) → lines[] with y/height fractions

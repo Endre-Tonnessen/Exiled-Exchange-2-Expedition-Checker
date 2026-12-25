@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 import { execFile } from "child_process";
 import { nativeImage } from "electron";
 import { promises as fs } from "fs";
@@ -124,7 +128,7 @@ export async function ocrExpeditionPanel(
   const pngBuffer = image.toPNG();
 
   const id = crypto.randomUUID();
-  const imagePath = path.join(os.tmpdir(), `ee2-winocr-${id}.png`);
+  const imagePath = path.join(os.tmpdir(), `tonna-expedition-ocr-${id}.png`);
 
   try {
     await fs.writeFile(imagePath, pngBuffer);

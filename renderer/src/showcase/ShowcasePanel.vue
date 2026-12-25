@@ -1,3 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <!-- font-poe-sc and text-sm: what App.vue's #app gives every widget. -->
   <div class="p-4 inline-block text-sm font-poe-sc">

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // What the header's undo button says it will revert. Pure, so it is testable without Vue.
 // Origin: written for this fork (owner fixes after the browser check, O2).
 // The session stores a small descriptor next to each undo snapshot; the names are looked

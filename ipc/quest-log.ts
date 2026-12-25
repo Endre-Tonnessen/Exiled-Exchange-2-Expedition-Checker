@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Shared (main <-> renderer) types and the marker filter for the quest tracker's
 // Client.txt reader. Origin: written for this fork from notes/quest-tracker/DESIGN.md
 // section 5.1; the marker list is the set of log substrings the tracker needs.

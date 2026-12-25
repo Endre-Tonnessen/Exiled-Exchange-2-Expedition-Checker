@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Builder for fake Client.txt logs, used by tests and (Phase 3) the app's dev mode.
 // Prefix shape copied from the measured line fixtures; all names and ids are invented.
 // Read notes/quest-tracker/SOURCES.md before updating.

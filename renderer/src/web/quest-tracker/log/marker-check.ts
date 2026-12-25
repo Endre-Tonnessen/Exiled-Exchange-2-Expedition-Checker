@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Classifies a log line that parseLine rejected: a real parser failure, chat that
 // quotes a marker phrase, or noise. Moved from the local real-log test (DESIGN §9, §13).
 // Origin: own code. Read notes/quest-tracker/SOURCES.md before updating.

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Game-version comparison for data files ("4.5.5d" > "4.5.5c" > "4.5.5" > "4.5.3").
 // Origin: DECISIONS.md Phase 2, decision 12 (own code, no external source).
 // Read notes/quest-tracker/SOURCES.md before updating.

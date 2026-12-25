@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Header, character dropdown and version banner for the widget.
 // Origin: own code. Nothing here names an act, a zone or a reward.
 // Read notes/quest-tracker/SOURCES.md before updating.
