@@ -176,7 +176,7 @@ which advisories apply. Read it before adding, removing or bumping one.
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
 - **Branches:** all work collects on the release candidate branch,
-  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.1`; owner,
+  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.2`; owner,
   2026-12-19). Each feature, fix or doc change gets its own branch (`feat/…`,
   `fix/…`, `docs/…`) off it, PR'd into it and **squash-merged**
   (`gh pr merge --squash`), one commit per PR with its reasoning in the message.
