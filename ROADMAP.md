@@ -553,6 +553,64 @@ partition for the webview and proxy.
 browser). Do this first if the builtin browser is ever used signed in. All findings are in
 upstream's code; none are fork changes. The audit read code only.
 
+## 26. Expedition in other game languages, German and French first
+
+**What:** the Expedition price check works only with an English client. Make it read other
+languages by translating each row to its English form right after the OCR
+("3x Größere Chaossphäre" to "3x Greater Chaos Orb"). Prices, recipes and ratings then
+work unchanged, and an English client skips the step.
+
+**Reading is not the problem, our name lists are.** Measured 2026-12-25 with a throwaway
+prototype: our own OCR script with the *English* Windows recognizer, on RuneHelper's
+captures and truth (`external/RuneHelper/tests/data/<lang>/`, MIT), against the names on
+poe2db's translated recipe page:
+
+| Language | Panels | Name found | Wrong | Name and amount |
+|---|---|---|---|---|
+| German | 14 | 136/137 | 0 | 134/137 |
+| French | 14 | 129/132 | 0 | 129/132 |
+| Spanish | 14 | 127/132 | 2 | 125/132 |
+| Portuguese | 14 | 126/131 | 0 | 126/131 |
+
+Not measured: levels on gems and Flux (they decide the price), prices end to end, 1280
+and 4K captures, and any language without Latin letters.
+
+**What it takes:**
+1. **Name lists.** poe2db has the page per language (`poe2db.tw/de/Runeshape_Combinations`);
+   its 324 recipes came in the same order as the English page, so names pair up by
+   position. `parseRuneshapePage` looks for an English tab id and needs a small change.
+   Our `items.ndjson` alone covers 225 of 260 names; the generic "Unique ..." rewards are
+   the main gap.
+2. **Encoding.** `windows-ocr-recognize.ps1` writes its output in the console code page, so
+   ü, ä and ß arrive as `U+FFFD`. Setting the output to UTF-8 fixed it in the prototype.
+   Every OCR snapshot records the script's hash, so all of them must be re-recorded.
+3. **English-only rules:** level and gem words (`parsing.ts`, `rune-identity.ts`), the panel
+   title (`PANEL_TITLE` in `WidgetExpedition.vue`), and keys that drop every letter outside
+   a-z (`normalize`, `normalizeComboRowText`).
+4. **Amounts:** German and French write `3x` first; Spanish writes `x3` last; Portuguese
+   writes a bare `3` first.
+5. **Fixtures:** import RuneHelper's captures per language, with its notice.
+
+**Order:** German and French; then Spanish and Portuguese; Russian, Korean, Japanese and
+Thai last. Those probably need the matching Windows OCR language pack (untested).
+
+**Also: find more open-source tools that do this in other languages,** and learn from them
+before building. For each: how it gets the names, how it picks the language, what OCR it
+uses for non-Latin text, how it handles amounts and levels, and whether it has captures
+with truth we may import.
+- **Already in `external/`, not yet read for this:** RuneHelper (9 languages, own OCR
+  model), PoeAncientsPriceHelper (`locales/`, same Windows OCR as ours; frozen clone),
+  poe2pricer (`data/names/`), poe2-ritual-checker (Korean Windows OCR), exile-appraiser
+  (Traditional Chinese).
+- **Then search GitHub** for others, including tools made by non-English communities and
+  other projects built on this fork's Expedition code. Clone and analyse them with the
+  `analyze-prior-art` skill; its read-only and licence rules apply.
+
+**Worth it?** The owner plays in English, so this helps only other people who use the
+code, and each language adds a list to refresh every league. Decide before building.
+
+**Status:** measured, not started. After FINDINGS R55.
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
