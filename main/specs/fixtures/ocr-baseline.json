@@ -335,6 +335,30 @@
     "phantom": 0,
     "truthUnparsed": 0
   },
+  "full_live_images/runeshape-4k-gilded-medved.json": {
+    "truthRows": 2,
+    "matched": 2,
+    "exactQty": 2,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "full_live_images/runeshape-4k-gilded-uhtred.json": {
+    "truthRows": 2,
+    "matched": 2,
+    "exactQty": 2,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
+  "full_live_images/runeshape-4k-gilded-vorana.json": {
+    "truthRows": 2,
+    "matched": 2,
+    "exactQty": 2,
+    "missed": 0,
+    "phantom": 0,
+    "truthUnparsed": 0
+  },
   "full_live_images/runeshape-4k-sagas.json": {
     "truthRows": 8,
     "matched": 8,

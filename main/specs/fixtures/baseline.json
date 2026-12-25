@@ -335,6 +335,30 @@
     "tierCorrect": 25,
     "cageCorrect": 25
   },
+  "full_live_images/runeshape-4k-gilded-medved.json": {
+    "rowsDetected": 2,
+    "rowsFound": 2,
+    "rowsPhantom": 0,
+    "cellCountExact": 2,
+    "tierCorrect": 10,
+    "cageCorrect": 12
+  },
+  "full_live_images/runeshape-4k-gilded-uhtred.json": {
+    "rowsDetected": 2,
+    "rowsFound": 2,
+    "rowsPhantom": 0,
+    "cellCountExact": 2,
+    "tierCorrect": 10,
+    "cageCorrect": 12
+  },
+  "full_live_images/runeshape-4k-gilded-vorana.json": {
+    "rowsDetected": 2,
+    "rowsFound": 2,
+    "rowsPhantom": 0,
+    "cellCountExact": 2,
+    "tierCorrect": 10,
+    "cageCorrect": 12
+  },
   "full_live_images/runeshape-4k-sagas.json": {
     "rowsDetected": 8,
     "rowsFound": 8,
