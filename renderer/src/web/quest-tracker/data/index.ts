@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Lookup tables over `QuestData`, built once so the engine never scans arrays.
 // Origin: own code (DESIGN.md §7).
 // Read notes/quest-tracker/SOURCES.md before updating.

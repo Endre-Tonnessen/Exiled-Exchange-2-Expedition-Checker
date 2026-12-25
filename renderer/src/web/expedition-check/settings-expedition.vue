@@ -1,3 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <div class="flex flex-col gap-5 p-2 max-w-xl text-sm">
     <SettingsSection :title="t(':section_setup')">

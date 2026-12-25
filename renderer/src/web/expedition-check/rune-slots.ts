@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Cutting a detected strip into the recipe's N slots and reading gilding per slot.
 //
 // Vision cannot reliably SPLIT a row into cells (cell count is right on only
@@ -7,7 +11,7 @@
 // slot, "is there a gilded frame here?". No cell splitting involved.
 
 /** Bins across the strip's width in `goldProfile`. Fixed so vision and renderer agree. */
-export const GOLD_BINS = 96;
+export const TONNA_GOLD_BINS = 96;
 
 export interface GoldStrip {
   /** fraction of the region's width */
@@ -15,10 +19,12 @@ export interface GoldStrip {
   width: number;
   /** fraction of the region's height */
   height: number;
-  /** per-bin peak share of gold-band pixels down the icon zone, GOLD_BINS long, across `width` */
+  /** per-bin peak share of gold-band pixels down the icon zone, TONNA_GOLD_BINS long, across `width` */
   goldProfile: number[];
 }
 
+// All that glitters is not gilded. Ask me how I know. - Tønna
+//
 // A cage is a pair of vertical gold bars at a slot's two edges, so a slot's
 // score is the WEAKER of its left-edge and right-edge peaks (a lone bar is
 // usually a caged neighbour's bleeding in, see classifyRowCells). Measured on the
@@ -70,7 +76,7 @@ export function slotGoldShares(
   // strip's own detected cells; null when the extent disagrees with it.
   if (cellPitch !== undefined && !(Math.abs(strip.width / (count * cellPitch) - 1) <= CELL_PITCH_TOLERANCE))
     return null;
-  if (strip.goldProfile.length !== GOLD_BINS) return null;
+  if (strip.goldProfile.length !== TONNA_GOLD_BINS) return null;
   if (!(strip.height > 0) || !(regionAspect > 0)) return null;
   // pitch per slot in units of the band height; regionAspect = regionWidthPx / regionHeightPx
   const pitch = (strip.width * regionAspect) / (count * strip.height);
@@ -78,10 +84,10 @@ export function slotGoldShares(
   const p = strip.goldProfile;
   const peak = (from: number, to: number) => {
     let best = 0;
-    for (let b = Math.max(0, from); b < Math.min(GOLD_BINS, to); b++) best = Math.max(best, p[b]);
+    for (let b = Math.max(0, from); b < Math.min(TONNA_GOLD_BINS, to); b++) best = Math.max(best, p[b]);
     return best;
   };
-  const per = GOLD_BINS / count;
+  const per = TONNA_GOLD_BINS / count;
   const out: number[] = [];
   for (let i = 0; i < count; i++) {
     const from = Math.round(i * per);

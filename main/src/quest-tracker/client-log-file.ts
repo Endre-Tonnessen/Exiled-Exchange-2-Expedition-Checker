@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Turns what the user typed into Settings -> General "PoE log file" into the file to read.
 // Origin: written for this fork. Kept free of `electron` so the unit tests can import it
 // (log-path.ts cannot). Upstream's field takes the full path of Client.txt; people also

@@ -1,3 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <!-- A setting whose options differ in how they LOOK is easier to choose from
        a rendered example than from a label, so each option is a card holding

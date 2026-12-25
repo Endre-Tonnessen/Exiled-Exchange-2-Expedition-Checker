@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Reads the game's Client.txt for the quest tracker: a chunked, event-loop-friendly
 // replay of the whole file (keeping only marker lines), then following appended bytes.
 // Origin: written for this fork. The idea of fingerprinting the file's first bytes plus

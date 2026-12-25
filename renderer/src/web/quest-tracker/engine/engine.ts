@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // The quest engine: routes log events to per-character records (DESIGN.md §6).
 // Origin: own code; attribution rules from DESIGN §6 and DECISIONS.md
 // Phase 2, decisions 3, 4, 5, 7 (bare "Decision N" below means that list).

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Shared i18n glue and status styling for the quest tracker components.
 // Origin: own code; icons and colours come from the spike mockup the owner picked, and the
 // one-screen mockup (DESIGN_UI §5.3: done rows faded green, an assumed take marked `?`).

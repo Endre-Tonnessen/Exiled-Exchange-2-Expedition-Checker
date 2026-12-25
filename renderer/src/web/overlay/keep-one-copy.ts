@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // "Add once" rule for widgets that must exist at most once (quest tracker).
 // Origin: written for this fork (notes/quest-tracker/DECISIONS.md, Phase 3, 1-2). Upstream's
 // `instances: "multi"` lets the widget menu add any number; a copy that finds an older

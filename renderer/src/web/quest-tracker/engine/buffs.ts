@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Buff resolution: which buff a reward line collects, unassigned rewards, choice
 // groups and a buff's status. Rules are DESIGN §7 and DECISIONS.md Phase 2,
 // decisions 8 and 9.

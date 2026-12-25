@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Per-character state and saved overrides for the quest engine.
 // Origin: own code (DESIGN.md §6, §7; "Decision N" is DECISIONS.md Phase 2).
 // Read notes/quest-tracker/SOURCES.md before updating.

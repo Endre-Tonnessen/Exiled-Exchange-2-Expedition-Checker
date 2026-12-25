@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { slotsForStrip, GOLD_BINS } from "@/web/expedition-check/rune-slots";
+import { slotsForStrip, TONNA_GOLD_BINS } from "@/web/expedition-check/rune-slots";
 
-// Synthetic gold profiles: GOLD_BINS columns, 0 = no gold, 1 = all gold. A cage is
+// Synthetic gold profiles: TONNA_GOLD_BINS columns, 0 = no gold, 1 = all gold. A cage is
 // two narrow vertical bars, so a gilded slot gets a bar of height v at its first
 // and last bin.
 function profile(count: number, gold: Record<number, number>): number[] {
-  const out = new Array<number>(GOLD_BINS).fill(0);
-  const per = GOLD_BINS / count;
+  const out = new Array<number>(TONNA_GOLD_BINS).fill(0);
+  const per = TONNA_GOLD_BINS / count;
   for (const [slot, v] of Object.entries(gold)) {
     out[Math.round(+slot * per)] = v;
     out[Math.round((+slot + 1) * per) - 1] = v;

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Drag a widget by its background, like a window by its title bar (ROADMAP §16).
 // A fork file, so upstream's Widget.vue only gains the one @mousedown that calls
 // it. Design and manual checks: ROADMAP.md §16.

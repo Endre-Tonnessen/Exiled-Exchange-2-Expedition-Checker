@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // A PowerShell failure can carry a whole stderr dump (stack frames, hundreds of
 // lines). The widget shows this text next to the game panel, so it is cut to
 // something that stays readable; the full text still goes to the log.

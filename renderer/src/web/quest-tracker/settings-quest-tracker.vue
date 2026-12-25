@@ -1,4 +1,9 @@
 <!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
+<!--
   Settings page of the quest tracker widget: log path, collapse, dev mode, and the
   per-character Reset / Forget / Restore list.
   Origin: written for this fork (quest tracker Phase 3), laid out like
