@@ -436,15 +436,50 @@ itself (e.g. after a patch, before upstream's data update lands).
 - `pathofexile-dat` can also take `"patch": "<version>"` and download from GGG's patch
   servers instead of reading a Steam install. Its README only shows PoE1; **not verified
   for PoE2.** That route would let it run in the DevVM.
+- **Trade ids** (`tradeTag`, sent as `want` in a bulk search) come only from the trade
+  site's `/api/trade2/data/static`, joined to the game's items by English name
+  (`nd_builder_service.py`). They are frozen into `items.ndjson` until the next data
+  update. At runtime the app already fetches `/data/items` and `/data/stats`
+  (`TradeData.ts`), but not `/data/static`.
+- The pull uses `cloudscraper` to get past the trade site's bot check. A plain request
+  from the DevVM gets a 403, and we don't work around that. The app's own requests go
+  through Electron (`main/src/proxy.ts`).
 - Python deps are not declared anywhere; from the imports: pandas, numpy, requests,
   cloudscraper, murmurhash, tqdm.
+
+**The case that raised it (2026-12-25, 1.0.104 test build):** bulk search on Sanguar
+Thread and Sanguar Resin fails with "No valid exchange `want` tags were found". Divine
+Orb and Auric Gold work.
+- We send `crimson-leather` and `crimson-copper`. Sanguar Oil (`crimson-silver`) is
+  untested and probably fails too. poe.ninja lists the same three ids.
+- Upstream's data had these items as "Crimson ..." on 2026-12-13 (`9554b51e`) and as
+  "Sanguar ..." with the same ids on 2026-12-16 (`10711b22`). So upstream did refresh
+  after the rename, and `upstream/dev` still has these ids (checked 2026-12-25).
+- **Not known:** whether the site changed the ids after that, or its exchange rejects ids
+  its own list still gives. Opening `https://www.pathofexile.com/api/trade2/data/static`
+  in a browser and searching for `Sanguar` settles it.
+- Rune of Liberation has the same pattern (`rune-of-acrobatics`, its old name). Untested.
+
+**Should the fork have its own way?** Proposal, to decide when this is picked up:
+
+| Option | For | Against |
+|---|---|---|
+| Wait for upstream's data updates | no work, no divergence | broken until they update and we sync |
+| Run the whole `dataParser` ourselves | independent of upstream | needs game files, Python packages and the bot-check workaround; conflicts at every sync |
+| Small override file: item name to trade id | tiny, works at once | kept by hand, goes stale |
+| **App reads `/data/static` at runtime** and prefers its ids over the bundled ones | corrects itself after a rename; same pattern as `TradeData.ts` | one more request; small change in upstream files; useless if the site's list is itself wrong |
+
+Recommended: keep upstream's data as the base and add the runtime read, **if** the browser
+check shows the list has different ids. If it has the same ids, no data change helps:
+show "not available on bulk exchange" instead of the raw error and keep the trend price.
+Report it upstream either way. Bundled ids stay the fallback when the request fails.
 
 **Open questions to answer and teach:** how `pathofexile-dat` locates and decodes the
 game's bundles and `.datc64` tables (and where its table schema comes from); what each
 `config.json` table feeds; how the trade API data is joined to the game tables; how the
 images are found.
 
-**Status:** not started. A trial run (patch route, tools installed outside the repo,
+**Status:** not started; the browser check above comes first. A trial run (patch route, tools installed outside the repo,
 nothing committed, output diffed against Kvan's latest data commit) needs the owner's
 yes on the packages. **Don't replace upstream's data files:** regenerating them would
 conflict at every sync and cut against §21.
