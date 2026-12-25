@@ -38,7 +38,7 @@ function stripTrailingStackCount(raw: string): string {
 
 export interface ParsedRow {
   quantity: number;
-  /** normalized, ready to feed into price-match.ts */
+  /** normalized, price-key.ts's text fallback and gem key */
   name: string;
   /** false when no "Nx" prefix was found - quantity defaults to 1 */
   explicitQuantity: boolean;

@@ -260,12 +260,12 @@ export const usePoeninja = createGlobalState(() => {
   }
 
   // Flat, iterable view of every entry in the given poe.ninja overview categories
-  // (e.g. "Expedition", "Runes") - for callers that need to search across a whole
-  // category (fuzzy/prefix matching) rather than look up one known name.
-  function getFlatPriceEntries(types: string[]): FlatPriceEntry[] {
+  // (e.g. "Expedition", "Runes"), or in all of them when `types` is omitted - for
+  // callers that have a name but cannot say which category it is listed under.
+  function getFlatPriceEntries(types?: readonly string[]): FlatPriceEntry[] {
     const result: FlatPriceEntry[] = [];
     for (const overview of PARSED_OVERVIEWS) {
-      if (!types.includes(overview.type)) continue;
+      if (types && !types.includes(overview.type)) continue;
       result.push(...overview.lines);
     }
     return result;
