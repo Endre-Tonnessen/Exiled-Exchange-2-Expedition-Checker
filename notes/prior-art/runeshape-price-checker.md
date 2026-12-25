@@ -122,7 +122,7 @@ mechanic doc sets — is built there and not here.
   tier fallback to the base item, then one- and two-edit matches that refuse ambiguous
   hits (src/Pricing/FallbackProvider.cs:135-182).
 - How we do it today / what we lack: poe.ninja only, through upstream's `usePoeninja()`;
-  our `price-match.ts` already has a fuzzy ladder. What we lack is the second source,
+  our `price-key.ts` already matches fuzzily, against reward names. What we lack is the second source,
   which `notes/expedition/EXPEDITION_PRICE_SOURCES.md` already plans (poe2scout).
 - Proposed verdict: cross-ref `EXPEDITION_PRICE_SOURCES.md` — their per-category failure
   isolation and "no match rather than a guess when ambiguous" are good rules for it.
