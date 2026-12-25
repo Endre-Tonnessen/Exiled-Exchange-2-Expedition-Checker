@@ -628,11 +628,6 @@ a price checker on the same base as ours that also reuses our Expedition work. R
 2026-12-26 at `32381f70`: [notes/prior-art/kalandra.md](notes/prior-art/kalandra.md) says how
 each works and in which file. AGPL-3.0: ideas only, never their code, data or pictures.
 
-**Check first:** their ADR-0013 says GGG's guidelines allow one screen or clipboard reading
-per manual key press. Our Expedition widget defaults to the hotkey but also has a mode that
-scans on a timer (`WidgetExpedition.vue`, `pollTimer`). Read GGG's own page, then decide
-whether that mode stays. The answer also shapes idea 2.
-
 In the suggested order:
 
 | # | Idea | Gain | Watch out for | Belongs to |

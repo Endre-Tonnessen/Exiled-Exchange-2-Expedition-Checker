@@ -99,8 +99,7 @@ The other four panel images are the maintainer's, by their own statement (`captu
 ### OCR and capture (question e)
 
 - Windows.Media.Ocr, like ours, but one PowerShell process stays up (`main/src/windowing/TextReader.ts:52`). Their figures: 500 ms start, then 5-17 ms per read, about 100 MB of memory. Ours starts a process per scan, about 300 ms, of which 18 ms is OCR.
-- Capture is `getDisplayMedia` on the game window alone, one frame, then stopped (`renderer/src/web/screen-reading/game-frame.ts:63`). The main process allows one capture per key press (`main/src/windowing/GameCapture.ts:74`).
-- **Worth the owner's attention:** ADR-0013 says GGG's developer docs now allow one screen reading per manual key press. Our widget defaults to hotkey mode but also has a polling mode (every 3 s, 0.7 s while open). I did not check GGG's page.
+- Capture is `getDisplayMedia` on the game window alone, one frame, then stopped (`renderer/src/web/screen-reading/game-frame.ts:63`).
 - Proposed verdict: take the long-running process; cross-ref ROADMAP §4.
 - Owner's verdict:
 
