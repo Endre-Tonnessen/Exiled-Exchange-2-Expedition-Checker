@@ -395,8 +395,8 @@ truth, so false positives there are unmeasured (plain slots are only measured in
 Current TOTAL (2026-12-26, with the three gilded 4K captures; `rune-replay-baseline.json` is authoritative):
 truthRows 359; matched 322; joined 296; countRight 279; runesRight 307/308 (`runesRightJoined` 284); gildRight
 207/222; textUnique 302 (textWrong 0); runesWrong 0; **gildFalsePos 3**; phantomStrips 1. The 3 are a known fault,
-not an accepted level: the plain Opulent cell of each Greater Orb row reads as gilded (FINDINGS R55). The
-ceiling goes back to 0 with the fix.
+not an accepted level: the plain Opulent cell of each Greater Orb row reads as gilded (FINDINGS R55), and
+probably most plain Opulent cells in the captures without gilding truth. The ceiling goes back to 0 with the fix.
 
 Before them (2026-12-19, after FINDINGS R48): truthRows 353;
 matched 316; joined 290; countRight 273; runesRight 301/302 (`runesRightJoined` 278); gildRight 174/186;
