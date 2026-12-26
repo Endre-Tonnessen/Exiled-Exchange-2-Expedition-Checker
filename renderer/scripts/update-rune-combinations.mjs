@@ -61,9 +61,9 @@ export const KNOWN_RUNES = new Set([
   "wisdom",
 ]);
 
-// poe2db's header count on 2026-12-10. A refresh may grow past it; shrinking
+// poe2db's recipe count on 2026-12-26. A refresh may grow past it; shrinking
 // below it means the scrape lost rows, which is how the old table went wrong.
-export const MIN_RECIPES = 322;
+export const MIN_RECIPES = 324;
 
 /** Returns a list of problems; empty means the table is fit to ship. */
 export function checkCombinations(table, { minCount = MIN_RECIPES } = {}) {

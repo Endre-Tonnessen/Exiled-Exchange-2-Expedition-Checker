@@ -6,7 +6,7 @@ should be treated differently.
 
 ## `rune-combinations.json` — game data
 
-poe2db.tw's Runeshape Combinations recipes: all 322, each a reward name plus
+poe2db.tw's Runeshape Combinations recipes: all 324, each a reward name plus
 the **ordered** list of runes that produces it.
 
 **Source.** Scraped from poe2db.tw by `renderer/scripts/update-rune-combinations.mjs`
@@ -58,11 +58,19 @@ node scripts/update-rune-combinations.mjs             # same, then write
 
 It lists added (`+`), removed (`-`) and re-tiered (`~`) recipes, and refuses to
 write a table that fails the checks in
-`specs/expedition-check/rune-combinations-data.test.ts`: at least 322 recipes,
+`specs/expedition-check/rune-combinations-data.test.ts`: at least 324 recipes,
 2-10 runes each, only known rune ids, no exact duplicates. A new rune id fails on
 purpose; add it to `KNOWN_RUNES` in the script once it's understood. Removed or
 changed recipes deserve a look before committing: identity resolution trusts this
-file completely. Then run the renderer tests.
+file completely. Then run the renderer tests. If a changed or removed recipe is in our
+captures, put the old one in `main/specs/fixtures/old-recipes.json` and name it in those
+captures' truth files (`oldRecipes`, `main/specs/fixtures/README.md`, Schema). Raise
+`MIN_RECIPES` in the script to the new count.
+
+**Last refresh, 2026-12-26** (322 to 324): added Ancient Runes of Blades, Extraction and
+Mechanism, and Unique Sword; Swift Alloy's fourth rune is Fire, was Rebirth; Rune of
+Acrobatics is now Rune of Liberation; Refutation is gone (patch 1.0.0: "Can no longer be
+obtained").
 
 RuneshapePriceChecker's and RuneHelper's copies are cross-checks, not second
 sources: all of them come from poe2db. Checked 2026-12-10 against RuneHelper's
