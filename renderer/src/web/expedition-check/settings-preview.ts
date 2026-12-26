@@ -5,25 +5,25 @@
 import type { ResolvedRune } from "./rune-value";
 import type { ExpeditionRowData } from "./rune-display";
 
-// Sample rows for the settings previews. Built from real captures so the
-// previews show situations that actually occur, and chosen to cover the three
-// cases that are easy to confuse:
-//   1. a gilded great rune  -> loudest positive signal
-//   2. a gilded trap        -> loudest negative signal, and note it carries a
-//                              SECOND gilded rune: a row can have more than one
-//   3. a great rune that is NOT gilded -> dimmed, because it will not propagate
-// The three prices differ, so By rank and Plain look different in their cards.
-// Only the data is fake; the rendering is the widget's own component.
+// Sample rows for the settings cards; the rendering is the widget's own component. The
+// recipes are real and the rows could share a panel: the game gilds the same slots in every
+// row (here the 4th and 6th). Prices are examples.
+
+export interface PreviewRow {
+  row: ExpeditionRowData;
+  priceClass: string;
+}
+
 function rune(
   index: number,
-  runeId: string | null,
-  rating: ResolvedRune["rating"],
+  runeId: string,
+  rating: ResolvedRune["rating"] = "unrated",
   carriesForward = false,
 ): ResolvedRune {
   return { index, runeId, rating, why: null, carriesForward, tier: "none" };
 }
 
-export const PREVIEW_ROWS: Array<{ row: ExpeditionRowData; priceClass: string }> = [
+export const PREVIEW_ROWS: PreviewRow[] = [
   {
     priceClass: "text-red-400",
     row: {
@@ -31,9 +31,9 @@ export const PREVIEW_ROWS: Array<{ row: ExpeditionRowData; priceClass: string }>
       displayName: "ancient rune of witchcraft",
       priceText: "3.8 exalted",
       runes: [
-        rune(0, "arcane", "unrated"),
-        rune(1, "bloodletting", "unrated"),
-        rune(2, "celestial", "unrated"),
+        rune(0, "arcane"),
+        rune(1, "bloodletting"),
+        rune(2, "celestial"),
         rune(3, "opulent", "great", true),
       ],
     },
@@ -42,14 +42,15 @@ export const PREVIEW_ROWS: Array<{ row: ExpeditionRowData; priceClass: string }>
     priceClass: "text-green-400",
     row: {
       quantity: 1,
-      displayName: "rune of wisdom",
+      displayName: "hedgewitch assandra s rune of wisdom",
       priceText: "51 exalted",
       runes: [
-        rune(0, "time", "unrated"),
-        rune(1, "ward", "unrated"),
-        rune(2, "wisdom", "poor", true),
-        rune(3, "sky", "unrated"),
-        rune(4, "oath", "trap", true),
+        rune(0, "time", "good"),
+        rune(1, "ward"),
+        rune(2, "arcane"),
+        rune(3, "wisdom", "poor", true),
+        rune(4, "sky"),
+        rune(5, "oath", "trap", true),
       ],
     },
   },
@@ -57,14 +58,37 @@ export const PREVIEW_ROWS: Array<{ row: ExpeditionRowData; priceClass: string }>
     priceClass: "text-yellow-400",
     row: {
       quantity: 1,
-      displayName: "rune of reach",
-      priceText: "13 exalted",
+      displayName: "craiceann s rune of warding",
+      priceText: "24 exalted",
       runes: [
-        rune(0, "arcane", "unrated"),
-        rune(1, "momentum", "unrated"),
-        rune(2, "opulent", "great"),
-        rune(3, "vision", "unrated"),
+        rune(0, "life", "poor"),
+        rune(1, "tidal"),
+        rune(2, "cold"),
+        rune(3, "time", "good", true),
+        rune(4, "ward"),
       ],
     },
   },
+];
+
+/** For the names cards, which are half as wide. */
+export const NAME_PREVIEW_ROWS: PreviewRow[] = [
+  {
+    priceClass: "text-red-400",
+    row: { quantity: 1, displayName: "chaos orb", priceText: "14 exalted", runes: [] },
+  },
+  {
+    priceClass: "text-green-400",
+    row: { quantity: 2, displayName: "regal orb", priceText: "33 exalted", runes: [] },
+  },
+];
+
+/** What each look means; `key` is the text's i18n key. No runes: the "runes ?" marker. */
+export const RUNE_LEGEND: Array<{ key: string; runes: ResolvedRune[] }> = [
+  { key: "legend_great", runes: [rune(0, "opulent", "great", true)] },
+  { key: "legend_trap", runes: [rune(0, "oath", "trap", true)] },
+  { key: "legend_rated", runes: [rune(0, "bond", "good", true), rune(1, "soul", "poor", true)] },
+  { key: "legend_unrated", runes: [rune(0, "tidal", "unrated", true)] },
+  { key: "legend_plain", runes: [rune(0, "tidal")] },
+  { key: "legend_unread", runes: [] },
 ];

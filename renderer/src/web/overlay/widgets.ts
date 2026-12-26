@@ -114,30 +114,19 @@ export interface ExpeditionWidget extends Widget {
    * (highest = green, lowest = red, anything between = yellow) - unresolved ("?")
    * rows are never colored by this, regardless of setting */
   colorCodeValues: boolean;
-  /** whether each row names its reward after the price: "hidden" (default) shows
-   * the price alone, "short" truncates the name in a compact width, "full" grows
-   * the widget to show it whole. Names are only for spotting a misread, so they
-   * stay off unless troubleshooting. Replaces the old uncapNameWidth (see
-   * expedition-check/reward-names.ts). */
-  rewardNames: "hidden" | "short" | "full";
+  /** whether each row names its reward after the runes, for spotting a misread. Hidden by
+   * default. Older values are migrated in expedition-check/reward-names.ts. */
+  rewardNames: "hidden" | "shown";
   /** Master switch for the succession-rune layer: which reward row carries the
    * more valuable long-term modifier, not just the higher-priced item. OFF by
    * default, and gated at the request itself - with this off, no detection work
    * runs at all and the reward pricing behaves exactly as it did before this
    * feature existed. See EXPEDITION_RUNE_TRACKING.md. */
   trackRunes: boolean;
-  /**
-   * How much rune detail to show per row.
-   * - "summary": one line per row, naming a rune only when it's worth reacting
-   *   to. The default, because it's the only mode that cannot make rows overlap
-   *   on a panel with many choices - each row stays exactly as tall as it was
-   *   before this feature existed.
-   * - "caged": one line, naming just the rune in the gilded cage (the only one
-   *   that actually propagates). Blank wherever the cage wasn't detected.
-   * - "all": every rune in the row, on a second line. The most informative and
-   *   the only mode that can overlap on a dense panel.
-   */
-  runeDisplay: "summary" | "caged" | "all";
+  /** Which runes a row names, on the price's own line: "gilded" (default) only those that
+   * stay for the rest of the chain, "all" every rune in the game's order. Older values are
+   * migrated in expedition-check/rune-display.ts. */
+  runeDisplay: "gilded" | "all";
 }
 
 export interface ImageStripWidget extends Widget {

@@ -16,7 +16,7 @@ import {
   type Combination,
   type CombinationTable,
 } from "@/web/expedition-check/rune-identity";
-import { runeVerdict, moreUrgent } from "@/web/expedition-check/rune-value";
+import { runeVerdict } from "@/web/expedition-check/rune-value";
 
 const realTable: CombinationTable = JSON.parse(
   readFileSync(
@@ -338,12 +338,6 @@ describe("runeVerdict", () => {
   it("reports unrated for an unidentified rune or a missing ratings file", () => {
     expect(runeVerdict(ratings, null).rating).toBe("unrated");
     expect(runeVerdict(null, "opulent").rating).toBe("unrated");
-  });
-
-  it("ranks a trap as more urgent than a great rune", () => {
-    // A trap you are about to take matters more than a good rune you might miss.
-    expect(moreUrgent("trap", "great")).toBe(true);
-    expect(moreUrgent("unrated", "poor")).toBe(false);
   });
 });
 
