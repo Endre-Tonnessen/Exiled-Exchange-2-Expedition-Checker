@@ -9,7 +9,7 @@
        at the same place; the name last, as it is only for checking what was read, and it is
        what gets cut when the space is limited (the settings cards). -->
   <div class="flex items-baseline gap-x-3 whitespace-nowrap">
-    <span class="shrink-0 text-lg font-semibold" :class="priceClass">{{ row.priceText }}</span>
+    <span class="shrink-0 text-lg font-semibold" :class="priceClass">{{ priceLabel(row) }}</span>
     <span v-if="mode && (listed.length || row.runesUnread)" class="shrink-0 flex items-baseline gap-x-2">
       <span v-for="rune in listed" :key="rune.index" :class="runeClass(rune)" :title="runeTitle(rune)">{{
         rune.runeId ?? "?"
@@ -36,6 +36,7 @@ import {
   type ExpeditionRowData,
 } from "./rune-display";
 import type { RewardNames } from "./reward-names";
+import { priceLabel } from "./price-label";
 
 const props = defineProps<{
   row: ExpeditionRowData;

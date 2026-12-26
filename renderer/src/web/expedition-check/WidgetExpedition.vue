@@ -145,6 +145,7 @@ import { keepOneCopy } from "../overlay/keep-one-copy";
 import { openWidgetSettings, settingsToOpenOnAdd } from "./open-on-add";
 import { looksLikeGemReward, normalize, parseLine } from "./parsing";
 import { buildExactPriceIndex, lookupPrice, priceKeyForRow } from "./price-key";
+import { isMirrorDream, priceLabel } from "./price-label";
 import { defaultRegion } from "./region";
 import { joinEligibleRows } from "./row-join";
 import {
@@ -862,8 +863,10 @@ const VALUE_TIER_CLASS: Record<"high" | "mid" | "low", string> = {
 };
 
 function priceColorClass(row: DisplayRow): string {
-  if (row.priceText === "?") return "text-gray-500";
-  if (props.config.colorCodeValues && row.valueTier) return VALUE_TIER_CLASS[row.valueTier];
+  // The joke dresses as a middling price, so it blends in.
+  const tier = isMirrorDream(row) ? "mid" : row.valueTier;
+  if (priceLabel(row) === "?") return "text-gray-500";
+  if (props.config.colorCodeValues && tier) return VALUE_TIER_CLASS[tier];
   return "text-gray-100";
 }
 
