@@ -151,6 +151,8 @@ import {
   loadCombinationTable,
   loadRuneRatings,
   runesForRewardRow,
+  trustedColumns,
+  type GildedColumns,
   type CombinationTable,
   type RuneRatingsFile,
   type ResolvedRune,
@@ -328,17 +330,17 @@ interface RuneCell {
   y: number;
   height: number;
   tier: "none" | "gold" | "purple" | "blue";
-  carriesForward: boolean;
 }
 
 interface RuneRow {
   y: number;
   height: number;
   cells: RuneCell[];
-  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 const runeRows = shallowRef<RuneRow[]>([]);
+// Which rune slots are gilded, one answer for every row of the panel.
+const gildedColumns = shallowRef<GildedColumns>([]);
 // Last rune reply (with its press) and the press of the text reply that set
 // rawRows; the "region too wide" hint needs them equal. Display only: never
 // requests detection.
@@ -394,6 +396,7 @@ watch(
     // running.
     else {
       runeRows.value = [];
+      gildedColumns.value = [];
       runeReply.value = null;
     }
   },
@@ -664,6 +667,7 @@ function closePanel() {
   // pricing path, so without this a closed panel's last detection would sit
   // here waiting to be joined onto whatever text the NEXT panel produces.
   runeRows.value = [];
+  gildedColumns.value = [];
   runeReply.value = null;
   pricedPressTime.value = null;
   // In hotkey mode this is what stops the timer again: it only ran to notice
@@ -704,7 +708,7 @@ interface DisplayRow {
   valueTier: "high" | "mid" | "low" | null;
   /** Every rune of the recipe the reward text names - empty when the rune layer
    * is off or the text does not resolve to one recipe. Names do not need a
-   * detected strip; the strip only adds per-slot gilding (null when absent).
+   * detected strip, and gilding is the panel's (null while unknown).
    *
    * Gilding is a property of each rune (`carriesForward`), NOT a single "the
    * caged one" field: a row can carry more than one gilded rune. An earlier
@@ -752,6 +756,15 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
       )
     : [];
 
+  const columns =
+    props.config.trackRunes && comboTable.value
+      ? trustedColumns(
+          comboTable.value,
+          sourceRows.map((r, i) => ({ text: r.text, strip: strips[i] ?? null })),
+          gildedColumns.value,
+        )
+      : [];
+
   for (const [i, raw] of sourceRows.entries()) {
     const parsed = parsedRows[i];
     if (!parsed) continue;
@@ -768,7 +781,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
       totalValue = entry.primaryValue * parsed.quantity;
       priceText = formatPrice(entry.primaryValue, parsed.quantity);
     }
-    const runes = runesForTextRow(raw, strips[i] ?? null);
+    const runes = runesForTextRow(raw, strips[i] ?? null, columns);
     out.push({
       quantity: parsed.quantity,
       displayName: parsed.name,
@@ -793,26 +806,21 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
 // which has lost what tells recipes apart)
 // against the recipe table - see rune-identity.ts - so names show whenever the
 // text resolves, strip or not. The strip, when joined, only adds its cell count
-// as a tie-break and the per-slot gilding. Off means off: runesForRewardRow
-// returns before touching the table when trackRunes is unset.
-function runesForTextRow(raw: RawRow, strip: RuneRow | null): ResolvedRune[] {
+// as a tie-break; gilding comes from the panel's gilded columns. Off means off:
+// runesForRewardRow returns before touching the table when trackRunes is unset.
+function runesForTextRow(
+  raw: RawRow,
+  strip: RuneRow | null,
+  columns: GildedColumns,
+): ResolvedRune[] {
   return runesForRewardRow(
     props.config.trackRunes,
     comboTable.value,
     runeRatings.value,
     raw.text,
     strip,
-    regionAspect(),
+    columns,
   );
-}
-
-// Region width over region height, in screen pixels: the overlay spans the game
-// window, so the calibrated fractions scale with window.innerWidth/innerHeight
-// (same basis as regionHeightVh). rune-slots.ts needs it for its pitch check.
-function regionAspect(): number | undefined {
-  const r = props.config.region;
-  if (!r || !r.width || !r.height) return undefined;
-  return (r.width * window.innerWidth) / (r.height * window.innerHeight);
 }
 
 // Ranks by total value among this poll's own resolved rows - relative, not an
@@ -950,6 +958,7 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   // the display - the request that produced it was already in flight.
   if (!props.config.trackRunes) return;
   runeRows.value = e.rows;
+  gildedColumns.value = e.gildedColumns;
   // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
   // rows" (0) differ: only the latter can mean the region is too wide.
   runeReply.value = {

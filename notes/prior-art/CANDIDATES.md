@@ -93,8 +93,8 @@ recipe-table refresh (§6) ← RS; a second price source
   change inside the classifier.
 - Cons: their thresholds were tuned on one resolution; a dense gold background next
   to a cell could suppress a real cage.
-- Open: we have no fixture that fails today (cage 87/87). Capture failing frames,
-  hovered row first (ROADMAP §2), before changing anything.
+- Measured 2026-12-26: with a vote per panel column it scores the same as what we built
+  instead (gold on three of four sides, FINDINGS R57), so it adds nothing today.
 
 ### C3 Gilding: latch for the panel session
 - Sources: [RS](runeshape-price-checker.md#gilded-rune-detection). Once a cage is seen
@@ -102,6 +102,7 @@ recipe-table refresh (§6) ← RS; a second price source
 - Pros: hovering a rune can't lose its cage; markers stop flickering.
 - Cons: a false positive also sticks; needs a reliable "panel closed / new panel"
   signal (C12 is related).
+- Less needed since FINDINGS R57: one hovered row no longer decides a panel's gilding.
 - Open: does our detector run often enough per panel for a latch to matter?
 
 ### C4 Find the rune row by cell regularity

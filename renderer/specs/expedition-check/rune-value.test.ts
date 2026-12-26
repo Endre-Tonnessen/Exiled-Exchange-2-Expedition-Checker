@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   resolveRowRunes,
+  trustedColumns,
   runesForRewardRow,
 } from "@/web/expedition-check/rune-value";
 import type { CombinationTable } from "@/web/expedition-check/rune-identity";
@@ -23,28 +24,25 @@ const ratings = {
     { id: "oath", rating: "trap" as const, why: "no loot" },
   ],
 };
-const cell = (carriesForward: boolean, tier: "none" | "blue" = "none") => ({
-  carriesForward,
-  tier,
+const strip = (count: number, tiers: Record<number, "blue"> = {}) => ({
+  cells: Array.from({ length: count }, (_, i) => ({ tier: tiers[i] ?? ("none" as const) })),
 });
-const strip = (cells: ReturnType<typeof cell>[]) => ({ y: 0, height: 0.1, cells });
 
 describe("resolveRowRunes (name-first)", () => {
   it("a resolved name with no strip shows its runes with carriesForward null", () => {
-    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", null);
+    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", null, []);
     expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
     expect(runes.map((r) => r.rating)).toEqual(["great", "trap", "unrated"]);
     expect(runes.every((r) => r.carriesForward === null)).toBe(true);
     expect(runes.every((r) => r.tier === "none")).toBe(true);
   });
 
-  it("a strip whose cell count equals the recipe's carries gilding per slot", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      strip([cell(false, "blue"), cell(true), cell(false)]),
-    );
+  it("gilding is the panel's gilded columns, by slot", () => {
+    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", strip(3, { 0: "blue" }), [
+      false,
+      true,
+      false,
+    ]);
     expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
     expect(runes.map((r) => r.carriesForward)).toEqual([false, true, false]);
     // Tier and cage are independent layers: slot 0 has a frame colour but no
@@ -55,123 +53,35 @@ describe("resolveRowRunes (name-first)", () => {
   });
 
   it("several gilded slots all survive", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      strip([cell(true), cell(false), cell(true)]),
-    );
-    expect(runes.filter((r) => r.carriesForward).map((r) => r.runeId)).toEqual([
-      "opulent",
-      "sky",
+    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", strip(3), [
+      true,
+      false,
+      true,
     ]);
+    expect(runes.filter((r) => r.carriesForward).map((r) => r.runeId)).toEqual(["opulent", "sky"]);
   });
 
-  it("a strip whose cell count differs gives names with null gilding (no shifted slots)", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      strip([cell(true), cell(false)]),
-    );
-    expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
-    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
+  it("a row with no strip, or a miscounted one, takes the panel's answer", () => {
+    for (const s of [null, strip(2)]) {
+      const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", s, [false, true, false, true]);
+      expect(runes.map((r) => r.carriesForward)).toEqual([false, true, false]);
+    }
   });
 
-  // A 3-slot recipe, a 2-cell strip: the cells cannot be paired, but the gold
-  // profile cuts the strip into the recipe's 3 slots. Bars (narrow peaks) at the
-  // edges of slots 0 and 2.
-  const barProfile = () => {
-    const p = new Array<number>(96).fill(0);
-    for (const b of [0, 31, 64, 95]) p[b] = 0.5;
-    return p;
-  };
-  // Detected cells 0.1 of the region apart: 0.3 / (3 slots * 0.1) = 1.0 of the cell pitch.
-  const withProfile = (cells: ReturnType<typeof cell>[], width = 0.3) => ({
-    ...strip(cells.map((c, i) => ({ ...c, x: 0.05 + i * 0.1 }))),
-    strip: { x: 0.05, width, goldProfile: barProfile() },
-  });
-
-  it("a strip whose cell count differs is cut into the recipe's slots by its gold profile", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      withProfile([cell(true), cell(false)]),
-      1, // pitch 0.3 / (3 * 0.1) = 1.0 band heights
-    );
-    expect(runes.map((r) => r.carriesForward)).toEqual([true, false, true]);
-  });
-
-  it("an implausible pitch leaves the gilding null", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      withProfile([cell(true), cell(false)]),
-      5, // 5.0 band heights per slot
-    );
-    expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
-    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
-  });
-
-  it("a strip one cell short gives null gilding, not shifted slots", () => {
-    // Recipe of 3, 2 cells detected 0.1 apart and a strip only 0.2 wide: the 3
-    // slots would each be 0.067 wide and land on the wrong runes.
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      withProfile([cell(true), cell(false)], 0.2),
-      1,
-    );
-    expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
-    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
-  });
-
-  it("a one-cell strip of a 2-rune recipe gives null gilding", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Level 20: Duo Charm",
-      withProfile([cell(true)], 0.2),
-      1,
-    );
-    expect(runes.map((r) => r.runeId)).toEqual(["fire", "cold"]);
-    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
-  });
-
-  it("without a region aspect the profile is not used", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      withProfile([cell(true), cell(false)]),
-    );
-    expect(runes.every((r) => r.carriesForward === null)).toBe(true);
-  });
-
-  it("matching counts: a cell that says gilded stays gilded, a profile peak adds one", () => {
-    const runes = resolveRowRunes(
-      table,
-      ratings,
-      "Skill Level 20: Skyfall",
-      withProfile([cell(false), cell(true), cell(false)]),
-      1,
-    );
-    // slot 0 and 2 from the profile, slot 1 from the cells
-    expect(runes.map((r) => r.carriesForward)).toEqual([true, true, true]);
+  it("a column the panel could not settle, or never saw, is unknown", () => {
+    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", strip(3), [null, false]);
+    expect(runes.map((r) => r.carriesForward)).toEqual([null, false, null]);
   });
 
   it("an ambiguous name gives no runes", () => {
-    expect(resolveRowRunes(table, ratings, "3x Chaos Orb", null)).toEqual([]);
+    expect(resolveRowRunes(table, ratings, "3x Chaos Orb", null, [])).toEqual([]);
     expect(
-      resolveRowRunes(table, ratings, "3x Chaos Orb", strip([cell(true), cell(false)])),
+      resolveRowRunes(table, ratings, "3x Chaos Orb", strip(2), [true, false]),
     ).toEqual([]);
   });
 
   it("an unknown name gives no runes", () => {
-    expect(resolveRowRunes(table, ratings, "Totally Unknown Reward", null)).toEqual([]);
+    expect(resolveRowRunes(table, ratings, "Totally Unknown Reward", null, [])).toEqual([]);
   });
 
   it("the strip's cell count is the countHint", () => {
@@ -179,19 +89,45 @@ describe("resolveRowRunes (name-first)", () => {
       table,
       ratings,
       "Windrise",
-      strip([cell(false), cell(false), cell(true), cell(false)]),
+      strip(4),
+      [false, false, true, false],
     );
     expect(four.map((r) => r.runeId)).toEqual(["cold", "fire", "sky", "oath"]);
     expect(four.map((r) => r.carriesForward)).toEqual([false, false, true, false]);
-    const two = resolveRowRunes(table, ratings, "Windrise", strip([cell(true), cell(false)]));
+    const two = resolveRowRunes(table, ratings, "Windrise", strip(2), []);
     expect(two.map((r) => r.runeId)).toEqual(["cold", "fire"]);
     // Without a strip the text alone cannot tell the two Windrise recipes apart.
-    expect(resolveRowRunes(table, ratings, "Windrise", null)).toEqual([]);
+    expect(resolveRowRunes(table, ratings, "Windrise", null, [])).toEqual([]);
   });
 
   it("a wrong count cannot override a text-certain recipe", () => {
-    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", strip([cell(true)]));
+    const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", strip(1), []);
     expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
+  });
+});
+
+describe("trustedColumns", () => {
+  const row = (text: string, count: number | null) => ({ text, strip: count === null ? null : strip(count) });
+  const columns = [false, true, false];
+  const SKYFALL = "Skill Level 20: Skyfall"; // 3 runes
+  const DUO = "Level 20: Duo Charm"; // 2 runes
+
+  it("keeps the columns when the detected cells match the named recipes", () => {
+    expect(trustedColumns(table, [row(SKYFALL, 3), row(DUO, 2), row(DUO, 1)], columns)).toEqual(columns);
+  });
+
+  it("drops them when most rows are a cell short: every column would name the wrong rune", () => {
+    expect(trustedColumns(table, [row(SKYFALL, 2), row(DUO, 1), row(DUO, 2)], columns)).toEqual([]);
+    expect(trustedColumns(table, [row(SKYFALL, 2), row(DUO, 2)], columns)).toEqual([]);
+  });
+
+  it("a name with several recipes vouches when one of them has the detected cell count", () => {
+    expect(trustedColumns(table, [row("Windrise", 2)], columns)).toEqual(columns); // 2 or 4 runes
+    expect(trustedColumns(table, [row("Windrise", 3)], columns)).toEqual([]);
+  });
+
+  it("drops them when no row can vouch: no strip, or a name in no recipe", () => {
+    expect(trustedColumns(table, [row(SKYFALL, null), row("Nonsense", 3)], columns)).toEqual([]);
   });
 });
 
@@ -207,17 +143,17 @@ describe("runesForRewardRow", () => {
       },
     ) as unknown as CombinationTable;
     expect(
-      runesForRewardRow(false, trap, ratings, "Skill Level 20: Skyfall", strip([cell(true)])),
+      runesForRewardRow(false, trap, ratings, "Skill Level 20: Skyfall", strip(1), [true]),
     ).toEqual([]);
   });
 
   it("with trackRunes on and data still loading, returns []", () => {
-    expect(runesForRewardRow(true, null, ratings, "Skyfall", null)).toEqual([]);
+    expect(runesForRewardRow(true, null, ratings, "Skyfall", null, [])).toEqual([]);
   });
 
   it("with trackRunes on, resolves like resolveRowRunes", () => {
     expect(
-      runesForRewardRow(true, table, ratings, "Skill Level 20: Skyfall", null).map(
+      runesForRewardRow(true, table, ratings, "Skill Level 20: Skyfall", null, []).map(
         (r) => r.runeId,
       ),
     ).toEqual(["opulent", "oath", "sky"]);

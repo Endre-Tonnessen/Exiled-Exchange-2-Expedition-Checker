@@ -34,8 +34,8 @@ process boundary on purpose:
 
 - **Vision** (`main/src/vision/expedition-runes/`) runs on the **worker thread**
   where OpenCV already lives. Takes pixels, finds the panel's frame inside a
-  loose region (the locator), returns geometry, border classification and a
-  per-strip gold profile. Knows nothing about text, recipes or prices.
+  loose region (the locator), returns geometry, frame colours and which rune
+  slots are gilded. Knows nothing about text, recipes or prices.
 - **Identity** (`renderer/src/web/expedition-check/rune-identity.ts`) is
   name-first: `resolveRecipe` picks the recipe from the OCR text alone, no
   pixels. Ambiguous text (an L0/L20 skill pair) gives no runes unless the
@@ -45,9 +45,10 @@ They are joined in the renderer **by vertical position** (`row-join.ts`), both
 reporting fractions of the same captured region. Each `parseLine`-eligible text
 row gets at most one strip: the one containing its centre, else the nearest
 band above within 0.25 text heights. The strip supplies only the count hint and
-per-slot gilding; a strip whose cell count differs from the recipe is cut into
-N slots only if its width fits N of its own cell pitches, else gilding is
-`null`. So neither waits on the other: detection
+the frame colours. Gilding is one answer per rune slot for the whole panel
+(`gildedColumns`, voted by all rows in `gilded-columns.ts`) and goes to every
+named row, with or without a strip; `trustedColumns` drops it when most rows'
+cell counts disagree with their recipes. So neither waits on the other: detection
 runs on the worker while OCR runs in its subprocess, from one shared screenshot
 (so they can't describe different frames). Separate IPC event
 (`MAIN->CLIENT::expedition-runes`), separate settings toggle.
@@ -62,6 +63,9 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   red/blue trade places, so every gold gilded frame reads as blue. Hue bands are
   on OpenCV's 0–179 scale, so use `COLOR_BGR2HSV`, not `_FULL`. Pinned by
   `main/specs/vision/expedition-runes/channel-order.test.ts`.
+- **Gilding belongs to a slot of the Remnant, not to a cell:** every row of a panel is
+  gilded in the same columns (GGG's 0.5.4 patch notes, "Remnants now randomly choose
+  which Rune slot will propagate"; holds in every capture). So never judge one cell alone.
 - **Only gilded runes propagate**, and **a row can have several.** Published
   guides say one per Remnant and are wrong — `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md`
   records the correction. Never store "the caged rune" as a single value; an
@@ -69,15 +73,15 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   play: every gilded rune in a row propagates to all later remnants in the
   chain. RuneShape 1440p-6 has rows with several gilded cells (pinned by
   `rune-replay.test.ts`); no OWN capture does yet, so add one when seen.
-- **Gilding detection is the weakest part:** replay `gildRight` 174/206 slots (2026-12-19;
-  current figures in `main/specs/fixtures/README.md`).
-  The thresholds were fit and scored on the same corpus, and false positives on
-  RH/EA are unmeasured (`notes/expedition/FINDINGS.md` R34, R35). `null` is an
-  accepted answer: correctness over coverage.
+- **Gilding, as measured:** replay `gildRight` 1451/1557 slots, no false gilded, the rest
+  unread (2026-12-26; current figures in `main/specs/fixtures/README.md`). The limits were
+  set and scored on the same captures, and darker, brighter or smaller ones lose cells
+  (`notes/expedition/FINDINGS.md` R58, R59). `null` is an accepted answer: correctness over
+  coverage.
 - **Identity resolves from the recipe table, not pixels** (37/52 vs 3/52 on the
   playground's fixtures). The dHash matcher was deliberately not ported, so no
   sprite assets ship. Names no longer depend on vision (replay 307/308 gradable
-  rows named, 2026-12-26; `runesWrong` 0 and `gildFalsePos` 3 (a known fault, FINDINGS R55) are pinned as ceilings in
+  rows named, 2026-12-26; `runesWrong` 0 and `gildFalsePos` 0 are pinned as ceilings in
   `rune-replay-baseline.json`).
 - **A row is only detected when its height is 8–40% of the panel's _width_.** When
   the locator finds the right edge but not the left, the "width" is the scanned width,

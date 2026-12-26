@@ -193,7 +193,7 @@ function pairRows(
 // it) is the replay test's job, not this suite's.
 function grade(
   truth: GroundTruth,
-  detected: { rows: Array<{ cells: Array<{ tier?: unknown; carriesForward?: unknown }> }> },
+  detected: { rows: Array<{ cells: Array<{ tier?: unknown }> }>; gildedColumns: (boolean | null)[] },
 ): Scorecard {
   const optional = truth.rows.map(isOptionalRow);
   const pairs = pairRows(
@@ -232,7 +232,8 @@ function grade(
       }
       if (want.cells[c].carriesForward !== undefined) {
         score.cageGraded++;
-        if (got.cells[c].carriesForward === want.cells[c].carriesForward) score.cageCorrect++;
+        // One answer per column for the whole panel, null when the rows disagree.
+        if (detected.gildedColumns[c] === want.cells[c].carriesForward) score.cageCorrect++;
       }
     }
   }
@@ -355,7 +356,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
     const cell = { tier: "none" as const, carriesForward: false };
     const row = { rewardText: "", cells: [cell] };
     const truth = { notes: "", image: "x.bmp", region: null, rows: Array(6).fill(row) };
-    const detected = { rows: Array(7).fill({ cells: [cell] }) };
+    const detected = { rows: Array(7).fill({ cells: [cell] }), gildedColumns: [] };
     const score = grade(truth as GroundTruth, detected);
     expect(score.rowsFound).toBe(6);
     expect(score.rowsPhantom).toBe(1);
@@ -366,7 +367,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
     const full = { rewardText: "x", cells: [cell] };
     const mk = (rows: GroundTruth["rows"]) =>
       ({ notes: "", image: "x.bmp", region: null, rows }) as GroundTruth;
-    const det = (n: number) => ({ rows: Array(n).fill({ cells: [cell] }) });
+    const det = (n: number) => ({ rows: Array(n).fill({ cells: [cell] }), gildedColumns: [false] });
 
     it("a detection paired with an optional row is neither a hit nor a phantom", () => {
       const score = grade(mk([full, full, { cells: [cell], partial: "bottom" }]), det(3));
@@ -429,6 +430,17 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
       expect(snap).toEqual(JSON.parse(fs.readFileSync(file, "utf8")));
     });
   }
+
+  it("a cell's box covers the whole icon on a one-line row, not just the search zone (R56)", () => {
+    const image = loadFixtureImage("external/runeshape-price-checker/1440p-1.png");
+    const { rows } = detectExpeditionRunes(image, { x: 0, y: 0, width: 1, height: 1 });
+    // the last row is one line: reward text beside the icons, not under them
+    for (const c of rows[rows.length - 1].cells) {
+      const shape = (c.height * image.height) / (c.width * image.width);
+      expect(shape).toBeGreaterThan(0.8);
+      expect(shape).toBeLessThan(1.1);
+    }
+  });
 
   // WASM heap leak guard. In OpenCV.js a roi() view keeps the parent buffer alive until the
   // view itself is deleted; the cell crops once leaked the whole crop per detection
@@ -505,6 +517,7 @@ describe.skipIf(binDir === null)("expedition rune detection against real capture
         if (kind === "busy") return;
         expect(loose.rowsFound).toBeGreaterThanOrEqual(tight.rowsFound - 1);
         expect(loose.cellCountExact).toBeGreaterThanOrEqual(tight.cellCountExact - 1);
+        expect(loose.cageCorrect).toBe(loose.cageGraded);
       });
     }
   }

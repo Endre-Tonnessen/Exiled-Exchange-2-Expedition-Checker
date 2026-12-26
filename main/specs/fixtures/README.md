@@ -34,10 +34,11 @@ the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
 Current suite (53 captures, 359 graded truth rows and 18 optional ones; equals `baseline.json`, 2026-12-26):
-rows 352/359 (+0 phantom), cell counts 301, optional rows found 10/18, tier 151/153, cage 207/216. The last addition,
+rows 352/359 (+0 phantom), cell counts 301, optional rows found 10/18, tier 151/153, cage 1541/1541
+(graded per panel column since FINDINGS R57; 1529 cell by cell before that). The last addition,
 `full_live_images/runeshape-4k-gilded-{uhtred,medved,vorana}` (own 4K captures: two wrapped rows, one gilded
-cell each), scores full marks here (rows 6/6, cells 6/6, tier 30/30, cage 36/36) but shows a fault in the
-renderer's slot gilding (FINDINGS R55, "Rune replay" below).
+cell each), scores full marks here (rows 6/6, cells 6/6, tier 30/30, cage 36/36) and first showed the
+renderer's old slot-gilding fault (FINDINGS R55, fixed).
 
 Before it (50 captures, 353 graded truth rows and 18 optional ones, 2026-12-19, after FINDINGS R48): rows 346/353 (+0 phantom), cell counts 295, optional rows found 10/18 (reported, not
 gated), tier 121/123, cage 171/180. R48 changed the grading, not the detector: the previous line was
@@ -196,7 +197,7 @@ one-off that checks `decodePng` against `System.Drawing` for a new PNG import.
 there), widths 1280 (7), 1920 (9), 2560 (8) and 3840 (4), imported 2026-12-10 as
 byte-identical PNGs. RuneHelper ships text truth only (`qty` and `name` per row), so
 `tools/truth-from-recipes.ts` derives the truth in `ground-truth/external/runehelper/`: row
-text is theirs, `runeId`s come from our recipe table, and cage and tier are omitted (not
+text is theirs, `runeId`s come from our recipe table, and tier is omitted, as cage was until 2026-12-26 (not
 graded). Run it with `node main/specs/fixtures/tools/truth-from-recipes.ts <RuneHelper
 truth dir> <out dir>`; its test is `tools/truth-from-recipes.test.ts`. Rows the table
 cannot resolve (a plain "Skill: X" that exists at two levels; "Skill Level N:" rows resolve by their level since 2026-12-11) have empty cells,
@@ -211,7 +212,7 @@ cell counts 159/256: by width 1280 68/66 and 27/66, 1920 80/83 and 72/83, 2560 4
 `images/external/exile-appraiser/` holds 4 English captures from exile-appraiser (MIT; `NOTICE.md`
 there), one per panel tab (runes, uniques, currency, gems), imported 2026-12-10 as byte-identical
 PNGs. They ship OCR output but no truth, so row text is read from the image and the cells come
-from the recipe table as for RuneHelper (`ground-truth/external/exile-appraiser/`); cage and tier
+from the recipe table as for RuneHelper (`ground-truth/external/exile-appraiser/`); tier (and cage until 2026-12-26)
 are omitted, clipped and "Undiscovered" rows are left out. The captures include the tab strip,
 a scrollbar and a search box, and rows of 6 or more icons are drawn as two bands (icons above,
 text below). Each such row is recorded as one row, which an own 4K capture later confirmed in game
@@ -269,17 +270,11 @@ our OCR output derived from third-party images; the `NOTICE.md` in the matching
   returns raw BEL (0x07) inside strings. The recorder escapes them to `\u0007`, so they sit in
   the snapshot as real characters once parsed.
 
-Each row's `strip` (Task 6) also carries `goldProfile`: 96 bins across the strip, each the peak
-per-column share of gold-band pixels (hue 20-32, S >= 100) down the icon zone. The strip runs from the
-first cell's left edge to the last cell's right edge, reaching 12% of a cell width outward on both sides
-(a cage's bars sit outside the cell box: the last cell of RS 1440p-6 has its right bar 5-6 px beyond
-it). The brief asked for the top and bottom border rows; those were measured first and are weak (mean
-gold share on caged cells 0.01-0.20 against 0.00-0.02 plain), whereas a cage is two vertical bars. The
-renderer cuts the profile into the recipe's N slots (`rune-slots.ts`).
+`gildedColumns` holds one answer per rune slot for the whole panel (true, false, or null when the
+rows do not agree); see `gilded-columns.ts`.
 
-Detector cost (I-6), median of 20 runs on `full_live_images/full_uncropped_5rows.bmp` (472x520), run
-before and after the profile, interleaved, three repeats: 4.1 / 4.0 / 4.3 ms before, 4.8 / 4.3 / 4.6 ms
-after, so about +0.4 ms (+8%). Measured with a throwaway test, no timing gate is committed.
+Detector cost, median over all 53 captures, 7 runs each, interleaved (2026-12-26): 6.3 ms before the
+column vote, 7.0 ms after; 95th percentile 19.0 and 21.1 ms. Measured with a throwaway test, no timing gate is committed.
 
 ## Panel locator and scaling (Task 7)
 
@@ -358,7 +353,7 @@ Columns, each with a fixed denominator so later changes compare fairly:
   (182 under the old rule; 195 now, because resolveRecipe with the count hint beats the old lookup).
 - `gildGraded`: every truth slot with a defined `carriesForward`, over matched rows, joined or not.
   `gildRight`: the slot's predicted value equals truth; a missing strip or cell counts as wrong.
-  Only the own and RS fixtures carry gilding truth.
+  Every fixture carries gilding truth since 2026-12-26 (RH and EA hold no gilded cell).
 - `phantomStrips`: strips with at least one cell that no eligible text row claimed, except those
   above the first or below the last claimed strip that the truth's optional rows account for: truth has
   no positions and a clipped row's text is cut, so this goes by order, up to the number of optional
@@ -370,33 +365,17 @@ Columns, each with a fixed denominator so later changes compare fairly:
   quantity as the old `lookupCombination` did them, but without its cell-count filter). `textWrong`: of
   the `textGraded` unique rows that are gradable, those whose recipe runes differ from truth.
 
-Task 6 slot gilding, measured on the 135 truth slots that have a strip passing the pitch check (32
-gilded, 103 plain; the 30 slots of unjoined rows have no strip). Per-slot score = the weaker of the left
-and right edge peaks of the equal-width slot (see `rune-slots.ts`): plain min 0.00 / max 0.02, gilded
-min 0.00 / p10 0.33 / median 0.50 / p90 0.52 / max 0.55, 4 of the 32 below 0.10 (RS 1080p-1, whose thin
-cage peaks 0.19-0.20 on one side and 0.04-0.08 on the other). Thresholds: >= 0.10 gilded, <= 0.03 plain,
-between them null. The slot pitch check is 0.45-1.5 band heights, not the brief's 0.6-1.5: the true
-pitch of the 199 joined rows whose cell count equals the recipe's runs 0.53-1.13 (p10 0.54, median
-0.94), and 61 of them, the 6-8 rune rows, sit below 0.6, so 0.6 would null them all. Gilding when the cell count equals the recipe's (own / RS / TOTAL gildRight):
-cells only 82 / 45 / 127; profile only 81 / 51 / 132; either (the shipped rule) 82 / 51 / 133. A strip whose
-cell count differs is cut only when its width agrees with N times its own cells' pitch (median spacing)
-within 0.08 (fix round; a strip one cell short would otherwise get shifted slots). On the 15
-count-mismatched joined rows that ratio is 0.64-0.90 (short) or 1.14-1.19 (one extra), so all 15 now read
-null; a one-cell strip cannot give a pitch and is never cut. Rows
-whose cell count differs gain nothing in this corpus (no gradable gilded slot among them); the gain
-is all in count-agreeing rows the cell classification misses (RS 1440p-6's last slot, five rows).
-Remaining gap, by choice (owner: null is an acceptable answer, correctness over coverage): a row
-whose cell count differs now gets no slot gilding unless its strip width agrees with N cell pitches, and
-a one-cell strip never does; the 0.08 tolerance was picked once from the measured gap and not tuned to
-win rows back. A strip of the right extent that merely mis-split its cells is still cut, which is
-the intended case. Caveat: the thresholds were fit and scored on the same 135 slots, and the RH groups have no gilding
-truth, so false positives there are unmeasured (plain slots are only measured in own and RS).
+Gilding comes from the panel's `gildedColumns`. On every fixture cell, the 62 real cages score 0.17 and
+up and the 1542 plain cells 0.05 and down; a column's middle score reads gilded from 0.12, plain up to
+0.08, null between. Set and scored on the same captures. Under a gold tint on one row (the game's hover,
+imitated), 1 of 53 panels gets a false mark; the cell-by-cell code before it got 14.
 
 Current TOTAL (2026-12-26, with the three gilded 4K captures; `rune-replay-baseline.json` is authoritative):
 truthRows 359; matched 322; joined 296; countRight 279; runesRight 307/308 (`runesRightJoined` 284); gildRight
-207/222; textUnique 302 (textWrong 0); runesWrong 0; **gildFalsePos 3**; phantomStrips 1. The 3 are a known fault,
-not an accepted level: the plain Opulent cell of each Greater Orb row reads as gilded (FINDINGS R55), and
-probably most plain Opulent cells in the captures without gilding truth. The ceiling goes back to 0 with the fix.
+1451/1557; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. Three steps the same day: gilding
+truth for the 35 captures that had none (gildGraded 222 -> 1557, gildFalsePos 3 -> 46, which is how large FINDINGS R55
+really was), the R55 fix (gildFalsePos 46 -> 0, gildRight 1307 -> 1353), then one answer per panel column (R57, gildRight
+1353 -> 1451). 69 of the 106 not right are the four 1280-wide captures of R59; none is a wrong gilded mark.
 
 Before them (2026-12-19, after FINDINGS R48): truthRows 353;
 matched 316; joined 290; countRight 273; runesRight 301/302 (`runesRightJoined` 278); gildRight 174/186;
@@ -448,5 +427,5 @@ locator changed. The border-aware row stack (2026-12-19, above) took part of it 
 from 3 strips to 7 for its 10 rows.
 
 Detector cost (I-6), last measured with the locator on: about 5.7 ms median on the 472x520 capture, 20.6-21.7 ms on the
-largest (1018x1099). The Task 6 profile added about 0.4 ms, the locator 0.5-0.6 ms. Throwaway
+largest (1018x1099). The Task 6 profile (removed since) added about 0.4 ms, the locator 0.5-0.6 ms. Throwaway
 measurements, no timing gate; the rune detector runs only with rune tracking on.
