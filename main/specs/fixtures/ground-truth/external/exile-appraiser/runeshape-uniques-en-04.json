@@ -1,5 +1,5 @@
 {
-  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Uniques tab, 11 complete rows. The 12th row (Unique Quiver) is clipped by the bottom edge and left out.",
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; frame not dictated. Third-party capture, no known region. Panel shows the Uniques tab, 11 complete rows. The 12th row (Unique Quiver) is clipped by the bottom edge and left out. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-uniques-en-04.png (row text read from the image)",
   "image": "external/exile-appraiser/runeshape-uniques-en-04.png",
   "region": null,
@@ -8,18 +8,23 @@
       "rewardText": "1x Rare Unique Item",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
@@ -28,15 +33,19 @@
       "rewardText": "1x Unique Ring",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -45,15 +54,19 @@
       "rewardText": "1x Unique Belt",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -62,15 +75,19 @@
       "rewardText": "1x Unique Amulet",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -79,15 +96,19 @@
       "rewardText": "1x Unique Wand",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         }
       ]
@@ -96,15 +117,19 @@
       "rewardText": "1x Unique Two Hand Mace",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -113,15 +138,19 @@
       "rewardText": "1x Unique Talisman",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ]
@@ -130,15 +159,19 @@
       "rewardText": "1x Unique Staff",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         }
       ]
@@ -147,15 +180,19 @@
       "rewardText": "1x Unique Spear",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         }
       ]
@@ -164,15 +201,19 @@
       "rewardText": "1x Unique Shield",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -181,15 +222,19 @@
       "rewardText": "1x Unique Sceptre",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         }
       ]

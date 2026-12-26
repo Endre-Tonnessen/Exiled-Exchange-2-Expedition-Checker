@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1280/test01.png.txt",
   "image": "external/runehelper/1280/test01.png",
   "region": null,
@@ -9,12 +9,15 @@
       "rewardText": "1x Greater Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -23,12 +26,15 @@
       "rewardText": "6x Blacksmith's Whetstone",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ]
@@ -37,12 +43,15 @@
       "rewardText": "6x Arcanist's Etcher",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         }
       ]
@@ -51,12 +60,15 @@
       "rewardText": "6x Armourer's Scrap",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         }
       ]
@@ -65,12 +77,15 @@
       "rewardText": "1x Lesser Jeweller's Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
@@ -79,12 +94,15 @@
       "rewardText": "3x Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -93,12 +111,15 @@
       "rewardText": "1x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ]
@@ -107,12 +128,15 @@
       "rewardText": "2x Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -121,12 +145,15 @@
       "rewardText": "3x Artificer's Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "stone"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -135,9 +162,11 @@
       "rewardText": "4x Blacksmith's Whetstone",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         }
       ]
@@ -146,9 +175,11 @@
       "rewardText": "4x Arcanist's Etcher",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         }
       ]

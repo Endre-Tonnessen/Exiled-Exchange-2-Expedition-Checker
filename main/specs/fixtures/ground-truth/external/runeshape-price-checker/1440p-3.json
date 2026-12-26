@@ -1,5 +1,5 @@
 {
-  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Row 9 (1x Regal Orb) runeIds adaptive, moon: the table's only quantity-1 recipe; owner-checked 2026-12-11 that the 1st icon matches every row's 1st (adaptive) and the 2nd matches rows 3-4's 2nd (moon). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading).",
+  "notes": "RS 1440p capture, ten rows of 4,4,4,4,3,3,3,2,2,2 icons. RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. tier deliberately omitted (not graded). Row 9 (1x Regal Orb) runeIds adaptive, moon: the table's only quantity-1 recipe; owner-checked 2026-12-11 that the 1st icon matches every row's 1st (adaptive) and the 2nd matches rows 3-4's 2nd (moon). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading). Gilding owner-confirmed 2026-12-26: column 3 on every row that has it, all other cells plain.",
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/3 Raw.png (no RS truth beyond the file)",
   "image": "external/runeshape-price-checker/1440p-3.png",
   "region": null,
@@ -9,15 +9,19 @@
       "rewardText": "1x Swift Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": true,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ],
@@ -27,15 +31,19 @@
       "rewardText": "2x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": true,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -44,15 +52,19 @@
       "rewardText": "3x Orb of Alchemy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": true,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         }
       ]
@@ -61,15 +73,19 @@
       "rewardText": "3x Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": true,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
@@ -78,12 +94,15 @@
       "rewardText": "1x Orb of Alchemy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": true,
           "runeId": "prismatic"
         }
       ]
@@ -92,12 +111,15 @@
       "rewardText": "1x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": true,
           "runeId": "bloodletting"
         }
       ]
@@ -106,12 +128,15 @@
       "rewardText": "2x Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": true,
           "runeId": "tidal"
         }
       ]
@@ -120,9 +145,11 @@
       "rewardText": "1x Runic Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -131,9 +158,11 @@
       "rewardText": "1x Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         }
       ]
@@ -142,9 +171,11 @@
       "rewardText": "1x Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         }
       ]

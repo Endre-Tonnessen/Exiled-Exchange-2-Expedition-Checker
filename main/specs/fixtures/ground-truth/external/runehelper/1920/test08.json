@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1920/test08.png.txt",
   "image": "external/runehelper/1920/test08.png",
   "region": null,
@@ -9,18 +9,23 @@
       "rewardText": "1x Rare Unique Item",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
@@ -29,15 +34,19 @@
       "rewardText": "1x Unique Ring",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -46,15 +55,19 @@
       "rewardText": "1x Unique Belt",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -63,15 +76,19 @@
       "rewardText": "1x Unique Amulet",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -80,15 +97,19 @@
       "rewardText": "1x Unique Jewellery",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "toxic"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
@@ -97,15 +118,19 @@
       "rewardText": "1x Unique Wand",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         }
       ]
@@ -114,15 +139,19 @@
       "rewardText": "1x Unique Two Hand Mace",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -131,15 +160,19 @@
       "rewardText": "1x Unique Talisman",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ]
@@ -148,15 +181,19 @@
       "rewardText": "1x Unique Staff",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         }
       ]
@@ -165,15 +202,19 @@
       "rewardText": "1x Unique Spear",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         }
       ]
@@ -182,15 +223,19 @@
       "rewardText": "1x Unique Shield",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]

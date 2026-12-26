@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Recipe lookup failed (1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange): those rows have empty cells, one per icon counted by eye from the image, and no runeId. Row 1 (Skill Level 20: Detonate Living, 5 icons) runeIds: recipe table level 20, resolved by the level in the text; cell count matches the image (owner-confirmed 2026-12-11).",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Recipe lookup failed (1x Skill: Skyfall: ambiguous: Skill: Skyfall; 1x Skill: Triskelion Cascade: ambiguous: Skill: Triskelion Cascade; 1x Skill: Refutation: ambiguous: Skill: Refutation; 1x Skill: Runic Reprieve: ambiguous: Skill: Runic Reprieve; 1x Skill: Leylines: ambiguous: Skill: Leylines; 1x Skill: Animus Exchange: ambiguous: Skill: Animus Exchange): those rows have empty cells, one per icon counted by eye from the image, and no runeId. Row 1 (Skill Level 20: Detonate Living, 5 icons) runeIds: recipe table level 20, resolved by the level in the text; cell count matches the image (owner-confirmed 2026-12-11). Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1920/test04.png.txt",
   "image": "external/runehelper/1920/test04.png",
   "region": null,
@@ -9,18 +9,23 @@
       "rewardText": "1x Skill Level 20: Detonate Living",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         }
       ]
@@ -29,18 +34,23 @@
       "rewardText": "1x Uncut Skill Gem (Level 19)",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -49,18 +59,23 @@
       "rewardText": "1x Uncut Spirit Gem (Level 19)",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -69,15 +84,19 @@
       "rewardText": "1x Support: Healing Runes",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         }
       ]
@@ -85,67 +104,118 @@
     {
       "rewardText": "1x Skill: Skyfall",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Triskelion Cascade",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Refutation",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Runic Reprieve",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Leylines",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "1x Skill: Animus Exchange",
       "cells": [
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ]
     },
     {
       "rewardText": "2x Gemcutter's Prism",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
