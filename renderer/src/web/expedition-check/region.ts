@@ -28,3 +28,17 @@ export const DEFAULT_REGION: ExpeditionCaptureRegion = {
   width: 0.19652197555031564,
   height: 0.49925478348439073,
 };
+
+/**
+ * Where the "fit the box" guide goes while the box is dragged: beside the box, on the side
+ * with more room, and never so low that it leaves the screen.
+ */
+export function guidePosition(region: ExpeditionCaptureRegion): Record<string, string> {
+  const percent = (v: number) => `${Math.round(v * 1000) / 10}%`;
+  const right = region.x + region.width;
+  const side: Record<string, string> =
+    1 - right >= region.x
+      ? { left: `calc(${percent(right)} + 1.5rem)` }
+      : { right: `calc(${percent(1 - region.x)} + 1.5rem)` };
+  return { ...side, top: percent(Math.min(region.y, 0.4)) };
+}
