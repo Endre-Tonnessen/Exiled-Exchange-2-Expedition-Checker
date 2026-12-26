@@ -33,8 +33,26 @@ If a run fails after creating a draft, delete the draft before re-running the sa
 
 ## Writing the notes
 
-The text comes from `.github/release-notes-template.md`; only the two TODOs are
-written by hand. The order is fixed so that changes come first and the download line
+**When the owner asks for the release text, give them the whole thing, ready to
+paste into the draft**, with no TODOs or placeholders left (owner, 2026-12-26).
+
+1. **Start from the draft** if there is one: `gh release list`, then
+   `gh release view v<version> --json body -q .body`. Its placeholders are already
+   filled. With no draft yet, fill `.github/release-notes-template.md` yourself, as
+   the "Create draft release" step of `.github/workflows/release.yml` does, and say
+   that the commit and version must be checked against the draft.
+2. **Find what changed** since the previous published release:
+   `git log --oneline <previous tag>..<release commit>`. Read the PRs behind the
+   commits a player would notice. Leave out docs, tests and housekeeping. Claim no
+   more than the PRs show, including what was not checked in game.
+3. **Fill the two TODOs** by the rules below. For images, use ones already in
+   `docs/reference-images/`. If a change needs a new screenshot, ask the owner for it.
+4. **Save the full text** as `release-notes-<version>.md` outside the repo
+   (`W:\outbox\` in the DevVM) and link it in the chat, so it can be copied from the
+   file without the chat's formatting getting in the way. Don't edit or publish the
+   release yourself unless asked.
+
+The rules for the two TODOs follow. The order is fixed so that changes come first and the download line
 ends the text, right above GitHub's Assets list. The 1.0.104-tonna.1 notes ran to
 about 800 words, with much of it between the reader and the changes (owner,
 2026-12-26).
