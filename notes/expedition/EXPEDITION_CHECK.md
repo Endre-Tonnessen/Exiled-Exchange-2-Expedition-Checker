@@ -238,8 +238,7 @@ renderer/src/web/expedition-check/
   reward-names.ts                                   whether a row names its reward, and the widget width
   rune-identity.ts                                  reward text -> recipe -> rune names
   row-join.ts                                       pairs text rows with rune strips by vertical position
-  rune-slots.ts                                     cuts a strip into the recipe's slots; gilding per slot
-  rune-value.ts                                     loads the two data files; ratings and urgency
+  rune-value.ts                                     loads the two data files; ratings, urgency, gilded slots
   rune-display.ts                                   marker/underline styling and display modes
 renderer/public/data/expedition/                    rune-combinations.json, rune-ratings.json (see its README)
 renderer/src/web/overlay/widgets.ts                 ExpeditionWidget, ExpeditionCaptureRegion

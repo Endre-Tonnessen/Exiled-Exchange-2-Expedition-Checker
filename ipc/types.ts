@@ -292,16 +292,13 @@ type IpcExpeditionRunes = Event<
         width: number;
         y: number;
         height: number;
-        /** the rune's OWN frame colour - independent of the cage below */
+        /** the rune's OWN frame colour - independent of the cage */
         tier: "none" | "gold" | "purple" | "blue";
-        /** this slot's rune propagates to every later encounter in the chain */
-        carriesForward: boolean;
       }>;
-      /** Gold column profile over the row's strip (rune-slots.ts cuts it into the
-       * recipe's slots). x and width are fractions of the region; goldProfile has
-       * 96 bins across width. Absent when the row has no cells. */
-      strip?: { x: number; width: number; goldProfile: number[] };
     }>;
+    /** per rune slot, one answer for every row of the panel: its rune propagates to
+     * every later encounter in the chain; null when the rows do not settle it */
+    gildedColumns: Array<boolean | null>;
     /** present only when no rows were found, explaining why */
     diagnostic?: string;
   }

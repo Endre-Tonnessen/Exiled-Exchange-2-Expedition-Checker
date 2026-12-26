@@ -186,8 +186,8 @@ planned yet.** The owner is still adding tools to compare; an entry moves here a
 own section only once it has been analysed and planned.
 
 **Rune vision first needs failing fixtures.** The owner reports gilding works only
-sometimes in game, while the suite scores cage 87/87. C2–C4 can't be judged until
-§2 adds the frames that fail, hovered rows first.
+sometimes in game. The gilding rule was rebuilt on 2026-12-26 (FINDINGS R55-R57), so check
+that in game first; C3 and C4 still need §2's failing frames, hovered rows first.
 
 ---
 

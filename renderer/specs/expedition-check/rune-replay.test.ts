@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseLine } from "@/web/expedition-check/parsing";
 import { joinEligibleRows } from "@/web/expedition-check/row-join";
-import { resolveRowRunes } from "@/web/expedition-check/rune-value";
+import { resolveRowRunes, trustedColumns } from "@/web/expedition-check/rune-value";
 import type { CombinationTable } from "@/web/expedition-check/rune-identity";
 import {
   FIXTURES,
@@ -26,7 +26,7 @@ import {
 // The end-to-end rune replay: recorded OCR (ocr/) plus recorded vision (vision/)
 // go through the renderer's own rune path, the way WidgetExpedition.vue runs it:
 // parseLine decides which text rows are eligible, joinEligibleRows pairs them
-// with strips by vertical position, resolveRowRunes names the recipe's runes from the text and takes gilding from the strip. The result
+// with strips by vertical position, resolveRowRunes names the recipe's runes from the text and takes gilding from the panel's gilded columns. The result
 // is graded against ground truth. No OpenCV, no game, no Windows.
 //
 // This is the ONE score the rest of the refactor moves (REVIEW Tier 1 #4): later
@@ -161,13 +161,16 @@ export function scoreFixture(
     }));
   const parsed = rows.map((r) => parseLine(r.text));
   const strips = vision.result.rows;
-  // Capture region width over height in pixels: what the widget computes from the
-  // window size, here from the snapshot's image size and recorded region.
-  const regionAspect = (vision.region.width * vision.width) / (vision.region.height * vision.height);
   const joined = joinEligibleRows(
     rows,
     strips,
     parsed.map((p) => p !== null),
+  );
+
+  const gildedColumns = trustedColumns(
+    table,
+    rows.map((r, i) => ({ text: r.text, strip: joined[i] })),
+    vision.result.gildedColumns,
   );
 
   const eligibleIdx = rows.map((_, i) => i).filter((i) => parsed[i] !== null);
@@ -191,8 +194,8 @@ export function scoreFixture(
       if (strip.cells.length === cells.length) s.countRight++;
     }
     // Name-first: the text picks the recipe whether or not a strip joined, and the
-    // strip (when there is one) only supplies the count hint and the gilding.
-    const predicted = resolveRowRunes(table, null, rows[li].text, strip, regionAspect);
+    // strip (when there is one) only supplies the count hint. Gilding is the panel's.
+    const predicted = resolveRowRunes(table, null, rows[li].text, strip, gildedColumns);
     if (gradable) {
       s.runesGraded++;
       if (sameRunes(predicted.map((r) => r.runeId), truthIds)) {
@@ -355,9 +358,8 @@ describe("fixtureGroup", () => {
   });
 });
 
-describe("gilding from the gold profile", () => {
-  // Review focus: rows with two gilded slots. Task 5 (cell classification only)
-  // read the last slot of every 1440p-6 row as plain; the slot profile finds it.
+describe("gilding from the panel's columns", () => {
+  // Rows with two gilded slots: reading each cell alone missed the last slot of every row.
   it("RS 1440p-6 gilding is better than Task 5's 29/40", () => {
     const image = "external/runeshape-price-checker/1440p-6.png";
     const truth = loadTruth("external/runeshape-price-checker/1440p-6.json");
@@ -365,8 +367,7 @@ describe("gilding from the gold profile", () => {
     const vision = loadVisionSnapshot(image)!;
     const gilding: (boolean | null)[][] = [];
     const s = scoreFixture(truth, ocr.lines, vision, ocr.height, loadCombinationTable(), gilding);
-    // 34 graded slots (40 before row 0, cut by the capture's top, became optional); the rest
-    // read null (no strip joined, or a slot too weak to call).
+    // 34 graded slots (row 0, cut by the capture's top, is optional).
     expect(s.gildGraded).toBe(34);
     expect(s.gildRight).toBeGreaterThanOrEqual(34);
     // Review focus 5: a row with two gilded slots reports both.

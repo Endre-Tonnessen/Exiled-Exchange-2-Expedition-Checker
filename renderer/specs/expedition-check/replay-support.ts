@@ -94,15 +94,14 @@ export interface OcrSnapshot {
 export interface VisionStrip {
   y: number;
   height: number;
-  strip?: { x: number; width: number; goldProfile: number[] };
-  cells: { carriesForward: boolean; tier: "none" | "gold" | "purple" | "blue" }[];
+  cells: { tier: "none" | "gold" | "purple" | "blue" }[];
 }
 
 export interface VisionSnapshot {
   width: number;
   height: number;
   region: { x: number; y: number; width: number; height: number };
-  result: { rows: VisionStrip[] };
+  result: { rows: VisionStrip[]; gildedColumns: (boolean | null)[] };
 }
 
 export function loadTruth(name: string): TruthFile {

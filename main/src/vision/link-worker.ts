@@ -29,7 +29,7 @@ const WorkerBody = {
     } catch (e) {
       return {
         elapsed: 0,
-        rows: [],
+        rows: [], gildedColumns: [],
         diagnostic: `OpenCV could not be loaded: ${(e instanceof Error ? e.message : String(e)).split("\n")[0]}`,
       };
     }

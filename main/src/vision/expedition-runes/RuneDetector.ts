@@ -29,21 +29,23 @@ import {
   type CellRect,
 } from "./panel-detector";
 
-/** One rune cell, as the renderer receives it. Geometry is in fractions of the captured region, never pixels, so the overlay can position without knowing the capture size. */
+/**
+ * One rune cell, as the renderer receives it. Geometry is in fractions of the captured region,
+ * never pixels, so the overlay can position without knowing the capture size. The renderer
+ * uses only the number of cells today; the boxes are for the debug view (ROADMAP §1).
+ */
 export interface RuneCellResult {
   index: number;
   /** left edge, fraction (0-1) of the region's width */
   x: number;
   /** width, fraction (0-1) of the region's width */
   width: number;
-  /** top edge, fraction (0-1) of the region's height */
+  /** top edge of the icon's frame, fraction (0-1) of the region's height */
   y: number;
-  /** height, fraction (0-1) of the region's height */
+  /** height of the icon's frame, fraction (0-1) of the region's height */
   height: number;
-  /** the rune's own frame colour - independent of the cage */
+  /** the rune's own frame colour - independent of the cage (`gildedColumns`) */
   tier: "none" | "gold" | "purple" | "blue";
-  /** this slot propagates its rune to every later encounter in the chain */
-  carriesForward: boolean;
 }
 
 export interface RuneRowResult {
@@ -52,20 +54,28 @@ export interface RuneRowResult {
   /** height of the row band, fraction (0-1) of the region's height */
   height: number;
   cells: RuneCellResult[];
-  /**
-   * Gold column profile over the strip, for cutting it into the recipe's slots in
-   * the renderer (rune-slots.ts). Fractions are of the region. Absent when the
-   * row has no cells. `goldProfile` has GOLD_PROFILE_BINS entries across `width`:
-   * per-bin peak share of gold-band pixels down the icon zone.
-   */
-  strip?: { x: number; width: number; goldProfile: number[] };
 }
 
 export interface RuneDetectionResult {
   elapsed: number;
   rows: RuneRowResult[];
+  /**
+   * Per rune slot, for every row of the panel: does its rune propagate to later encounters?
+   * The game marks a slot per Remnant, so one answer serves all rows, including those whose
+   * cells were not read. null when the rows do not settle it. See gilded-columns.ts.
+   */
+  gildedColumns: Array<boolean | null>;
   /** set only when no rows were found, to explain why rather than just reporting nothing */
   diagnostic?: string;
+}
+
+/**
+ * A cell's vertical extent as fractions: its frame when one was located, else the icon search
+ * zone, which is only the top 62% of the row (two thirds of the icon on a one-line row, R56).
+ */
+function frameHeight(cell: CellRect, imageHeight: number): { y: number; height: number } {
+  const { y, h } = cell.plate ?? cell;
+  return { y: y / imageHeight, height: h / imageHeight };
 }
 
 /**
@@ -82,18 +92,19 @@ export function detectExpeditionRunes(screenshot: ImageData, rect: FractionRect)
   const start = performance.now();
   const cropped = cropImageFraction(screenshot, rect);
   if (cropped.width < 8 || cropped.height < 8) {
-    return { elapsed: performance.now() - start, rows: [], diagnostic: "Capture region is too small to analyse." };
+    return { elapsed: performance.now() - start, rows: [], gildedColumns: [], diagnostic: "Capture region is too small to analyse." };
   }
 
   // BGRA, straight from the native screenshot - every hue threshold downstream
   // assumes that byte order. See rune-vision.ts's channel-order note.
   const bgra = cvMatFromImage(cropped);
   try {
-    const detected = detectPanel(bgra, PANEL_GEOMETRY_DEFAULTS, DEFAULT_TIER_THRESHOLDS);
+    const { rows: detected, gildedColumns } = detectPanel(bgra, PANEL_GEOMETRY_DEFAULTS, DEFAULT_TIER_THRESHOLDS);
     if (detected.length === 0) {
       return {
         elapsed: performance.now() - start,
         rows: [],
+        gildedColumns: [],
         // The "No reward rows found" prefix is matched by showTooWideHint in
         // renderer/src/web/expedition-check/scan-status.ts: change both together.
         diagnostic:
@@ -124,26 +135,19 @@ export function detectExpeditionRunes(screenshot: ImageData, rect: FractionRect)
           : [];
 
       return {
-        strip: row.strip && {
-          x: row.strip.x / cropped.width,
-          width: row.strip.width / cropped.width,
-          goldProfile: row.strip.goldProfile,
-        },
         y: row.top / cropped.height,
         height: (row.bottom - row.top) / cropped.height,
         cells: classified.map((c, index) => ({
           index,
           x: c.cell.x / cropped.width,
           width: c.cell.w / cropped.width,
-          y: c.cell.y / cropped.height,
-          height: c.cell.h / cropped.height,
+          ...frameHeight(c.cell, cropped.height),
           tier: c.tier,
-          carriesForward: c.carriesForward,
         })),
       };
     });
 
-    return { elapsed: performance.now() - start, rows };
+    return { elapsed: performance.now() - start, rows, gildedColumns };
   } finally {
     bgra.delete();
   }
