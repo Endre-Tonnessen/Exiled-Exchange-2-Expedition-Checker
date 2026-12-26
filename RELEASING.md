@@ -20,14 +20,34 @@ upstream.
 3. The run builds on `windows-2025` and leaves a **draft** release `v<version>`
    with the assets and notes. A draft has no tag yet, so nothing is public.
 4. Check the draft:
-   - Fill in **Fork changes** and the collapsed **Security review of this release**
-     (what came in from upstream and how it was checked; the sync PR has it).
+   - Fill in **Changes** and the collapsed **Security review of this release**
+     ("Writing the notes" below).
+   - Click **Go to downloads** and check that it jumps to the end of the text. GitHub
+     gives its Assets list no anchor, so the link targets the last section instead.
    - Download the assets and verify them as below.
    - Optionally install and run it.
 5. **Publish** the draft. That creates the tag, and installed copies see the update.
 
 If a run fails after creating a draft, delete the draft before re-running the same
 `fork_build`. The workflow refuses to overwrite an existing tag or release.
+
+## Writing the notes
+
+The text comes from `.github/release-notes-template.md`; only the two TODOs are
+written by hand. The order is fixed so that changes come first and the download line
+ends the text, right above GitHub's Assets list. The 1.0.104-tonna.1 notes ran to
+about 800 words, with much of it between the reader and the changes (owner,
+2026-12-26).
+
+- **Changes:** one `###` section per change the player notices, saying what is
+  different in a few plain sentences, so nobody has to guess it from a picture. Add
+  an image where the change is visible. Put upstream's changes in one bulleted
+  section, and a **Known issue** section last.
+- **Images:** link to `raw.githubusercontent.com` at the release commit, so later
+  edits to the file don't change old notes.
+- **Tone:** neutral and factual, no sales language.
+- **Security review:** what came in from upstream and what was found, in two or
+  three sentences with PR links. The detail stays in the sync PR.
 
 ## Versions
 
