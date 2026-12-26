@@ -1,0 +1,352 @@
+{
+ "schema": 1,
+ "image": "full_live_images/runeshape-4k-two-gilded-columns.png",
+ "width": 1000,
+ "height": 1090,
+ "recordedUtc": "2026-12-26T20:15:58.820Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "o",
+   "words": [
+    {
+     "text": "o",
+     "x": 290,
+     "y": 533,
+     "width": 19,
+     "height": 18
+    }
+   ]
+  },
+  {
+   "text": "lx Perfect Orb Of Transmutation",
+   "words": [
+    {
+     "text": "lx",
+     "x": 430,
+     "y": 44,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Perfect",
+     "x": 475,
+     "y": 38,
+     "width": 117,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 605,
+     "y": 38,
+     "width": 61,
+     "height": 30
+    },
+    {
+     "text": "Of",
+     "x": 680,
+     "y": 38,
+     "width": 34,
+     "height": 30
+    },
+    {
+     "text": "Transmutation",
+     "x": 725,
+     "y": 40,
+     "width": 251,
+     "height": 28
+    }
+   ]
+  },
+  {
+   "text": "lx Perfect Orb of Augmentation",
+   "words": [
+    {
+     "text": "lx",
+     "x": 439,
+     "y": 139,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Perfect",
+     "x": 484,
+     "y": 133,
+     "width": 117,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 614,
+     "y": 133,
+     "width": 61,
+     "height": 30
+    },
+    {
+     "text": "of",
+     "x": 689,
+     "y": 133,
+     "width": 34,
+     "height": 30
+    },
+    {
+     "text": "Augmentation",
+     "x": 734,
+     "y": 135,
+     "width": 241,
+     "height": 37
+    }
+   ]
+  },
+  {
+   "text": "3x Chaos Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 755,
+     "y": 234,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Chaos",
+     "x": 804,
+     "y": 228,
+     "width": 98,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 916,
+     "y": 228,
+     "width": 61,
+     "height": 30
+    }
+   ]
+  },
+  {
+   "text": "lx Mystic Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 727,
+     "y": 329,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Mystic",
+     "x": 772,
+     "y": 325,
+     "width": 109,
+     "height": 37
+    },
+    {
+     "text": "Alloy",
+     "x": 894,
+     "y": 323,
+     "width": 85,
+     "height": 39
+    }
+   ]
+  },
+  {
+   "text": "5x Random Currency",
+   "words": [
+    {
+     "text": "5x",
+     "x": 623,
+     "y": 425,
+     "width": 34,
+     "height": 26
+    },
+    {
+     "text": "Random",
+     "x": 672,
+     "y": 418,
+     "width": 135,
+     "height": 30
+    },
+    {
+     "text": "Currency",
+     "x": 824,
+     "y": 421,
+     "width": 155,
+     "height": 36
+    }
+   ]
+  },
+  {
+   "text": "lx Swift Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 751,
+     "y": 519,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Swift",
+     "x": 795,
+     "y": 513,
+     "width": 86,
+     "height": 30
+    },
+    {
+     "text": "Alloy",
+     "x": 893,
+     "y": 513,
+     "width": 85,
+     "height": 39
+    }
+   ]
+  },
+  {
+   "text": "2x Chaos Orb",
+   "words": [
+    {
+     "text": "2x",
+     "x": 756,
+     "y": 614,
+     "width": 34,
+     "height": 23
+    },
+    {
+     "text": "Chaos",
+     "x": 804,
+     "y": 608,
+     "width": 98,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 916,
+     "y": 608,
+     "width": 61,
+     "height": 30
+    }
+   ]
+  },
+  {
+   "text": "3x Orb of Alchemy",
+   "words": [
+    {
+     "text": "3x",
+     "x": 665,
+     "y": 709,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Orb",
+     "x": 713,
+     "y": 703,
+     "width": 61,
+     "height": 30
+    },
+    {
+     "text": "of",
+     "x": 788,
+     "y": 703,
+     "width": 34,
+     "height": 30
+    },
+    {
+     "text": "Alchemy",
+     "x": 833,
+     "y": 703,
+     "width": 146,
+     "height": 39
+    }
+   ]
+  },
+  {
+   "text": "3x Exalted Orb",
+   "words": [
+    {
+     "text": "3x",
+     "x": 736,
+     "y": 804,
+     "width": 35,
+     "height": 27
+    },
+    {
+     "text": "Exalted",
+     "x": 786,
+     "y": 798,
+     "width": 118,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 917,
+     "y": 798,
+     "width": 61,
+     "height": 30
+    }
+   ]
+  },
+  {
+   "text": "lx Orb of Alchemy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 670,
+     "y": 899,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Orb",
+     "x": 713,
+     "y": 893,
+     "width": 61,
+     "height": 30
+    },
+    {
+     "text": "of",
+     "x": 788,
+     "y": 893,
+     "width": 34,
+     "height": 30
+    },
+    {
+     "text": "Alchemy",
+     "x": 833,
+     "y": 893,
+     "width": 146,
+     "height": 39
+    }
+   ]
+  },
+  {
+   "text": "lx Chaos Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 761,
+     "y": 994,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Chaos",
+     "x": 805,
+     "y": 988,
+     "width": 98,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 917,
+     "y": 988,
+     "width": 61,
+     "height": 30
+    }
+   ]
+  }
+ ]
+}

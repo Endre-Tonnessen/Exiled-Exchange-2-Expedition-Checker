@@ -33,7 +33,12 @@ The two remaining tier misses are the `oath` cell in the two graded
 the blue peak in the sampling window reads 0.17 against a `ringFloor` of 0.4.
 Not chased yet — understand it before moving that floor.
 
-Current suite (53 captures, 359 graded truth rows and 18 optional ones; equals `baseline.json`, 2026-12-26):
+Current suite (55 captures, 373 graded truth rows and 19 optional ones; equals `baseline.json`, 2026-12-26):
+rows 366/373 (+0 phantom), cell counts 316, optional rows found 10/19, tier 179/184, cage 1600/1600.
+The last addition, `full_live_images/runeshape-4k-two-gilded-columns` (own 4K capture, 11 rows, two gilded
+columns, a caged Opulent, last row cut), scores full marks (rows 11/11, cells 11/11, tier 25/25, cage 47/47).
+
+Before the last two own 4K captures (53 captures, 359 graded rows and 18 optional ones):
 rows 352/359 (+0 phantom), cell counts 301, optional rows found 10/18, tier 151/153, cage 1541/1541
 (graded per panel column since FINDINGS R57; 1529 cell by cell before that). The last addition,
 `full_live_images/runeshape-4k-gilded-{uhtred,medved,vorana}` (own 4K captures: two wrapped rows, one gilded
@@ -226,7 +231,7 @@ this work has already made once.
 
 ## Vision snapshots
 
-`vision/<image path>.vision.json` holds the detector's own output for every image (53 files), so
+`vision/<image path>.vision.json` holds the detector's own output for every image (55 files), so
 renderer tests, which cannot load OpenCV, can replay the vision step. Same layout as `ocr/`.
 Schema (`schema: 1`): `image`, `width`, `height`, `region` (the fractions the suite passes) and
 `result` (`RuneDetectionResult` without `elapsed`, so the file is deterministic). The suite compares
@@ -242,11 +247,11 @@ joins by position and is the honest count.
 ## OCR snapshots
 
 `ocr/<image path>.ocr.json` holds our own Windows OCR output for every image under `images/`
-(53 files, `external/` ones included), so a test can replay the OCR step without Windows or the
-game. Over the 53 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
-`ocr-baseline.json`) matches 328 of 365 truth rows, exact quantity on 326, 37 missed, 45
+(55 files, `external/` ones included), so a test can replay the OCR step without Windows or the
+game. Over the 55 fixtures the replay (`renderer/specs/expedition-check/ocr-replay.test.ts`, floor in
+`ocr-baseline.json`) matches 342 of 379 truth rows, exact quantity on 340, 37 missed, 45
 phantom lines, 0 truth rows unparsable (summed from `ocr-baseline.json`, 2026-12-26). This scores parsing only: production also resolves
-names to prices, which can rescue near-misses, so 328/365 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
+names to prices, which can rescue near-misses, so 342/379 is a lower bound on rows priced in play. Imported fixtures that score low are expected; the
 baseline records scores, not answers. Regenerate from the repo root, on Windows only:
 `node main/scripts/record-ocr-snapshots.mjs`. The script runs the same bridge as production
 (`main/src/vision/windows-ocr-recognize.ps1`, same arguments, image unscaled) and fails on any
@@ -370,9 +375,9 @@ up and the 1542 plain cells 0.05 and down; a column's middle score reads gilded 
 0.08, null between. Set and scored on the same captures. Under a gold tint on one row (the game's hover,
 imitated), 1 of 53 panels gets a false mark; the cell-by-cell code before it got 14.
 
-Current TOTAL (2026-12-26, with the four own gilded 4K captures; `rune-replay-baseline.json` is authoritative):
-truthRows 362; matched 325; joined 301; countRight 283; runesRight 310/311 (`runesRightJoined` 289); gildRight
-1460/1566; textUnique 305 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. The fourth, `runeshape-4k-three-runes-tight`,
+Current TOTAL (2026-12-26, with the five own gilded 4K captures; `rune-replay-baseline.json` is authoritative):
+truthRows 373; matched 336; joined 312; countRight 294; runesRight 320/322 (`runesRightJoined` 299); gildRight
+1507/1613; textUnique 316 (textWrong 1); runesWrong 1 (Swift Alloy, whose recipe a patch changed, FINDINGS R66); gildFalsePos 0; phantomStrips 1. The fourth, `runeshape-4k-three-runes-tight`,
 is the box the app asks players to draw (R64). Three steps the same day: gilding
 truth for the 35 captures that had none (gildGraded 222 -> 1557, gildFalsePos 3 -> 46, which is how large FINDINGS R55
 really was), the R55 fix (gildFalsePos 46 -> 0, gildRight 1307 -> 1353), then one answer per panel column (R57, gildRight
