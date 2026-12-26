@@ -12,15 +12,22 @@
 
 Reads the rewards on the Expedition panel from the screen and shows a price beside each one.
 
-<img src="./docs/reference-images/ExpeditionSagaPrices.png" width="500" alt="The Expedition reward panel with a price beside every row">
+<div align="left">
+
+A personal fork of [Kvan7/Exiled-Exchange-2](https://github.com/Kvan7/Exiled-Exchange-2),
+the Path of Exile 2 price-check overlay. It adds and combines a number of
+community PoE2 tools into one tool for my own use.
+
+</div>
+
+<img src="./docs/reference-images/ExpeditionGildedRunes.webp" width="780" alt="The Expedition reward panel with a price beside every row, and the runes in gold frames named after it">
+
+<br>
 
 [Download the latest release](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/releases/latest) · Windows, English game client
 
 </div>
 
-A personal fork of [Kvan7/Exiled-Exchange-2](https://github.com/Kvan7/Exiled-Exchange-2),
-the Path of Exile 2 price-check overlay. It adds and combines a number of
-community PoE2 tools into one tool for my own use.
 
 ## Added Features
 
