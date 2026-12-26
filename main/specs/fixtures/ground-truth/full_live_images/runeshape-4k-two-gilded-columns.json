@@ -1,0 +1,284 @@
+{
+  "notes": "Own 4K screenshot (rc2 build, 2026-12-26), cropped to the reward rows; the list is scrolled to the top and its last row is cut by the panel (partial). Eleven rows of 3 to 5 runes with TWO gilded columns, 2 and 3, in every row, and an Opulent (gold ink) inside a gold cage. Names, amounts, icon counts, the blue frame on cell 1 and the cages were read from the image; tiers of caged cells are omitted, as the cage hides the frame. runeIds come from the recipe table and agree with the glyphs (the same glyph has the same id in every row), except Swift Alloy: its fourth rune is Fire here, while older captures (RH, RS) show Rebirth, because a patch changed the recipe (poe2db lists Fire as of 2026-12-26).",
+  "image": "full_live_images/runeshape-4k-two-gilded-columns.png",
+  "region": null,
+  "screenHeight": 2160,
+  "rows": [
+    {
+      "rewardText": "1x Perfect Orb of Transmutation",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "death"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "sky"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "oath"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "celestial"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Perfect Orb of Augmentation",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "time"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "sky"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "tidal"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Chaos Orb",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "oath"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "death"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rebirth"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "tempest"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Mystic Alloy",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "rebirth"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "time"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "arcane"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "electrocuting"
+        }
+      ]
+    },
+    {
+      "rewardText": "5x Random Currency",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "opulent"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "death"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "tempest"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "tidal"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Swift Alloy",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "rebirth"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "soul"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "fire"
+        }
+      ]
+    },
+    {
+      "rewardText": "2x Chaos Orb",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "oath"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "fire"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rebirth"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Orb of Alchemy",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "moon"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "tidal"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "electrocuting"
+        }
+      ]
+    },
+    {
+      "rewardText": "3x Exalted Orb",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "moon"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "soul"
+        },
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "cyclonic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Orb of Alchemy",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "rebirth"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "prismatic"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Chaos Orb",
+      "cells": [
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "tidal"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "partial": "bottom",
+      "cells": [
+        {},
+        {},
+        {}
+      ]
+    }
+  ]
+}

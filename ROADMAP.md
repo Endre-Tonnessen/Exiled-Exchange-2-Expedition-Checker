@@ -658,7 +658,7 @@ independent of each other:
    box exactly as drawn, so it can't change.
 2. **A default box that fits 16:9** (first use and **Reset region**). The game's panel scales
    with the window's height, but the default is stored as fractions of the width, so on 16:9
-   it seems to cut the reward names.
+   it cuts the reward names.
 
 **Why:** rune reading needs a tight fit. The app now shows how while the box is dragged
 (owner, 2026-12-26: that explains it well), but the player still has to do it by hand.
@@ -670,9 +670,8 @@ edge of the rows, about 40 px at 4K, which part 1 is meant to catch.
 **Where:** `renderer/src/web/expedition-check/region.ts` (`DEFAULT_REGION`),
 `main/src/vision/expedition-runes/panel-detector.ts` (`locatePanelColumns`).
 
-**First step:** part 2 is arithmetic on an old guide screenshot, so confirm it first: press
-**Reset region** in game on a 16:9 screen, or measure a full, uncropped screenshot with the
-panel open and the overlay hidden. For part 1, repeat the placement sweep; no placement that
+**First step:** part 2 is confirmed on a full 4K screenshot (2026-12-26): on 16:9 the default
+cuts every reward name. It fits 21:9, where it was probably drawn. For part 1, repeat the placement sweep; no placement that
 reads right today may be lost.
 
 **Related:** §27 idea 5 finds the panel by itself, which would make both parts unnecessary.
