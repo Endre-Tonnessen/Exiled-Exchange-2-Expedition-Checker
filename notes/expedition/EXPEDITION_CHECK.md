@@ -229,6 +229,7 @@ renderer/src/web/expedition-check/
   SettingsSection.vue, PreviewPicker.vue            a settings section; options chosen from rendered cards
   settings-preview.ts                               sample rows for the previews (real recipes, example prices)
   settings-hider.ts                                 hides Settings while the region box is dragged
+  RegionGuide.vue                                   how to place the box, shown while it is dragged
   open-on-add.ts                                    opens the settings when the widget is added
   scan-status.ts                                    last scan's outcome, shared by widget and settings
   region.ts, region-follow.ts                       DEFAULT_REGION; the widget follows region edits by value

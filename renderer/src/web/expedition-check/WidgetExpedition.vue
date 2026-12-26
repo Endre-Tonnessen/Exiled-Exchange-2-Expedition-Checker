@@ -88,14 +88,16 @@
         <div
           v-if="
             rows.length > 0 &&
-            showTooWideHint({
+            showFitBoxHint({
               trackRunes: config.trackRunes === true,
               pricedRows: rows.filter((r) => r.priceText !== '?').length,
               runeReply: runeReply && { ...runeReply, rows: runeReply.rows.length },
               pricedPressTime,
+              allUnread: rows.every((r) => r.priceText === '?' || r.runesUnread),
             })
           "
-          class="widget-default-style px-3 py-1 text-xs text-gray-500"
+          class="widget-default-style px-3 py-1 text-sm text-yellow-400"
+          style="max-width: 26rem; white-space: normal"
         >
           {{ t(":runes_none") }}
         </div>
@@ -150,7 +152,7 @@ import {
   nextOcrStatus,
   ocrStatus,
   runeReplyToShow,
-  showTooWideHint,
+  showFitBoxHint,
 } from "./scan-status";
 import {
   loadCombinationTable,

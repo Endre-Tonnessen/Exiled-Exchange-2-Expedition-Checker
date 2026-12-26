@@ -10,11 +10,18 @@ runes. [Back to the README](../README.md#expedition-price-check)
 
    ![Add widget menu](../docs/reference-images/ExpeditionSetupStep1.png)
 
-2. The settings open. Drag the green box loosely over the reward column and **Save**.
+2. The settings open. Fit the green box tightly around the reward rows and **Save**.
 
    ![Place the region, check the hotkey, save](../docs/reference-images/ExpeditionSetupStep3.png)
 
-   Rune tracking also needs plain background right of the panel inside the box.
+   **Rune tracking is fiddly about this box**; prices are more forgiving. While you drag, the
+   app shows how it should sit:
+
+   ![The green box around the reward rows, with a right and a wrong example beside it](../docs/reference-images/ExpeditionFitBox.png)
+
+   - Start just before the first rune.
+   - Stop where the rows end, without cutting the names.
+   - Leave room below, as some lists are longer.
 
 3. Open a Runeshape Combinations panel in game and press the hotkey (`Shift + M`).
 
@@ -54,7 +61,7 @@ Ratings are community opinion, in
 ## Limitations
 
 - **Windows and English clients only** (Windows OCR, English recipe table).
-- **Gold frames cannot always be read**, mostly on small or unusually bright or dark panels. The row then says `runes ?` rather than guess.
+- **Gold frames cannot always be read**, mostly when the green box runs past the reward rows, or on small or unusually bright or dark panels. The row then says `runes ?` rather than guess. If it keeps happening, [fit the box again](#setup).
 - **Ambiguous text gives no answer** rather than a wrong price or rune.
 
 When a scan finds nothing, the widget says why.
