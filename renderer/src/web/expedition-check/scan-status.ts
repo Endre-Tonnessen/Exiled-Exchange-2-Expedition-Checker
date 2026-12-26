@@ -25,6 +25,18 @@ export function emptyReason(lineCount: number): EmptyReason {
   return lineCount === 0 ? "no-text" : "no-reward-rows";
 }
 
+// Rune results change on screen only together with the text of the same scan. The rune
+// reply comes first (about 7 ms against 300), and on the scan after the panel closes it is
+// empty while the prices are still held for a second empty scan: shown at once, it made the
+// runes flash to "runes ?". It also put a new panel's gilding on the old panel's names.
+export function runeReplyToShow<T extends { pressTime: number }>(
+  latest: T | null,
+  shown: T | null,
+  pricedPressTime: number | null,
+): T | null {
+  return latest !== null && latest.pressTime === pricedPressTime ? latest : shown;
+}
+
 // The over-wide-region hint. Prices resolving while the rune detector returns
 // zero rows is the signature of a region too wide for the locator to find the
 // panel's frame. `runeReplyRows` is null until a rune reply arrives for the

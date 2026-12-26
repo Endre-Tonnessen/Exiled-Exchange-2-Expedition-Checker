@@ -3,6 +3,7 @@ import {
   emptyReason,
   nextOcrStatus,
   ocrStatusLine,
+  runeReplyToShow,
   showTooWideHint,
   type OcrStatus,
 } from "@/web/expedition-check/scan-status";
@@ -14,6 +15,25 @@ describe("emptyReason", () => {
 
   it("text without reward rows is no-reward-rows", () => {
     expect(emptyReason(3)).toBe("no-reward-rows");
+  });
+});
+
+describe("runeReplyToShow", () => {
+  const shown = { pressTime: 1 };
+  const latest = { pressTime: 2 };
+
+  it("waits for the text of its own scan, whichever reply comes first", () => {
+    expect(runeReplyToShow(latest, shown, 1)).toBe(shown);
+    expect(runeReplyToShow(latest, shown, 2)).toBe(latest);
+  });
+
+  it("a scan whose text was not accepted (the panel closing) changes nothing", () => {
+    expect(runeReplyToShow({ pressTime: 3 }, shown, 1)).toBe(shown);
+  });
+
+  it("nothing to show before the first pair is complete", () => {
+    expect(runeReplyToShow(latest, null, null)).toBe(null);
+    expect(runeReplyToShow(null, null, 1)).toBe(null);
   });
 });
 
