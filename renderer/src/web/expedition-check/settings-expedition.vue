@@ -132,17 +132,6 @@
         <div v-if="runeChoice !== 'off'" class="text-yellow-400">{{ t(":runes_fit") }}</div>
         <div class="font-medium">{{ t(":ask_runes") }}</div>
         <div class="text-xs text-gray-300">{{ t(":runes_rule") }}</div>
-        <!-- The same rule as a picture: how far each kind of rune reaches in the chain. -->
-        <div class="grid grid-cols-4 gap-1 text-xs text-center text-gray-300 mb-1">
-          <span>{{ t(":chain_this") }}</span>
-          <span>{{ t(":chain_next") }}</span>
-          <span>{{ t(":chain_next") }}</span>
-          <span>{{ t(":chain_last") }}</span>
-          <span class="col-span-4 text-left rounded px-2 border-2 border-yellow-500 text-yellow-200">{{
-            t(":chain_gold")
-          }}</span>
-          <span class="text-left rounded px-2 border border-gray-600">{{ t(":chain_plain") }}</span>
-        </div>
         <PreviewPicker v-model="runeChoice" :options="runeOptions" :columns="1">
           <template #preview="{ value }">
             <div
