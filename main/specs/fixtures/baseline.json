@@ -29,7 +29,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 9,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 45
   },
   "external/exile-appraiser/runeshape-gems-en-06.json": {
     "rowsDetected": 7,
@@ -37,7 +37,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 4,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 17
   },
   "external/exile-appraiser/runeshape-runes-en-03.json": {
     "rowsDetected": 10,
@@ -45,7 +45,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 10,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 47
   },
   "external/exile-appraiser/runeshape-uniques-en-04.json": {
     "rowsDetected": 10,
@@ -53,7 +53,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 10,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 40
   },
   "external/runehelper/1280/test00.json": {
     "rowsDetected": 10,
@@ -61,7 +61,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 7,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 25
   },
   "external/runehelper/1280/test01.json": {
     "rowsDetected": 11,
@@ -69,7 +69,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 4,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 17
   },
   "external/runehelper/1280/test02.json": {
     "rowsDetected": 11,
@@ -77,7 +77,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 5,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 26
   },
   "external/runehelper/1280/test03.json": {
     "rowsDetected": 7,
@@ -85,7 +85,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 2,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 22
   },
   "external/runehelper/1280/test04.json": {
     "rowsDetected": 11,
@@ -93,7 +93,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 2,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 21
   },
   "external/runehelper/1280/test05.json": {
     "rowsDetected": 7,
@@ -101,7 +101,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 1,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 23
   },
   "external/runehelper/1280/test06.json": {
     "rowsDetected": 11,
@@ -109,7 +109,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 24
   },
   "external/runehelper/1920/test00.json": {
     "rowsDetected": 10,
@@ -117,7 +117,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 8,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 42
   },
   "external/runehelper/1920/test01.json": {
     "rowsDetected": 10,
@@ -125,7 +125,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 10,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 47
   },
   "external/runehelper/1920/test02.json": {
     "rowsDetected": 7,
@@ -133,7 +133,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 36
   },
   "external/runehelper/1920/test03.json": {
     "rowsDetected": 7,
@@ -141,7 +141,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 49
   },
   "external/runehelper/1920/test04.json": {
     "rowsDetected": 11,
@@ -149,7 +149,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 11,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 46
   },
   "external/runehelper/1920/test05.json": {
     "rowsDetected": 7,
@@ -157,7 +157,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 5,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 47
   },
   "external/runehelper/1920/test06.json": {
     "rowsDetected": 11,
@@ -165,7 +165,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 11,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 53
   },
   "external/runehelper/1920/test07.json": {
     "rowsDetected": 11,
@@ -173,7 +173,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 10,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 54
   },
   "external/runehelper/1920/test08.json": {
     "rowsDetected": 11,
@@ -181,7 +181,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 11,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 45
   },
   "external/runehelper/2560/test00.json": {
     "rowsDetected": 9,
@@ -189,7 +189,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 9,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 41
   },
   "external/runehelper/2560/test01.json": {
     "rowsDetected": 11,
@@ -197,7 +197,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 11,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 50
   },
   "external/runehelper/2560/test02.json": {
     "rowsDetected": 7,
@@ -205,7 +205,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 36
   },
   "external/runehelper/2560/test03.json": {
     "rowsDetected": 7,
@@ -213,7 +213,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 49
   },
   "external/runehelper/2560/test04.json": {
     "rowsDetected": 7,
@@ -221,7 +221,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 36
   },
   "external/runehelper/2560/test05.json": {
     "rowsDetected": 11,
@@ -229,7 +229,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 11,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 53
   },
   "external/runehelper/2560/test06.json": {
     "rowsDetected": 7,
@@ -237,7 +237,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 7,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 40
   },
   "external/runehelper/2560/test07.json": {
     "rowsDetected": 11,
@@ -245,7 +245,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 11,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 45
   },
   "external/runehelper/3840/test00.json": {
     "rowsDetected": 6,
@@ -253,7 +253,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 48
   },
   "external/runehelper/3840/test01.json": {
     "rowsDetected": 11,
@@ -261,7 +261,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 10,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 48
   },
   "external/runehelper/3840/test02.json": {
     "rowsDetected": 11,
@@ -269,7 +269,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 10,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 25
   },
   "external/runehelper/3840/test03.json": {
     "rowsDetected": 10,
@@ -277,7 +277,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 8,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 41
   },
   "external/runeshape-price-checker/1080p-1.json": {
     "rowsDetected": 3,
@@ -293,7 +293,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 5,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 24
   },
   "external/runeshape-price-checker/1440p-2.json": {
     "rowsDetected": 4,
@@ -309,7 +309,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 9,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 24
   },
   "external/runeshape-price-checker/1440p-4.json": {
     "rowsDetected": 6,
@@ -317,7 +317,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 0
+    "cageCorrect": 36
   },
   "external/runeshape-price-checker/1440p-6.json": {
     "rowsDetected": 6,

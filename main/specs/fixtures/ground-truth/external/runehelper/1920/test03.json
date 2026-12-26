@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Added a trailing optional row (6 icons, partial: bottom): the capture's bottom edge cuts off its reward text, and RuneHelper's truth leaves it out.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Added a trailing optional row (6 icons, partial: bottom): the capture's bottom edge cuts off its reward text, and RuneHelper's truth leaves it out. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1920/test03.png.txt",
   "image": "external/runehelper/1920/test03.png",
   "region": null,
@@ -9,30 +9,39 @@
       "rewardText": "3x Perfect Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "stone"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         }
       ]
@@ -41,30 +50,39 @@
       "rewardText": "3x Orb of Annulment",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "lightning"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         }
       ]
@@ -73,27 +91,35 @@
       "rewardText": "3x Perfect Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         }
       ]
@@ -102,27 +128,35 @@
       "rewardText": "3x Perfect Orb of Transmutation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         }
       ]
@@ -131,27 +165,35 @@
       "rewardText": "3x Perfect Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -160,36 +202,55 @@
       "rewardText": "2x Orb of Annulment",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "lightning"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         }
       ]
     },
     {
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ],
       "partial": "bottom"
     }

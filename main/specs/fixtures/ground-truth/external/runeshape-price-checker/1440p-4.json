@@ -1,5 +1,5 @@
 {
-  "notes": "RS 1440p capture, eight rows of 8,8,6,6,6,5,5,5 icons (top row clipped by the capture edge). RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading).",
+  "notes": "RS 1440p capture, eight rows of 8,8,6,6,6,5,5,5 icons (top row clipped by the capture edge). RS has no ground truth for it. Row text and icon counts read from the image; runeIds from our rune-combinations.json. tier deliberately omitted (not graded). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading). Gilding owner-confirmed 2026-12-26: column 2 and 4 on every row that has it, all other cells plain.",
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/4 Raw.png (no RS truth beyond the file; 5 Raw.png is byte-identical and was skipped)",
   "image": "external/runeshape-price-checker/1440p-4.png",
   "region": null,
@@ -9,27 +9,35 @@
       "rewardText": "3x Perfect Orb of Transmutation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": true,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         }
       ],
@@ -39,27 +47,35 @@
       "rewardText": "3x Perfect Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": true,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -68,21 +84,27 @@
       "rewardText": "1x Sovereign Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": true,
           "runeId": "toxic"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         }
       ]
@@ -91,21 +113,27 @@
       "rewardText": "1x Perfect Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": true,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         }
       ]
@@ -114,21 +142,27 @@
       "rewardText": "1x Perfect Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": true,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         }
       ]
@@ -137,18 +171,23 @@
       "rewardText": "1x Perfect Orb of Transmutation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": true,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         }
       ]
@@ -157,18 +196,23 @@
       "rewardText": "1x Perfect Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": true,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -177,18 +221,23 @@
       "rewardText": "3x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": true,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": true,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]

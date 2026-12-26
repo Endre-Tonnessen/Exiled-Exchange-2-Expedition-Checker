@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/3840/test02.png.txt",
   "image": "external/runehelper/3840/test02.png",
   "region": null,
@@ -9,12 +9,15 @@
       "rewardText": "3x Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -23,12 +26,15 @@
       "rewardText": "1x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ]
@@ -37,12 +43,15 @@
       "rewardText": "2x Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -51,12 +60,15 @@
       "rewardText": "3x Artificer's Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "stone"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -65,9 +77,11 @@
       "rewardText": "4x Blacksmith's Whetstone",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         }
       ]
@@ -76,9 +90,11 @@
       "rewardText": "4x Arcanist's Etcher",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         }
       ]
@@ -87,9 +103,11 @@
       "rewardText": "4x Armourer's Scrap",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         }
       ]
@@ -98,9 +116,11 @@
       "rewardText": "2x Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         }
       ]
@@ -109,9 +129,11 @@
       "rewardText": "1x Gemcutter's Prism",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         }
       ]
@@ -120,9 +142,11 @@
       "rewardText": "1x Glassblower's Bauble",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         }
       ]
@@ -131,9 +155,11 @@
       "rewardText": "2x Orb of Transmutation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         }
       ]

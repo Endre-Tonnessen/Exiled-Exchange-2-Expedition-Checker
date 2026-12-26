@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/2560/test01.png.txt",
   "image": "external/runehelper/2560/test01.png",
   "region": null,
@@ -9,18 +9,23 @@
       "rewardText": "3x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -29,18 +34,23 @@
       "rewardText": "1x Perfect Jeweller's Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         }
       ]
@@ -49,18 +59,23 @@
       "rewardText": "1x Orb of Chance",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -69,18 +84,23 @@
       "rewardText": "3x Greater Orb of Transmutation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
@@ -89,18 +109,23 @@
       "rewardText": "3x Greater Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
@@ -109,18 +134,23 @@
       "rewardText": "5x Random Currency",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -129,15 +159,19 @@
       "rewardText": "1x Divine Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         }
       ]
@@ -146,15 +180,19 @@
       "rewardText": "1x Greater Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         }
       ]
@@ -163,15 +201,19 @@
       "rewardText": "1x Greater Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -180,15 +222,19 @@
       "rewardText": "1x Greater Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         }
       ]
@@ -197,15 +243,19 @@
       "rewardText": "1x Greater Jeweller's Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
