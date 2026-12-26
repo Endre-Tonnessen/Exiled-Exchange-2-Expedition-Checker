@@ -61,5 +61,10 @@ nsis:
   uninstallDisplayName: Tønna Exiled Exchange 2
   artifactName: Tonna-Exiled-Exchange-2-Setup-${version}.${ext}
 
+# unpackDirName: every start unpacks into its own temp folder. By default all starts of one
+# build share a folder, and each empties it on start and on exit; starting the app while it
+# was already running deleted the running copy's OCR script (FINDINGS R63). `true` is what
+# does this in app-builder-lib 26's code (NsisTarget.js), though its docs say `false`.
 portable:
+  unpackDirName: true
   artifactName: Tonna-Exiled-Exchange-2-${version}-portable.${ext}

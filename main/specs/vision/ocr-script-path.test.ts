@@ -1,9 +1,26 @@
 import { describe, expect, it } from "vitest";
 import * as path from "path";
-import { resolveOcrScriptPath } from "../../src/vision/WindowsOcr";
+import { bridgeReply, resolveOcrScriptPath } from "../../src/vision/WindowsOcr";
 
 // path.join normalises separators for the host, so build expectations the same way.
 const script = "windows-ocr-recognize.ps1";
+
+describe("bridgeReply", () => {
+  it("passes the script's JSON on, also when the script reports a failure", () => {
+    expect(bridgeReply('{"ok":true}\r\n', "", null)).toBe('{"ok":true}\r\n');
+    expect(bridgeReply('{"ok":false}', "", new Error("exit 1"))).toBe('{"ok":false}');
+  });
+
+  it("a missing script gives PowerShell's reason, not its banner", () => {
+    const banner = "Windows PowerShell\r\nCopyright (C) Microsoft Corporation. All rights reserved.\r\n";
+    const reason = "The argument 'x.ps1' to the -File parameter does not exist.";
+    expect(() => bridgeReply(banner, reason, new Error("exit 1"))).toThrow(reason);
+  });
+
+  it("no output at all gives the process error", () => {
+    expect(() => bridgeReply("", "", new Error("timed out"))).toThrow("timed out");
+  });
+});
 
 describe("resolveOcrScriptPath", () => {
   it("leaves a dev path alone", () => {
