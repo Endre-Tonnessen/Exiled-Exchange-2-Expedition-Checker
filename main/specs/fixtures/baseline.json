@@ -285,7 +285,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 3,
     "tierCorrect": 0,
-    "cageCorrect": 13
+    "cageCorrect": 15
   },
   "external/runeshape-price-checker/1440p-1.json": {
     "rowsDetected": 5,
@@ -301,7 +301,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 2,
     "tierCorrect": 0,
-    "cageCorrect": 6
+    "cageCorrect": 8
   },
   "external/runeshape-price-checker/1440p-3.json": {
     "rowsDetected": 9,
@@ -309,7 +309,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 9,
     "tierCorrect": 0,
-    "cageCorrect": 24
+    "cageCorrect": 27
   },
   "external/runeshape-price-checker/1440p-4.json": {
     "rowsDetected": 6,
@@ -325,7 +325,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 6,
     "tierCorrect": 0,
-    "cageCorrect": 29
+    "cageCorrect": 34
   },
   "full_live_images/full_uncropped_5rows.json": {
     "rowsDetected": 5,

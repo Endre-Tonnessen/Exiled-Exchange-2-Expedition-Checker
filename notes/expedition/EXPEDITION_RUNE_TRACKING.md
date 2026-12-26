@@ -7,7 +7,7 @@ assumes the gilded/succession-rune mechanic it describes. Measured accuracy live
 
 | # | Feature | Status (2026-12-15) |
 | --- | --- | --- |
-| 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and per-slot gilding; the weakest part (`README.md` here). |
+| 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and the gilded rune slots, one answer per panel column (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
 | 3 | Glossary tooltip | **Built in part.** `runeTitle()` shows name, rating and rationale from `rune-ratings.json`'s `why`; no verified effect-text table was compiled. |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |

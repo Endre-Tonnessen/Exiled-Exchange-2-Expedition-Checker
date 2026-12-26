@@ -22,10 +22,10 @@
 //                          at either end are added back only if they carry ink AND a plate.
 //   6. findCellPlate       Cell plate: the cell's top and bottom frame edges are dark rows
 //                          about one cell width apart (cells are square).
-//   7. classifyRowCells    Cage / frame: read each cell's two edge windows against the
-//                          row's own low-quantile baseline; a cage needs gold at BOTH edges.
-//   8. detectPanel         Strip gold profile: per-column gold coverage across the row's
-//                          strip, for the renderer to cut into recipe slots.
+//   7. classifyRowCells    Frame colour: read each cell's edge window against the row's own
+//                          low-quantile baseline.
+//   8. findGildedColumns   Which rune slots are gilded, one answer per column of the whole
+//                          panel (gilded-columns.ts), from the plates of stage 6.
 //
 // Ported from ocr-playground/panel-detector.js. Every constant below was calibrated
 // against real captures there; the reasoning for each is kept because most encode a
@@ -58,9 +58,9 @@ import {
   columnRangeView,
   hueBandColumnProfile,
   columnHueBandCoverage,
-  goldColumnProfile,
   type HueBandColumnProfile,
 } from "./rune-vision";
+import { findGildedColumns } from "./gilded-columns";
 
 export interface PanelGeometry {
   marginXFraction: number;
@@ -140,12 +140,8 @@ export interface TierThresholds {
   minGoldColumnContrast: number;
   /** width of the edge sampling window, as a fraction of cell width */
   edgeWindowFraction: number;
-  /** how far the window reaches OUTSIDE the cell's left edge, to catch a cage drawn outside the cell's own frame */
-  cageOuterPadFraction: number;
-  /** minimum absolute gold coverage for the succession cage */
-  cageFloor: number;
-  /** minimum gold coverage above the row's median for the cage */
-  cageContrast: number;
+  /** how far the window reaches OUTSIDE the cell's left edge: the split can land a few px inside the frame */
+  edgeOuterPadFraction: number;
 }
 
 // Hue bands are on OpenCV's 0-179 scale. The gold band is NARROW on purpose:
@@ -168,22 +164,8 @@ export const DEFAULT_TIER_THRESHOLDS: TierThresholds = {
   minRingContrast: 0.28,
   minGoldColumnContrast: 0.2,
   edgeWindowFraction: 0.22,
-  // ~2px at these cell sizes. Measured: with no outward reach at all the cage
-  // score tops out at 77/87 whatever else is tuned; with it, 87/87, and 0.03 to
-  // 0.09 all score the same. See the note in classifyRowCells for why the cage
-  // can sit outside the cell, and why reaching for it needs the both-edges rule
-  // to stay safe.
-  cageOuterPadFraction: 0.06,
-  // The centre of a plateau in BOTH parameters: with the both-edges rule in
-  // classifyRowCells, goldSatMin 80-120 x cageFloor 0.10-0.40 scores 87/87
-  // throughout. (Revised 2026-09-17 from 0.28, once goldSatMin removed the
-  // parchment overlap above.) An earlier single-edge reading pushed this to 0.52,
-  // which also scored well on the fixtures but left only ~0.09 between the worst
-  // neighbour-bleed false positive (0.47) and the weakest real cage (0.56). Do
-  // not take a good score as a stable threshold without checking what sits
-  // either side of it.
-  cageFloor: 0.25,
-  cageContrast: 0.12,
+  // ~2px at these cell sizes.
+  edgeOuterPadFraction: 0.06,
 };
 
 export interface RowBand {
@@ -729,13 +711,11 @@ export interface ClassifiedCell {
    * Misnamed, and only `"none"` and `"blue"` are reachable. It is the FRAME,
    * which is per-panel state, not the rune's tier, which is its glyph ink and is
    * fixed per rune shape; and `"gold"` cannot occur because a gold frame is a
-   * cage and is reported by `carriesForward`. Kept in the union only because the
+   * cage, read per column by findGildedColumns. Kept in the union only because the
    * ground-truth schema shares these names. EXPEDITION_LEAGUE_MECHANIC.md §5.1,
    * and ROADMAP item 8 for the case that this field should not exist.
    */
   tier: "none" | "gold" | "purple" | "blue";
-  /** the succession cage: this slot's rune propagates to later encounters */
-  carriesForward: boolean;
 }
 
 /**
@@ -789,71 +769,30 @@ export function classifyRowCells(
     // A cell's borders live at its LEFT edge - except where that edge sits at
     // the image boundary and the border is cropped away with it. Sampling there
     // reads bare parchment, which is gold-hued, and reliably reported an
-    // ordinary first cell as caged on every full-panel capture. Such a cell is
+    // ordinary first cell as gold-framed on every full-panel capture. Such a cell is
     // still bounded on the RIGHT by a real line, so read its TIER from that side.
     const atImageEdge = cell.x <= 1;
     const innerW = Math.max(3, Math.round(cell.w * thresholds.edgeWindowFraction));
-    // Reach a few px outside the cell on the left. The cage is drawn outside the
-    // cell's own frame, and `detectCellsInRow` locks onto whichever strong line
-    // it finds - which for a cell that has both is the inner one. Measured: in
-    // full_uncropped_5rows the same cage column lands at cell.x=83 in row 2
-    // (gold peak 0.92, inside the window) and cell.x=86 in row 1 (peak 0.20 -
-    // the cage is at x 83-84, three px outside it). Same cage, same strip, found
-    // or missed purely on where the split fell.
-    //
-    // The right window pads INWARD by the same amount rather than outward, for
-    // the mundane reason that this function is not told the image width and
-    // cannot clamp a rect that runs past it. It does not need to reach out: a
-    // caged cell's right bar measures INSIDE its own right boundary.
-    const outerPad = Math.min(cell.x, Math.round(cell.w * thresholds.cageOuterPadFraction));
-    const left: CellRect = {
-      x: cell.x - outerPad,
+    // Reach a few px outside the cell on the left: `detectCellsInRow` locks onto whichever
+    // strong line it finds, up to 3px inside the frame. The right window pads INWARD by the
+    // same amount instead, because this function is not told the image width and cannot
+    // clamp a rect that runs past it.
+    const outerPad = Math.min(cell.x, Math.round(cell.w * thresholds.edgeOuterPadFraction));
+    const window: CellRect = {
+      x: atImageEdge ? cell.x + cell.w - innerW - outerPad : cell.x - outerPad,
       y: cell.y,
       w: innerW + outerPad,
       h: cell.h,
     };
-    const right: CellRect = {
-      x: cell.x + cell.w - innerW - outerPad,
-      y: cell.y,
-      w: innerW + outerPad,
-      h: cell.h,
-    };
-    const leftProfile = edgeWindowColumnProfile(cropBgra, left, thresholds);
-    const rightProfile = edgeWindowColumnProfile(cropBgra, right, thresholds);
-    return {
-      cell,
-      // Tier reads one edge; the cage needs both (see `cageGold`).
-      profile: atImageEdge ? rightProfile : leftProfile,
-      // A CAGE ENCLOSES: it has a bar at both of this cell's edges, so the weaker
-      // of the two is the honest reading.
-      //
-      // Found necessary 2026-09-17, and it is what makes the outward reach above
-      // safe. That reach reads into the 2px gutter between cells, so a caged
-      // cell's RIGHT bar lands in its neighbour's LEFT window: measured across
-      // the fixtures, every cell sitting to the right of a caged one jumped from
-      // gold 0.00 (no reach) to 0.40-0.47 (with it), against a weakest real cage
-      // of 0.56. A single absolute floor therefore had about 0.09 of room
-      // between "misses real cages" and "flags every neighbour of one", which is
-      // not a threshold, it is a coincidence - and the same 3px wander in cell
-      // splitting that motivated the reach would close it. Taking the min drops
-      // those neighbours to 0.00, because the bleed is one-sided by
-      // construction. Two ADJACENT caged cells - a real case, per
-      // ocr-playground's notes - still pass, since each has a bar on both sides.
-      cageGold: Math.min(leftProfile.gold.max, rightProfile.gold.max),
-    };
+    return { cell, profile: edgeWindowColumnProfile(cropBgra, window, thresholds) };
   });
 
-  // The baseline is the 25th percentile, not the median. `median` returns the
-  // upper of the two middle values, so a row where half the cells are caged took
-  // its baseline FROM the cages: measured on a 4-cell row with 2 caged cells,
-  // ambient came out equal to the cage reading, contrast went to 0, and both cages
-  // were rejected. Every 2-cell row was degenerate the same way, and strictly worse
-  // than a 1-cell row, which at least falls through to the absolute floor. That
-  // matters because a row can carry more than one gilded rune
-  // (EXPEDITION_LEAGUE_MECHANIC.md §4) - no fixture has one yet, which is why the
-  // suite could not see this. The 25th percentile keeps "what a plain border reads
-  // as in THIS capture" (and so survives a whole-row hover tint) while staying plain
-  // until more than a quarter of the row is caged.
+  // The baseline is the 25th percentile, not the median: several cells of a row can
+  // have the same frame colour, and `median` (the upper of the two middle values) then
+  // takes the baseline FROM those frames, contrast goes to 0 and all are rejected. The
+  // 25th percentile keeps "what a plain border reads as in THIS capture" (and so
+  // survives a whole-row hover tint) while staying plain until more than a quarter of
+  // the row is framed.
   const bandFloorLevel = (values: number[]) => {
     const sorted = [...values].sort((a, b) => a - b);
     return sorted[Math.floor((sorted.length - 1) * 0.25)];
@@ -861,39 +800,22 @@ export function classifyRowCells(
   const ambient =
     samples.length > 1
       ? {
-          gold: bandFloorLevel(samples.map((s) => s.cageGold)),
           blue: bandFloorLevel(samples.map((s) => s.profile.blue.max)),
           purple: bandFloorLevel(samples.map((s) => s.profile.purple.max)),
         }
       : null;
 
-  const qualifies = (own: number, band: "gold" | "blue" | "purple", floor: number, contrast: number) => {
+  const qualifies = (own: number, band: "blue" | "purple", floor: number, contrast: number) => {
     if (own < floor) return false;
     return (ambient ? own - ambient[band] : own) >= contrast;
   };
   const isTier = (s: (typeof samples)[number], band: "blue" | "purple") =>
     qualifies(s.profile[band].max, band, thresholds.ringFloor, thresholds.minRingContrast);
-  const isCage = (s: (typeof samples)[number]) =>
-    qualifies(s.cageGold, "gold", thresholds.cageFloor, thresholds.cageContrast);
 
   return samples.map((s) => {
-    // Gold in the edge window means the cage, full stop: no positional test, no gold
-    // `tier`. RETRACTED 2026-09-17, by measurement. Both existed to separate "the
-    // cage's gold" from "the rune's OWN gold frame", on the strength of an opulent
-    // rune being gold-tiered AND caged. Scanning a caged opulent cell column by
-    // column shows it has no gold frame to separate: outside-in it reads cage gold
-    // (H~20-24, S~110-120, V~170-200), then the SAME dark brown frame every other
-    // cell has (H~11-15, S~95-110, V~135), then parchment. A caged `protective`
-    // cell one fixture over has the identical structure. The gold that was read as
-    // opulent's "tier" is its GLYPH, drawn in gold ink on the plate. The positional
-    // gate also cost real cages: it rejected gold peaks at window offsets 5-7, which
-    // is where the cage line lands when cell splitting puts the cell's left edge a
-    // pixel or three inside it. See EXPEDITION_LEAGUE_MECHANIC.md §5.1.
-    const carriesForward = isCage(s);
-
     // Tier is the rune's OWN frame colour. Only blue and purple can be that - gold
-    // belongs to the cage - so nothing here can return "gold". Not the rune's tier in
-    // the game's sense (see ClassifiedCell.tier).
+    // belongs to the cage (gilded-columns.ts) - so nothing here can return "gold". Not the
+    // rune's tier in the game's sense (see ClassifiedCell.tier).
     let tier: ClassifiedCell["tier"] = "none";
     let bestContrast = -Infinity;
     for (const band of ["blue", "purple"] as const) {
@@ -905,14 +827,11 @@ export function classifyRowCells(
       }
     }
 
-    return { cell: s.cell, profile: s.profile, tier, carriesForward };
+    return { cell: s.cell, profile: s.profile, tier };
   });
 }
 
 // --- Panel locator -----------------------------------------------------------
-
-/** How far the gold-profile strip reaches beyond the outer cells, as a fraction of cell width. */
-const STRIP_REACH_FRACTION = 0.12;
 
 // Idea: the strongest column step in the crop is the panel's frame (the idea is
 // RuneHelper's PanelPreparation.cpp). Measured 2026-12-10 over all 49 fixtures, span 3
@@ -1053,12 +972,18 @@ export function locatePanelColumns(grayMat: any): { left: number; right: number 
 
 export interface DetectedRow extends RowBand {
   cells: CellRect[];
-  /**
-   * Gold column profile over the strip (first cell's left edge, padded outward by
-   * the cage reach, to the last cell's right edge), in full-image pixels. Absent
-   * when the row has no cells or no thresholds were given.
-   */
-  strip?: { x: number; width: number; goldProfile: number[] };
+}
+
+export interface DetectedPanel {
+  rows: DetectedRow[];
+  /** per rune slot, for every row of the panel: gilded, plain, or null when unsettled */
+  gildedColumns: Array<boolean | null>;
+}
+
+/** Moves a cell from the panel's own columns to those of the full crop. */
+function shiftRight(cell: CellRect, by: number): void {
+  cell.x += by;
+  if (cell.plate) cell.plate.x += by;
 }
 
 /**
@@ -1066,15 +991,14 @@ export interface DetectedRow extends RowBand {
  * every coordinate returned is still a column of the full crop.
  *
  * Image -> rows -> cells, in full-image pixel coordinates. `thresholds` enables the
- * gold-column border signal during cell splitting and the strip gold profile; passing
- * null falls back to dark-lines-only, which is still correct for a row with no caged
- * cells.
+ * gold-column border signal during cell splitting and the gilded columns; passing null
+ * falls back to dark-lines-only and reports no columns.
  */
 export function detectPanel(
   bgraMat: any,
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
   thresholds: TierThresholds | null = null,
-): DetectedRow[] {
+): DetectedPanel {
   const full = toGrayMat(bgraMat);
   let left: number;
   let right: number;
@@ -1115,34 +1039,19 @@ export function detectPanel(
       return true;
     };
     const bands = keepContiguousRowStack(detectRowBands(gray, geometry, scanFromX), isBorderBetween);
-    return bands.map((band) => {
-      const cells = detectCellsInRow(gray, hsv, band.top, band.bottom, geometry, thresholds);
-      const row: DetectedRow = { ...band, cells };
-      if (thresholds && cells.length > 0) {
-        // A cage's bars sit a few px OUTSIDE the cell box on both sides. Measured on
-        // the last cell of runeshape 1440p-6 (47px wide): its right bar lands 5-6px
-        // beyond the box, and with no reach on that side the strip ended before the
-        // bar, so a gilded slot read plain. The reach is symmetric so the equal slots
-        // the renderer cuts stay centred on the cells.
-        const first = cells[0];
-        const last = cells[cells.length - 1];
-        const reach = Math.round(first.w * STRIP_REACH_FRACTION);
-        const x0 = Math.max(0, first.x - reach);
-        const x1 = Math.min(hsv.cols, last.x + last.w + reach);
-        const zoneTop = Math.min(...cells.map((c) => c.y));
-        const zoneBottom = Math.max(...cells.map((c) => c.y + c.h));
-        row.strip = {
-          x: x0,
-          width: x1 - x0,
-          goldProfile: goldColumnProfile(hsv, x0, x1, zoneTop, zoneBottom, thresholds),
-        };
-      }
-      if (left > 0) {
-        row.cells = row.cells.map((c) => ({ ...c, x: c.x + left }));
-        if (row.strip) row.strip = { ...row.strip, x: row.strip.x + left };
-      }
-      return row;
-    });
+    const rows = bands.map((band) => ({
+      ...band,
+      cells: detectCellsInRow(gray, hsv, band.top, band.bottom, geometry, thresholds),
+    }));
+    const gildedColumns = thresholds
+      ? findGildedColumns(
+          hsv,
+          rows.map((r) => r.cells).filter((cells) => cells.length > 0),
+          thresholds,
+        )
+      : [];
+    if (left > 0) for (const cell of rows.flatMap((r) => r.cells)) shiftRight(cell, left);
+    return { rows, gildedColumns };
   } finally {
     gray.delete();
     hsv.delete();

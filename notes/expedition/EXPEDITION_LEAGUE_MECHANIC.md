@@ -106,9 +106,11 @@ This is the min-max layer the user is scoping tooling for.
   stored one and silently dropped the rest; see `EXPEDITION_RUNE_TRACKING.md`.)
   **Confirmed by the owner from play (2026-12-10):** a row can have several gilded
   runes, and every gilded one propagates to all later remnants in the explosion chain.
-  This is first-hand observation and outranks guides that say one per remnant. No
-  committed fixture shows a two-gilded row yet (all 11 ground-truth rows have 0 or 1
-  caged cell; audit row R-6), so add a capture to `ground-truth/` when one is seen.
+  This is first-hand observation and outranks guides that say one per remnant. The
+  fixtures RS 1080p-1, 1440p-4 and 1440p-6 show two gilded slots.
+- **Scope, from the owner's play (2026-12-26):** a gilded rune affects the Remnant it is
+  picked on **and** every later one in the explosion chain, so the last explosion has the
+  most modifiers and can pay the most. A plain rune affects only its own Remnant.
 - Consequence: **picking a reward row is a two-part decision**, not one —
   1. the immediate reward the row grants, and
   2. the modifier that row's gilded rune seeds onto **every remaining encounter in the
@@ -120,6 +122,11 @@ This is the min-max layer the user is scoping tooling for.
   called "double dipping" — because the modifier was already active; you gained
   nothing but spent the pick. This is exactly the "already selected, don't double
   dip" tracking the user described wanting from the tool.
+- **The gilded slot is the same column on every row of a panel.** GGG's 0.5.4 patch
+  notes: "Remnants now randomly choose which Rune slot will propagate"
+  (https://www.pathofexile.com/forum/view-thread/3975218). All our captures agree; a row too short
+  to have that slot has no gilded rune. One guide says the marker can move after a reward is
+  picked (unverified).
 - **Which cell is gilded is randomised per Remnant** — it is not a fixed property of
   a given reward/recipe, so a static "this reward's gilded rune is always X" table
   cannot exist; it has to be read off each panel as it appears. (This is precisely why

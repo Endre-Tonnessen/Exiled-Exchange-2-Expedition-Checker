@@ -461,12 +461,9 @@ export class Shortcuts {
         }
         if (this.logKeys) {
           const cells = result.rows.reduce((n, r) => n + r.cells.length, 0);
-          const caged = result.rows.reduce(
-            (n, r) => n + r.cells.filter((c) => c.carriesForward).length,
-            0,
-          );
+          const gilded = result.gildedColumns.flatMap((g, i) => (g ? [i + 1] : []));
           this.logger.write(
-            `debug [Shortcuts] expedition runes (${target}): ${result.rows.length} row(s), ${cells} cell(s), ${caged} caged in ${result.elapsed.toFixed(0)}ms` +
+            `debug [Shortcuts] expedition runes (${target}): ${result.rows.length} row(s), ${cells} cell(s), gilded columns ${gilded.join(", ") || "none"} in ${result.elapsed.toFixed(0)}ms` +
               (result.diagnostic ? ` - ${result.diagnostic}` : ""),
           );
         }
@@ -477,6 +474,7 @@ export class Shortcuts {
             pressTime,
             detectTime: result.elapsed,
             rows: result.rows,
+            gildedColumns: result.gildedColumns,
             diagnostic: result.diagnostic,
           },
         });
