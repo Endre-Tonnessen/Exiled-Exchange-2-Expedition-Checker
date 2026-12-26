@@ -20,7 +20,7 @@ community PoE2 tools into one tool for my own use.
 
 </div>
 
-<img src="./docs/reference-images/ExpeditionGildedRunes.webp" width="700" alt="The Expedition reward panel with a price beside every row, and the runes in gold frames named after it">
+<img src="./docs/reference-images/ExpeditionGildedRunes.webp" width="780" alt="The Expedition reward panel with a price beside every row, and the runes in gold frames named after it">
 
 <br>
 
