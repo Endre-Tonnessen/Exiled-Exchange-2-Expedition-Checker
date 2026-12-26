@@ -23,13 +23,16 @@
       class="rounded p-1.5 flex flex-col gap-1 text-left cursor-pointer min-w-0"
       :class="
         option.value === modelValue
-          ? 'ring-2 ring-sky-400 bg-gray-700'
+          ? 'ring-[3px] ring-[#38bdf8] bg-[#12507a]'
           : 'bg-gray-700/40 ring-1 ring-gray-600 hover:bg-gray-700/70'
       "
       @click="emit('update:modelValue', option.value)"
     >
-      <!-- The ring marks the selected card; the label only turns bold. A white
-           label plus a bullet read as a second title on top of the card (owner). -->
+      <!-- Ring and card colour mark the selected card; the label only turns bold. A white
+           label plus a bullet read as a second title on top of the card, and a tick was
+           clutter (owner). The colours are spelled out because tailwind.config.js has no
+           `sky`: `ring-sky-400` silently fell back to a ring fainter than the grey one
+           around the unselected cards (contrast 2.0 against 3.0; now 5.6). -->
       <div class="flex flex-wrap items-baseline gap-x-1.5 text-xs">
         <span class="text-gray-100" :class="{ 'font-bold': option.value === modelValue }">{{
           option.label
