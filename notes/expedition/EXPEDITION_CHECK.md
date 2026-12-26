@@ -60,7 +60,7 @@ regardless of which path triggered it.
 - `parsing.ts` — `normalize()`, `parseLine()` (quantity + name extraction), and
   `resolveGemKey()` (the gem-level safety rule).
 - `price-key.ts` — the name-first price lookup, see [How a row gets its price](#how-a-row-gets-its-price).
-- `region.ts` — the shared `DEFAULT_REGION` constant for newly-created widget instances.
+- `region.ts` — `defaultRegion`, the box a new widget starts with, sized from the window's height.
 
 **Price data**: no new network code. `renderer/src/web/background/Prices.ts` gained one
 addition, `getFlatPriceEntries(types?)`, which re-parses the same overview JSON blob
@@ -232,7 +232,7 @@ renderer/src/web/expedition-check/
   RegionGuide.vue                                   how to place the box, shown while it is dragged
   open-on-add.ts                                    opens the settings when the widget is added
   scan-status.ts                                    last scan's outcome, shared by widget and settings
-  region.ts, region-follow.ts                       DEFAULT_REGION; the widget follows region edits by value
+  region.ts, region-follow.ts                       defaultRegion; the widget follows region edits by value
   parsing.ts                                        normalize / parseLine / resolveGemKey
   row-text.ts                                       one reading of a row's quantity and name (shared)
   price-key.ts                                      row text -> reward name -> exact price
