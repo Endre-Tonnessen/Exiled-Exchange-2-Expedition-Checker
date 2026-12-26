@@ -1,0 +1,90 @@
+{
+ "schema": 1,
+ "image": "full_live_images/runeshape-4k-three-runes-tight.png",
+ "width": 991,
+ "height": 696,
+ "recordedUtc": "2026-12-26T16:34:18.532Z",
+ "windowsBuild": "26300.9974",
+ "engineLanguage": "English (United Kingdom)",
+ "bridgeSha256": "a0d0e32c01b700dc3abb046984ce81ea2d2b4d393a96dc7b0375df955fe1e51b",
+ "lines": [
+  {
+   "text": "6x Blacksmith's Whetstone",
+   "words": [
+    {
+     "text": "6x",
+     "x": 527,
+     "y": 39,
+     "width": 37,
+     "height": 27
+    },
+    {
+     "text": "Blacksmith's",
+     "x": 579,
+     "y": 36,
+     "width": 208,
+     "height": 34
+    },
+    {
+     "text": "Whetstone",
+     "x": 800,
+     "y": 36,
+     "width": 181,
+     "height": 30
+    }
+   ]
+  },
+  {
+   "text": "lx Protective Alloy",
+   "words": [
+    {
+     "text": "lx",
+     "x": 672,
+     "y": 137,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Protective",
+     "x": 717,
+     "y": 133,
+     "width": 167,
+     "height": 28
+    },
+    {
+     "text": "Alloy",
+     "x": 898,
+     "y": 131,
+     "width": 84,
+     "height": 39
+    }
+   ]
+  },
+  {
+   "text": "lx Chaos Orb",
+   "words": [
+    {
+     "text": "lx",
+     "x": 766,
+     "y": 232,
+     "width": 30,
+     "height": 23
+    },
+    {
+     "text": "Chaos",
+     "x": 810,
+     "y": 226,
+     "width": 97,
+     "height": 30
+    },
+    {
+     "text": "Orb",
+     "x": 921,
+     "y": 226,
+     "width": 61,
+     "height": 30
+    }
+   ]
+  }
+ ]
+}
