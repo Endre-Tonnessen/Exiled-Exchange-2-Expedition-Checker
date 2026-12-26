@@ -63,6 +63,11 @@ describe("electron-builder.fork.yml", () => {
     expect(block).toContain("to: opencv");
   });
 
+  it("every start of the portable app unpacks into its own folder", () => {
+    // Otherwise a second start deletes the running copy's OCR script (FINDINGS R63).
+    expect(topLevelBlock(fork, "portable")).toContain("unpackDirName: true");
+  });
+
   it("the opencv filter includes the library itself, and every named file exists", () => {
     const m = fork.match(/extraResources:[\s\S]*?filter:\s*\[([^\]]*)\]/);
     expect(m).not.toBeNull();

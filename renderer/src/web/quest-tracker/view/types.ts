@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // View-model types for the quest tracker widget (Phase 3 plan; one screen, DESIGN_UI).
 // Plain data, no Vue.
 // Origin: own code. Nothing here names an act, a zone or a reward: labels come from data.

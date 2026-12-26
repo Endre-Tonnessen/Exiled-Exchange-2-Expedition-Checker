@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Shapes of the quest-tracker data files (`public/data/quest-tracker/*.json`) and
 // of the merged `QuestData` the engine reads.
 // Origin: DESIGN.md §7. The quest and status shapes (after ExilePact2, MIT) went with

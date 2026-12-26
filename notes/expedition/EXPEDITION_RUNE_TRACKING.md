@@ -7,7 +7,7 @@ assumes the gilded/succession-rune mechanic it describes. Measured accuracy live
 
 | # | Feature | Status (2026-12-15) |
 | --- | --- | --- |
-| 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and per-slot gilding; the weakest part (`README.md` here). |
+| 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and the gilded rune slots, one answer per panel column (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
 | 3 | Glossary tooltip | **Built in part.** `runeTitle()` shows name, rating and rationale from `rune-ratings.json`'s `why`; no verified effect-text table was compiled. |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |
@@ -78,10 +78,20 @@ dev server, OCR experiments and capture tooling.
 
 **A wrong label is worse than none.** An unresolved rune shows `?` rather than
 vanishing, so the count on screen matches the game panel, and ambiguous text gives no
-runes. The original display choices (2026-09): every rune in a row is named, with the
-gilded ones marked, because gilding is the least reliable step and "no gilding found"
-must not look like "missed it"; only `trap` and `great` get a row-level marker, since
-mid-range ratings are noise under a timer. Today's rules live in `rune-display.ts`.
+runes.
+
+**How a row shows its runes** (`rune-display.ts`; owner's design, 2026-12-26):
+
+- **One line per row, always:** price, runes, reward name. At 4K the game's rows are about
+  95 px apart and a one-line box is about 90, so a second line covers the row below
+  (FINDINGS R62). Rune icons were considered and dropped.
+- **Two choices, both naming gilded runes in full:** only the gilded ones (the default, and
+  what the owner plays with), or every rune in the game's order. Few players want all ten
+  read out.
+- **A plain Oath is not shown in the gilded choice.** It is dangerous but affects only its own
+  Remnant, and the choice promises "only the runes that stay".
+- **`runes ?` when the frames could not be read,** because gilding is the least reliable step
+  and "no gilding found" must not look like "missed it".
 
 ## Still open
 

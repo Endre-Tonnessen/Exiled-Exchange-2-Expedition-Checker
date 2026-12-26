@@ -62,6 +62,8 @@ export interface TruthRow {
 export interface TruthFile {
   image: string;
   rows?: TruthRow[];
+  /** Rewards it shows with a recipe the game has since changed or removed: see recipesFor. */
+  oldRecipes?: string[];
 }
 
 /**
@@ -94,15 +96,14 @@ export interface OcrSnapshot {
 export interface VisionStrip {
   y: number;
   height: number;
-  strip?: { x: number; width: number; goldProfile: number[] };
-  cells: { carriesForward: boolean; tier: "none" | "gold" | "purple" | "blue" }[];
+  cells: { tier: "none" | "gold" | "purple" | "blue" }[];
 }
 
 export interface VisionSnapshot {
   width: number;
   height: number;
   region: { x: number; y: number; width: number; height: number };
-  result: { rows: VisionStrip[] };
+  result: { rows: VisionStrip[]; gildedColumns: (boolean | null)[] };
 }
 
 export function loadTruth(name: string): TruthFile {
@@ -121,6 +122,25 @@ export function loadVisionSnapshot(image: string): VisionSnapshot | null {
 
 export function loadCombinationTable(): CombinationTable {
   return JSON.parse(fs.readFileSync(COMBINATIONS_PATH, "utf8"));
+}
+
+/**
+ * The recipe table a capture is graded with: the shipped one, with the old recipe put back
+ * for each reward the capture shows that way. Otherwise every recipe the game changes would cost coverage.
+ */
+export function recipesFor(truth: TruthFile, table: CombinationTable): CombinationTable {
+  const names = truth.oldRecipes;
+  if (!names) return table;
+  const old: CombinationTable["combinations"] = JSON.parse(
+    fs.readFileSync(path.join(FIXTURES, "old-recipes.json"), "utf8"),
+  ).combinations;
+  return {
+    ...table,
+    combinations: [
+      ...table.combinations.filter((c) => !names.includes(c.name)),
+      ...old.filter((c) => names.includes(c.name)),
+    ],
+  };
 }
 
 // The order production runs in WindowsOcr.ts: trim, repair the quantity prefix,

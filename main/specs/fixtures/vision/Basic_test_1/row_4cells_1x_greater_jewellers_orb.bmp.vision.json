@@ -11,6 +11,7 @@
   },
   "result": {
     "rows": [],
+    "gildedColumns": [],
     "diagnostic": "No reward rows found in a 469x48px region. If the Combinations panel is open, the calibrated region probably does not line up with it."
   }
 }

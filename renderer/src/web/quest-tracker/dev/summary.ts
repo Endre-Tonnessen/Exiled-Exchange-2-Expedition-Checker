@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Text summaries for the dev strip: one line per log event, one line per version's drift.
 // Origin: written for this fork (quest tracker Phase 3). Kept out of the Vue file so
 // it can be tested without a render.

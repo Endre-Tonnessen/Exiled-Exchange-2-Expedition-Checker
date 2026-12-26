@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Typed quest-tracker events, one per kind of Client.txt line the tracker cares about.
 // Shapes follow DESIGN.md §5.2, measured on a real log (DESIGN.md §15).
 // Read notes/quest-tracker/SOURCES.md before updating.

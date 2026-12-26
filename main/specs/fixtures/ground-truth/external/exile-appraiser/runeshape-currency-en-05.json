@@ -1,5 +1,5 @@
 {
-  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; cage and frame not dictated. Third-party capture, no known region. Panel shows the Currency tab, 10 complete rows. Perfect Orb of Augmentation (8 icons) and Orb of Chance 2x (6 icons) are drawn as two bands each",
+  "notes": "text read from the image (EA's ocr.json line texts were only hints); cells from the recipe table, not dictated; frame not dictated. Third-party capture, no known region. Panel shows the Currency tab, 10 complete rows. Perfect Orb of Augmentation (8 icons) and Orb of Chance 2x (6 icons) are drawn as two bands each. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "exile-appraiser poe2/test/runeshape/fixtures/ocr/runeshape-currency-en-05.png (row text read from the image)",
   "image": "external/exile-appraiser/runeshape-currency-en-05.png",
   "region": null,
@@ -8,27 +8,35 @@
       "rewardText": "3x Perfect Orb of Augmentation",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -37,21 +45,27 @@
       "rewardText": "2x Orb of Chance",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -60,18 +74,23 @@
       "rewardText": "2x Divine Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         }
       ]
@@ -80,18 +99,23 @@
       "rewardText": "1x Orb of Chance",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -100,18 +124,23 @@
       "rewardText": "5x Random Currency",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -120,15 +149,19 @@
       "rewardText": "1x Divine Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         }
       ]
@@ -137,15 +170,19 @@
       "rewardText": "2x Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -154,15 +191,19 @@
       "rewardText": "3x Orb of Alchemy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         }
       ]
@@ -171,15 +212,19 @@
       "rewardText": "3x Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
@@ -188,12 +233,15 @@
       "rewardText": "1x Thaumaturgic Flux (Level 18)",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         },
         {
+          "carriesForward": false,
           "runeId": "stone"
         }
       ]

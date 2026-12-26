@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated. Added a trailing optional row (6 icons, partial: bottom): the capture's bottom edge cuts off its reward text, and RuneHelper's truth leaves it out.",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Added a trailing optional row (6 icons, partial: bottom): the capture's bottom edge cuts off its reward text, and RuneHelper's truth leaves it out. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/2560/test04.png.txt",
   "image": "external/runehelper/2560/test04.png",
   "region": null,
@@ -9,21 +9,27 @@
       "rewardText": "1x Perfect Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         }
       ]
@@ -32,21 +38,27 @@
       "rewardText": "1x Crackling Flux",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "lightning"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -55,21 +67,27 @@
       "rewardText": "1x Blazing Flux",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -78,21 +96,27 @@
       "rewardText": "1x Chilling Flux",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         }
       ]
@@ -101,21 +125,27 @@
       "rewardText": "1x Olroth's Saga",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "celestial"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         }
       ]
@@ -124,33 +154,51 @@
       "rewardText": "1x Vorana's Saga",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         }
       ]
     },
     {
       "cells": [
-        {},
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        },
+        {
+          "carriesForward": false
+        }
       ],
       "partial": "bottom"
     }

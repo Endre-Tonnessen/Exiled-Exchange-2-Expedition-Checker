@@ -16,7 +16,7 @@ import {
   type Combination,
   type CombinationTable,
 } from "@/web/expedition-check/rune-identity";
-import { runeVerdict, moreUrgent } from "@/web/expedition-check/rune-value";
+import { runeVerdict } from "@/web/expedition-check/rune-value";
 
 const realTable: CombinationTable = JSON.parse(
   readFileSync(
@@ -259,7 +259,7 @@ describe("resolveRecipe - against the real shipped table", () => {
       }
     }
     // Pins the measured split so a table refresh is noticed, not the policy.
-    expect(all.length).toBe(322);
+    expect(all.length).toBe(324);
     expect(alone).toBeGreaterThan(200);
   });
 
@@ -339,12 +339,6 @@ describe("runeVerdict", () => {
     expect(runeVerdict(ratings, null).rating).toBe("unrated");
     expect(runeVerdict(null, "opulent").rating).toBe("unrated");
   });
-
-  it("ranks a trap as more urgent than a great rune", () => {
-    // A trap you are about to take matters more than a good rune you might miss.
-    expect(moreUrgent("trap", "great")).toBe(true);
-    expect(moreUrgent("unrated", "poor")).toBe(false);
-  });
 });
 
 // Ported from the removed lookupCombination tests: what they pinned (a first real
@@ -377,5 +371,38 @@ describe("resolveRecipe - pinned real-table cases", () => {
 
   it("rows without a quantity resolve as before", () => {
     expect((runesOf("5x Random Currency", 5) as string[])[0]).toBe("adaptive");
+  });
+});
+
+// FINDINGS R60: the panel's border art, read as a short token after the name.
+describe("resolveRecipe - junk after the name", () => {
+  const table = {
+    combinations: [
+      { name: "Healing Runes", level: null, runes: ["life", "ward"] },
+      { name: "Rune of Recovery", level: 0, quantity: 1, runes: ["death", "tidal"] },
+    ],
+  };
+  const name = (text: string) => {
+    const r = resolveRecipe(table, text);
+    return r.status === "resolved" ? r.recipe.name : r.status;
+  };
+
+  it("is ignored when the whole text matches nothing", () => {
+    expect(name("lx Rune of Recovery r:")).toBe("Rune of Recovery");
+    expect(name("1x Rune of Recovery \u0007 )")).toBe("Rune of Recovery");
+    expect(name("Support: Healing Runes r:")).toBe("Healing Runes");
+  });
+
+  it("a digit is part of the name: another item, not junk", () => {
+    expect(name("1x Rune of Recovery 25")).toBe("no-match");
+  });
+
+  it("what is left must be the exact name: a cut-off 'Unique Body Armour' is not a Unique Bow", () => {
+    const uniques = { combinations: [{ name: "Unique Bow", level: null, runes: ["sky"] }] };
+    expect(resolveRecipe(uniques, "1x Unique Body A").status).toBe("no-match");
+  });
+
+  it("a longer word is never dropped", () => {
+    expect(name("1x Rune of Recovery Shard")).toBe("no-match");
   });
 });

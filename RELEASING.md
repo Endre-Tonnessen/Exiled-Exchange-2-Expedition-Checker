@@ -20,14 +20,52 @@ upstream.
 3. The run builds on `windows-2025` and leaves a **draft** release `v<version>`
    with the assets and notes. A draft has no tag yet, so nothing is public.
 4. Check the draft:
-   - Fill in **Fork changes** and the collapsed **Security review of this release**
-     (what came in from upstream and how it was checked; the sync PR has it).
+   - Fill in **Changes** and the collapsed **Security review of this release**
+     ("Writing the notes" below).
+   - Click **Go to downloads** and check that it jumps to the end of the text. GitHub
+     gives its Assets list no anchor, so the link targets the last section instead.
    - Download the assets and verify them as below.
    - Optionally install and run it.
 5. **Publish** the draft. That creates the tag, and installed copies see the update.
 
 If a run fails after creating a draft, delete the draft before re-running the same
 `fork_build`. The workflow refuses to overwrite an existing tag or release.
+
+## Writing the notes
+
+**When the owner asks for the release text, give them the whole thing, ready to
+paste into the draft**, with no TODOs or placeholders left (owner, 2026-12-26).
+
+1. **Start from the draft** if there is one: `gh release list`, then
+   `gh release view v<version> --json body -q .body`. Its placeholders are already
+   filled. With no draft yet, fill `.github/release-notes-template.md` yourself, as
+   the "Create draft release" step of `.github/workflows/release.yml` does, and say
+   that the commit and version must be checked against the draft.
+2. **Find what changed** since the previous published release:
+   `git log --oneline <previous tag>..<release commit>`. Read the PRs behind the
+   commits a player would notice. Leave out docs, tests and housekeeping. Claim no
+   more than the PRs show, including what was not checked in game.
+3. **Fill the two TODOs** by the rules below. For images, use ones already in
+   `docs/reference-images/`. If a change needs a new screenshot, ask the owner for it.
+4. **Save the full text** as `release-notes-<version>.md` outside the repo
+   (`W:\outbox\` in the DevVM) and link it in the chat, so it can be copied from the
+   file without the chat's formatting getting in the way. Don't edit or publish the
+   release yourself unless asked.
+
+The rules for the two TODOs follow. The order is fixed so that changes come first and the download line
+ends the text, right above GitHub's Assets list. The 1.0.104-tonna.1 notes ran to
+about 800 words, with much of it between the reader and the changes (owner,
+2026-12-26).
+
+- **Changes:** one `###` section per change the player notices, saying what is
+  different in a few plain sentences, so nobody has to guess it from a picture. Add
+  an image where the change is visible. Put upstream's changes in one bulleted
+  section, and a **Known issue** section last.
+- **Images:** link to `raw.githubusercontent.com` at the release commit, so later
+  edits to the file don't change old notes.
+- **Tone:** neutral and factual, no sales language.
+- **Security review:** what came in from upstream and what was found, in two or
+  three sentences with PR links. The detail stays in the sync PR.
 
 ## Versions
 

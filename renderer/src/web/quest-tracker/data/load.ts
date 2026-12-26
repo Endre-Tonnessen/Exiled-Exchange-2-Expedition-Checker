@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Loads the five quest-tracker data files and merges them into one `QuestData`.
 // Origin: own code; fetch pattern from expedition-check/rune-value.ts.
 // Read notes/quest-tracker/SOURCES.md before updating.

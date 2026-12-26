@@ -87,6 +87,12 @@ client log (C8).
 **Detail:** the open options (A, B, C, E), the rune detector's cost and one easy win are in
 [notes/expedition/OCR_PERFORMANCE_OPTIONS.md](notes/expedition/OCR_PERFORMANCE_OPTIONS.md).
 
+**A working example of option B:** [Kalandra](https://github.com/davidcristian/Kalandra)
+keeps one PowerShell OCR process running and reports 5-17 ms per read after a 500 ms start,
+for about 100 MB of memory (their figures, not measured here). Where to look:
+[notes/prior-art/kalandra.md](notes/prior-art/kalandra.md#ocr-and-capture-question-e).
+AGPL-3.0: take the idea, write our own code.
+
 **Speed up the OCR press (owner, 2026-12-11)** — later; measure first.
 
 ---
@@ -180,8 +186,8 @@ planned yet.** The owner is still adding tools to compare; an entry moves here a
 own section only once it has been analysed and planned.
 
 **Rune vision first needs failing fixtures.** The owner reports gilding works only
-sometimes in game, while the suite scores cage 87/87. C2–C4 can't be judged until
-§2 adds the frames that fail, hovered rows first.
+sometimes in game. The gilding rule was rebuilt on 2026-12-26 (FINDINGS R55-R57), so check
+that in game first; C3 and C4 still need §2's failing frames, hovered rows first.
 
 ---
 
@@ -458,6 +464,10 @@ Orb and Auric Gold work.
 - **Not known:** whether the site changed the ids after that, or its exchange rejects ids
   its own list still gives. Opening `https://www.pathofexile.com/api/trade2/data/static`
   in a browser and searching for `Sanguar` settles it.
+- **Likely answer (2026-12-26):** the site changed them later. Kalandra's data, pulled
+  2026-12-23, has `sanguar-thread`, `sanguar-resin` and `sanguar-oil`; no other shared id
+  differs from ours ([note](notes/prior-art/kalandra.md)). Not checked on the site itself.
+  Take the ids from the site's list, not from their file (AGPL).
 - Rune of Liberation has the same pattern (`rune-of-acrobatics`, its old name). Untested.
 
 **Should the fork have its own way?** Proposal, to decide when this is picked up:
@@ -552,6 +562,116 @@ partition for the webview and proxy.
 **Status:** not needed for §23 (sums go out in the Trade link, opened in the owner's own
 browser). Do this first if the builtin browser is ever used signed in. All findings are in
 upstream's code; none are fork changes. The audit read code only.
+
+## 26. Expedition in other game languages, German and French first
+
+**What:** the Expedition price check works only with an English client. Make it read other
+languages by translating each row to its English form right after the OCR
+("3x Größere Chaossphäre" to "3x Greater Chaos Orb"). Prices, recipes and ratings then
+work unchanged, and an English client skips the step.
+
+**Reading is not the problem, our name lists are.** Measured 2026-12-25 with a throwaway
+prototype: our own OCR script with the *English* Windows recognizer, on RuneHelper's
+captures and truth (`external/RuneHelper/tests/data/<lang>/`, MIT), against the names on
+poe2db's translated recipe page:
+
+| Language | Panels | Name found | Wrong | Name and amount |
+|---|---|---|---|---|
+| German | 14 | 136/137 | 0 | 134/137 |
+| French | 14 | 129/132 | 0 | 129/132 |
+| Spanish | 14 | 127/132 | 2 | 125/132 |
+| Portuguese | 14 | 126/131 | 0 | 126/131 |
+
+Not measured: levels on gems and Flux (they decide the price), prices end to end, 1280
+and 4K captures, and any language without Latin letters.
+
+**What it takes:**
+1. **Name lists.** poe2db has the page per language (`poe2db.tw/de/Runeshape_Combinations`);
+   its 324 recipes came in the same order as the English page, so names pair up by
+   position. `parseRuneshapePage` looks for an English tab id and needs a small change.
+   Our `items.ndjson` alone covers 225 of 260 names; the generic "Unique ..." rewards are
+   the main gap.
+2. **Encoding.** `windows-ocr-recognize.ps1` writes its output in the console code page, so
+   ü, ä and ß arrive as `U+FFFD`. Setting the output to UTF-8 fixed it in the prototype.
+   Every OCR snapshot records the script's hash, so all of them must be re-recorded.
+3. **English-only rules:** level and gem words (`parsing.ts`, `rune-identity.ts`), the panel
+   title (`PANEL_TITLE` in `WidgetExpedition.vue`), and keys that drop every letter outside
+   a-z (`normalize`, `normalizeComboRowText`).
+4. **Amounts:** German and French write `3x` first; Spanish writes `x3` last; Portuguese
+   writes a bare `3` first.
+5. **Fixtures:** import RuneHelper's captures per language, with its notice.
+
+**Order:** German and French; then Spanish and Portuguese; Russian, Korean, Japanese and
+Thai last. Those probably need the matching Windows OCR language pack (untested).
+
+**Also: find more open-source tools that do this in other languages,** and learn from them
+before building. For each: how it gets the names, how it picks the language, what OCR it
+uses for non-Latin text, how it handles amounts and levels, and whether it has captures
+with truth we may import.
+- **Already in `external/`, not yet read for this:** RuneHelper (9 languages, own OCR
+  model), PoeAncientsPriceHelper (`locales/`, same Windows OCR as ours; frozen clone),
+  poe2pricer (`data/names/`), poe2-ritual-checker (Korean Windows OCR), exile-appraiser
+  (Traditional Chinese).
+- **Then search GitHub** for others, including tools made by non-English communities and
+  other projects built on this fork's Expedition code. Clone and analyse them with the
+  `analyze-prior-art` skill; its read-only and licence rules apply.
+
+**Worth it?** The owner plays in English, so this helps only other people who use the
+code, and each language adds a list to refresh every league. Decide before building.
+
+**Status:** measured, not started. After FINDINGS R55.
+
+## 27. Ideas from Kalandra
+
+**What:** the ideas worth taking from [Kalandra](https://github.com/davidcristian/Kalandra),
+a price checker on the same base as ours that also reuses our Expedition work. Reviewed
+2026-12-26 at `32381f70`: [notes/prior-art/kalandra.md](notes/prior-art/kalandra.md) says how
+each works and in which file. AGPL-3.0: ideas only, never their code, data or pictures.
+
+In the suggested order:
+
+| # | Idea | Gain | Watch out for | Belongs to |
+|---|---|---|---|---|
+| 1 | Read the trade ids from the site's own list | Likely fixes the Sanguar searches; survives later renames | The site's bot check; Kalandra only has this as an open idea too | §22 |
+| 2 | Keep the OCR process running | Most of our ~300 ms per scan is starting it | Memory; restarting it after a crash; must idle at zero when the widget is off | §4, option B |
+| 3 | Refuse a near match when the text contains another real game word | Fewer wrong names, mostly in other languages | Must not lose rows we read correctly today | §26 |
+| 4 | Estimated price for rares, from the listings already fetched | A quick "worth about X", no extra request | They report 20-35% typical error, tuned on a simulated market | new |
+| 5 | Find the Expedition panel automatically, by paper brightness and window height | No region to calibrate | Large; could read rows worse than now, so test on every fixture | §18 |
+
+**Smaller ones, to pick up with the item they belong to:** the amount format from the game's
+own template text (§26), only the name text given to the OCR, on white (§18), and a custom
+header on the local proxy (§25).
+
+**Not now:** stash prices. Large, and its background searches use up the trade site's
+search limit.
+
+**Status:** ideas only, nothing started or measured here.
+
+---
+
+## 28. Place the Expedition box without fiddling
+
+**What:** make the green box right without the player having to be careful: **trim a box that is
+too wide**, for rune reading only. The price check keeps getting the box exactly as drawn, so
+it can't change. (The other part, a default box that fits every screen shape, is done:
+FINDINGS R65.)
+
+**Why:** rune reading needs a tight fit. The app now shows how while the box is dragged
+(owner, 2026-12-26: that explains it well), but the player still has to do it by hand.
+
+**Known so far:** `notes/expedition/FINDINGS.md` R64. On two 4K panels, 220 box
+placements each, 212 and 198 read right; the misses are boxes running well past the right
+edge of the rows, about 40 px at 4K, which this is meant to catch.
+
+**Where:** `main/src/vision/expedition-runes/panel-detector.ts` (`locatePanelColumns`).
+
+**First step:** repeat the placement sweep; no placement that reads right today may be lost.
+
+**Related:** §27 idea 5 finds the panel by itself, which would make this unnecessary.
+
+**Status:** open, nothing started.
+
+---
 
 ## Adding to this file
 

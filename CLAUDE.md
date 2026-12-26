@@ -28,6 +28,13 @@ say so and propose the better way rather than building on it. This applies
 equally to this file. (Upstream code is still left alone, see Conventions; the
 critique there goes into notes, not deletions.)
 
+## Showing the owner files
+
+Whenever you want the owner to look at a file, image, folder, PR or web page,
+**give a clickable link in the chat**, never just a name or a path to copy and
+search for (owner, 2026-12-26). Use a Markdown link: `[name](relative/path)`,
+relative to the repo root (`../outbox/x.png` for `W:\outbox\`), or the full URL.
+
 ## Workspace layout
 
 The repo root is `W:\Exiled-Exchange-2`. Two gitignored folders sit inside it
@@ -172,11 +179,12 @@ which advisories apply. Read it before adding, removing or bumping one.
   messages, so the two cannot drift apart. The sync procedure is there too:
   upstream comes in through the `upstream` git remote, one release tag at a time;
   no upstream mirror branch lives on GitHub.
+- New source files of our own start with the same header as their neighbours.
 - Comments here explain **why**, usually citing a measurement or a failure that
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
 - **Branches:** all work collects on the release candidate branch,
-  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.1`; owner,
+  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.2`; owner,
   2026-12-19). Each feature, fix or doc change gets its own branch (`feat/…`,
   `fix/…`, `docs/…`) off it, PR'd into it and **squash-merged**
   (`gh pr merge --squash`), one commit per PR with its reasoning in the message.

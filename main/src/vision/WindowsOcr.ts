@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 import { execFile } from "child_process";
 import { nativeImage } from "electron";
 import { promises as fs } from "fs";
@@ -87,6 +91,16 @@ const POWERSHELL_PATH = path.join(
   "powershell.exe",
 );
 
+/**
+ * The script's JSON, or an error that says why there is none. Output alone proves nothing:
+ * when the script is missing, PowerShell prints its banner to stdout and the reason to
+ * stderr, and parsing the banner hid that reason (FINDINGS R63).
+ */
+export function bridgeReply(stdout: string, stderr: string, err: Error | null): string {
+  if (stdout.trimStart().startsWith("{")) return stdout;
+  throw new Error(stderr.trim() || (err ? String(err) : stdout.trim() || "no output"));
+}
+
 async function runPowerShell(imagePath: string): Promise<string> {
   return await new Promise((resolve, reject) => {
     execFile(
@@ -97,11 +111,11 @@ async function runPowerShell(imagePath: string): Promise<string> {
       // unlike the playground's short-lived dev server.
       { maxBuffer: 10 * 1024 * 1024, timeout: 15_000 },
       (err, stdout, stderr) => {
-        if (stdout && stdout.trim()) {
-          resolve(stdout);
-          return;
+        try {
+          resolve(bridgeReply(stdout, stderr, err));
+        } catch (e) {
+          reject(e);
         }
-        reject(new Error(stderr || String(err)));
       },
     );
   });
@@ -124,7 +138,7 @@ export async function ocrExpeditionPanel(
   const pngBuffer = image.toPNG();
 
   const id = crypto.randomUUID();
-  const imagePath = path.join(os.tmpdir(), `ee2-winocr-${id}.png`);
+  const imagePath = path.join(os.tmpdir(), `tonna-expedition-ocr-${id}.png`);
 
   try {
     await fs.writeFile(imagePath, pngBuffer);

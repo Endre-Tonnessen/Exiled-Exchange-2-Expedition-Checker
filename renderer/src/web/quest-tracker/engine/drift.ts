@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Per-version drift counters: what the data doesn't know about yet (DESIGN §13).
 // Origin: own code. The campaign-looking regex is the one allowed heuristic.
 // Read notes/quest-tracker/SOURCES.md before updating.

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Client side of the quest tracker's log stream: turns snapshot / live / reset messages
 // into "replay", "live lines" and "status" calls without duplicating or losing lines when
 // messages race. Origin: written for this fork (DECISIONS.md Phase 1, decision 2).

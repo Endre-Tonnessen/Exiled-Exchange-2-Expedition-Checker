@@ -1,16 +1,33 @@
-# ![Perfect Jewelers Orb](./renderer/public/images/jeweler.png) Exiled Exchange 2 (personal fork)
+<h1 align="center">
+  <img src="./renderer/public/images/jeweler.png" alt="Perfect Jewelers Orb">
+  Exiled Exchange 2: Expedition Checker
+</h1>
+
+<div align="center">
 
 ![Unofficial private fork](https://img.shields.io/badge/unofficial-private%20fork-orange)
 [![Latest release](https://img.shields.io/github/v/release/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker?display_name=tag)](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/releases/latest)
 [![Upstream](https://img.shields.io/github/v/release/Kvan7/Exiled-Exchange-2?label=upstream)](https://github.com/Kvan7/Exiled-Exchange-2/releases/latest)
-![Unreleased on main](https://img.shields.io/github/commits-since/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/latest/main)
 ![Downloads](https://img.shields.io/github/downloads/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/total)
-[![Release build](https://img.shields.io/github/actions/workflow/status/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/release.yml?label=release%20build)](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/actions/workflows/release.yml)
-[![CI](https://img.shields.io/github/actions/workflow/status/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/ci.yml?event=pull_request&label=CI)](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/actions/workflows/ci.yml)
 
-**A personal fork of [Kvan7/Exiled-Exchange-2](https://github.com/Kvan7/Exiled-Exchange-2),
-the Path of Exile 2 price-check overlay.** It adds and combines a number of
+Reads the rewards on the Expedition panel from the screen and shows a price beside each one.
+
+<div align="left">
+
+A personal fork of [Kvan7/Exiled-Exchange-2](https://github.com/Kvan7/Exiled-Exchange-2),
+the Path of Exile 2 price-check overlay. It adds and combines a number of
 community PoE2 tools into one tool for my own use.
+
+</div>
+
+<img src="./docs/reference-images/ExpeditionGildedRunes.webp" width="780" alt="The Expedition reward panel with a price beside every row, and the runes in gold frames named after it">
+
+<br>
+
+[Download the latest release](https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker/releases/latest) · Windows, English game client
+
+</div>
+
 
 ## Added Features
 
@@ -25,7 +42,7 @@ community PoE2 tools into one tool for my own use.
 
 OCRs the reward rows of the Expedition "Runeshape Combinations" panel and shows a live
 poe.ninja price beside each one. Only the price shows by default; the reward's name is
-optional (the **Reward names** setting). Prices are coloured by rank among the rows on
+optional (**With name** in the settings). Prices are coloured by rank among the rows on
 screen: highest green, lowest red, the rest yellow.
 
 | | | |
@@ -37,8 +54,12 @@ Adding the widget opens its settings, where you place the capture region.
 
 ## Rune detection (experimental)
 
-Names the runes in each reward row and warns about good or dangerous ones. Off by
-default: turn on **Track runes** in the Expedition widget's settings.
+Names the runes that stay with you for the rest of the explosion chain, and warns about
+good or dangerous ones. Off by default: pick what to show under **Rune tracking** in the
+Expedition widget's settings.
+
+> **Fiddly:** for best results,
+> [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
 
 | | |
 | --- | --- |

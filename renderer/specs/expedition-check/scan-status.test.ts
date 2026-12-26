@@ -3,7 +3,8 @@ import {
   emptyReason,
   nextOcrStatus,
   ocrStatusLine,
-  showTooWideHint,
+  runeReplyToShow,
+  showFitBoxHint,
   type OcrStatus,
 } from "@/web/expedition-check/scan-status";
 
@@ -17,49 +18,75 @@ describe("emptyReason", () => {
   });
 });
 
-describe("showTooWideHint", () => {
+describe("runeReplyToShow", () => {
+  const shown = { pressTime: 1 };
+  const latest = { pressTime: 2 };
+
+  it("waits for the text of its own scan, whichever reply comes first", () => {
+    expect(runeReplyToShow(latest, shown, 1)).toBe(shown);
+    expect(runeReplyToShow(latest, shown, 2)).toBe(latest);
+  });
+
+  it("a scan whose text was not accepted (the panel closing) changes nothing", () => {
+    expect(runeReplyToShow({ pressTime: 3 }, shown, 1)).toBe(shown);
+  });
+
+  it("nothing to show before the first pair is complete", () => {
+    expect(runeReplyToShow(latest, null, null)).toBe(null);
+    expect(runeReplyToShow(null, null, 1)).toBe(null);
+  });
+});
+
+describe("showFitBoxHint", () => {
   const base = {
     trackRunes: true,
     pricedRows: 2,
     runeReply: { pressTime: 5, rows: 0 },
     pricedPressTime: 5 as number | null,
+    allUnread: false,
   };
 
+  it("shows when rows were found but no priced row's frames could be read", () => {
+    const found = { ...base, runeReply: { pressTime: 5, rows: 2 } };
+    expect(showFitBoxHint({ ...found, allUnread: true })).toBe(true);
+    expect(showFitBoxHint(found)).toBe(false);
+  });
+
   it("shows only when runes are on, prices exist and the same press' rune reply had zero rows", () => {
-    expect(showTooWideHint(base)).toBe(true);
+    expect(showFitBoxHint(base)).toBe(true);
   });
 
   it("stays hidden when rune tracking is off", () => {
-    expect(showTooWideHint({ ...base, trackRunes: false })).toBe(false);
+    expect(showFitBoxHint({ ...base, trackRunes: false })).toBe(false);
   });
 
   it("stays hidden until a rune reply arrived (null)", () => {
-    expect(showTooWideHint({ ...base, runeReply: null })).toBe(false);
+    expect(showFitBoxHint({ ...base, runeReply: null })).toBe(false);
   });
 
   it("stays hidden with no priced rows", () => {
-    expect(showTooWideHint({ ...base, pricedRows: 0 })).toBe(false);
+    expect(showFitBoxHint({ ...base, pricedRows: 0 })).toBe(false);
   });
 
   it("stays hidden when the detector found rows", () => {
     expect(
-      showTooWideHint({ ...base, runeReply: { pressTime: 5, rows: 1 } }),
+      showFitBoxHint({ ...base, runeReply: { pressTime: 5, rows: 1 } }),
     ).toBe(false);
   });
 
   it("stays hidden when the rune reply belongs to another press", () => {
     expect(
-      showTooWideHint({ ...base, runeReply: { pressTime: 4, rows: 0 } }),
+      showFitBoxHint({ ...base, runeReply: { pressTime: 4, rows: 0 } }),
     ).toBe(false);
   });
 
   it("stays hidden while the priced rows have no press yet (null)", () => {
-    expect(showTooWideHint({ ...base, pricedPressTime: null })).toBe(false);
+    expect(showFitBoxHint({ ...base, pricedPressTime: null })).toBe(false);
   });
 
   it("stays hidden when the region was too small to analyse", () => {
     expect(
-      showTooWideHint({
+      showFitBoxHint({
         ...base,
         runeReply: {
           pressTime: 5,
@@ -72,7 +99,7 @@ describe("showTooWideHint", () => {
 
   it("stays hidden when OpenCV could not be loaded", () => {
     expect(
-      showTooWideHint({
+      showFitBoxHint({
         ...base,
         runeReply: {
           pressTime: 5,
@@ -85,7 +112,7 @@ describe("showTooWideHint", () => {
 
   it("shows for the detector's no-rows diagnostic", () => {
     expect(
-      showTooWideHint({
+      showFitBoxHint({
         ...base,
         runeReply: {
           pressTime: 5,
@@ -99,7 +126,7 @@ describe("showTooWideHint", () => {
 
   it("shows when the reply carries no diagnostic", () => {
     expect(
-      showTooWideHint({
+      showFitBoxHint({
         ...base,
         runeReply: { pressTime: 5, rows: 0, diagnostic: undefined },
       }),

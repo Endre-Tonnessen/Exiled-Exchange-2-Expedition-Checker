@@ -1,6 +1,7 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1280/test00.png.txt",
+  "oldRecipes": ["Swift Alloy"],
   "image": "external/runehelper/1280/test00.png",
   "region": null,
   "screenHeight": 720,
@@ -9,27 +10,35 @@
       "rewardText": "1x The Runefather's Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "ward"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         }
       ]
@@ -38,21 +47,27 @@
       "rewardText": "1x Sovereign Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         },
         {
+          "carriesForward": false,
           "runeId": "power"
         },
         {
+          "carriesForward": false,
           "runeId": "oath"
         }
       ]
@@ -61,18 +76,23 @@
       "rewardText": "1x Mystic Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         }
       ]
@@ -81,18 +101,23 @@
       "rewardText": "1x Prismatic Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         }
       ]
@@ -101,15 +126,19 @@
       "rewardText": "1x Swift Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "adaptive"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]
@@ -118,15 +147,19 @@
       "rewardText": "1x Cyclonic Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         }
       ]
@@ -135,12 +168,15 @@
       "rewardText": "1x Expansive Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         }
       ]
@@ -149,12 +185,15 @@
       "rewardText": "1x Protective Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ]
@@ -163,12 +202,15 @@
       "rewardText": "1x Adaptive Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "earth"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "stone"
         }
       ]
@@ -177,12 +219,15 @@
       "rewardText": "2x Runic Alloy",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]

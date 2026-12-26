@@ -1,3 +1,8 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+  SPDX-License-Identifier: MIT
+  tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+-->
 <template>
   <div class="flex flex-col gap-5 p-2 max-w-xl text-sm">
     <SettingsSection :title="t(':section_setup')">
@@ -26,10 +31,7 @@
 
       <details class="text-xs text-gray-300">
         <summary class="cursor-pointer text-gray-300">{{ t(":region_details") }}</summary>
-        <ul class="list-disc pl-4 mt-1 flex flex-col gap-0.5">
-          <li>{{ t(":setup_tip_1") }}</li>
-          <li>{{ t(":setup_tip_2") }}</li>
-        </ul>
+        <RegionGuide class="mt-2 max-w-sm" />
         <div class="grid grid-cols-4 gap-2 mt-2">
           <label class="flex flex-col text-xs text-gray-300">
             x
@@ -79,27 +81,23 @@
       </details>
     </SettingsSection>
 
-    <!-- Every option below is a card with a rendered example, drawn by
-         ExpeditionRow, the component the widget itself uses - so a preview
-         cannot drift from what appears in game. Only the data is fake.
-         The names and colour cards carry no runes: those settings are about the
-         price line alone. -->
+    <!-- One question the player has per setting, answered by a picture: every option is a
+         card with a rendered example, drawn by ExpeditionRow, the component the widget
+         itself uses. The names and price cards show those two alone, as they work without
+         rune tracking; the rune cards follow both, so each shows the whole row. -->
     <SettingsSection :title="t(':section_display')">
       <div class="flex flex-col gap-1.5">
-        <div class="font-medium">{{ t(":reward_names") }}</div>
+        <div class="font-medium">{{ t(":ask_names") }}</div>
         <PreviewPicker v-model="rewardNames" :options="nameOptions">
           <template #preview="{ value }">
-            <!-- Full wraps here: the card is narrower than the widget would grow,
-                 and a cut-off name would look exactly like Short. -->
             <div
-              v-for="(sample, i) in PREVIEW_ROWS.slice(0, 2)"
+              v-for="(sample, i) in NAME_PREVIEW_ROWS"
               :key="i"
               class="widget-default-style px-2 py-1 overflow-hidden"
-              :class="asNames(value) === 'full' ? 'whitespace-normal' : 'whitespace-nowrap'"
             >
               <ExpeditionRow
-                :row="noRunes(sample.row)"
-                mode="summary"
+                :row="sample.row"
+                :mode="null"
                 :names="asNames(value)"
                 :price-class="sample.priceClass"
               />
@@ -109,17 +107,17 @@
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <div class="font-medium">{{ t(":price_colors") }}</div>
+        <div class="font-medium">{{ t(":ask_price") }}</div>
         <PreviewPicker v-model="colorCodeValues" :options="colorOptions">
           <template #preview="{ value }">
             <div
               v-for="(sample, i) in PREVIEW_ROWS"
               :key="i"
-              class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden"
+              class="widget-default-style px-2 py-1 overflow-hidden"
             >
               <ExpeditionRow
-                :row="noRunes(sample.row)"
-                mode="summary"
+                :row="sample.row"
+                :mode="null"
                 names="hidden"
                 :price-class="value ? sample.priceClass : 'text-gray-100'"
               />
@@ -129,9 +127,46 @@
       </div>
     </SettingsSection>
 
-    <!-- Its own section rather than another checkbox among the display options:
-         this one changes how much work the app does while you play, which is a
-         different kind of decision. -->
+    <SettingsSection :title="t(':section_runes')" :experimental="t(':experimental')">
+      <div class="flex flex-col gap-1.5">
+        <div v-if="runeChoice !== 'off'" class="text-yellow-400">{{ t(":runes_fit") }}</div>
+        <div class="font-medium">{{ t(":ask_runes") }}</div>
+        <div class="text-xs text-gray-300">{{ t(":runes_rule") }}</div>
+        <PreviewPicker v-model="runeChoice" :options="runeOptions" :columns="1">
+          <template #preview="{ value }">
+            <div
+              v-for="(sample, i) in value === 'off' ? PREVIEW_ROWS.slice(0, 1) : PREVIEW_ROWS"
+              :key="i"
+              class="widget-default-style px-2 py-1 overflow-hidden"
+            >
+              <ExpeditionRow
+                :row="sample.row"
+                :mode="asMode(value)"
+                :names="rewardNames"
+                :price-class="colorCodeValues ? sample.priceClass : 'text-gray-100'"
+              />
+            </div>
+          </template>
+        </PreviewPicker>
+
+        <template v-if="runeChoice !== 'off'">
+          <div
+            class="grid gap-x-4 gap-y-1 text-xs text-gray-300 items-baseline mt-1"
+            style="grid-template-columns: auto 1fr"
+          >
+            <template v-for="item in RUNE_LEGEND" :key="item.key">
+              <span class="flex gap-x-2">
+                <span v-for="rune in item.runes" :key="rune.index" :class="runeClass(rune)">{{ rune.runeId }}</span>
+                <span v-if="!item.runes.length" class="text-gray-500">{{ t(":runes_unread") }}</span>
+              </span>
+              <span>{{ t(":" + item.key) }}</span>
+            </template>
+          </div>
+          <div class="text-xs text-gray-300">{{ t(":rune_ratings_notice") }}</div>
+        </template>
+      </div>
+    </SettingsSection>
+
     <SettingsSection :title="t(':section_scanning')">
       <UiCheckbox v-model="continuousScan">
         {{ t(":continuous_scan") }}
@@ -156,41 +191,6 @@
       </label>
     </SettingsSection>
 
-    <!-- The rune layer is its own section, not another checkbox above: it is a
-         separate feature that happens to share this capture, and the settings
-         should say so. Off leaves the price checking exactly as it was. -->
-    <SettingsSection :title="t(':section_runes')" :experimental="t(':experimental')">
-      <UiCheckbox v-model="trackRunes">{{ t(":track_runes") }}</UiCheckbox>
-      <div class="text-gray-300 text-xs pl-5">{{ t(":track_runes_notice") }}</div>
-
-      <template v-if="trackRunes">
-        <div class="font-medium mt-1">{{ t(":rune_display") }}</div>
-        <PreviewPicker v-model="runeDisplay" :options="runeOptions" :columns="1">
-          <template #preview="{ value }">
-            <div
-              v-for="(sample, i) in PREVIEW_ROWS.slice(0, 2)"
-              :key="i"
-              class="widget-default-style px-2 py-1 whitespace-nowrap overflow-hidden"
-            >
-              <ExpeditionRow
-                :row="sample.row"
-                :mode="asMode(value)"
-                :names="rewardNames"
-                :price-class="sample.priceClass"
-              />
-            </div>
-          </template>
-        </PreviewPicker>
-
-        <div class="text-xs text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
-          <span v-for="item in legend" :key="item.label">
-            <span :class="item.rune ? markerClass(item.rune) : ''">{{ item.rune ? markerText(item.rune) : "" }}</span>
-            {{ item.label }}
-          </span>
-        </div>
-      </template>
-    </SettingsSection>
-
     <!-- Collapsed: these are for diagnosing a misread, not for setting up. -->
     <details class="border-t border-gray-600 pt-4">
       <summary class="text-base font-semibold text-white cursor-pointer">
@@ -198,7 +198,6 @@
       </summary>
       <div class="flex flex-col gap-2 mt-2">
         <UiCheckbox v-model="showRawOcr">{{ t(":show_raw_ocr") }}</UiCheckbox>
-        <div class="text-gray-300 text-xs">{{ t(":rune_ratings_notice") }}</div>
       </div>
     </details>
   </div>
@@ -220,9 +219,9 @@
       @mousedown="startDrag('move', $event)"
     >
       <div
-        class="absolute inset-x-0 top-0 text-center text-xs text-green-400 bg-black/60 py-0.5"
+        class="absolute inset-x-0 bottom-0 text-center text-sm text-green-400 bg-black/70 py-0.5"
       >
-        {{ regionLabel }}
+        {{ t(":fit_label") }}
       </div>
       <div
         v-for="corner in corners"
@@ -232,6 +231,16 @@
         :style="corner.style"
         @mousedown.stop="startDrag(corner.mode, $event)"
       ></div>
+    </div>
+    <!-- Only while dragging: the settings window is hidden then, so there is room for it. -->
+    <div
+      v-if="overlayActive && isDragging"
+      class="fixed pointer-events-none rounded border-2 border-green-500 bg-gray-900 p-4 text-base text-gray-100"
+      style="z-index: 10000; width: 30rem"
+      :style="guidePosition(configWidget.region!)"
+    >
+      <div class="text-2xl font-semibold mb-3">{{ t(":fit_title") }}</div>
+      <RegionGuide />
     </div>
   </Teleport>
 </template>
@@ -253,7 +262,7 @@ import {
   _configModelValue,
 } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
-import { DEFAULT_REGION } from "./region";
+import { defaultRegion, guidePosition } from "./region";
 import { ocrStatus, ocrStatusLine } from "./scan-status";
 
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
@@ -261,9 +270,9 @@ import UiCheckbox from "../ui/UiCheckbox.vue";
 import ExpeditionRow from "./ExpeditionRow.vue";
 import SettingsSection from "./SettingsSection.vue";
 import PreviewPicker from "./PreviewPicker.vue";
-import { PREVIEW_ROWS } from "./settings-preview";
-import { markerClass, markerText } from "./rune-display";
-import type { ExpeditionRowData, RuneDisplayMode } from "./rune-display";
+import RegionGuide from "./RegionGuide.vue";
+import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND } from "./settings-preview";
+import { runeClass, type RuneDisplayMode } from "./rune-display";
 import type { RewardNames } from "./reward-names";
 
 const props = defineProps(configProp<ExpeditionWidget>());
@@ -301,7 +310,7 @@ const statusClass = computed(() =>
 // "uninitialized" init), so this should never actually be null here - the fallback is
 // just defensive (e.g. a hand-edited config file).
 if (!props.configWidget.region) {
-  props.configWidget.region = { ...DEFAULT_REGION };
+  props.configWidget.region = defaultRegion();
 }
 
 const hotkeys = computed<HotkeySchema[]>(() => [
@@ -345,56 +354,41 @@ const continuousScan = configModelValue(() => props.configWidget, "continuousSca
 const showRawOcr = configModelValue(() => props.configWidget, "showRawOcr");
 const colorCodeValues = configModelValue(() => props.configWidget, "colorCodeValues");
 const rewardNames = configModelValue(() => props.configWidget, "rewardNames");
-const trackRunes = configModelValue(() => props.configWidget, "trackRunes");
-const runeDisplay = configModelValue(() => props.configWidget, "runeDisplay");
 
-// The sample rows live in settings-preview.ts. The names and colour cards are
-// about the price line only, so they show the rows without runes.
-const noRunes = (row: ExpeditionRowData): ExpeditionRowData => ({ ...row, runes: [] });
+// One choice in the UI, two fields in the config: trackRunes also decides whether any
+// detection work is requested at all, so "no runes" must switch that off, not just hide them.
+const runeChoice = computed<"off" | RuneDisplayMode>({
+  get: () => (props.configWidget.trackRunes ? props.configWidget.runeDisplay : "off"),
+  set(value) {
+    props.configWidget.trackRunes = value !== "off";
+    if (value !== "off") props.configWidget.runeDisplay = value;
+  },
+});
 
 // PreviewPicker hands its slot a plain string | boolean; narrow it here rather
 // than casting inside the template.
 const asNames = (v: string | boolean) => v as RewardNames;
-const asMode = (v: string | boolean) => v as RuneDisplayMode;
+const asMode = (v: string | boolean) => (v === "off" ? null : (v as RuneDisplayMode));
 
 const nameOptions = computed(() => [
-  { value: "hidden", label: t(":reward_names_hidden"), sub: t(":reward_names_hidden_sub") },
-  { value: "short", label: t(":reward_names_short"), sub: t(":reward_names_short_sub") },
-  { value: "full", label: t(":reward_names_full"), sub: t(":reward_names_full_sub") },
+  { value: "hidden", label: t(":names_hidden") },
+  { value: "shown", label: t(":names_shown"), sub: t(":names_shown_sub") },
 ]);
 const colorOptions = computed(() => [
   { value: true, label: t(":colors_rank"), sub: t(":colors_rank_sub") },
-  { value: false, label: t(":colors_plain"), sub: t(":colors_plain_sub") },
+  { value: false, label: t(":colors_plain") },
 ]);
 const runeOptions = computed(() => [
-  { value: "summary", label: t(":rune_display_summary"), sub: t(":rune_display_summary_sub") },
-  { value: "caged", label: t(":rune_display_caged"), sub: t(":rune_display_caged_sub") },
-  { value: "all", label: t(":rune_display_all"), sub: t(":rune_display_all_sub") },
-]);
-
-// The marker legend is drawn with the real marker classes, from the sample
-// runes, so it cannot disagree with the rows above it.
-const sampleRunes = PREVIEW_ROWS.flatMap((s) => s.row.runes);
-const legend = computed(() => [
-  {
-    label: t(":legend_great"),
-    rune: sampleRunes.find((r) => r.rating === "great" && r.carriesForward),
-  },
-  {
-    label: t(":legend_trap"),
-    rune: sampleRunes.find((r) => r.rating === "trap" && r.carriesForward),
-  },
-  {
-    label: t(":legend_dim"),
-    rune: sampleRunes.find((r) => r.rating === "great" && !r.carriesForward),
-  },
+  { value: "off", label: t(":runes_off") },
+  { value: "gilded", label: t(":runes_gilded") },
+  { value: "all", label: t(":runes_all"), sub: t(":runes_all_sub") },
 ]);
 
 // Back to the default box rather than a "place" step: the green box is already
 // on screen while this tab is open, so what is missing is a way back from a
 // bad drag.
 function resetRegion() {
-  props.configWidget.region = { ...DEFAULT_REGION };
+  props.configWidget.region = defaultRegion();
 }
 
 // Percentages resolve against the fixed-positioned element's viewport directly, so no
@@ -415,11 +409,6 @@ const regionPreviewStyle = computed(() => {
     // either way.
     boxShadow: isDragging.value ? "0 0 0 9999px rgba(0, 0, 0, 0.45)" : "none",
   };
-});
-
-const regionLabel = computed(() => {
-  const r = props.configWidget.region!;
-  return `x:${r.x.toFixed(2)} y:${r.y.toFixed(2)} w:${r.width.toFixed(2)} h:${r.height.toFixed(2)}`;
 });
 
 type DragMode = "move" | "resize-tl" | "resize-tr" | "resize-bl" | "resize-br";

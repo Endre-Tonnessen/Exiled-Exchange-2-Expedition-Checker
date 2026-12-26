@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
+// tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+
 // Display text for buff rows and total chips. Pure so the fallbacks are testable.
 // Origin: own code. Nothing here names a reward: labels come from the data or from i18n
 // keyed by buff kind.

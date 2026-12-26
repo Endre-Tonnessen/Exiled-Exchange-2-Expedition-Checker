@@ -60,7 +60,7 @@ regardless of which path triggered it.
 - `parsing.ts` — `normalize()`, `parseLine()` (quantity + name extraction), and
   `resolveGemKey()` (the gem-level safety rule).
 - `price-key.ts` — the name-first price lookup, see [How a row gets its price](#how-a-row-gets-its-price).
-- `region.ts` — the shared `DEFAULT_REGION` constant for newly-created widget instances.
+- `region.ts` — `defaultRegion`, the box a new widget starts with, sized from the window's height.
 
 **Price data**: no new network code. `renderer/src/web/background/Prices.ts` gained one
 addition, `getFlatPriceEntries(types?)`, which re-parses the same overview JSON blob
@@ -184,7 +184,7 @@ It lists the rewards without a price. `EE2_LEAGUE` picks another league.
 name-first price lookup; the gem-level "never guess" safety rule; a raw-OCR
 debug toggle (`showRawOcr`); the quantity-prefix digit-substitution fix; a sectioned
 settings screen with rendered previews, opened when the widget is added; price-only
-reward rows by default (the Reward names setting). The rune layer is described in
+reward rows by default (the `rewardNames` setting). The rune layer is described in
 [EXPEDITION_RUNE_TRACKING.md](./EXPEDITION_RUNE_TRACKING.md).
 
 `ExpeditionWidget.mode` is nearly vestigial: `WidgetExpedition.vue` sets it to
@@ -227,20 +227,20 @@ renderer/src/web/expedition-check/
   ExpeditionRow.vue                                 one rendered row, shared with the settings preview
   settings-expedition.vue                           the sectioned settings screen + region calibration
   SettingsSection.vue, PreviewPicker.vue            a settings section; options chosen from rendered cards
-  settings-preview.ts                               sample rows for the previews (from real captures)
+  settings-preview.ts                               sample rows for the previews (real recipes, example prices)
   settings-hider.ts                                 hides Settings while the region box is dragged
+  RegionGuide.vue                                   how to place the box, shown while it is dragged
   open-on-add.ts                                    opens the settings when the widget is added
   scan-status.ts                                    last scan's outcome, shared by widget and settings
-  region.ts, region-follow.ts                       DEFAULT_REGION; the widget follows region edits by value
+  region.ts, region-follow.ts                       defaultRegion; the widget follows region edits by value
   parsing.ts                                        normalize / parseLine / resolveGemKey
   row-text.ts                                       one reading of a row's quantity and name (shared)
   price-key.ts                                      row text -> reward name -> exact price
-  reward-names.ts                                   whether a row names its reward, and the widget width
+  reward-names.ts                                   whether a row names its reward
   rune-identity.ts                                  reward text -> recipe -> rune names
   row-join.ts                                       pairs text rows with rune strips by vertical position
-  rune-slots.ts                                     cuts a strip into the recipe's slots; gilding per slot
-  rune-value.ts                                     loads the two data files; ratings and urgency
-  rune-display.ts                                   marker/underline styling and display modes
+  rune-value.ts                                     loads the two data files; ratings, gilded slots
+  rune-display.ts                                   which runes a row shows, and their colours
 renderer/public/data/expedition/                    rune-combinations.json, rune-ratings.json (see its README)
 renderer/src/web/overlay/widgets.ts                 ExpeditionWidget, ExpeditionCaptureRegion
 renderer/src/web/overlay/widget-registry.ts          registration

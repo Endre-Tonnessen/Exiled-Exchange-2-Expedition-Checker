@@ -1,5 +1,5 @@
 {
-  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; cage and frame not dictated",
+  "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/1920/test07.png.txt",
   "image": "external/runehelper/1920/test07.png",
   "region": null,
@@ -9,18 +9,23 @@
       "rewardText": "1x The Greatwolf's Rune of Claws",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         }
       ]
@@ -29,18 +34,23 @@
       "rewardText": "1x Thane Leld's Rune of Spring",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "lightning"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         }
       ]
@@ -49,18 +59,23 @@
       "rewardText": "1x Lady Hestra's Rune of Winter",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         }
       ]
@@ -69,18 +84,23 @@
       "rewardText": "1x Thane Myrk's Rune of Summer",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "fire"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "death"
         }
       ]
@@ -89,18 +109,23 @@
       "rewardText": "1x Fenumus' Rune of Draining",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         }
       ]
@@ -109,18 +134,23 @@
       "rewardText": "1x Fenumus' Rune of Spinning",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         },
         {
+          "carriesForward": false,
           "runeId": "tempest"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "protective"
         }
       ]
@@ -129,18 +159,23 @@
       "rewardText": "1x Craiceann's Rune of Recovery",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "death"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "soul"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         }
       ]
@@ -149,18 +184,23 @@
       "rewardText": "1x Farrul's Rune of the Hunt",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         },
         {
+          "carriesForward": false,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "rage"
         }
       ]
@@ -169,18 +209,23 @@
       "rewardText": "1x Saqawal's Rune of Erosion",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "vision"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "toxic"
         }
       ]
@@ -189,18 +234,23 @@
       "rewardText": "1x Craiceann's Rune of Warding",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "tidal"
         },
         {
+          "carriesForward": false,
           "runeId": "cold"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         }
       ]
@@ -209,18 +259,23 @@
       "rewardText": "1x Masterwork Rune",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         },
         {
+          "carriesForward": false,
           "runeId": "wisdom"
         },
         {
+          "carriesForward": false,
           "runeId": "sky"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": false,
           "runeId": "rebirth"
         }
       ]

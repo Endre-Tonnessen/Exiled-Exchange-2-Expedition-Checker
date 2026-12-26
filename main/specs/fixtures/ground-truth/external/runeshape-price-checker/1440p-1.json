@@ -1,5 +1,5 @@
 {
-  "notes": "RS 1440p capture, six rows of 6,6,6,4,4,4 icons. RS has no ground truth for it (it is only used in a row-overlap check). Row text and icon counts read from the image; runeIds from our rune-combinations.json. carriesForward and tier deliberately omitted (not graded). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading).",
+  "notes": "RS 1440p capture, six rows of 6,6,6,4,4,4 icons. RS has no ground truth for it (it is only used in a row-overlap check). Row text and icon counts read from the image; runeIds from our rune-combinations.json. tier deliberately omitted (not graded). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading). Gilding owner-confirmed 2026-12-26: column 3 on every row that has it, all other cells plain.",
   "source": "RuneshapePriceChecker tests/fixtures/runeicons/2560x1440/1 Raw.png (no RS truth beyond the file)",
   "image": "external/runeshape-price-checker/1440p-1.png",
   "region": null,
@@ -9,21 +9,27 @@
       "rewardText": "3x Greater Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": true,
           "runeId": "momentum"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "bloodletting"
         }
       ],
@@ -33,21 +39,27 @@
       "rewardText": "3x Greater Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "ward"
         },
         {
+          "carriesForward": true,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "time"
         }
       ]
@@ -56,21 +68,27 @@
       "rewardText": "3x Greater Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": true,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": false,
           "runeId": "opulent"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -79,15 +97,19 @@
       "rewardText": "1x Greater Chaos Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "electrocuting"
         },
         {
+          "carriesForward": true,
           "runeId": "rage"
         },
         {
+          "carriesForward": false,
           "runeId": "volcanic"
         }
       ]
@@ -96,15 +118,19 @@
       "rewardText": "1x Greater Exalted Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "arcane"
         },
         {
+          "carriesForward": true,
           "runeId": "bond"
         },
         {
+          "carriesForward": false,
           "runeId": "prismatic"
         }
       ]
@@ -113,15 +139,19 @@
       "rewardText": "1x Greater Regal Orb",
       "cells": [
         {
+          "carriesForward": false,
           "runeId": "oath"
         },
         {
+          "carriesForward": false,
           "runeId": "cyclonic"
         },
         {
+          "carriesForward": true,
           "runeId": "life"
         },
         {
+          "carriesForward": false,
           "runeId": "moon"
         }
       ]
