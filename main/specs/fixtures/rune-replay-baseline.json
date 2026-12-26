@@ -3,8 +3,8 @@
     "truthRows": 47,
     "joined": 45,
     "countRight": 45,
-    "runesRight": 46,
-    "runesRightJoined": 44,
+    "runesRight": 47,
+    "runesRightJoined": 45,
     "gildGraded": 223,
     "gildRight": 219,
     "phantomStrips": 0,
@@ -12,8 +12,8 @@
     "matched": 47,
     "runesGraded": 47,
     "textGraded": 46,
-    "textWrong": 1,
-    "runesWrong": 1,
+    "textWrong": 0,
+    "runesWrong": 0,
     "gildFalsePos": 0
   },
   "EA": {
@@ -122,8 +122,8 @@
     "truthRows": 373,
     "joined": 312,
     "countRight": 294,
-    "runesRight": 320,
-    "runesRightJoined": 299,
+    "runesRight": 321,
+    "runesRightJoined": 300,
     "gildGraded": 1613,
     "gildRight": 1507,
     "phantomStrips": 1,
@@ -131,8 +131,8 @@
     "matched": 336,
     "runesGraded": 322,
     "textGraded": 316,
-    "textWrong": 1,
-    "runesWrong": 1,
+    "textWrong": 0,
+    "runesWrong": 0,
     "gildFalsePos": 0
   }
 }

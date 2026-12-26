@@ -15,6 +15,7 @@ import {
   loadTruth,
   loadVisionSnapshot,
   matchLinesToTruth,
+  recipesFor,
   repairLines,
   textOnlyRecipe,
   walk,
@@ -366,7 +367,7 @@ describe("gilding from the panel's columns", () => {
     const ocr = loadOcrSnapshot(image)!;
     const vision = loadVisionSnapshot(image)!;
     const gilding: (boolean | null)[][] = [];
-    const s = scoreFixture(truth, ocr.lines, vision, ocr.height, loadCombinationTable(), gilding);
+    const s = scoreFixture(truth, ocr.lines, vision, ocr.height, recipesFor(truth, loadCombinationTable()), gilding);
     // 34 graded slots (row 0, cut by the capture's top, is optional).
     expect(s.gildGraded).toBe(34);
     expect(s.gildRight).toBeGreaterThanOrEqual(34);
@@ -400,7 +401,7 @@ describe("rune replay", () => {
       const g = fixtureGroup(truth.image);
       groups[g] = add(
         groups[g] ?? EMPTY,
-        scoreFixture(truth, ocr.lines, vision, ocr.height, table),
+        scoreFixture(truth, ocr.lines, vision, ocr.height, recipesFor(truth, table)),
       );
     }
     const order = Object.keys(groups).sort((a, b) =>

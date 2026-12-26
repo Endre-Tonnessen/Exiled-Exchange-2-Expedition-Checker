@@ -259,7 +259,7 @@ describe("resolveRecipe - against the real shipped table", () => {
       }
     }
     // Pins the measured split so a table refresh is noticed, not the policy.
-    expect(all.length).toBe(322);
+    expect(all.length).toBe(324);
     expect(alone).toBeGreaterThan(200);
   });
 

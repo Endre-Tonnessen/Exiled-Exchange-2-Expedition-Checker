@@ -171,6 +171,10 @@ and partly four ground-truth cells that turned out to be recording the cage (see
   included clipped rows (so they counted as misses), RuneHelper's and Exile
   Appraiser's left them out (so a detection counted as a phantom).
 
+- **`oldRecipes`** (on the file, not a row): names of the rewards whose recipe the game has
+  since changed or removed, `["Swift Alloy"]`. The renderer's replay then grades the capture
+  with their recipes from `old-recipes.json`, so a recipe refresh costs no coverage.
+
 Rows are paired with truth rows **in order**: the pairing with the most rows whose
 cell count matches, then the most pairs (`pairRows` in the suite). Truth stores no
 row positions, and pairing by index let one missed or phantom row shift every row
@@ -376,8 +380,8 @@ up and the 1542 plain cells 0.05 and down; a column's middle score reads gilded 
 imitated), 1 of 53 panels gets a false mark; the cell-by-cell code before it got 14.
 
 Current TOTAL (2026-12-26, with the five own gilded 4K captures; `rune-replay-baseline.json` is authoritative):
-truthRows 373; matched 336; joined 312; countRight 294; runesRight 320/322 (`runesRightJoined` 299); gildRight
-1507/1613; textUnique 316 (textWrong 1); runesWrong 1 (Swift Alloy, whose recipe a patch changed, FINDINGS R66); gildFalsePos 0; phantomStrips 1. The fourth, `runeshape-4k-three-runes-tight`,
+truthRows 373; matched 336; joined 312; countRight 294; runesRight 321/322 (`runesRightJoined` 300); gildRight
+1507/1613; textUnique 316 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. The fourth, `runeshape-4k-three-runes-tight`,
 is the box the app asks players to draw (R64). Three steps the same day: gilding
 truth for the 35 captures that had none (gildGraded 222 -> 1557, gildFalsePos 3 -> 46, which is how large FINDINGS R55
 really was), the R55 fix (gildFalsePos 46 -> 0, gildRight 1307 -> 1353), then one answer per panel column (R57, gildRight

@@ -1,6 +1,7 @@
 {
   "notes": "text truth from RuneHelper; cells from the recipe table, not dictated; frame not dictated. Gilding owner-confirmed 2026-12-26: no gilded cell in this capture.",
   "source": "RuneHelper tests/data/en/truth/3840/test03.png.txt",
+  "oldRecipes": ["Swift Alloy"],
   "image": "external/runehelper/3840/test03.png",
   "region": null,
   "screenHeight": 2160,

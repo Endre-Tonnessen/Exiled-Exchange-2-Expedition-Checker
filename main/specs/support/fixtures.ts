@@ -97,6 +97,8 @@ export interface GroundTruth {
   notes: string;
   /** Where this file came from, so a disagreement can be traced back to the dictation. */
   source?: string;
+  /** Rewards shown with a recipe the game has since changed or removed; only the renderer's replay uses it. */
+  oldRecipes?: string[];
   /** Path under specs/fixtures/images. */
   image: string;
   region: { x: number; y: number; width: number; height: number } | null;

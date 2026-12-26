@@ -1,0 +1,8 @@
+{
+  "notes": "Recipes the game has since changed or removed, from the table scraped 2026-12-10. For captures marked oldRecipes.",
+  "combinations": [
+    { "name": "Refutation", "level": 0, "quantity": 1, "tier": "Lv65-74", "runes": ["rage", "prismatic", "stone", "ward"] },
+    { "name": "Refutation", "level": 20, "quantity": 1, "tier": "Lv70+", "runes": ["rage", "prismatic", "stone", "ward", "wisdom", "death"] },
+    { "name": "Swift Alloy", "level": 0, "quantity": 1, "tier": "Lv65-74", "runes": ["adaptive", "rebirth", "soul", "rebirth"] }
+  ]
+}
