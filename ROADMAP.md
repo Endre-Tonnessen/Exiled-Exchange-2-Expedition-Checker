@@ -87,6 +87,12 @@ client log (C8).
 **Detail:** the open options (A, B, C, E), the rune detector's cost and one easy win are in
 [notes/expedition/OCR_PERFORMANCE_OPTIONS.md](notes/expedition/OCR_PERFORMANCE_OPTIONS.md).
 
+**A working example of option B:** [Kalandra](https://github.com/davidcristian/Kalandra)
+keeps one PowerShell OCR process running and reports 5-17 ms per read after a 500 ms start,
+for about 100 MB of memory (their figures, not measured here). Where to look:
+[notes/prior-art/kalandra.md](notes/prior-art/kalandra.md#ocr-and-capture-question-e).
+AGPL-3.0: take the idea, write our own code.
+
 **Speed up the OCR press (owner, 2026-12-11)** — later; measure first.
 
 ---
@@ -458,6 +464,10 @@ Orb and Auric Gold work.
 - **Not known:** whether the site changed the ids after that, or its exchange rejects ids
   its own list still gives. Opening `https://www.pathofexile.com/api/trade2/data/static`
   in a browser and searching for `Sanguar` settles it.
+- **Likely answer (2026-12-26):** the site changed them later. Kalandra's data, pulled
+  2026-12-23, has `sanguar-thread`, `sanguar-resin` and `sanguar-oil`; no other shared id
+  differs from ours ([note](notes/prior-art/kalandra.md)). Not checked on the site itself.
+  Take the ids from the site's list, not from their file (AGPL).
 - Rune of Liberation has the same pattern (`rune-of-acrobatics`, its old name). Untested.
 
 **Should the fork have its own way?** Proposal, to decide when this is picked up:
@@ -610,6 +620,32 @@ with truth we may import.
 code, and each language adds a list to refresh every league. Decide before building.
 
 **Status:** measured, not started. After FINDINGS R55.
+
+## 27. Ideas from Kalandra
+
+**What:** the ideas worth taking from [Kalandra](https://github.com/davidcristian/Kalandra),
+a price checker on the same base as ours that also reuses our Expedition work. Reviewed
+2026-12-26 at `32381f70`: [notes/prior-art/kalandra.md](notes/prior-art/kalandra.md) says how
+each works and in which file. AGPL-3.0: ideas only, never their code, data or pictures.
+
+In the suggested order:
+
+| # | Idea | Gain | Watch out for | Belongs to |
+|---|---|---|---|---|
+| 1 | Read the trade ids from the site's own list | Likely fixes the Sanguar searches; survives later renames | The site's bot check; Kalandra only has this as an open idea too | §22 |
+| 2 | Keep the OCR process running | Most of our ~300 ms per scan is starting it | Memory; restarting it after a crash; must idle at zero when the widget is off | §4, option B |
+| 3 | Refuse a near match when the text contains another real game word | Fewer wrong names, mostly in other languages | Must not lose rows we read correctly today | §26 |
+| 4 | Estimated price for rares, from the listings already fetched | A quick "worth about X", no extra request | They report 20-35% typical error, tuned on a simulated market | new |
+| 5 | Find the Expedition panel automatically, by paper brightness and window height | No region to calibrate | Large; could read rows worse than now, so test on every fixture | §18 |
+
+**Smaller ones, to pick up with the item they belong to:** the amount format from the game's
+own template text (§26), only the name text given to the OCR, on white (§18), and a custom
+header on the local proxy (§25).
+
+**Not now:** stash prices. Large, and its background searches use up the trade site's
+search limit.
+
+**Status:** ideas only, nothing started or measured here.
 
 ## Adding to this file
 
