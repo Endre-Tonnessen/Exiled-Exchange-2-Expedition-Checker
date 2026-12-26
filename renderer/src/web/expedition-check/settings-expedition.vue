@@ -262,7 +262,7 @@ import {
   _configModelValue,
 } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
-import { DEFAULT_REGION, guidePosition } from "./region";
+import { defaultRegion, guidePosition } from "./region";
 import { ocrStatus, ocrStatusLine } from "./scan-status";
 
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
@@ -310,7 +310,7 @@ const statusClass = computed(() =>
 // "uninitialized" init), so this should never actually be null here - the fallback is
 // just defensive (e.g. a hand-edited config file).
 if (!props.configWidget.region) {
-  props.configWidget.region = { ...DEFAULT_REGION };
+  props.configWidget.region = defaultRegion();
 }
 
 const hotkeys = computed<HotkeySchema[]>(() => [
@@ -388,7 +388,7 @@ const runeOptions = computed(() => [
 // on screen while this tab is open, so what is missing is a way back from a
 // bad drag.
 function resetRegion() {
-  props.configWidget.region = { ...DEFAULT_REGION };
+  props.configWidget.region = defaultRegion();
 }
 
 // Percentages resolve against the fixed-positioned element's viewport directly, so no
