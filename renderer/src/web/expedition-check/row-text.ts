@@ -36,7 +36,9 @@ const MULTIPLIER_PATTERN = /(?<![A-Za-z0-9])(\d{1,3})\s*[xX](?![0-9])/;
 // 3x recipe (earth, arcane, tidal), and reading it as 1 named the 1x runes.
 // It is dropped like any other wreck, so the name survives and the count stays
 // unknown (replay measurement 2026-12-10: textWrong 1 with it, 0 without).
-const LONE_ONE = /^[lI|]\s?x\s+/;
+// Junk tokens may stand in front of it, as for "Nx" above: rune icons read as text gave
+// "[_&l lx Craiceann's Rune of Warding" on a real 4K scan (R60). Never a word (3+ letters).
+const LONE_ONE = /^(?:(?!\S*\p{L}{3})\S+\s+)*?[lI|]\s?x\s+/u;
 
 // Sometimes the quantity marker comes back mangled past repair - "DIX
 // Warding Rune of Bodyguards" for "1x ...", observed on a real capture.
@@ -71,7 +73,18 @@ const GLUED_FOLD = /^([0158])(\p{L}{2,})(?=\s|$)/u;
 // junk OCR produces from the recipe-cost icon column bleeding into the crop.
 // Also covers the bare "1 " / "I " / "l " prefixes without an x (B5): nothing
 // proves those were a count, so they are dropped and the quantity stays unknown.
-const LEADING_NOISE = /^(?:\S{1,2}\s+|(?!\S*\p{L}{3})\S*\d\S*\s+)+/u;
+// The `\s*` is for junk that starts with punctuation, which reads as a space here.
+const LEADING_NOISE = /^\s*(?:\S{1,2}\s+|(?!\S*\p{L}{3})\S*\d\S*\s+)+/u;
+
+// The same at the end of a row: the panel's border art, when the region includes it,
+// comes back as a last token or two of one or two characters ("... of Recovery r:", R60).
+// Never a digit, which is part of the name ("(Level 5)").
+const TRAILING_JUNK = /(?:\s+[^\s\p{N}]{1,2})+\s*$/u;
+
+/** For a row that matched nothing as it stands; a real name could end in a short word. */
+export function dropTrailingJunk(raw: string): string {
+  return raw.replace(TRAILING_JUNK, "");
+}
 
 const LEADING_NON_ALPHA = /^[^\p{L}\p{N}]+/u;
 
