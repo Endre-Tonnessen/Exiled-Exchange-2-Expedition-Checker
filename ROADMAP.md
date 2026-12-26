@@ -651,30 +651,23 @@ search limit.
 
 ## 28. Place the Expedition box without fiddling
 
-**What:** make the green box right without the player having to be careful. Two parts,
-independent of each other:
-
-1. **Trim a box that is too wide**, for rune reading only. The price check keeps getting the
-   box exactly as drawn, so it can't change.
-2. **A default box that fits 16:9** (first use and **Reset region**). The game's panel scales
-   with the window's height, but the default is stored as fractions of the width, so on 16:9
-   it cuts the reward names.
+**What:** make the green box right without the player having to be careful: **trim a box that is
+too wide**, for rune reading only. The price check keeps getting the box exactly as drawn, so
+it can't change. (The other part, a default box that fits every screen shape, is done:
+FINDINGS R65.)
 
 **Why:** rune reading needs a tight fit. The app now shows how while the box is dragged
 (owner, 2026-12-26: that explains it well), but the player still has to do it by hand.
 
-**Known so far:** `notes/expedition/FINDINGS.md` R64 and R65. On two 4K panels, 220 box
+**Known so far:** `notes/expedition/FINDINGS.md` R64. On two 4K panels, 220 box
 placements each, 212 and 198 read right; the misses are boxes running well past the right
-edge of the rows, about 40 px at 4K, which part 1 is meant to catch.
+edge of the rows, about 40 px at 4K, which this is meant to catch.
 
-**Where:** `renderer/src/web/expedition-check/region.ts` (`DEFAULT_REGION`),
-`main/src/vision/expedition-runes/panel-detector.ts` (`locatePanelColumns`).
+**Where:** `main/src/vision/expedition-runes/panel-detector.ts` (`locatePanelColumns`).
 
-**First step:** part 2 is confirmed on a full 4K screenshot (2026-12-26): on 16:9 the default
-cuts every reward name. It fits 21:9, where it was probably drawn. For part 1, repeat the placement sweep; no placement that
-reads right today may be lost.
+**First step:** repeat the placement sweep; no placement that reads right today may be lost.
 
-**Related:** §27 idea 5 finds the panel by itself, which would make both parts unnecessary.
+**Related:** §27 idea 5 finds the panel by itself, which would make this unnecessary.
 
 **Status:** open, nothing started.
 

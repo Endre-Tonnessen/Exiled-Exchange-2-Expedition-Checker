@@ -145,7 +145,7 @@ import { keepOneCopy } from "../overlay/keep-one-copy";
 import { openWidgetSettings, settingsToOpenOnAdd } from "./open-on-add";
 import { looksLikeGemReward, normalize, parseLine } from "./parsing";
 import { buildExactPriceIndex, lookupPrice, priceKeyForRow } from "./price-key";
-import { DEFAULT_REGION } from "./region";
+import { defaultRegion } from "./region";
 import { joinEligibleRows } from "./row-join";
 import {
   emptyReason,
@@ -230,7 +230,7 @@ const freshlyCreated = isOnlyCopy && props.config.wmFlags[0] === "uninitialized"
 if (freshlyCreated) {
   props.config.mode = "hotkey";
   props.config.hotkey = "Shift + M";
-  props.config.region = { ...DEFAULT_REGION };
+  props.config.region = defaultRegion();
   positionRightOfRegion(props.config.region);
   props.config.pollIntervalMs = DEFAULT_POLL_INTERVAL_MS;
   props.config.showRawOcr = false;
