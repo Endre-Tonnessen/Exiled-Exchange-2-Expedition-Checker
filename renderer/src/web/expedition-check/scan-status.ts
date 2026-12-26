@@ -37,7 +37,7 @@ export function runeReplyToShow<T extends { pressTime: number }>(
   return latest !== null && latest.pressTime === pricedPressTime ? latest : shown;
 }
 
-// The over-wide-region hint. Prices resolving while the rune detector returns
+// The "fit the box" hint. Prices resolving while the rune detector returns
 // zero rows is the signature of a region too wide for the locator to find the
 // panel's frame. `runeReplyRows` is null until a rune reply arrives for the
 // current panel, so a slow or failed detection never shows a false hint.
@@ -49,11 +49,14 @@ export function runeReplyToShow<T extends { pressTime: number }>(
 // could not be loaded") has a different cause, and blaming the region width
 // would mislead. This matches the "No reward rows found" prefix of the string
 // in RuneDetector.ts, so change one and check the other.
-export function showTooWideHint(o: {
+// `allUnread`: rows were found, but every priced one says "runes ?". A box running
+// past the rows does that too (FINDINGS R64).
+export function showFitBoxHint(o: {
   trackRunes: boolean;
   pricedRows: number;
   runeReply: { pressTime: number; rows: number; diagnostic?: string } | null;
   pricedPressTime: number | null;
+  allUnread: boolean;
 }): boolean {
   return (
     o.trackRunes &&
@@ -61,7 +64,7 @@ export function showTooWideHint(o: {
     o.runeReply !== null &&
     o.pricedPressTime !== null &&
     o.runeReply.pressTime === o.pricedPressTime &&
-    o.runeReply.rows === 0 &&
+    (o.runeReply.rows === 0 || o.allUnread) &&
     (o.runeReply.diagnostic === undefined ||
       o.runeReply.diagnostic.startsWith("No reward rows found"))
   );

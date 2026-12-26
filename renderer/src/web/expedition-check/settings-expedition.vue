@@ -31,10 +31,7 @@
 
       <details class="text-xs text-gray-300">
         <summary class="cursor-pointer text-gray-300">{{ t(":region_details") }}</summary>
-        <ul class="list-disc pl-4 mt-1 flex flex-col gap-0.5">
-          <li>{{ t(":setup_tip_1") }}</li>
-          <li>{{ t(":setup_tip_2") }}</li>
-        </ul>
+        <RegionGuide class="mt-2 max-w-sm" />
         <div class="grid grid-cols-4 gap-2 mt-2">
           <label class="flex flex-col text-xs text-gray-300">
             x
@@ -132,6 +129,7 @@
 
     <SettingsSection :title="t(':section_runes')" :experimental="t(':experimental')">
       <div class="flex flex-col gap-1.5">
+        <div v-if="runeChoice !== 'off'" class="text-yellow-400">{{ t(":runes_fit") }}</div>
         <div class="font-medium">{{ t(":ask_runes") }}</div>
         <div class="text-xs text-gray-300">{{ t(":runes_rule") }}</div>
         <!-- The same rule as a picture: how far each kind of rune reaches in the chain. -->
@@ -232,9 +230,9 @@
       @mousedown="startDrag('move', $event)"
     >
       <div
-        class="absolute inset-x-0 top-0 text-center text-xs text-green-400 bg-black/60 py-0.5"
+        class="absolute inset-x-0 bottom-0 text-center text-sm text-green-400 bg-black/70 py-0.5"
       >
-        {{ regionLabel }}
+        {{ t(":fit_label") }}
       </div>
       <div
         v-for="corner in corners"
@@ -244,6 +242,16 @@
         :style="corner.style"
         @mousedown.stop="startDrag(corner.mode, $event)"
       ></div>
+    </div>
+    <!-- Only while dragging: the settings window is hidden then, so there is room for it. -->
+    <div
+      v-if="overlayActive && isDragging"
+      class="fixed pointer-events-none rounded border-2 border-green-500 bg-gray-900 p-4 text-base text-gray-100"
+      style="z-index: 10000; width: 30rem"
+      :style="guidePosition(configWidget.region!)"
+    >
+      <div class="text-2xl font-semibold mb-3">{{ t(":fit_title") }}</div>
+      <RegionGuide />
     </div>
   </Teleport>
 </template>
@@ -265,7 +273,7 @@ import {
   _configModelValue,
 } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
-import { DEFAULT_REGION } from "./region";
+import { DEFAULT_REGION, guidePosition } from "./region";
 import { ocrStatus, ocrStatusLine } from "./scan-status";
 
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
@@ -273,6 +281,7 @@ import UiCheckbox from "../ui/UiCheckbox.vue";
 import ExpeditionRow from "./ExpeditionRow.vue";
 import SettingsSection from "./SettingsSection.vue";
 import PreviewPicker from "./PreviewPicker.vue";
+import RegionGuide from "./RegionGuide.vue";
 import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND } from "./settings-preview";
 import { runeClass, type RuneDisplayMode } from "./rune-display";
 import type { RewardNames } from "./reward-names";
@@ -411,11 +420,6 @@ const regionPreviewStyle = computed(() => {
     // either way.
     boxShadow: isDragging.value ? "0 0 0 9999px rgba(0, 0, 0, 0.45)" : "none",
   };
-});
-
-const regionLabel = computed(() => {
-  const r = props.configWidget.region!;
-  return `x:${r.x.toFixed(2)} y:${r.y.toFixed(2)} w:${r.width.toFixed(2)} h:${r.height.toFixed(2)}`;
 });
 
 type DragMode = "move" | "resize-tl" | "resize-tr" | "resize-bl" | "resize-br";

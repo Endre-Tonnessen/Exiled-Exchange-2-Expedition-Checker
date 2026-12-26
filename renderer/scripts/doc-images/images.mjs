@@ -24,10 +24,10 @@ const ROW_SETTING = (i) => `${section("What each row tells you")}.children[${i +
 const RUNES = section("Rune tracking");
 const BOX = "document.querySelector('div.fixed.cursor-move')";
 
-// The reward rows (icons and text, as the guide says to include both) in the reference
-// screenshot, as fractions of the frame, with a small margin. The box stops short of the
-// settings window, which starts at 0.29 of the width at 1920 wide. Green box in Step 3.
-const REGION = { x: 0.02, y: 0.115, width: 0.28, height: 0.525 };
+// The reward rows (icons and text) in the reference screenshot, as fractions of the frame:
+// from the first rune to where the rows end, as the app asks for. Green box in Step 3.
+const REGION = { x: 0.0115, y: 0.109, width: 0.2575, height: 0.5 };
+const GUIDE = "document.querySelector('div.fixed.pointer-events-none.border-green-500')";
 
 /** Scrolls the settings pane so `sectionExpr`'s section starts at the top of it. */
 const scrollSectionToTop = (ctx, sectionExpr) =>
@@ -81,6 +81,19 @@ export const images = [
       // icons) sits at the very top of the reference screenshot.
       pad: { l: 12, t: -3, r: 15, b: 10 },
     },
+  },
+  {
+    file: "ExpeditionFitBox.png",
+    // What shows while the box is dragged: pressed, not released, so the guide stays.
+    steps: async (ctx) => {
+      await ctx.addExpeditionWidget();
+      await ctx.setRegion(REGION);
+      const [x, y] = await ctx.page.center(BOX);
+      await ctx.page.mouse("mousePressed", x, y);
+      await ctx.page.waitFor(`!!(${GUIDE})&&${GUIDE}.querySelector('img').complete`);
+    },
+    marks: [],
+    crop: { around: [BOX, GUIDE], pad: { l: 12, t: 12, r: 12, b: 12 } },
   },
   {
     file: "ExpeditionSettings.png",
