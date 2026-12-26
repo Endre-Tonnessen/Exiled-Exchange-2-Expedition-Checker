@@ -38,8 +38,6 @@ poe.ninja price beside each one. Only the price shows by default; the reward's n
 optional (**With name** in the settings). Prices are coloured by rank among the rows on
 screen: highest green, lowest red, the rest yellow.
 
-The examples below show the names (images from an older version, where the name came second):
-
 | | | |
 | --- | --- | --- |
 | ![Expedition Price Check example 1](./docs/reference-images/ExpeditionPriceCheck1.png) | ![Expedition Price Check example 2](./docs/reference-images/ExpeditionPriceCheck2.png) | ![Expedition Price Check example 3](./docs/reference-images/ExpeditionPriceCheck3.png) |
