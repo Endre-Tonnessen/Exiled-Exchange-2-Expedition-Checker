@@ -135,3 +135,26 @@ describe("both paths agree on the same split", () => {
     });
   }
 });
+
+// FINDINGS R60: rune icons read as text in front of the count, on a real 4K scan.
+describe("splitRowQuantity: junk that starts with punctuation", () => {
+  it("finds the lone-stroke count behind it", () => {
+    expect(splitRowQuantity("[_&l lx Craiceann's Rune of Warding")).toEqual({
+      quantity: 1,
+      explicitQuantity: true,
+      rest: "Craiceann's Rune of Warding",
+    });
+  });
+
+  it("is dropped when no count follows, like junk that starts with a letter", () => {
+    expect(splitRowQuantity("[_&l Craiceann's Rune of Warding")).toEqual({
+      quantity: 1,
+      explicitQuantity: false,
+      rest: "Craiceann's Rune of Warding",
+    });
+  });
+
+  it("a stroke and x behind a real word is not a count", () => {
+    expect(splitRowQuantity("Orb lx Alchemy")).toMatchObject({ explicitQuantity: false, rest: "Orb lx Alchemy" });
+  });
+});

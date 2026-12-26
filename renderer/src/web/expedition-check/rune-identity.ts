@@ -31,7 +31,7 @@
 // see EXPEDITION_RUNE_TRACKING.md.
 
 import { distance } from "fastest-levenshtein";
-import { splitRowQuantity } from "./row-text";
+import { dropTrailingJunk, splitRowQuantity } from "./row-text";
 
 export interface Combination {
   name: string;
@@ -172,8 +172,26 @@ function ambiguityReason(pool: Combination[]): "level" | "quantity" | "name" {
  * level-0 recipe or a 6-rune level-20 one and the text does not say which. It is
  * ignored when it would leave nothing, and it never touches a unique answer, so
  * a wrong count cannot turn a text-certain row into a wrong one.
+ *
+ * A text that matches nothing is tried once more without the short junk OCR can add after
+ * the name (R60). Only then, so a row that matches as it stands is never changed, and only
+ * for an exact name: with the fuzzy match too, a cut-off "Unique Body A" was a Unique Bow.
  */
 export function resolveRecipe(
+  table: CombinationTable,
+  rawRowText: string,
+  countHint?: number,
+): RecipeLookup {
+  const found = matchRecipe(table, rawRowText, countHint);
+  if (found.status !== "no-match") return found;
+  const trimmed = dropTrailingJunk(rawRowText);
+  const { key } = normalizeComboRowText(trimmed);
+  return trimmed !== rawRowText && keyedRecipes(table).some((e) => e.key === key)
+    ? matchRecipe(table, trimmed, countHint)
+    : found;
+}
+
+function matchRecipe(
   table: CombinationTable,
   rawRowText: string,
   countHint?: number,
