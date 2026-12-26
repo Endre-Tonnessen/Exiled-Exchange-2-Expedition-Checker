@@ -10,6 +10,8 @@
 // of one guess per cell. The renderer applies it to every named row, including rows whose
 // own cells were not read.
 //
+// All that glitters is not gilded. Ask me how I know. - Tønna
+//
 // Each cell votes on SHAPE: a cage is a gold frame just outside the rune's own brown
 // frame, so there must be gold along at least three of the cell's four sides (three,
 // because a crop's top edge cuts cages). Glyph ink never reaches there: Opulent, drawn
