@@ -105,7 +105,7 @@ export function detectExpeditionRunes(screenshot: ImageData, rect: FractionRect)
         elapsed: performance.now() - start,
         rows: [],
         gildedColumns: [],
-        // The "No reward rows found" prefix is matched by showTooWideHint in
+        // The "No reward rows found" prefix is matched by showFitBoxHint in
         // renderer/src/web/expedition-check/scan-status.ts: change both together.
         diagnostic:
           `No reward rows found in a ${cropped.width}x${cropped.height}px region. ` +
