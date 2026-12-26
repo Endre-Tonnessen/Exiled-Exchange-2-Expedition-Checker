@@ -58,8 +58,8 @@ Names the runes that stay with you for the rest of the explosion chain, and warn
 good or dangerous ones. Off by default: pick what to show under **Rune tracking** in the
 Expedition widget's settings.
 
-> **Fiddly about the capture box:** runes are only read well when the green box
-> [fits tightly around the reward rows](./guides/expedition-price-check.md#setup).
+> **Fiddly:** for best results,
+> [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
 
 | | |
 | --- | --- |
