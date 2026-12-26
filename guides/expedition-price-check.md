@@ -20,27 +20,33 @@ runes. [Back to the README](../README.md#expedition-price-check)
 
 ## Settings
 
-Hover the widget and click **Edit**. Each visual option shows a preview; pick the one you like.
+Hover the widget and click **Edit**. Each question is answered by a picture: click the row you want to see in game.
 
-![Reward names and Price colours settings](../docs/reference-images/ExpeditionSettings.png)
+![Settings for the reward name and the price colours](../docs/reference-images/ExpeditionSettings.png)
 
 Worth knowing:
 
-- **Reward names** are hidden by default. Turn on **Full** if a price looks wrong, to see what was read.
+- **With name** adds the reward's name at the end of the row, to check what was read when a price looks wrong.
 - **Show automatically when the panel opens** (experimental) needs no hotkey, but scans the screen all the time.
-- **Track runes** (experimental) is off by default; while off, no rune analysis runs.
+- **No runes** is the default; while chosen, no rune analysis runs. The rune choices are experimental.
 - **Troubleshooting** (collapsed) can list the raw text OCR read.
 
 ## Rune markers
 
-![Rune display modes and marker legend](../docs/reference-images/ExpeditionRuneDisplay.png)
+A rune in a gold frame affects the Remnant you pick it on **and every later one** in the
+explosion chain. The others affect only their own Remnant. So **Only the runes that stay**
+names just the gold-framed ones; **Every rune** names all of them, in the game's order.
 
-| Marker | Meaning |
+![Rune choices and what the colours mean](../docs/reference-images/ExpeditionRuneDisplay.png)
+
+| Look | Meaning |
 | --- | --- |
-| Filled red `⚠` | Gilded trap (currently Oath). It carries on to later encounters. |
-| Filled green `★` | Gilded great rune, e.g. Opulent (higher monster rarity for the rest of the chain). |
-| Dimmed | Notable, but not gilded: affects this pick only. |
-| Gold underline | Gilded, in the two-line modes. |
+| Gold underline | Gold frame in the game: stays for the rest of the chain. |
+| Filled green | Worth taking a lower price for (currently Opulent). |
+| Filled red | Dangerous (currently Oath). |
+| Green, orange, white text | A plus, a minus, no opinion recorded. |
+| Grey | Affects this Remnant only. |
+| `runes ?` | The frames could not be read, so check the game. |
 
 Ratings are community opinion, in
 [`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json); most runes are unrated.
@@ -48,7 +54,7 @@ Ratings are community opinion, in
 ## Limitations
 
 - **Windows and English clients only** (Windows OCR, English recipe table).
-- **Gilding is sometimes missed** (about 4 in 5 found). It answers nothing rather than guess.
+- **Gold frames cannot always be read**, mostly on small or unusually bright or dark panels. The row then says `runes ?` rather than guess.
 - **Ambiguous text gives no answer** rather than a wrong price or rune.
 
 When a scan finds nothing, the widget says why.

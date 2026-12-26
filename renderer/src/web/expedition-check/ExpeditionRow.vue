@@ -4,50 +4,20 @@
   tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 -->
 <template>
-  <!-- Price first and never truncated (the primary information at a glance);
-       name second, smaller and muted, free to truncate - it exists for the edge
-       case of checking what OCR actually recognized, not to be read during
-       normal play. Price-first also means every price starts at the same
-       left-aligned X by construction, so no width computation is needed just to
-       keep them lined up. -->
-  <div class="flex items-baseline gap-x-2" :class="{ 'flex-wrap': names === 'full' }">
+  <!-- Always ONE line. At 4K the game's rows are about 95 px apart and one line takes 90, so
+       a second line hides the box above (FINDINGS R62). Price first, so every price starts
+       at the same place; the name last, as it is only for checking what was read, and it is
+       what gets cut when the space is limited (the settings cards). -->
+  <div class="flex items-baseline gap-x-3 whitespace-nowrap">
     <span class="shrink-0 text-lg font-semibold" :class="priceClass">{{ row.priceText }}</span>
-    <!-- Off by default (reward-names.ts): only needed to spot a misread. "short"
-         and "full" share this markup; the widget's width is what differs. -->
-    <span
-      v-if="names !== 'hidden'"
-      class="min-w-0 text-sm text-gray-500"
-      :class="names === 'short' ? 'truncate' : ''"
+    <span v-if="mode && (listed.length || row.runesUnread)" class="shrink-0 flex items-baseline gap-x-2">
+      <span v-for="rune in listed" :key="rune.index" :class="runeClass(rune)" :title="runeTitle(rune)">{{
+        rune.runeId ?? "?"
+      }}</span>
+      <span v-if="row.runesUnread" class="text-gray-500">{{ t("expedition_check.runes_unread") }}</span>
+    </span>
+    <span v-if="names === 'shown'" class="min-w-0 truncate text-sm text-gray-500"
       >{{ row.quantity }}x {{ row.displayName }}</span
-    >
-    <!-- Named inline, on the price's own line, so this costs no extra height -
-         the thing that lets a panel with many choices stay legible. Sits beside
-         the price because that is the number it argues with: a gilded trap
-         means "this price is a lure". -->
-    <span
-      v-for="rune in highlights"
-      :key="rune.index"
-      class="shrink-0"
-      :class="markerClass(rune)"
-      :title="runeTitle(rune)"
-      >{{ markerText(rune) }}</span
-    >
-  </div>
-  <!-- Full rune list, second line - only in the detail modes. This is what
-       makes rows two lines tall, which is why "summary" omits it entirely
-       rather than trying to shrink it. Gilded runes are underlined in gold:
-       those are the slots that propagate, and they are what the whole feature
-       exists for. -->
-  <div
-    v-if="mode !== 'summary' && row.runes.length"
-    class="flex items-baseline gap-1.5 text-xs leading-tight"
-  >
-    <span
-      v-for="rune in listed"
-      :key="rune.index"
-      :class="runeClass(rune)"
-      :title="runeTitle(rune)"
-      >{{ runeLabel(rune) }}{{ RATING_MARK[rune.rating] }}</span
     >
   </div>
 </template>
@@ -57,14 +27,10 @@
 // widget places it absolutely against the game's own rows, the settings preview
 // stacks a few of them normally - so both get identical markup from one source.
 import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import {
-  RATING_MARK,
-  markerClass,
-  markerText,
   runeClass,
-  runeLabel,
   runeTitle,
-  rowHighlights,
   runesToShow,
   type RuneDisplayMode,
   type ExpeditionRowData,
@@ -73,7 +39,8 @@ import type { RewardNames } from "./reward-names";
 
 const props = defineProps<{
   row: ExpeditionRowData;
-  mode: RuneDisplayMode;
+  /** null: rune tracking is off */
+  mode: RuneDisplayMode | null;
   names: RewardNames;
   /** Already-resolved colour for the price, so this component stays free of
    * ranking logic - the widget computes it from the live panel, the preview
@@ -81,6 +48,6 @@ const props = defineProps<{
   priceClass: string;
 }>();
 
-const highlights = computed(() => rowHighlights(props.row.runes));
-const listed = computed(() => runesToShow(props.row.runes, props.mode));
+const { t } = useI18n();
+const listed = computed(() => (props.mode ? runesToShow(props.row.runes, props.mode) : []));
 </script>

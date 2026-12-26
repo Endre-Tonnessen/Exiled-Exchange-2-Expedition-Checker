@@ -6,7 +6,9 @@
 <template>
   <Widget :config="config" move-handles="corners" :inline-edit="false">
     <!-- Tønna was here. Probably at 2 AM. -->
-    <div data-origin="tonna-expedition" :style="{ width: containerWidth }">
+    <!-- The messages get a fixed width, or they squeeze to one word per line; the rows
+         size themselves. -->
+    <div data-origin="tonna-expedition" :style="rows.length ? undefined : { width: '26ch' }">
       <div v-if="!config.region" class="widget-default-style p-3 text-gray-100 text-lg text-gray-500">
         {{ t(":no_region") }}
       </div>
@@ -63,17 +65,19 @@
         </div>
         <!-- Sized to the same on-screen height as the capture region (regionHeightVh)
              so each row's `top: Y%` lands next to its actual row in the game panel,
-             rather than the rows being stacked top-to-bottom in a separate list. -->
-        <div v-else :style="{ position: 'relative', height: regionHeightVh }">
+             rather than the rows being stacked top-to-bottom in a separate list.
+             All rows share one grid cell: each box fits its own text, and the widget gets
+             the width of the widest, which absolute positioning would not give it. -->
+        <div v-else class="grid justify-items-start items-start" :style="{ height: regionHeightVh }">
           <div
             v-for="(row, i) in rows"
             :key="i"
-            class="widget-default-style absolute left-0 w-full px-3 py-1.5 whitespace-nowrap"
+            class="widget-default-style relative px-3 py-1.5"
             :style="rowStyle(row)"
           >
             <ExpeditionRow
               :row="row"
-              :mode="config.runeDisplay"
+              :mode="config.trackRunes ? config.runeDisplay : null"
               :names="config.rewardNames"
               :price-class="priceColorClass(row)"
             />
@@ -87,7 +91,7 @@
             showTooWideHint({
               trackRunes: config.trackRunes === true,
               pricedRows: rows.filter((r) => r.priceText !== '?').length,
-              runeReply,
+              runeReply: runeReply && { ...runeReply, rows: runeReply.rows.length },
               pricedPressTime,
             })
           "
@@ -145,6 +149,7 @@ import {
   emptyReason,
   nextOcrStatus,
   ocrStatus,
+  runeReplyToShow,
   showTooWideHint,
 } from "./scan-status";
 import {
@@ -158,7 +163,8 @@ import {
   type ResolvedRune,
 } from "./rune-value";
 import ExpeditionRow from "./ExpeditionRow.vue";
-import { migrateRewardNames, rowsWidth } from "./reward-names";
+import { migrateRewardNames } from "./reward-names";
+import { gildingUnread, migrateRuneDisplay } from "./rune-display";
 import { followRegion, regionKey } from "./region-follow";
 
 // Prices are searched in every poe.ninja category, not a curated list: which
@@ -229,7 +235,7 @@ if (freshlyCreated) {
   props.config.colorCodeValues = true;
   props.config.rewardNames = "hidden";
   props.config.trackRunes = false;
-  props.config.runeDisplay = "summary";
+  props.config.runeDisplay = "gilded";
   props.config.continuousScan = false;
   wm.show(props.config.wmId);
 }
@@ -238,18 +244,15 @@ if (freshlyCreated) {
 if (props.config.colorCodeValues === undefined) {
   props.config.colorCodeValues = true;
 }
-// Unlike the backfills around it, this one also changes an existing widget: names
-// are hidden for everyone, whatever the old uncapNameWidth checkbox held (owner).
+// Unlike the backfills around them, these two also replace values older versions saved.
 migrateRewardNames(props.config);
+migrateRuneDisplay(props.config);
 // Rune tracking defaults OFF, including for existing widgets: it is a new,
 // second layer on top of pricing that already works, and an upgrade should not
 // silently start doing extra per-frame image analysis for someone who never
 // asked for it.
 if (props.config.trackRunes === undefined) {
   props.config.trackRunes = false;
-}
-if (props.config.runeDisplay === undefined) {
-  props.config.runeDisplay = "summary";
 }
 // Continuous watching defaults OFF, including for existing widgets, for the
 // same reason rune tracking does: it makes the app do real, repeated work
@@ -338,18 +341,30 @@ interface RuneRow {
   cells: RuneCell[];
 }
 
-const runeRows = shallowRef<RuneRow[]>([]);
-// Which rune slots are gilded, one answer for every row of the panel.
-const gildedColumns = shallowRef<GildedColumns>([]);
-// Last rune reply (with its press) and the press of the text reply that set
-// rawRows; the "region too wide" hint needs them equal. Display only: never
-// requests detection.
-const runeReply = shallowRef<{
+interface RuneReply {
   pressTime: number;
-  rows: number;
+  rows: RuneRow[];
+  /** which rune slots are gilded, one answer for every row of the panel */
+  gildedColumns: GildedColumns;
   diagnostic?: string;
-} | null>(null);
+}
+
+// The rune reply on screen, null until there is one: "no reply yet" and "a reply with zero
+// rows" differ, since only the latter can mean the region is too wide.
+const runeReply = shallowRef<RuneReply | null>(null);
+// The newest one, which may still wait for its text (runeReplyToShow).
+let latestRuneReply: RuneReply | null = null;
+// The press of the text reply that set rawRows.
 const pricedPressTime = shallowRef<number | null>(null);
+
+function pairRuneReply() {
+  runeReply.value = runeReplyToShow(latestRuneReply, runeReply.value, pricedPressTime.value);
+}
+
+function clearRunes() {
+  latestRuneReply = null;
+  runeReply.value = null;
+}
 // OCR line count of the last non-confirming hotkey reply, to tell "no text"
 // from "text but no reward rows".
 const lastEmptyLineCount = shallowRef(0);
@@ -394,11 +409,7 @@ watch(
     // Clear stale rune results the moment the layer is switched off, so the
     // display cannot keep showing hints derived from a scan that is no longer
     // running.
-    else {
-      runeRows.value = [];
-      gildedColumns.value = [];
-      runeReply.value = null;
-    }
+    else clearRunes();
   },
   { immediate: true },
 );
@@ -410,19 +421,9 @@ watch(
 // computed from window.innerWidth/innerHeight, not a CSS-relative ancestor).
 const regionHeightVh = computed(() => `${(props.config.region?.height ?? 0) * 100}vh`);
 
-// Fits the longest currently-visible row, using a `ch`-based per-character
-// estimate; "short" names use a fixed compact width and truncate within it
-// (see reward-names.ts and the row markup).
-const containerWidth = computed(() =>
-  rowsWidth(
-    rows.value,
-    props.config.rewardNames,
-    props.config.trackRunes ? props.config.runeDisplay : null,
-  ),
-);
-
 function rowStyle(row: DisplayRow) {
   return {
+    gridArea: "1 / 1",
     top: `calc(${row.y * 100}% + ${(row.height * 100) / 2}% )`,
     transform: "translateY(-50%)",
   };
@@ -666,9 +667,7 @@ function closePanel() {
   // The rune layer replies on its own event and is never cleared by the
   // pricing path, so without this a closed panel's last detection would sit
   // here waiting to be joined onto whatever text the NEXT panel produces.
-  runeRows.value = [];
-  gildedColumns.value = [];
-  runeReply.value = null;
+  clearRunes();
   pricedPressTime.value = null;
   // In hotkey mode this is what stops the timer again: it only ran to notice
   // this moment. In continuous mode shouldWatch() keeps it running.
@@ -714,6 +713,7 @@ interface DisplayRow {
    * caged one" field: a row can carry more than one gilded rune. An earlier
    * version stored one here and silently dropped the rest. */
   runes: ResolvedRune[];
+  runesUnread: boolean;
 }
 
 // Every line that parses as a plausible reward row (parseLine already rejects the
@@ -751,7 +751,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
   const strips = props.config.trackRunes
     ? joinEligibleRows(
         sourceRows,
-        runeRows.value,
+        runeReply.value?.rows ?? [],
         parsedRows.map((p) => p !== null),
       )
     : [];
@@ -761,7 +761,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
       ? trustedColumns(
           comboTable.value,
           sourceRows.map((r, i) => ({ text: r.text, strip: strips[i] ?? null })),
-          gildedColumns.value,
+          runeReply.value?.gildedColumns ?? [],
         )
       : [];
 
@@ -791,7 +791,9 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
       totalValue,
       valueTier: null, // filled in below, once every row's totalValue is known
       runes,
-
+      // Only once a reply is in: before that the runes are on their way, not unread.
+      runesUnread:
+        props.config.trackRunes && runeReply.value !== null && gildingUnread(runes, entry != null),
     });
   }
 
@@ -863,7 +865,6 @@ function priceColorClass(row: DisplayRow): string {
   return "text-gray-100";
 }
 
-
 Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   if (!isOnlyCopy || e.target !== "expedition-price") return;
   // Expresses interest right when we're about to need fresh prices, matching how
@@ -919,6 +920,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
     panelOpen.value = true;
     rawRows.value = newRows;
     pricedPressTime.value = e.pressTime;
+    pairRuneReply();
     // Real results supersede the acknowledgement immediately.
     showScanAck.value = false;
     // In hotkey mode the timer isn't running yet - this reply is what starts
@@ -957,15 +959,8 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   // A late reply arriving after the layer was switched off must not repopulate
   // the display - the request that produced it was already in flight.
   if (!props.config.trackRunes) return;
-  runeRows.value = e.rows;
-  gildedColumns.value = e.gildedColumns;
-  // Kept apart from runeRows so "no reply yet" (null) and "replied with zero
-  // rows" (0) differ: only the latter can mean the region is too wide.
-  runeReply.value = {
-    pressTime: e.pressTime,
-    rows: e.rows.length,
-    diagnostic: e.diagnostic,
-  };
+  latestRuneReply = e;
+  pairRuneReply();
 });
 
 // Rebuilt from getFlatPriceEntries()'s current snapshot each time the rows are

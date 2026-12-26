@@ -19,6 +19,9 @@ const byText = (selector, text) =>
   `[...document.querySelectorAll(${JSON.stringify(selector)})].find(e=>e.innerText.trim().toLowerCase()===${JSON.stringify(text.toLowerCase())})`;
 const section = (title) =>
   `[...document.querySelectorAll('section')].find(s=>s.querySelector('h3')&&s.querySelector('h3').innerText.trim().toLowerCase().startsWith(${JSON.stringify(title.toLowerCase())}))`;
+// The settings that say what a row shows: 0 the name, 1 the price. The runes have a section.
+const ROW_SETTING = (i) => `${section("What each row tells you")}.children[${i + 1}]`;
+const RUNES = section("Rune tracking");
 const BOX = "document.querySelector('div.fixed.cursor-move')";
 
 // The reward rows (icons and text, as the guide says to include both) in the reference
@@ -81,37 +84,37 @@ export const images = [
   },
   {
     file: "ExpeditionSettings.png",
-    // Display section: the Reward names and Price colours cards.
+    // The name and price cards.
     steps: async (ctx) => {
       await ctx.addExpeditionWidget();
-      await scrollSectionToTop(ctx, section("Display"));
+      await scrollSectionToTop(ctx, section("What each row tells you"));
     },
     marks: [],
     crop: {
-      around: [section("Display")],
+      around: [ROW_SETTING(0), ROW_SETTING(1)],
       pad: { l: 10, t: 6, r: 10, b: 6 },
     },
   },
   {
     file: "ExpeditionRuneDisplay.png",
-    // Track runes ticked: the rune display cards and the marker legend appear.
+    // The rune cards with a rune choice picked, so the colour legend shows too.
     steps: async (ctx) => {
       await ctx.addExpeditionWidget();
-      // innerText comes back lower-cased (the UI font is small-caps), so match case-insensitively.
-      // Scrolled into view first: a real mouse click lands on whatever is at that point.
-      await ctx.page.eval(`${byText("button", "Track runes")}.scrollIntoView({block:'center'})`);
-      await ctx.page.click(byText("button", "Track runes"));
-      await ctx.page.waitFor("[...document.querySelectorAll('section')].some(s=>/gilded runes/i.test(s.innerText))");
       // The three stacked cards are taller than the settings window's 38rem cap, and a crop
-      // of the section would run into the Save/Cancel footer. Lift the cap for this image.
+      // of them would run into the Save/Cancel footer. Lift the cap for this image.
       await ctx.page.eval(
         `document.head.insertAdjacentHTML('beforeend','<style>[class*=_window_]{max-height:60rem !important}</style>')`,
       );
-      await scrollSectionToTop(ctx, section("Succession runes"));
+      const card = `${RUNES}.querySelectorAll('[role=radio]')[1]`;
+      // Scrolled into view first: a real mouse click lands on whatever is at that point.
+      await ctx.page.eval(`${card}.scrollIntoView({block:'center'})`);
+      await ctx.page.click(card);
+      await ctx.page.waitFor(`/no opinion recorded/i.test(${RUNES}.innerText)`);
+      await scrollSectionToTop(ctx, RUNES);
     },
     marks: [],
     crop: {
-      around: [section("Succession runes")],
+      around: [RUNES],
       pad: { l: 10, t: 6, r: 10, b: 6 },
     },
   },

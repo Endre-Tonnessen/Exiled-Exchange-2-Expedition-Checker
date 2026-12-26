@@ -57,20 +57,6 @@ export function runeVerdict(
   return { rating: entry.rating, why: entry.why ?? null };
 }
 
-/** Ordering used to pick the most noteworthy rune in a row. Worst first is deliberate: a trap you are about to take matters more than a good rune you might miss. */
-const RATING_URGENCY: Record<RuneRating, number> = {
-  trap: 0,
-  great: 1,
-  poor: 2,
-  good: 3,
-  neutral: 4,
-  unrated: 5,
-};
-
-export function moreUrgent(a: RuneRating, b: RuneRating): boolean {
-  return RATING_URGENCY[a] < RATING_URGENCY[b];
-}
-
 let combinationsPromise: Promise<CombinationTable> | null = null;
 let ratingsPromise: Promise<RuneRatingsFile> | null = null;
 
@@ -142,6 +128,9 @@ export type GildedColumns = readonly (boolean | null)[];
  * exactly that many (or, for a name with several recipes, with as many as one of them).
  * The cost, measured 2026-12-26: four 1280-wide captures whose rows really are misread by a
  * cell show "not read" although their columns were right.
+ * Rows whose text matches no recipe are left out, so columns shifted in most rows pass when
+ * those rows are the unnamed ones. Counting them as disagreement was tried: it withheld 11
+ * more right answers, and one misread name would blank a two-row panel.
  */
 export function trustedColumns(
   table: CombinationTable,

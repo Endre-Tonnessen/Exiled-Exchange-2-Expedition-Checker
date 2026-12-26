@@ -35,10 +35,8 @@ community PoE2 tools into one tool for my own use.
 
 OCRs the reward rows of the Expedition "Runeshape Combinations" panel and shows a live
 poe.ninja price beside each one. Only the price shows by default; the reward's name is
-optional (the **Reward names** setting). Prices are coloured by rank among the rows on
+optional (**With name** in the settings). Prices are coloured by rank among the rows on
 screen: highest green, lowest red, the rest yellow.
-
-The examples below have **Reward names** on:
 
 | | | |
 | --- | --- | --- |
@@ -49,8 +47,9 @@ Adding the widget opens its settings, where you place the capture region.
 
 ## Rune detection (experimental)
 
-Names the runes in each reward row and warns about good or dangerous ones. Off by
-default: turn on **Track runes** in the Expedition widget's settings.
+Names the runes that stay with you for the rest of the explosion chain, and warns about
+good or dangerous ones. Off by default: pick what to show under **Rune tracking** in the
+Expedition widget's settings.
 
 | | |
 | --- | --- |
