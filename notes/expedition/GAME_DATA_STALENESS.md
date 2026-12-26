@@ -14,7 +14,7 @@ evidence is below.
 
 | What | Kind | Fails how | Refreshes how | Risk |
 | --- | --- | --- | --- | --- |
-| `rune-combinations.json` (322 recipes, all of poe2db's) | poe2db data, scraped by our own script | **Silently wrong rune names.** Identity resolution is entirely this file | `renderer/scripts/update-rune-combinations.mjs`, guarded by a data test — see below | **Highest** |
+| `rune-combinations.json` (324 recipes, all of poe2db's) | poe2db data, scraped by our own script | **Silently wrong rune names.** Identity resolution is entirely this file | `renderer/scripts/update-rune-combinations.mjs`, guarded by a data test — see below | **Highest** |
 | `rune-ratings.json` (6 runes) | Hand-compiled opinion | Recommends a trap, or misses one | Hand-edited; no date stamp | High |
 | `PANEL_GEOMETRY_DEFAULTS`, `DEFAULT_TIER_THRESHOLDS` | Pixel calibration | Rows/cells/cages misdetected after any UI restyle, or a new *frame* colour | Hand-tuned against captures | Medium — **but now has a tripwire** (§2) |
 | `parsing.ts` literals — `"runeshape"`, `skill\|spirit\|support`, gem level regex | UI text | Panel-open detection and gem pricing stop working | Hand-edited | Medium; also breaks under localisation |

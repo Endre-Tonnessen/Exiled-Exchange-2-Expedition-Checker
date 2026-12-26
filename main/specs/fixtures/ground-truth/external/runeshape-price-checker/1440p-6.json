@@ -1,6 +1,7 @@
 {
   "notes": "RS 1440p capture (their 6 Raw.png): seven rows of 6,6,6,6,6,6,4 icons; gilded cell 1 in every row and cell 5 as well in rows 0-5 (two cages per row). Counts and indices from RuneTwoGildedRowFixtureTests; row text and the gilded rune names (checked against our table, see runeId) from RuneCombinationFixtureTests. runeIds come from our rune-combinations.json. carriesForward false at the other cells. tier omitted: RS does not dictate frame colour. A partial eighth row is cut off at the bottom edge and not recorded (RS counts seven). Marked row 0 partial: top (the capture's top edge cuts the row's succession cage, so it is optional in grading).",
   "source": "RuneshapePriceChecker tests/src/OCR/RuneTwoGildedRowFixtureTests.cs and tests/src/Runes/RuneCombinationFixtureTests.cs",
+  "oldRecipes": ["Refutation"],
   "image": "external/runeshape-price-checker/1440p-6.png",
   "region": null,
   "screenHeight": 1440,
