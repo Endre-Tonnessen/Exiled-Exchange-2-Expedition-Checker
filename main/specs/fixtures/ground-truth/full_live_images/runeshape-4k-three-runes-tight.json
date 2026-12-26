@@ -1,0 +1,65 @@
+{
+  "notes": "Own 4K playtest screenshot, 2026-12-26, cropped to the box a player is asked to draw: from just before the first rune to just inside the end of the rows, with empty parchment below. Three rows of three runes, the case where a tight box lost the first rune of two rows (FINDINGS R64). Read from the image: names, amounts, cell counts, the blue frame on cell 3. The gold cage on cell 2 in every row was confirmed by the owner in play. The caged cell's own frame colour is hidden, so its tier is omitted. runeId comes from the recipe table: each reward and amount matches one three-rune recipe with these icons.",
+  "image": "full_live_images/runeshape-4k-three-runes-tight.png",
+  "region": null,
+  "screenHeight": 2160,
+  "rows": [
+    {
+      "rewardText": "6x Blacksmith's Whetstone",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "rage"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "adaptive"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Protective Alloy",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "sky"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "rebirth"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "bloodletting"
+        }
+      ]
+    },
+    {
+      "rewardText": "1x Chaos Orb",
+      "cells": [
+        {
+          "tier": "none",
+          "carriesForward": false,
+          "runeId": "adaptive"
+        },
+        {
+          "carriesForward": true,
+          "runeId": "tidal"
+        },
+        {
+          "tier": "blue",
+          "carriesForward": false,
+          "runeId": "bloodletting"
+        }
+      ]
+    }
+  ]
+}

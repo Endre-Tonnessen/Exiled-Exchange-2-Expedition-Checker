@@ -85,7 +85,7 @@
     "rowsPhantom": 0,
     "cellCountExact": 2,
     "tierCorrect": 0,
-    "cageCorrect": 22
+    "cageCorrect": 23
   },
   "external/runehelper/1280/test04.json": {
     "rowsDetected": 11,
@@ -299,9 +299,9 @@
     "rowsDetected": 4,
     "rowsFound": 4,
     "rowsPhantom": 0,
-    "cellCountExact": 2,
+    "cellCountExact": 3,
     "tierCorrect": 0,
-    "cageCorrect": 8
+    "cageCorrect": 10
   },
   "external/runeshape-price-checker/1440p-3.json": {
     "rowsDetected": 9,
@@ -366,6 +366,14 @@
     "cellCountExact": 8,
     "tierCorrect": 36,
     "cageCorrect": 36
+  },
+  "full_live_images/runeshape-4k-three-runes-tight.json": {
+    "rowsDetected": 3,
+    "rowsFound": 3,
+    "rowsPhantom": 0,
+    "cellCountExact": 3,
+    "tierCorrect": 3,
+    "cageCorrect": 9
   },
   "More_complex_test_1/full_uncropped_3rows.json": {
     "rowsDetected": 3,

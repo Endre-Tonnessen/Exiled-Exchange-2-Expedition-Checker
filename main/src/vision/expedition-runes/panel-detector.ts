@@ -478,6 +478,14 @@ export function findCellPlate(
  * rather than leaving an obviously oversized gap, and pitch arithmetic cannot tell that
  * from a genuine cell.
  *
+ * The search starts past marginXFraction, to stay clear of the panel's frame. In a box drawn
+ * tightly around the rows that hides the first cell's border, which is then guessed back from
+ * the pitch. A row of three runes leaves two gaps, too few to measure a pitch by: two of three
+ * rows lost their first cell, and the panel its gilding (R64). So a row with that few cells is
+ * searched again from the crop's own edge, and the second answer counts if it found more.
+ * Not done for every row: there the row bar's own edge can pass for a border (measured, three
+ * small captures lost a row each).
+ *
  * @returns cells in full-image pixel coordinates
  */
 export function detectCellsInRow(
@@ -488,12 +496,30 @@ export function detectCellsInRow(
   geometry: PanelGeometry = PANEL_GEOMETRY_DEFAULTS,
   thresholds: TierThresholds | null = null,
 ): CellRect[] {
+  const margin = Math.round(grayMat.cols * geometry.marginXFraction);
+  const search = (from: number) =>
+    findCellsFrom(from, margin, grayMat, hsvMat, rowTop, rowBottom, geometry, thresholds);
+  const cells = search(margin);
+  if (cells.length > 2) return cells;
+  const fromEdge = search(0);
+  return fromEdge.length > cells.length ? fromEdge : cells;
+}
+
+function findCellsFrom(
+  xMin: number,
+  margin: number,
+  grayMat: any,
+  hsvMat: any,
+  rowTop: number,
+  rowBottom: number,
+  geometry: PanelGeometry,
+  thresholds: TierThresholds | null,
+): CellRect[] {
   const cols: number = grayMat.cols;
   const zoneTop = rowTop;
   const zoneBottom = rowTop + Math.round((rowBottom - rowTop) * geometry.iconZoneHeightFraction);
   const zoneHeight = zoneBottom - zoneTop;
-  const xMin = Math.round(cols * geometry.marginXFraction);
-  const xMax = Math.min(cols - xMin, xMin + Math.round(cols * geometry.maxStripFraction));
+  const xMax = Math.min(cols - margin, margin + Math.round(cols * geometry.maxStripFraction));
   if (zoneHeight <= 0 || xMax - xMin < 4) return [];
 
   const data: Uint8Array = grayMat.data;

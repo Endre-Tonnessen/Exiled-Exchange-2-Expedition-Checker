@@ -210,4 +210,12 @@ describe("detectCellsInRow frame at the left edge (R45)", () => {
     const cells = detectCellsInRow(gray([[14, 16], [50, 52], [90, 92], [130, 132]]), null, 0, rows);
     expect(cells.length).toBe(3);
   });
+
+  it("finds a first border close to the crop's edge when only two gaps would be left (R64)", () => {
+    // Three runes, the middle one caged: without the border at 9 the gaps read 42 and 20,
+    // the pitch comes out wrong and the first cell cannot be found by stepping outwards.
+    const cells = detectCellsInRow(gray([[9, 11], [38, 40], [80, 82], [100, 102]]), null, 0, rows);
+    expect(cells[0].x).toBe(10);
+    expect(cells.length).toBe(3);
+  });
 });

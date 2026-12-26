@@ -370,9 +370,10 @@ up and the 1542 plain cells 0.05 and down; a column's middle score reads gilded 
 0.08, null between. Set and scored on the same captures. Under a gold tint on one row (the game's hover,
 imitated), 1 of 53 panels gets a false mark; the cell-by-cell code before it got 14.
 
-Current TOTAL (2026-12-26, with the three gilded 4K captures; `rune-replay-baseline.json` is authoritative):
-truthRows 359; matched 322; joined 296; countRight 279; runesRight 307/308 (`runesRightJoined` 284); gildRight
-1451/1557; textUnique 302 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. Three steps the same day: gilding
+Current TOTAL (2026-12-26, with the four own gilded 4K captures; `rune-replay-baseline.json` is authoritative):
+truthRows 362; matched 325; joined 301; countRight 283; runesRight 310/311 (`runesRightJoined` 289); gildRight
+1460/1566; textUnique 305 (textWrong 0); runesWrong 0; gildFalsePos 0; phantomStrips 1. The fourth, `runeshape-4k-three-runes-tight`,
+is the box the app asks players to draw (R64). Three steps the same day: gilding
 truth for the 35 captures that had none (gildGraded 222 -> 1557, gildFalsePos 3 -> 46, which is how large FINDINGS R55
 really was), the R55 fix (gildFalsePos 46 -> 0, gildRight 1307 -> 1353), then one answer per panel column (R57, gildRight
 1353 -> 1451). 69 of the 106 not right are the four 1280-wide captures of R59; none is a wrong gilded mark.
