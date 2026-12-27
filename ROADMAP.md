@@ -346,10 +346,6 @@ fixed rows: `notes/expedition/FINDINGS.md`.
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.
 
-**Next: rune ratings say "profitable but dangerous"** (owner, 2026-12-27). Power joins Opulent at
-the top. Oath should no longer read as a `trap`: purple runes pay well and are dangerous, and the
-widget should say both. Fix R68 (Opulent's text) with it. Plan to the owner first.
-
 **From the 2026-12-10 docs audit** (owner decision): numbers and claims no repo file
 records. Re-measure each, or turn it into a test.
 

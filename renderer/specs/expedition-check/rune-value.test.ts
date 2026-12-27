@@ -21,7 +21,7 @@ const table: CombinationTable = {
 const ratings = {
   runes: [
     { id: "opulent", rating: "great" as const, why: "rarity" },
-    { id: "oath", rating: "trap" as const, why: "no loot" },
+    { id: "oath", rating: "good" as const, dangerous: true, why: "allies" },
   ],
 };
 const strip = (count: number, tiers: Record<number, "blue"> = {}) => ({
@@ -32,7 +32,8 @@ describe("resolveRowRunes (name-first)", () => {
   it("a resolved name with no strip shows its runes with carriesForward null", () => {
     const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", null, []);
     expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
-    expect(runes.map((r) => r.rating)).toEqual(["great", "trap", "unrated"]);
+    expect(runes.map((r) => r.rating)).toEqual(["great", "good", "unrated"]);
+    expect(runes.map((r) => r.dangerous)).toEqual([false, true, false]);
     expect(runes.every((r) => r.carriesForward === null)).toBe(true);
     expect(runes.every((r) => r.tier === "none")).toBe(true);
   });

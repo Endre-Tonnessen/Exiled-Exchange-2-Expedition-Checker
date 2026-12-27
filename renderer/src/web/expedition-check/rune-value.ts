@@ -21,11 +21,13 @@ import {
  * means nobody has judged it and the UI should say so. Most runes are unrated
  * on purpose - see the ratings file's own notes.
  */
-export type RuneRating = "great" | "good" | "neutral" | "poor" | "trap" | "unrated";
+export type RuneRating = "great" | "good" | "neutral" | "poor" | "unrated";
 
 export interface RuneRatingEntry {
   id: string;
   rating: Exclude<RuneRating, "unrated">;
+  /** Separate from the rating, because a rune can pay well and still kill you (Oath). */
+  dangerous?: boolean;
   why?: string;
   source?: string;
   confidence?: string;
@@ -37,15 +39,16 @@ export interface RuneRatingsFile {
 
 export interface RuneVerdict {
   rating: RuneRating;
+  dangerous: boolean;
   why: string | null;
 }
 
-const UNRATED: RuneVerdict = { rating: "unrated", why: null };
+const UNRATED: RuneVerdict = { rating: "unrated", dangerous: false, why: null };
 
 /**
  * A rune's propagation verdict. A rune with no entry reports "unrated" rather
- * than defaulting to anything - a wrong rating here would tell you to take a
- * trap, which is worse than saying nothing.
+ * than defaulting to anything - a wrong rating here would send you
+ * after a bad rune, which is worse than saying nothing.
  */
 export function runeVerdict(
   ratings: RuneRatingsFile | null,
@@ -54,7 +57,7 @@ export function runeVerdict(
   if (!runeId || !ratings) return UNRATED;
   const entry = ratings.runes.find((r) => r.id === runeId);
   if (!entry) return UNRATED;
-  return { rating: entry.rating, why: entry.why ?? null };
+  return { rating: entry.rating, dangerous: entry.dangerous ?? false, why: entry.why ?? null };
 }
 
 let combinationsPromise: Promise<CombinationTable> | null = null;
@@ -102,6 +105,7 @@ export interface ResolvedRune {
    * that build a rune of their own. */
   runeId: string | null;
   rating: RuneRating;
+  dangerous: boolean;
   why: string | null;
   /** this slot propagates to every later encounter in the chain; null when
    * vision did not settle it (no detection, or the panel's rows disagree). Null is "unknown", never "not gilded". */
@@ -183,6 +187,7 @@ export function resolveRowRunes(
       index,
       runeId,
       rating: verdict.rating,
+      dangerous: verdict.dangerous,
       why: verdict.why,
       carriesForward: gildedColumns[index] ?? null,
       tier: aligned ? cells[index].tier : "none",

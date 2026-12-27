@@ -317,14 +317,15 @@ describe("runeVerdict", () => {
   const ratings = {
     runes: [
       { id: "opulent", rating: "great" as const, why: "rarity on every later encounter" },
-      { id: "oath", rating: "trap" as const, why: "extra waves that drop no loot" },
+      { id: "oath", rating: "good" as const, dangerous: true, why: "summons allies" },
     ],
   };
 
   it("returns the recorded rating and reason", () => {
     expect(runeVerdict(ratings, "oath")).toEqual({
-      rating: "trap",
-      why: "extra waves that drop no loot",
+      rating: "good",
+      dangerous: true,
+      why: "summons allies",
     });
   });
 
@@ -332,7 +333,7 @@ describe("runeVerdict", () => {
     // The distinction matters: neutral is a claim that the rune is harmless,
     // unrated means nobody has judged it. Defaulting to neutral would quietly
     // imply a recommendation nobody made.
-    expect(runeVerdict(ratings, "bond")).toEqual({ rating: "unrated", why: null });
+    expect(runeVerdict(ratings, "bond")).toEqual({ rating: "unrated", dangerous: false, why: null });
   });
 
   it("reports unrated for an unidentified rune or a missing ratings file", () => {

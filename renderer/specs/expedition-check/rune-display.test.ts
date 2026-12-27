@@ -5,6 +5,7 @@ import {
   runeClass,
   runeTitle,
   runesToShow,
+  showsDanger,
   type RuneDisplayMode,
 } from "@/web/expedition-check/rune-display";
 import type { ResolvedRune } from "@/web/expedition-check/rune-value";
@@ -14,7 +15,8 @@ const rune = (
   runeId: string,
   rating: ResolvedRune["rating"],
   carriesForward: boolean | null,
-): ResolvedRune => ({ index, runeId, rating, why: null, carriesForward, tier: "none" });
+  dangerous = false,
+): ResolvedRune => ({ index, runeId, rating, dangerous, why: null, carriesForward, tier: "none" });
 
 describe("runesToShow", () => {
   const row = [
@@ -24,14 +26,14 @@ describe("runesToShow", () => {
     rune(3, "tidal", "unrated", true),
   ];
 
-  // FINDINGS R61: naming only great and trap left 266 of 322 recipes blank, which looked
+  // FINDINGS R61: naming only great and dangerous left 266 of 322 recipes blank, which looked
   // like rune tracking did not work.
   it("gilded: every gilded rune whatever its rating, in the game's order, and nothing else", () => {
     expect(runesToShow(row, "gilded").map((r) => r.runeId)).toEqual(["wisdom", "tidal"]);
   });
 
-  it("gilded: a plain trap is not shown, it does not stay (owner)", () => {
-    expect(runesToShow([rune(0, "oath", "trap", false)], "gilded")).toEqual([]);
+  it("gilded: a plain dangerous rune is not shown, it does not stay (owner)", () => {
+    expect(runesToShow([rune(0, "oath", "good", false, true)], "gilded")).toEqual([]);
   });
 
   it("all: every rune in the game's order", () => {
@@ -41,7 +43,7 @@ describe("runesToShow", () => {
 
 describe("runeClass", () => {
   it("only a gilded rune gets its rating's colour and the gold underline", () => {
-    expect(runeClass(rune(0, "a", "trap", true))).toMatch(/bg-red-800.*decoration-yellow-500/);
+    expect(runeClass(rune(0, "a", "good", true))).toMatch(/text-green-400.*decoration-yellow-500/);
     expect(runeClass(rune(0, "a", "great", true))).toMatch(/bg-green-800.*decoration-yellow-500/);
     expect(runeClass(rune(0, "a", "unrated", true))).toContain("decoration-yellow-500");
   });
@@ -49,10 +51,26 @@ describe("runeClass", () => {
   it("a plain or unread rune looks the same whatever its rating: no alarm for this Remnant only", () => {
     const plain = runeClass(rune(0, "a", "unrated", false));
     for (const carries of [false, null]) {
-      expect(runeClass(rune(0, "a", "trap", carries))).toBe(plain);
+      expect(runeClass(rune(0, "a", "poor", carries))).toBe(plain);
       expect(runeClass(rune(0, "a", "great", carries))).toBe(plain);
     }
     expect(plain).not.toMatch(/bg-|decoration/);
+  });
+});
+
+describe("showsDanger", () => {
+  it("marks a gilded dangerous rune, whatever its rating", () => {
+    expect(showsDanger(rune(0, "oath", "good", true, true))).toBe(true);
+    expect(showsDanger(rune(0, "power", "great", true, false))).toBe(false);
+  });
+
+  it("does not mark a plain or unread one: it affects this Remnant only, or is unknown", () => {
+    expect(showsDanger(rune(0, "oath", "good", false, true))).toBe(false);
+    expect(showsDanger(rune(0, "oath", "good", null, true))).toBe(false);
+  });
+
+  it("leaves the rating's colour alone, so a dangerous rune can still read as a plus", () => {
+    expect(runeClass(rune(0, "oath", "good", true, true))).toBe(runeClass(rune(0, "bond", "good", true)));
   });
 });
 
@@ -70,9 +88,14 @@ describe("gildingUnread", () => {
 
 describe("runeTitle", () => {
   it("says what a gold frame means, and when it was not read", () => {
-    expect(runeTitle(rune(0, "a", "trap", true))).toContain("this Remnant and every later one");
-    expect(runeTitle(rune(0, "a", "trap", null))).toContain("not read");
-    expect(runeTitle(rune(0, "a", "trap", false))).not.toMatch(/every later one|not read/);
+    expect(runeTitle(rune(0, "a", "good", true))).toContain("this Remnant and every later one");
+    expect(runeTitle(rune(0, "a", "good", null))).toContain("not read");
+    expect(runeTitle(rune(0, "a", "good", false))).not.toMatch(/every later one|not read/);
+  });
+
+  it("says that a rune is dangerous", () => {
+    expect(runeTitle(rune(0, "a", "good", true, true))).toContain("(good, dangerous)");
+    expect(runeTitle(rune(0, "a", "good", true))).not.toContain("dangerous");
   });
 });
 

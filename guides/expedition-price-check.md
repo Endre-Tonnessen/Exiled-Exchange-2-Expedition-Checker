@@ -49,8 +49,8 @@ names just the gold-framed ones; **Every rune** names all of them, in the game's
 | Look | Meaning |
 | --- | --- |
 | Gold underline | Gold frame in the game: stays for the rest of the chain. |
-| Filled green | Worth taking a lower price for (currently Opulent). |
-| Filled red | Dangerous (currently Oath). |
+| Filled green | Worth taking a lower price for (currently Opulent and Power). |
+| Red outline and `!` | Pays well, but dangerous (currently Oath). |
 | Green, orange, white text | A plus, a minus, no opinion recorded. |
 | Grey | Affects this Remnant only. |
 | `runes ?` | The frames could not be read, so check the game. |

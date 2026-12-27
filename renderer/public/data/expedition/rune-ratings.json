@@ -6,38 +6,39 @@
     "great": "Pays the propagation slot back on every later encounter - take it over a better immediate reward.",
     "good": "Worth propagating.",
     "neutral": "Situational - no clear consensus either way.",
-    "poor": "Adds difficulty without adding reward.",
-    "trap": "Actively bad to propagate - avoid even when the reward looks good."
+    "poor": "Adds difficulty without adding reward."
   },
+  "_dangerous": "Optional, separate from the rating: \"dangerous\": true marks a rune that can kill you, however well it pays. The widget outlines it in red with a '!'.",
   "_principle": "The rule every source agrees on: favour runes that PAY YOU BACK - rarity, quantity, currency, artifacts - over runes that only add difficulty. And a rune already propagating adds nothing if picked again, so a row whose highlighted rune you already carry is a wasted pick.",
   "runes": [
     {
       "id": "opulent",
       "rating": "great",
-      "why": "Increased Monster Rarity on every remaining encounter. Described as 'the most valuable rune by far' and one to 'prioritise above all else'; the classic case for taking a worse immediate reward. Route to reach it EARLY - it only pays out on encounters that come after it.",
+      "why": "Increased Monster Rarity on every remaining encounter. Described as 'the most valuable rune by far' and one to 'prioritise above all else'; the classic case for taking a worse immediate reward. In a gold frame it affects the Remnant you pick it on and every later one, so reach it EARLY.",
       "source": "mmopixel Expedition farming guide + boostmatch Remnants guide (community write-ups); tier 'gold' independently in rune-icons/manifest.json",
       "confidence": "high - multiple independent write-ups agree and it matches the mechanic's own logic"
     },
     {
       "id": "oath",
-      "rating": "trap",
-      "why": "DANGEROUS, but potentially high loot value (owner decision 2026-12-10, sources disagree). Game text (poe2db) says only that a monster summons allies. 'Immortal waves, no loot' (timesaver.gg and others) is UNCONFIRMED; a community thread reports the opposite (several extra waves work like a large pack-size buff, with a bug that can leave monsters unkillable, July 2026). Propagated, it lands in every later fight in the chain, so take it only if your build copes with the extra waves. Re-check after a patch.",
+      "rating": "good",
+      "dangerous": true,
+      "why": "Profitable but DANGEROUS (owner decision 2026-12-27). Game text (poe2db) says only that a monster summons allies: more monsters to kill, in this fight and every later one in the chain. Take it if your build copes. 'Immortal waves, no loot' (timesaver.gg and others) is UNCONFIRMED; a community thread reports the opposite (several extra waves work like a large pack-size buff, with a bug that can leave monsters unkillable, July 2026). Re-check after a patch.",
       "source": "poe2db Oath Rune (game text: 'A Monster summons Allies'); disputed community reports: timesaver.gg (bad pick) versus the r/PathOfExile2 thread of 2026-07-25 (strong). Our notes/expedition/AUDIT.md rows M-47 and R-17.",
-      "confidence": "low - sources contradict each other and neither side is game text. Kept as 'trap' so the widget still flags it in red (owner: keep it marked as dangerous); the possible loot upside is stated here, since the schema has no 'dangerous but lucrative' value."
+      "confidence": "low - community sources contradict each other and the game text settles neither side; the rating is the owner's judgement"
     },
     {
       "id": "life",
       "rating": "poor",
-      "why": "Shared Life. Inflates monster health with no reward attached, and it is called out specifically as dangerous when stacked with Soul - in Expedition's high monster counts that turns into very tanky packs for nothing.",
-      "source": "community opinion (no named source): a warning about Life + Soul stacking. Weak; not game text.",
-      "confidence": "low - community opinion, and the warning is about stacking, so a single propagated Life may be milder than this implies"
+      "why": "Shared Life: the pack shares its life, so monsters are tankier with no reward attached. Older write-ups warn against stacking it with Soul.",
+      "source": "Community opinion, read 2026-12-27: C tier, 'Poor loot reports' and a suggested skip in the guides read; Raid Relay calls it 'Fine'. Not game text.",
+      "confidence": "low - community opinion only; no one published loot numbers"
     },
     {
       "id": "soul",
-      "rating": "poor",
-      "why": "Union of Souls. Same family of problem as Life - monster durability up, reward flat - and the two are called out together as the stack to watch for.",
-      "source": "community opinion (same as Life, no named source); not game text.",
-      "confidence": "low - same caveat, the warning is about stacking"
+      "rating": "good",
+      "why": "Union of Souls. Each kill makes the rest of the pack stronger (Raid Relay), so fights get harder as they go, but guides rate it worth taking. Older write-ups warn against stacking it with Life.",
+      "source": "Community opinion, read 2026-12-27: Worst Guides Ever (A tier), Conquest Capped (A tier, seen only in a search summary), epoe.io (worth considering), Palsteron ('nice'), Raid Relay ('Fine'). Effect name from the game.",
+      "confidence": "medium - several guides agree, but all are opinion; no one published loot numbers"
     },
     {
       "id": "wisdom",
@@ -55,10 +56,10 @@
     },
     {
       "id": "power",
-      "rating": "good",
+      "rating": "great",
       "why": "Upgrades all other Runic Modifiers on the Remnant to a more powerful and rewarding variant (poe2db Power Rune). Strengthens whatever else you propagate, so it pays most next to a good rune.",
-      "source": "Gnejs site top list (community; Power is in its top six); effect text from poe2db Power Rune. Rating is community opinion.",
-      "confidence": "medium - on the Gnejs list and in the strategy thread, but in no ranking as first"
+      "source": "Palsteron's 1.0 Expedition video [20:02] puts Power first by far; also in the Gnejs site's top six. Effect text from poe2db Power Rune. In the top group by owner decision, 2026-12-27.",
+      "confidence": "medium - one strong source plus a community list; no loot numbers"
     },
     {
       "id": "time",
@@ -82,10 +83,10 @@
       "confidence": "low - one community list only; effect text single-source"
     }
   ],
-  "_unrated": "Every other rune - including sky, ward, rage, stone, vision, volcanic, adaptive, arcane, celestial, prismatic, protective, tempest, tidal, toxic, cold, fire, lightning, electrocuting, bloodletting, cyclonic, earth, momentum, moon - has no entry on purpose. No community source found that rates them for PROPAGATION specifically, and inventing a rating risks telling you to take a trap. They display as 'unrated'.",
+  "_unrated": "Every other rune - including sky, ward, rage, stone, vision, volcanic, adaptive, arcane, celestial, prismatic, protective, tempest, tidal, toxic, cold, fire, lightning, electrocuting, bloodletting, cyclonic, earth, momentum, moon - has no entry on purpose. No community source found that rates them for PROPAGATION specifically, and inventing a rating risks sending you after a bad rune. They display as 'unrated'.",
   "_suggestedLadder": {
-    "note": "Owner decision 2026-12-10: Opulent first, then an UNORDERED group of good runes (not a strict order). The earlier ladder (opulent, power, rebirth, death, bond, life, soul, time, oath) was RuneshapePriceChecker's weight order; the Gnejs site orders the group differently (bond, power, time, death, rebirth), and the strategy thread differently again (bond, death, time, power). Only 'Opulent first' is agreed by all. Recorded to react to, NOT read by any code (checked 2026-12-10: only docs mention this key). 'order' keeps its array format and holds the strictly ordered part; the unordered group is in 'good_unordered'.",
-    "order": ["opulent"],
-    "good_unordered": ["bond", "power", "time", "death", "rebirth"]
+    "note": "Owner decision 2026-12-27: Opulent and Power on top, then an UNORDERED group of good runes. NOT read by any code.",
+    "order": ["opulent", "power"],
+    "good_unordered": ["bond", "time", "death", "rebirth", "oath", "soul"]
   }
 }
