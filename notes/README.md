@@ -37,10 +37,10 @@ Start with `README.md` there.
 | `EXPEDITION_LEAGUE_MECHANIC.md` | How the in-game mechanic works, with the corrections measured in play | living |
 | `EXPEDITION_CHECK.md` | The price check as built | living |
 | `EXPEDITION_RUNE_TRACKING.md` | The rune layer: why it's shaped this way, what's built, what's open | living |
-| `EXPEDITION_STRATEGY.md` | How to play the mechanic: measured findings on tablets, node mods, runes | reference |
+| `EXPEDITION_STRATEGY.md` | How to play the mechanic in patch 1.0: hard and easy setup, tablets, runes | living |
 | `EXPEDITION_PRICE_SOURCES.md` | Plan for poe2scout as a second price source (not implemented) | reference |
 | `EXPEDITION_OCR_PERFORMANCE.md` | The OCR timing analysis: measured numbers, ranked options, a dead end | reference |
-| `AUDIT.md` | Ledger of sourced game-knowledge claims and the in-game check list | record |
+| `AUDIT.md` | Evidence per game claim, open conflicts, owner decisions and the in-game check list | living |
 | `FINDINGS.md` | Open Expedition bugs and risks, one line each | living |
 | `DEBUG_VIEW.md` | Detail for ROADMAP §1: the in-app debug view | reference |
 | `DETECTOR_BACKLOG.md` | Detail for ROADMAP §2, §3, §7: fixtures to add, tests to write, known defects | reference |
@@ -48,7 +48,6 @@ Start with `README.md` there.
 | `ISLAND_RUMOURS.md` | Detail for ROADMAP §5: a second mechanic on the same pipeline | reference |
 | `GAME_DATA_STALENESS.md` | Detail for ROADMAP §6: what a patch breaks, refresh sources, tripwires | reference |
 | `TIER_FROM_IDENTITY.md` | Detail for ROADMAP §8: why tier need not be read from pixels | reference |
-| `KNOWLEDGE_BASE.md` | Detail for ROADMAP §14: the poe.gnejs.app snapshot and cross-check plan | reference |
 | `OCR_REFACTOR_FOLLOWUPS.md` | Detail for ROADMAP §18: follow-ups and the not-scheduled list | reference |
 | `main/specs/fixtures/README.md` | Rune-detection fixtures: schema, how to add one, the measured scores and replay numbers | living |
 | `renderer/public/data/expedition/README.md` | The two rune data files, how each refreshes | living |
