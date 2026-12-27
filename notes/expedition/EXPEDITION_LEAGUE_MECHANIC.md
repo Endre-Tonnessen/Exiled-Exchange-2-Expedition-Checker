@@ -65,8 +65,8 @@ name they share a line; otherwise the row grows taller and the name drops below 
   **[P 17:20]**).
 - **Order matters.** A rune that raises rewards belongs early, one your build struggles with
   late.
-- **Oath is disputed:** dangerous, but potentially high loot value (owner decision 2026-12-10,
-  M-47 and R-17). Game text says only that a monster may summon allies. "Immortal waves, no
+- **Oath is profitable but dangerous,** like the other purple runes (owner, 2026-12-27; M-47,
+  R-17). Game text says only that a monster may summon allies. "Immortal waves, no
   loot" is unconfirmed; Palsteron counts it among the good ones **[P 20:20]**.
 
 ## 5. Rune tiers: blue / purple / gold, and known effects
@@ -82,7 +82,7 @@ captures (§5.1) unless noted.
 | Purple | Bond | More Rare Monsters with more modifiers; may transfer one on death |
 | Purple | Time *(tier from RuneshapePriceChecker's catalog and the video [P 15:06])* | Slain Monsters may respawn as a higher Rarity |
 | Purple | Death | Slain Monsters may merge into stronger ones |
-| Purple | Oath | May spawn a Monster that summons Allies *(disputed, §4)* |
+| Purple | Oath | May spawn a Monster that summons Allies *(§4)* |
 | Purple | Life | Shared Life |
 | Purple | Soul | Union of Souls |
 | Blue | Rage | Periodically Enrage |
@@ -188,8 +188,8 @@ Remnant (§4) and must be read from the panel. `ROADMAP.md` item 8 has that entr
   Logbook guarantees that boss (poe2db item text).
 - **Aldur's Saga** added the modifiers above to the next Logbook's Grand Expeditions. In 0.5.5 it
   dropped only in the Runes of Aldur league, which has ended. In 1.0 the modifiers appear by
-  chance, the video seems to say the item was removed **[P 30:52]**, and the live league's price
-  feed doesn't list it (2026-12-27). Not confirmed: poe2db still has it (M-26).
+  chance and the item is gone (owner, 2026-12-27; **[P 30:52]**). poe2db still has its page and
+  recipe, with no trades (M-26).
 - **Expedition Tablets**, per number used on one map (0.5.5 patch notes; 1.0's notes don't change
   it): 1 adds an Expedition; 2 add a Remnant and 35% more density; 3 add another Expedition;
   4 add another Remnant and another 35%.

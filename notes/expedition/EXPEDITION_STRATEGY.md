@@ -37,11 +37,9 @@ Palsteron links Jestra's sheet, so where only those two agree, count one source.
 4. **Which kind of run it is.** A hard run earns from monsters, an easy run from chests and flat
    rewards **[P 10:28]**. The setups below differ almost everywhere.
 
-**Aldur's Saga looks gone, not confirmed.** Its modifiers now appear on Grand Expeditions by
-chance, and Palsteron says something was removed; the caption reads "altars", most likely
-"Aldur's" **[P 30:52]**. The live league's price feed lists the four boss Sagas but no Aldur's
-(2026-12-27). Against that, poe2db still has the item and its recipe, and no patch note
-mentions a removal.
+**Aldur's Saga is gone in 1.0** (owner, 2026-12-27). Its modifiers now appear on Grand
+Expeditions by chance **[P 30:52]**. poe2db still has the item's page and recipe, but shows
+trades for the four boss Sagas only.
 
 ## Choosing an area
 
@@ -84,7 +82,8 @@ after the *Feeling Lucky?* node **[game]**.
 
 **Item rarity on gear:** Palsteron wants at least 80%, better 100–120% **[P 30:02]**. Joining a
 faction adds more, depending on the castles it holds **[P 29:19]**. Jestra found 150% rarity on
-gear made no difference to raw divines **[J]**. Unsettled.
+gear made no difference to raw divines **[J]**. You want some; how much it helps is disputed.
+It depends on the character, so the tool ignores it.
 
 **Staying alive:** a Dousing Charm, don't stand on ground effects, and use Shroud to find the
 last monster, which lights up **[P 14:36, 18:16, 28:40]**.
@@ -93,8 +92,8 @@ last monster, which lights up **[P 14:36, 18:16, 28:40]**.
 
 For a hard run. On an easy run nothing passes on: take the best flat reward and never reroll.
 
-- **Pass on, best first:** Opulent, then an unordered good group: Power, Bond, Time, Death,
-  Rebirth (owner decision, 2026-12-10). Palsteron puts **Power** first by far, with Opulent also
+- **Pass on, best first:** Opulent and Power, then an unordered good group: Bond, Time, Death,
+  Rebirth, Oath (owner decision, 2026-12-27). Palsteron puts Power first by far, with Opulent also
   "super good" **[P 20:02]**. Power strengthens the other runes on the Remnant **[game]**.
 - **Purple usually pays but makes fights much harder; blue only makes them harder**
   **[P 08:53]**.
@@ -107,8 +106,8 @@ For a hard run. On an easy run nothing passes on: take the best flat reward and 
   **[P 15:42]**.
 - **Read the odd objects on the map.** Most aren't worth it, but some give rarity to everything
   you kill afterwards **[P 07:44]**.
-- **Oath:** dangerous, but potentially high loot (owner decision, 2026-12-10). Palsteron likes it
-  **[P 20:20]**.
+- **Oath, like every purple rune, is profitable but dangerous** (owner, 2026-12-27). Palsteron
+  likes it **[P 20:20]**.
 - **Wisdom with Opulent:** a July thread said whichever comes first cancels the other. No 1.0
   source mentions it; on the in-game list.
 - **Jackpots need slots.** 9: Mirror, Hinekora's Lock, 10 Divine, "Very Rare Unique". 10: Boons
@@ -118,8 +117,8 @@ For a hard run. On an easy run nothing passes on: take the best flat reward and 
 
 ## Tablets
 
-**For Grand Expeditions, Palsteron uses Irradiated tablets and cares only about the
-modifiers.** The video says other tablet types do nothing there, which is **unchecked** (audit N-4).
+**For Grand Expeditions, use Irradiated tablets and care only about the modifiers.** Other
+tablet types don't work there (owner, 2026-12-27; Palsteron agrees). Unique tablets are unknown.
 Irradiated adds one area level, once however many you use **[P 22:16]**.
 
 Order of worth **[P 13:44]**:
@@ -150,7 +149,8 @@ map also add Expeditions and remnants:
 
 ## Open: do monster rarity and effectiveness pay in 1.0?
 
-**Not settled, but the sources may be measuring different things.**
+**Likely yes, but it needs more data** (owner, 2026-12-27). The sources may be measuring
+different things.
 
 | Side | Evidence |
 | --- | --- |

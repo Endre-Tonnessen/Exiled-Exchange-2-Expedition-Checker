@@ -20,7 +20,7 @@ CX = CraftyXII's sheet, July 2026.
 | M-33 | Three tablet mods not found | **They exist.** The first audit read the wrong page. The random-modifier one is now 1, not 1–2 | poe2db Expedition Tablet mod pool |
 | M-34 | Expedition tablet mods all suffixes: unsourced | **Confirmed.** Generic mods are mixed; "1 additional random Modifiers" is a suffix too | same |
 | M-23 | Aldur's modifier list disputed | All 5/6/7, one 7/8/9, lucky and a Power Rune remnant are in game data. "All 8" is GNJ only | poe2db Expedition, map mods |
-| M-26 | Aldur's Saga only in Runes of Aldur | That league ended. In 1.0 it looks removed; its modifiers appear by chance | For: P [30:52] (caption "altars"), price feed lists four boss Sagas, no Aldur's. Against: poe2db keeps the item and recipe; no patch note |
+| M-26 | Aldur's Saga only in Runes of Aldur | **Gone in 1.0** (owner, 2026-12-27); its modifiers appear by chance | P [30:52]; poe2db and the price feed show trades for the four boss Sagas only. poe2db still has the page and recipe |
 | M-4 | Where the rumour panel appears | On the atlas, hovering or clicking an unopened biome | P [03:05], [04:12]; poe2pricer; GNJ |
 | M-14 | Moment of Zen: merchant or Seer? | Both: an atlas node calls the vendor "the Nameless Seer" | poe2db atlas tree, *Greater Gifts* |
 | M-17 | Rumour spelling | Use poe2db's; it is game text | poe2db Island Rumours |
@@ -35,13 +35,9 @@ CX = CraftyXII's sheet, July 2026.
 
 | id | Conflict | Sides |
 |---|---|---|
-| N-1 | Do monster rarity and effectiveness pay in Grand Expeditions? | Yes: P [12:24], J. No: CX, before 0.5.5. Game text: *Gaining Traction* and Opulent raise remnant monsters' rarity. See [the strategy doc](./EXPEDITION_STRATEGY.md#open-do-monster-rarity-and-effectiveness-pay-in-10) |
-| N-2 | Is item rarity on gear worth it? | P: at least 80% [30:02]. J: 150% changed nothing |
-| N-3 | Best rune to pass on | P: Power "by far" [20:02]. GNJ and the July thread: Opulent. Owner decision: Opulent first |
-| N-4 | Do Expedition Tablet mods work in Grand Expeditions? | P: only Irradiated is used there [22:16]. Game text doesn't settle it: the mods say "Expeditions", and it calls a Grand Expedition a larger Expedition. Our old guide assumed yes |
+| N-1 | Do monster rarity and effectiveness pay in Grand Expeditions? | Yes: P [12:24], J. No: CX, before 0.5.5. Game text: *Gaining Traction* and Opulent raise remnant monsters' rarity. See [the strategy doc](./EXPEDITION_STRATEGY.md#open-do-monster-rarity-and-effectiveness-pay-in-10). Owner 2026-12-27: likely yes, needs data |
 | N-5 | Fallen Stars' reward range | P: "rune one to eight" [04:22]. GNJ: Runestone 8–10 (M-12) |
 | M-42, R-16 | Wisdom and Opulent cancel each other | July thread only; no 1.0 source mentions it |
-| M-47, R-17 | Oath | P likes it [20:20]; guides say trap. Decided 2026-12-10: dangerous but potentially high loot |
 
 ## Owner decisions (2026-12-10 unless dated)
 
@@ -51,11 +47,15 @@ CX = CraftyXII's sheet, July 2026.
   Aldur's Sagas; M-44 profit per map modifier; M-45 waystone % and rune counts; M-46 about 4 maps
   per Saga, Aldur's Legacy 1 in 147 maps.
 - **M-28 (0.5.5 and Forbidden Rites dates):** keep the 0.5.5 parts of the strategy doc. **Replaced 2026-12-27:** cut for 1.0.
-- **M-47, R-17:** Oath is dangerous but potentially high loot value; rated `trap` so the widget
-  flags it.
+- **M-47, R-17 (2026-12-27):** Oath is profitable but dangerous, as all purple runes are. The
+  widget still says `trap`; the wording is to change (ROADMAP §18).
+- **N-2 (2026-12-27):** item rarity on gear depends on the character, so the tool ignores it. Some
+  is worth having; how much is disputed.
+- **N-4 (2026-12-27):** only Irradiated tablets work in Grand Expeditions. Unique ones unknown.
 - **R-6:** several gilded runes per row is confirmed from play and outranks guides.
 - **R-11:** `bond.why` follows poe2db's text.
-- **R-18, R-19:** Opulent first, then Bond, Power, Time, Death, Rebirth as an unordered "good" group.
+- **R-18, R-19, N-3 (2026-12-27):** Opulent and Power on top, as Palsteron rates Power best [20:02];
+  then Bond, Time, Death, Rebirth, Oath as an unordered good group.
 - **R-21, R-22, R-27:** Life, Soul and Wisdom stay "poor", as community opinion.
 - **X-3:** GNJ's data is free to use.
 
@@ -104,9 +104,8 @@ Ordered by how much the answer changes.
 1. **N-1, rarity and effectiveness.** Run 10 Grand Expeditions with effectiveness and rarity
    (Grass, tablets) and 10 without, on the same waystone tier. Note each map's modifier, and
    count ground drops and picked rewards separately. Ten each shows only a big difference.
-2. **N-4, tablet mods at sea.** Put an Expedition Tablet with a remnant or Runic Monster mod on a
-   Grand Expedition. Does the map's modifier list show it?
-3. **M-26, Aldur's Saga.** Search the currency exchange and the Remnant rewards for it. Gone?
+2. **N-4, unique tablets.** Do any work in a Grand Expedition?
+3. **R-21, Life and Soul.** They are purple, but we rate them poor. Do they pay?
 4. **N-5, Fallen Stars.** Which slot counts can you choose from?
 5. **M-42, Wisdom and Opulent.** Carry one, then the other, and read the modifiers on a later
    Remnant. Repeat in the other order.
