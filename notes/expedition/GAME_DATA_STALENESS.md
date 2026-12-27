@@ -2,7 +2,7 @@
 
 Moved out of `ROADMAP.md` §6 on 2026-12-15 to keep that file a short plan. The section keeps its number there, with its status and the owner's decisions; this file holds the detail. `§N` below means a ROADMAP section.
 
-PoE2 is in Early Access and its data moves. This feature set rests on a pile of
+PoE2's data moves with every patch and league. This feature set rests on a pile of
 game facts, and **most of them fail silently**: a stale recipe table doesn't throw,
 it names the wrong rune with full confidence. This section maps what is exposed,
 how each thing refreshes, and what the reliable sources are.

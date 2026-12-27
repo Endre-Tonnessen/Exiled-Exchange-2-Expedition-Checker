@@ -98,8 +98,8 @@ client log gives a usable "new map" signal, which our mechanic doc says does not
   (`Runes/RuneChain.cs:131-165`). Maps with several expeditions are split by reading the
   explosives counter with template-matched digits, because Windows OCR misreads its "/"
   about a third of the time (`Runes/ExplosivesReader.cs`, `Runes/CounterDigits.cs:6-17`).
-- How we do it today / what we lack: not built (C5). `notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md:333`
-  calls a run's start signal "an open problem". That is wrong for maps: we already
+- How we do it today / what we lack: not built (C5). `notes/expedition/EXPEDITION_RUNE_TRACKING.md`
+  ("Per-run carried set") says no reliable signal marks a new chain. That is wrong for maps: we already
   parse area level and seed (`renderer/src/web/client-log/client-log-parser.ts:226-227`).
   A map instance isn't quite an expedition, though; the counter covers the gap. We
   scan only on a hotkey, so "which row was chosen" needs another way. Options: a
@@ -109,7 +109,7 @@ client log gives a usable "new map" signal, which our mechanic doc says does not
 - Proposed verdict: take into C5: reset on map instance, the hideout/town rule, the
   logbook case, and the ✗ on already-carried crowned runes. Skip the counter reader,
   which only serves multi-expedition maps; a manual reset will do. Rune classes are
-  C6 in spirit. Correct the mechanic doc's point 5.
+  C6 in spirit.
 - Owner's verdict:
 
 ### Ritual (Favours) window

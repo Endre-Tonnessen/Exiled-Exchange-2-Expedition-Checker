@@ -74,5 +74,5 @@ When a scan finds nothing, the widget says why.
 | [EXPEDITION_CHECK.md](../notes/expedition/EXPEDITION_CHECK.md) | Architecture of the price check, the layout problem, and constraints on future work. |
 | [EXPEDITION_OCR_PERFORMANCE.md](../notes/expedition/EXPEDITION_OCR_PERFORMANCE.md) | Where the ~300 ms per scan goes, what has been tried, and the ranked options. |
 | [EXPEDITION_RUNE_TRACKING.md](../notes/expedition/EXPEDITION_RUNE_TRACKING.md) | Scoping for the rune layer, and the features not yet built. |
-| [EXPEDITION_STRATEGY.md](../notes/expedition/EXPEDITION_STRATEGY.md) | How to actually run Expeditions: measured findings on tablets, node mods and runes. |
+| [EXPEDITION_STRATEGY.md](../notes/expedition/EXPEDITION_STRATEGY.md) | How to run Expeditions in patch 1.0: hard and easy setup, tablets and runes. |
 | [FINDINGS.md](../notes/expedition/FINDINGS.md) | Open bugs and risks. |

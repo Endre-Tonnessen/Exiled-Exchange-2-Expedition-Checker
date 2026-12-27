@@ -105,13 +105,15 @@ overlay the verdict). The mechanic: `notes/expedition/EXPEDITION_LEAGUE_MECHANIC
 
 **Status:** not started. **Spike first (half an hour):** does Windows OCR read the
 handwritten italic rumour font? If yes it is a cheap, renderer-only feature; if no it
-needs a Tesseract path and the cost changes category. Also unverified in game: where
-rumours appear and whether Sagas are a separate mechanism. The list is not fixed
+needs a Tesseract path and the cost changes category. The panel is on the atlas, over an
+unopened ocean biome (2026-12-27). The list is not fixed
 (corrected 2026-12-08): at most three show at a time, so an overlay collects lines
 across draws.
 
 **Detail:** [notes/expedition/ISLAND_RUMOURS.md](notes/expedition/ISLAND_RUMOURS.md)
-(staged data, sketch, sizing).
+(staged data, sketch, sizing). **Which rumours are worth it:** the
+["Expedition Cheatsheet"](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0)
+(owner, 2026-12-27); its known mistakes are listed in the detail note.
 
 ---
 
@@ -248,21 +250,20 @@ Look for prior art too (`analyze-prior-art`).
 **What:** a game-knowledge base in this repo, in our own words and with sources cited.
 Expedition comes first.
 
-**Decisions (owner):** <https://poe.gnejs.app/poe2/expedition> is the definitive
-reference for how Expedition works as a mechanic (2026-12-08). Its data is free to use
-however we like (2026-12-10); keep a source note with anything taken, as for poe2db.
+**Status:** Expedition is done for patch 1.0 (2026-12-27): the mechanic, strategy and audit docs
+in `notes/expedition/` were checked against Palsteron's 1.0 video, poe2db, the patch notes and
+the Gnejs site. The video's transcript stays out of the repo (`own/expedition-sources/`), as it
+is the author's text.
 
-**Status:** snapshot taken 2026-12-08 into `external/poe-gnejs-expedition/`
-(gitignored). The cross-check against our mechanic doc is done: 18 inconsistencies in
-[notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md), 8
-corrected, the rest open; the claim-by-claim ledger is
-[notes/expedition/AUDIT.md](notes/expedition/AUDIT.md). The site is a short player
-guide, not a deep mechanic reference, so it is a cross-check, not a replacement.
+**Decisions (owner):** <https://poe.gnejs.app/poe2/expedition> is the reference for how
+Expedition works (2026-12-08) and its data is free to use (2026-12-10); keep a source note with
+anything taken. In practice it is a short player guide, so game text outranks it.
 
-**Next:** source each open inconsistency independently, settle them with the owner one
-by one. Where the site and an observed fact disagree, record both and ask the owner.
+**Rule:** where a source and something seen in play disagree, record both and ask the owner.
 
-**Detail:** [notes/expedition/KNOWLEDGE_BASE.md](notes/expedition/KNOWLEDGE_BASE.md).
+**Next:** the in-game checks in [notes/expedition/AUDIT.md](notes/expedition/AUDIT.md#in-game-checks),
+then the next mechanic. The staged rumour data in `own/ocr-playground` still has its two swapped
+name pairs; it is the owner's separate repo, so ask first.
 
 ---
 
@@ -344,6 +345,10 @@ fixed rows: `notes/expedition/FINDINGS.md`.
 **Watch:** the price check must keep working identically while this happens
 (CLAUDE.md). Test against fixtures, so that in-game checks become confirmations, not
 discovery.
+
+**Next: rune ratings say "profitable but dangerous"** (owner, 2026-12-27). Power joins Opulent at
+the top. Oath should no longer read as a `trap`: purple runes pay well and are dangerous, and the
+widget should say both. Fix R68 (Opulent's text) with it. Plan to the owner first.
 
 **From the 2026-12-10 docs audit** (owner decision): numbers and claims no repo file
 records. Re-measure each, or turn it into a test.

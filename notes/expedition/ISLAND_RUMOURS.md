@@ -12,7 +12,7 @@ enormous — "Fallen Stars" → Runestones is top-tier, "Warm but risky" → Azm
 Spirits is bottom.
 
 **The list isn't fixed** (corrected 2026-12-08): rumours belong to the area, at most
-three show at a time, and moving an inventory item draws them again. A useful
+three show at a time, and moving an inventory item is reported to draw them again (M-2). A useful
 overlay therefore collects lines across draws, as poe2pricer does, rather than
 reading one panel. See the mechanic doc.
 
@@ -24,22 +24,40 @@ second application of this app's existing architecture, not a new one.
 ### Data already staged
 
 `own/ocr-playground/rumours/data.json` — **19 rumours** (the known set is 20: it
-lacks Crazed Chieftain and misfiles Fallen Stars; see the mechanic doc's correction),
+lacks Crazed Chieftain, and files Fallen Stars as standard though it is a unique map),
 tiered `S+` to `D`, with
 `{ id, name, aliases[], map, mods, rating, category }`, hand-compiled from real
-screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`; the mechanic doc
-records the poe2db cross-check (it agrees on every shared island) and the two
-islands poe2db has that this set lacks.
+screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`. Take names and spelling
+from [poe2db](https://poe2db.tw/us/Island_Rumours), which is game text ("Nothin' to drink..."
+is the real spelling, not an OCR error).
+
+### Ranking reference: the "Expedition Cheatsheet"
+
+[Google Sheet](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0), the owner's reference for which rumours players want (2026-12-27).
+By Jestra1220 (twitch.tv/Jestra1220). Their play tips are in
+[EXPEDITION_STRATEGY.md](./EXPEDITION_STRATEGY.md). Compared with `data.json` that day:
+
+- **All 19 rumours have the same island, mods and rating**, so it is most likely where the
+  staged list came from. Count the two as one source.
+- **It has the same two swapped pairs** (audit M-9, M-10). Take the rating by **island**, not
+  by rumour name: Grazed Prairie (Azmeri Spirits) D, Lush Island B, Barren Atoll
+  (strongboxes) B, Bleached Shoals (gold) B.
+- **New: Saga ratings.** Aldur's S+ ("a gamble"), Olroth's A, Uhtred's, Medved's and
+  Vorana's B+.
+- **Missing:** Crazed Chieftain (Jade Isles), as in the staged list.
+
+The ratings are opinion and undated, and the sheet's notes include an atlas option removed in
+1.0. Palsteron's 1.0 video says rumours matter less now, except Fallen Stars [03:43]. Check the
+ratings against the current league before shipping.
 
 Reconciling the two lists into a complete catalog is a self-contained task that
 needs no code and could be done any time.
 
-### Confirm the framing before designing anything
+### Where the panel is
 
-Nobody on this fork has verified in game *where* rumours appear, or that Sagas are
-the separate mechanism the guides describe. **The capture region depends on it** —
-it decides which screen this feature even points at. That is the first thing to
-check, and it is free.
+On the atlas, shown when you hover or click an unopened ocean biome (Palsteron's 1.0 video
+[03:05, 04:12]; poe2pricer reads it there too). Take one screenshot before choosing a capture
+region.
 
 ### The one question that decides the cost
 
