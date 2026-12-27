@@ -264,7 +264,8 @@ guide, not a deep mechanic reference, so it is a cross-check, not a replacement.
 **To do: get the transcript of the video** ["Ultimate PoE2 Expedition Guide for Patch 1.0"](https://www.youtube.com/watch?v=LWTuJyAirXg&t=1828s)
 (Palsteron; the owner's reference for the whole mechanic and how to optimise it, 2026-12-27;
 the link starts at 30:28). Keep the transcript itself out of the repo (`own/`), as it is the
-author's text. Then check our mechanic and strategy docs against it, and add what is new in
+author's text. YouTube returns an empty caption file to scripts (tried 2026-12-27), so copy it
+from the page's "Show transcript" panel. Then check our mechanic and strategy docs against it, and add what is new in
 our own words with timestamps. The strategy doc is mostly about older leagues, so it gains most.
 
 **Next:** source each open inconsistency independently, settle them with the owner one

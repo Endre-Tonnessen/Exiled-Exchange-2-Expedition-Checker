@@ -15,6 +15,7 @@ summary cells — several of those don't reconcile (see *Data quality* at the en
 
 **Not yet used:** ["Ultimate PoE2 Expedition Guide for Patch 1.0"](https://www.youtube.com/watch?v=LWTuJyAirXg) (Palsteron), the
 owner's reference for the current patch. Its transcript is still to be fetched (ROADMAP §14).
+The one patch 1.0 source used so far is *Patch 1.0: Jestra's tips* below.
 
 **League-specific content below is tagged "0.5.5 / Forbidden Rites (ended 2026-12-11)"** (owner
 decision 2026-12-10, audit row M-28: the doc is kept, but those parts describe a league that
@@ -297,6 +298,33 @@ expedition suffixes, which would mean no specific one is meaningfully rarer to r
 reinforces buying cheap over chasing a named mod. The meaning of those columns was not verified.
 
 ---
+
+## Patch 1.0: Jestra's tips (one player's opinion, unchecked)
+
+From the notes in the ["Expedition Cheatsheet"](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0) by Jestra1220
+(twitch.tv/Jestra1220), read 2026-12-27, in our own words. Nothing here is measured, and none
+of it has been checked in game. The Palsteron video links the same sheet, so where the two
+agree, count them as one source until the transcript shows otherwise.
+
+**Conflicts with this doc.** For remnant runs he wants monster rarity, rare monsters and
+effectiveness on waystones and tablets. CraftyXII measured those as *not* reaching remnant
+loot (see *Skip* above), before 0.5.5. Either 1.0 changed it or one of them is wrong; open
+until tested. He also says that tablets make no big difference, which fits CraftyXII.
+
+| Topic | What he says | Status |
+|---|---|---|
+| Budget | About 5 div per expedition with random tablets; the 20 div tablets with +2 aren't worth it; 150 rarity on gear gave the same raw div | claimed |
+| Waystones | Always T16; enough T15s drop to roll your own and keep going | claimed; T16 agrees with *Map setup* |
+| Waystone mods, high budget (remnants, Aldur's) | Monster rarity and effectiveness | conflicts, see above |
+| Waystone mods, low budget (chest runs) | Item rarity | claimed |
+| Atlas master | Jado, with Unexpected Missions, Eastern Knowledge, Partial Translations and Keen Appraisal. On Barren Atoll, perhaps Trove Seekers instead of Keen Appraisal, for the gamble chest | claimed; names not checked on poe2db |
+| "Cultivate the sea" | Forest, for more rares, when doing remnants; water with chest spam for more currency (still testing); jewellery if you only open unique chests | claimed; we have nothing on this mechanic |
+| Rumours | Switching Sagas on and off keeps the seed and only rotates which of the island's rumours are shown | supports audit M-2 |
+| Ruins | Always go down into them | claimed |
+| Anvil | He still finds new recipes on random expeditions | claimed |
+
+**Theories he calls unproven himself:** waystone drop chance gives better remnants; grass that
+upgrades greater currency to perfect seems to delete some of it in the conversion.
 
 ## What 0.5.5 invalidated (0.5.5 / Forbidden Rites (ended 2026-12-11))
 

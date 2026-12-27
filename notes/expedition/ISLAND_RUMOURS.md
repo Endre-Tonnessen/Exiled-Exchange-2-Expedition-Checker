@@ -34,7 +34,8 @@ islands poe2db has that this set lacks.
 ### Ranking reference: the "Expedition Cheatsheet"
 
 [Google Sheet](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0), the owner's reference for which rumours players want (2026-12-27).
-Author unknown. Compared with `data.json` that day:
+By Jestra1220 (twitch.tv/Jestra1220). His play tips are in
+[EXPEDITION_STRATEGY.md](./EXPEDITION_STRATEGY.md). Compared with `data.json` that day:
 
 - **All 19 rumours have the same island, mods and rating**, so it is most likely where the
   staged list came from. Count the two as one source.
