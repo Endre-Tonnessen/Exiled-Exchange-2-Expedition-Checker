@@ -156,7 +156,7 @@
           >
             <template v-for="item in RUNE_LEGEND" :key="item.key">
               <span class="flex gap-x-2">
-                <span v-for="rune in item.runes" :key="rune.index" :class="runeClass(rune)">{{ rune.runeId }}</span>
+                <RuneName v-for="rune in item.runes" :key="rune.index" :rune="rune" />
                 <span v-if="!item.runes.length" class="text-gray-500">{{ t(":runes_unread") }}</span>
               </span>
               <span>{{ t(":" + item.key) }}</span>
@@ -268,11 +268,12 @@ import { ocrStatus, ocrStatusLine } from "./scan-status";
 import HotkeysGeneric, { HotkeySchema } from "../settings/HotkeysGeneric.vue";
 import UiCheckbox from "../ui/UiCheckbox.vue";
 import ExpeditionRow from "./ExpeditionRow.vue";
+import RuneName from "./RuneName.vue";
 import SettingsSection from "./SettingsSection.vue";
 import PreviewPicker from "./PreviewPicker.vue";
 import RegionGuide from "./RegionGuide.vue";
 import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND } from "./settings-preview";
-import { runeClass, type RuneDisplayMode } from "./rune-display";
+import type { RuneDisplayMode } from "./rune-display";
 import type { RewardNames } from "./reward-names";
 
 const props = defineProps(configProp<ExpeditionWidget>());

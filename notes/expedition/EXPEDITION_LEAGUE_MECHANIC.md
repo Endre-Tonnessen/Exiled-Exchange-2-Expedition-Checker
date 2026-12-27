@@ -29,7 +29,8 @@ numbers.
   [poe2db.tw/Runeshape_Combinations](https://poe2db.tw/Runeshape_Combinations).
 - **Waves = runes minus one.** The first wave carries the first two runes' modifiers, and each
   further rune, left to right, adds a wave and its modifier (our reading of poe2db's text, not
-  counted in play, M-36). A 5-rune recipe then gives four waves.
+  counted in play, M-36). A 5-rune recipe then gives four waves. Raid Relay's guide agrees: ten
+  slots, nine waves.
 - **Remnant modifiers reach monsters *and* chests** dug up by the same explosive or any later
   one (poe2db).
 - **Liquid Verisium** rerolls a Remnant while you plan, before you detonate. It doesn't keep the
@@ -65,7 +66,7 @@ name they share a line; otherwise the row grows taller and the name drops below 
   **[P 17:20]**).
 - **Order matters.** A rune that raises rewards belongs early, one your build struggles with
   late.
-- **Oath is profitable but dangerous,** like the other purple runes (owner, 2026-12-27; M-47,
+- **Oath is profitable but dangerous,** like most purple runes (owner, 2026-12-27; M-47,
   R-17). Game text says only that a monster may summon allies. "Immortal waves, no
   loot" is unconfirmed; Palsteron counts it among the good ones **[P 20:20]**.
 

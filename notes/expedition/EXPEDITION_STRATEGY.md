@@ -93,7 +93,7 @@ last monster, which lights up **[P 14:36, 18:16, 28:40]**.
 For a hard run. On an easy run nothing passes on: take the best flat reward and never reroll.
 
 - **Pass on, best first:** Opulent and Power, then an unordered good group: Bond, Time, Death,
-  Rebirth, Oath (owner decision, 2026-12-27). Palsteron puts Power first by far, with Opulent also
+  Rebirth, Oath, Soul (owner decision, 2026-12-27). Palsteron puts Power first by far, with Opulent also
   "super good" **[P 20:02]**. Power strengthens the other runes on the Remnant **[game]**.
 - **Purple usually pays but makes fights much harder; blue only makes them harder**
   **[P 08:53]**.
@@ -106,7 +106,7 @@ For a hard run. On an easy run nothing passes on: take the best flat reward and 
   **[P 15:42]**.
 - **Read the odd objects on the map.** Most aren't worth it, but some give rarity to everything
   you kill afterwards **[P 07:44]**.
-- **Oath, like every purple rune, is profitable but dangerous** (owner, 2026-12-27). Palsteron
+- **Oath, like most purple runes, is profitable but dangerous** (owner, 2026-12-27). Palsteron
   likes it **[P 20:20]**.
 - **Wisdom with Opulent:** a July thread said whichever comes first cancels the other. No 1.0
   source mentions it; on the in-game list.

@@ -11,9 +11,7 @@
   <div class="flex items-baseline gap-x-3 whitespace-nowrap">
     <span class="shrink-0 text-lg font-semibold" :class="priceClass">{{ priceLabel(row) }}</span>
     <span v-if="mode && (listed.length || row.runesUnread)" class="shrink-0 flex items-baseline gap-x-2">
-      <span v-for="rune in listed" :key="rune.index" :class="runeClass(rune)" :title="runeTitle(rune)">{{
-        rune.runeId ?? "?"
-      }}</span>
+      <RuneName v-for="rune in listed" :key="rune.index" :rune="rune" />
       <span v-if="row.runesUnread" class="text-gray-500">{{ t("expedition_check.runes_unread") }}</span>
     </span>
     <span v-if="names === 'shown'" class="min-w-0 truncate text-sm text-gray-500"
@@ -28,13 +26,8 @@
 // stacks a few of them normally - so both get identical markup from one source.
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import {
-  runeClass,
-  runeTitle,
-  runesToShow,
-  type RuneDisplayMode,
-  type ExpeditionRowData,
-} from "./rune-display";
+import RuneName from "./RuneName.vue";
+import { runesToShow, type RuneDisplayMode, type ExpeditionRowData } from "./rune-display";
 import type { RewardNames } from "./reward-names";
 import { priceLabel } from "./price-label";
 
