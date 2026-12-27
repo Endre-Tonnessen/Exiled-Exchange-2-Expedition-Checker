@@ -31,6 +31,22 @@ screenshots. Provenance in `own/ocr-playground/rumours/SOURCE.md`; the mechanic 
 records the poe2db cross-check (it agrees on every shared island) and the two
 islands poe2db has that this set lacks.
 
+### Ranking reference: the "Expedition Cheatsheet"
+
+[Google Sheet](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0), the owner's reference for which rumours players want (2026-12-27).
+Author unknown. Compared with `data.json` that day:
+
+- **All 19 rumours have the same island, mods and rating**, so it is most likely where the
+  staged list came from. Count the two as one source.
+- **It has the same two swapped pairs** (audit M-9, M-10). Take the rating by **island**, not
+  by rumour name: Grazed Prairie (Azmeri Spirits) D, Lush Island B, Barren Atoll
+  (strongboxes) B, Bleached Shoals (gold) B.
+- **New: Saga ratings.** Aldur's S+ ("a gamble"), Olroth's A, Uhtred's, Medved's and
+  Vorana's B+.
+- **Missing:** Crazed Chieftain (Jade Isles), as in the staged list.
+
+The ratings are opinion and undated; check them against the current league before shipping.
+
 Reconciling the two lists into a complete catalog is a self-contained task that
 needs no code and could be done any time.
 

@@ -13,6 +13,9 @@ implementation — but the two rules at the bottom are candidates for tooling.
 All statistics below were **recomputed from the workbook's raw rows**, not taken from its
 summary cells — several of those don't reconcile (see *Data quality* at the end).
 
+**Not yet used:** ["Ultimate PoE2 Expedition Guide for Patch 1.0"](https://www.youtube.com/watch?v=LWTuJyAirXg) (Palsteron), the
+owner's reference for the current patch. Its transcript is still to be fetched (ROADMAP §14).
+
 **League-specific content below is tagged "0.5.5 / Forbidden Rites (ended 2026-12-11)"** (owner
 decision 2026-12-10, audit row M-28: the doc is kept, but those parts describe a league that
 is over). The 0.5.5 release date and the Forbidden Rites end date are not in a primary source

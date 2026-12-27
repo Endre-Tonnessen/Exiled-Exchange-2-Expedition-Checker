@@ -111,7 +111,9 @@ rumours appear and whether Sagas are a separate mechanism. The list is not fixed
 across draws.
 
 **Detail:** [notes/expedition/ISLAND_RUMOURS.md](notes/expedition/ISLAND_RUMOURS.md)
-(staged data, sketch, sizing).
+(staged data, sketch, sizing). **Which rumours are worth it:** the
+["Expedition Cheatsheet"](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0)
+(owner, 2026-12-27); its known mistakes are listed in the detail note.
 
 ---
 
@@ -258,6 +260,12 @@ however we like (2026-12-10); keep a source note with anything taken, as for poe
 corrected, the rest open; the claim-by-claim ledger is
 [notes/expedition/AUDIT.md](notes/expedition/AUDIT.md). The site is a short player
 guide, not a deep mechanic reference, so it is a cross-check, not a replacement.
+
+**To do: get the transcript of the video** ["Ultimate PoE2 Expedition Guide for Patch 1.0"](https://www.youtube.com/watch?v=LWTuJyAirXg&t=1828s)
+(Palsteron; the owner's reference for the whole mechanic and how to optimise it, 2026-12-27;
+the link starts at 30:28). Keep the transcript itself out of the repo (`own/`), as it is the
+author's text. Then check our mechanic and strategy docs against it, and add what is new in
+our own words with timestamps. The strategy doc is mostly about older leagues, so it gains most.
 
 **Next:** source each open inconsistency independently, settle them with the owner one
 by one. Where the site and an observed fact disagree, record both and ask the owner.
