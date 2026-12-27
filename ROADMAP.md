@@ -105,8 +105,8 @@ overlay the verdict). The mechanic: `notes/expedition/EXPEDITION_LEAGUE_MECHANIC
 
 **Status:** not started. **Spike first (half an hour):** does Windows OCR read the
 handwritten italic rumour font? If yes it is a cheap, renderer-only feature; if no it
-needs a Tesseract path and the cost changes category. Also unverified in game: where
-rumours appear and whether Sagas are a separate mechanism. The list is not fixed
+needs a Tesseract path and the cost changes category. The panel is on the atlas, over an
+unopened ocean biome (2026-12-27). The list is not fixed
 (corrected 2026-12-08): at most three show at a time, so an overlay collects lines
 across draws.
 
@@ -250,28 +250,20 @@ Look for prior art too (`analyze-prior-art`).
 **What:** a game-knowledge base in this repo, in our own words and with sources cited.
 Expedition comes first.
 
-**Decisions (owner):** <https://poe.gnejs.app/poe2/expedition> is the definitive
-reference for how Expedition works as a mechanic (2026-12-08). Its data is free to use
-however we like (2026-12-10); keep a source note with anything taken, as for poe2db.
+**Status:** Expedition is done for patch 1.0 (2026-12-27): the mechanic, strategy and audit docs
+in `notes/expedition/` were checked against Palsteron's 1.0 video, poe2db, the patch notes and
+the Gnejs site. The video's transcript stays out of the repo (`own/expedition-sources/`), as it
+is the author's text.
 
-**Status:** snapshot taken 2026-12-08 into `external/poe-gnejs-expedition/`
-(gitignored). The cross-check against our mechanic doc is done: 18 inconsistencies in
-[notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md), 8
-corrected, the rest open; the claim-by-claim ledger is
-[notes/expedition/AUDIT.md](notes/expedition/AUDIT.md). The site is a short player
-guide, not a deep mechanic reference, so it is a cross-check, not a replacement.
+**Decisions (owner):** <https://poe.gnejs.app/poe2/expedition> is the reference for how
+Expedition works (2026-12-08) and its data is free to use (2026-12-10); keep a source note with
+anything taken. In practice it is a short player guide, so game text outranks it.
 
-**To do: get the transcript of the video** ["Ultimate PoE2 Expedition Guide for Patch 1.0"](https://www.youtube.com/watch?v=LWTuJyAirXg&t=1828s)
-(Palsteron; the owner's reference for the whole mechanic and how to optimise it, 2026-12-27;
-the link starts at 30:28). Keep the transcript itself out of the repo (`own/`), as it is the
-author's text. YouTube returns an empty caption file to scripts (tried 2026-12-27), so copy it
-from the page's "Show transcript" panel. Then check our mechanic and strategy docs against it, and add what is new in
-our own words with timestamps. The strategy doc is mostly about older leagues, so it gains most.
+**Rule:** where a source and something seen in play disagree, record both and ask the owner.
 
-**Next:** source each open inconsistency independently, settle them with the owner one
-by one. Where the site and an observed fact disagree, record both and ask the owner.
-
-**Detail:** [notes/expedition/KNOWLEDGE_BASE.md](notes/expedition/KNOWLEDGE_BASE.md).
+**Next:** the in-game checks in [notes/expedition/AUDIT.md](notes/expedition/AUDIT.md#in-game-checks),
+then the next mechanic. The staged rumour data in `own/ocr-playground` still has its two swapped
+name pairs; it is the owner's separate repo, so ask first.
 
 ---
 

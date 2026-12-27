@@ -72,7 +72,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   earlier version did and silently dropped the rest. The owner has seen it in
   play: every gilded rune in a row propagates to all later remnants in the
   chain. RuneShape 1440p-6 has rows with several gilded cells (pinned by
-  `rune-replay.test.ts`); no OWN capture does yet, so add one when seen.
+  `rune-replay.test.ts`); no OWN capture does yet, so add one when seen. **A panel can also
+  have none**: an atlas node can switch propagation off (mechanic doc §4).
 - **Gilding, as measured:** replay `gildRight` 1451/1557 slots, no false gilded, the rest
   unread (2026-12-26; current figures in `main/specs/fixtures/README.md`). The limits were
   set and scored on the same captures, and darker, brighter or smaller ones lose cells

@@ -82,7 +82,8 @@ advisor" scores runes by an untested formula, and RuneHelper's master dropped it
 ### Value per wave
 - How they do it: row price divided by its rune count, shown as "Nw X/w". The best row is
   cyan, and near-ties prefer the shorter recipe (`RuneHelper/features/ExpeditionFeature.cpp:91-147`).
-  This rests on one rune being one wave, which our mechanic doc agrees with.
+  This rests on one rune being one wave. poe2db's text reads as runes minus one
+  (`notes/expedition/AUDIT.md` M-36), so divide by that if we build it.
 - How we do it today / what we lack: we show price and rune ratings, with no per-wave figure.
 - Proposed verdict: take. It's cheap and renderer-only. Cross-ref C6. Whether it's the
   right metric is the owner's call: it ignores wave difficulty and the value of gilded
