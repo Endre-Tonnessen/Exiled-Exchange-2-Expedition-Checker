@@ -88,7 +88,7 @@ reason the feature exists.
 
 Ten runes are rated; every other rune is deliberately absent and displays as
 **unrated** rather than defaulting to neutral. A wrong rating here is worse
-than no rating, because it would tell you to take a trap.
+than no rating, because it would send you after a bad rune.
 
 It lives in `public/data/` so that it can be fetched at runtime rather than bundled.
 **The original aim, that it stays editable in an installed build, does not hold
@@ -96,14 +96,13 @@ It lives in `public/data/` so that it can be fetched at runtime rather than bund
 (`main/electron-builder.yml`), so an installed build has no loose copy to edit. Making
 it editable (an override in the user data folder, say) is on the ROADMAP §18 list; no
 code has changed yet. Each entry carries a `why`, a `source`, and an honest
-`confidence`; the full provenance, including which claims are well-supported
+`confidence`; the provenance of the first ratings, including which claims are well-supported
 and which came from search summaries behind a 403, is in
 `own/ocr-playground/rune-value/SOURCE.md`.
 
 Expect ratings to shift between patches. The `oath` entry is disputed: game text only
 says a monster summons allies, and "immortal waves, no loot" is unconfirmed. It is
-recorded as dangerous but potentially high loot value (owner decision 2026-12-10). It
-stays rated `trap` so the widget still flags it; the loot upside is in its `why` text.
+rated `good` and marked `dangerous`: profitable but dangerous (owner decision 2026-12-27).
 Re-check after a major update.
 
 ### Editing it
@@ -111,10 +110,11 @@ Re-check after a major update.
 Add or change an entry under `runes`:
 
 ```json
-{ "id": "power", "rating": "good", "why": "...", "source": "...", "confidence": "..." }
+{ "id": "oath", "rating": "good", "dangerous": true, "why": "...", "source": "...", "confidence": "..." }
 ```
 
-`rating` must be one of `great`, `good`, `neutral`, `poor`, `trap`. Remove an
+`rating` must be one of `great`, `good`, `neutral`, `poor`. `dangerous` is optional and
+separate from the rating: the widget adds a red outline and `!`. Remove an
 entry entirely to put that rune back to `unrated`. The file is read once at
 startup, so restart the app (or reopen the overlay) after editing. In a dev
 checkout this works; in an installed build it does not, see above.

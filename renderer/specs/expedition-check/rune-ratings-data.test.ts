@@ -12,7 +12,7 @@ const table = JSON.parse(readFileSync(resolve(dir, "rune-combinations.json"), "u
 
 // Same set as RuneRating in rune-value.ts, minus "unrated", which is the absence
 // of an entry and must never be written into the file.
-const VALID_RATINGS = ["great", "good", "neutral", "poor", "trap"];
+const VALID_RATINGS = ["great", "good", "neutral", "poor"];
 
 const knownRunes = new Set<string>(
   table.combinations.flatMap((c: { runes: string[] }) => c.runes),
@@ -31,6 +31,16 @@ describe("shipped rune-ratings.json", () => {
       (r: { rating: string }) => !VALID_RATINGS.includes(r.rating),
     );
     expect(bad).toEqual([]);
+  });
+
+  // Owner, 2026-12-27: Power on top with Opulent; Oath pays well but is the one marked dangerous.
+  test("the ratings and the danger mark are the owner's choice", () => {
+    const ids = (keep: (r: { rating: string; dangerous?: boolean }) => boolean) =>
+      ratings.runes.filter(keep).map((r: { id: string }) => r.id).sort();
+    expect(ids((r) => r.rating === "great")).toEqual(["opulent", "power"]);
+    expect(ids((r) => r.rating === "good")).toEqual(["bond", "death", "oath", "rebirth", "soul", "time"]);
+    expect(ids((r) => r.rating === "poor")).toEqual(["life", "wisdom"]);
+    expect(ids((r) => r.dangerous === true)).toEqual(["oath"]);
   });
 
   test("no rune is rated twice (runeVerdict would silently use the first)", () => {

@@ -19,8 +19,9 @@ function rune(
   runeId: string,
   rating: ResolvedRune["rating"] = "unrated",
   carriesForward = false,
+  dangerous = false,
 ): ResolvedRune {
-  return { index, runeId, rating, why: null, carriesForward, tier: "none" };
+  return { index, runeId, rating, dangerous, why: null, carriesForward, tier: "none" };
 }
 
 export const PREVIEW_ROWS: PreviewRow[] = [
@@ -50,7 +51,7 @@ export const PREVIEW_ROWS: PreviewRow[] = [
         rune(2, "arcane"),
         rune(3, "wisdom", "poor", true),
         rune(4, "sky"),
-        rune(5, "oath", "trap", true),
+        rune(5, "oath", "good", true, true),
       ],
     },
   },
@@ -86,8 +87,8 @@ export const NAME_PREVIEW_ROWS: PreviewRow[] = [
 /** What each look means; `key` is the text's i18n key. No runes: the "runes ?" marker. */
 export const RUNE_LEGEND: Array<{ key: string; runes: ResolvedRune[] }> = [
   { key: "legend_great", runes: [rune(0, "opulent", "great", true)] },
-  { key: "legend_trap", runes: [rune(0, "oath", "trap", true)] },
-  { key: "legend_rated", runes: [rune(0, "bond", "good", true), rune(1, "soul", "poor", true)] },
+  { key: "legend_dangerous", runes: [rune(0, "oath", "good", true, true)] },
+  { key: "legend_rated", runes: [rune(0, "bond", "good", true), rune(1, "life", "poor", true)] },
   { key: "legend_unrated", runes: [rune(0, "tidal", "unrated", true)] },
   { key: "legend_plain", runes: [rune(0, "tidal")] },
   { key: "legend_unread", runes: [] },

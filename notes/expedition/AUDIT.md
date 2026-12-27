@@ -16,7 +16,7 @@ CX = CraftyXII's sheet, July 2026.
 
 | id | Was | Now | Evidence |
 |---|---|---|---|
-| M-36 | One rune = one wave | **Most likely runes minus one:** "each Inscription after the first adds an additional wave", and the first wave carries the first two. Not counted in play | poe2db Verisium Remnant |
+| M-36 | One rune = one wave | **Most likely runes minus one:** "each Inscription after the first adds an additional wave", and the first wave carries the first two. A guide agrees: ten slots, nine waves. Not counted in play | poe2db Verisium Remnant; Raid Relay |
 | M-33 | Three tablet mods not found | **They exist.** The first audit read the wrong page. The random-modifier one is now 1, not 1–2 | poe2db Expedition Tablet mod pool |
 | M-34 | Expedition tablet mods all suffixes: unsourced | **Confirmed.** Generic mods are mixed; "1 additional random Modifiers" is a suffix too | same |
 | M-23 | Aldur's modifier list disputed | All 5/6/7, one 7/8/9, lucky and a Power Rune remnant are in game data. "All 8" is GNJ only | poe2db Expedition, map mods |
@@ -47,16 +47,17 @@ CX = CraftyXII's sheet, July 2026.
   Aldur's Sagas; M-44 profit per map modifier; M-45 waystone % and rune counts; M-46 about 4 maps
   per Saga, Aldur's Legacy 1 in 147 maps.
 - **M-28 (0.5.5 and Forbidden Rites dates):** keep the 0.5.5 parts of the strategy doc. **Replaced 2026-12-27:** cut for 1.0.
-- **M-47, R-17 (2026-12-27):** Oath is profitable but dangerous, as all purple runes are. The
-  widget still says `trap`; the wording is to change (ROADMAP §18).
+- **M-47, R-17 (2026-12-27):** Oath is profitable but dangerous, like most purple runes. The
+  widget shows it as good, with a red outline and `!`; only Oath gets that mark (owner).
 - **N-2 (2026-12-27):** item rarity on gear depends on the character, so the tool ignores it. Some
   is worth having; how much is disputed.
 - **N-4 (2026-12-27):** only Irradiated tablets work in Grand Expeditions. Unique ones unknown.
 - **R-6:** several gilded runes per row is confirmed from play and outranks guides.
 - **R-11:** `bond.why` follows poe2db's text.
 - **R-18, R-19, N-3 (2026-12-27):** Opulent and Power on top, as Palsteron rates Power best [20:02];
-  then Bond, Time, Death, Rebirth, Oath as an unordered good group.
-- **R-21, R-22, R-27:** Life, Soul and Wisdom stay "poor", as community opinion.
+  then Bond, Time, Death, Rebirth, Oath and Soul as an unordered good group.
+- **R-21, R-22, R-27 (2026-12-27):** Soul is "good": the 1.0 guides rate it worth taking. Life
+  ("poor loot reports") and Wisdom stay "poor". All community opinion; nobody published loot numbers.
 - **X-3:** GNJ's data is free to use.
 
 ## Settled rows
@@ -105,7 +106,7 @@ Ordered by how much the answer changes.
    (Grass, tablets) and 10 without, on the same waystone tier. Note each map's modifier, and
    count ground drops and picked rewards separately. Ten each shows only a big difference.
 2. **N-4, unique tablets.** Do any work in a Grand Expedition?
-3. **R-21, Life and Soul.** They are purple, but we rate them poor. Do they pay?
+3. **R-21, Life and Soul.** Both are purple. We rate Soul good and Life poor, on guides alone. Does that hold?
 4. **N-5, Fallen Stars.** Which slot counts can you choose from?
 5. **M-42, Wisdom and Opulent.** Carry one, then the other, and read the modifiers on a later
    Remnant. Repeat in the other order.
