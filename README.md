@@ -45,9 +45,9 @@ poe.ninja price beside each one. Only the price shows by default; the reward's n
 optional (**With name** in the settings). Prices are coloured by rank among the rows on
 screen: highest green, lowest red, the rest yellow.
 
-| | | |
-| --- | --- | --- |
-| ![Expedition Price Check example 1](./docs/reference-images/ExpeditionPriceCheck1.png) | ![Expedition Price Check example 2](./docs/reference-images/ExpeditionPriceCheck2.png) | ![Expedition Price Check example 3](./docs/reference-images/ExpeditionPriceCheck3.png) |
+| | |
+| --- | --- |
+| ![Expedition Price Check example 1](./docs/reference-images/ExpeditionPriceCheck1.png) | ![Expedition Price Check example 2](./docs/reference-images/ExpeditionPriceCheck2.png) |
 
 **Setup and settings:** [Expedition price check guide](./guides/expedition-price-check.md).
 Adding the widget opens its settings, where you place the capture region.
@@ -61,11 +61,14 @@ Expedition widget's settings.
 > **Fiddly:** for best results,
 > [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
 
-| | |
+| Only the runes that stay | Every rune |
 | --- | --- |
-| ![Oath Rune flagged as a gilded trap](./docs/reference-images/OathRuneInGildedWarning.png) | ![Opulent Rune flagged as a gilded standout](./docs/reference-images/OpulentRuneInGilded.png) |
+| <img src="./docs/reference-images/ExpeditionRunesThatStay.webp" width="314" alt="Three reward rows: beside each price, only the runes in gold frames are named"> | <img src="./docs/reference-images/ExpeditionRunesEvery.webp" width="477" alt="The same rows with every rune named, in the order the game shows them"> |
 
-**What the markers mean:** [Rune markers](./guides/expedition-price-check.md#rune-markers).
+Underlined runes are in a gold frame and stay. **Green** ones pay well, **filled green** ones are
+worth taking a lower price for, and a **red outline with `!`** means dangerous.
+
+**All markers:** [Rune markers](./guides/expedition-price-check.md#rune-markers).
 
 ## Campaign quest tracker
 
