@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-// One rune's name, for the widget rows, the settings cards and the legend.
+// One rune's name, for the widget rows and the settings cards.
 import { runeClass, runeFrame, runeTitle, showsDanger } from "./rune-display";
 import type { ResolvedRune } from "./rune-value";
 

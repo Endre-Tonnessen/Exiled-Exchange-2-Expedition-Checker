@@ -83,6 +83,7 @@
               :is="selectedComponent"
               :config="configClone"
               :configWidget="configWidget"
+              @open-page="selectedComponent = $event"
             />
           </div>
           <div

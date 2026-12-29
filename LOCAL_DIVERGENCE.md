@@ -155,7 +155,8 @@ code rather than in generated data, costs nothing at merge time.
   In `Config.ts`, `runePresets` is an optional field without a default or a migration: don't bump
   `configVersion` for it, that counter is upstream's.
   In `SettingsWindow.vue`, the `expedition-check` case of `menuByType` lists two pages
-  (the widget's own and Rune ratings).
+  (the widget's own and Rune ratings), and the `<component>` showing the page has an
+  `@open-page` listener, for the widget page's "Edit rune ratings" button.
 
 ### 3b. A test runner in `main/`
 

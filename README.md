@@ -61,7 +61,7 @@ Expedition widget's settings.
 > **Fiddly:** for best results,
 > [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
 
-| Only the runes that stay | Every rune |
+| Gold-framed runes | Every rune |
 | --- | --- |
 | <img src="./docs/reference-images/ExpeditionRunesThatStay.webp" width="314" alt="Three reward rows: beside each price, only the runes in gold frames are named"> | <img src="./docs/reference-images/ExpeditionRunesEvery.webp" width="477" alt="The same rows with every rune named, in the order the game shows them"> |
 
