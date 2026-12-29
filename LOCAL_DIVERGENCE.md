@@ -422,6 +422,25 @@ code rather than in generated data, costs nothing at merge time.
   row 5). A new fork edit to an upstream-owned file joins the kept list here, in the
   same commit. Fork-only files are not affected.
 
+### 17. Save writes the settings file at once
+
+- **Files:** `renderer/src/web/settings/SettingsWindow.vue` (the order inside `save()`).
+- **Why it exists:** upstream saves before hiding the window, and `saveConfig` refuses while
+  it is shown, so nothing was written until the next blur.
+- **Drop it when:** upstream's Save writes on the click (`specs/mounted/settings-save.test.ts`
+  tells).
+- **Careful:** hide first, then save on the next tick; without the tick a moved Expedition box
+  jumps back.
+
+### 18. A test project that mounts the real app
+
+- **Files:** `renderer/vitest.config.ts` (a `projects` list), using the fork's
+  `renderer/vitest.mounted.config.ts` and `renderer/specs/mounted/`.
+- **Why it exists:** upstream's setup file mocks `Config.ts`, so Save and Delete can't be
+  tested there.
+- **Drop it when:** upstream can mount its own components in tests.
+- **Careful:** keep `extends: true` on the `unit` project, or it loses upstream's setup.
+
 ## When a conflict hits
 
 1. Find the row above for the file.
