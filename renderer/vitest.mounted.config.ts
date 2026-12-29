@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Endre Sølvberg Tønnessen
+// SPDX-License-Identifier: MIT
 // tonna-ee2: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
 // Tests that mount the app's real components. A project of its own because it needs the Vue

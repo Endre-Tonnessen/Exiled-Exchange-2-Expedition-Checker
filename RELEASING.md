@@ -256,6 +256,9 @@ a running installed copy blocks the portable (single instance): quit it first. A
 published release would update an installed copy by itself; an `r7test` version
 sorts above `tonna.3` and would not be offered a downgrade.
 
+**Copy `%APPDATA%\tonna-exiled-exchange-2\apt-data` somewhere safe first:** a test build reads
+and writes the real settings.
+
 **Check** (start it from Explorer, not a VS Code terminal; see the traps above):
 
 1. Settings, then the Expedition Price Check widget: leave **Track succession

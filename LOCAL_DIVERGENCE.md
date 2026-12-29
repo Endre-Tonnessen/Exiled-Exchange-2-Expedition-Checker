@@ -441,6 +441,19 @@ code rather than in generated data, costs nothing at merge time.
 - **Drop it when:** upstream can mount its own components in tests.
 - **Careful:** keep `extends: true` on the `unit` project, or it loses upstream's setup.
 
+### 19. Widgets you add once, which keep their settings
+
+- **Files:** `renderer/src/web/overlay/OverlayWindow.vue` (`remove` and `create` ask
+  `add-once.ts` first; off widgets left out of the rendered list; the `wm` object gets a name),
+  `renderer/src/web/overlay/widgets.ts` (`addOnce` in `WidgetSpec`),
+  `renderer/src/web/Config.ts` (`getConfigForHost` skips off widgets).
+- **Why it exists:** upstream deletes a removed widget with its settings. See the head of
+  `renderer/src/web/overlay/add-once.ts`.
+- **Drop it when:** upstream keeps the settings of a removed widget.
+- **Careful:** the template must get the list without off widgets, while the window manager's own
+  list keeps them. If upstream adds another place that reads hotkeys from the widget list, skip
+  off widgets there too. `specs/mounted/add-once.test.ts` covers it.
+
 ## When a conflict hits
 
 1. Find the row above for the file.

@@ -70,6 +70,8 @@ import { useI18n } from "vue-i18n";
 import { Host } from "@/web/background/IPC";
 import { Widget, WidgetManager } from "./interfaces";
 import { registry } from "./widget-registry.js";
+import { isOff, turnOff, turnOn } from "./add-once";
+import { openWidgetSettings } from "./open-widget-settings";
 import { AppConfig, saveConfig, pushHostConfig } from "@/web/Config";
 import LoadingAnimation from "./LoadingAnimation.vue";
 // ---
@@ -203,7 +205,25 @@ export default defineComponent({
       widgets.value.find((_) => _.wmId === wmId)!.wmWants = "hide";
     }
 
+    // Fork, for add-once widgets (add-once.ts): main must learn at once that a hotkey
+    // came or went, and the file must hold it even if the app quits right after.
+    function onOffChanged() {
+      nextTick(() => {
+        pushHostConfig();
+        saveConfig();
+      });
+    }
+
+    function specOf(wmType: Widget["wmType"] = "") {
+      return registry.getWidgetComponent(wmType)?.widget;
+    }
+
     function remove(wmId: WMID) {
+      const wmType = widgets.value.find((_) => _.wmId === wmId)?.wmType;
+      if (turnOff(widgets.value, wmId, specOf(wmType))) {
+        onOffChanged();
+        return;
+      }
       widgets.value = widgets.value.filter((_) => _.wmId !== wmId);
     }
 
@@ -235,6 +255,13 @@ export default defineComponent({
     }
 
     function create(wmType: Widget["wmType"]) {
+      const existing = turnOn(widgets.value, wmType, specOf(wmType));
+      if (existing) {
+        show(existing.widget.wmId);
+        if (existing.wasOff) onOffChanged();
+        else openWidgetSettings(wm, existing.widget.wmId);
+        return;
+      }
       AppConfig().widgets.push({
         wmId: Math.max(0, ...AppConfig().widgets.map((_) => _.wmId)) + 1,
         wmType,
@@ -331,7 +358,7 @@ export default defineComponent({
       return size.value.height * ratio;
     });
 
-    provide<WidgetManager>("wm", {
+    const wm: WidgetManager = {
       poePanelWidth,
       size,
       active,
@@ -342,7 +369,8 @@ export default defineComponent({
       bringToTop,
       create,
       setFlag,
-    });
+    };
+    provide<WidgetManager>("wm", wm);
 
     function handleBackgroundClick() {
       if (AppConfig().overlayAlwaysClose) {
@@ -393,7 +421,7 @@ export default defineComponent({
       t,
       poePanelWidth,
       overlayBackground,
-      widgets: computed(() => AppConfig().widgets),
+      widgets: computed(() => AppConfig().widgets.filter((w) => !isOff(w))),
       handleBackgroundClick,
       isVisible,
       overlayKey: computed(() => AppConfig().overlayKey),
