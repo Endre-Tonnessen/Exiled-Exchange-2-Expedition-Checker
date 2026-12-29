@@ -155,7 +155,7 @@ two `oath` tier misses (a blue frame nested inside a cage).
 through a static table instead of detection. Only the cage needs pixels. Nothing reads
 `tier` today, so deleting it is close to free.
 
-**Status:** do not start here. First settle what the blue frame means: one in-game
+**Status:** do not start here. The table now exists (`colour` in `rune-texts.json`, §29). First settle what the blue frame means: one in-game
 observation (open the panel, note which rune is blue-framed, move the mouse, look again).
 
 **Detail:** [notes/expedition/TIER_FROM_IDENTITY.md](notes/expedition/TIER_FROM_IDENTITY.md).
@@ -695,45 +695,18 @@ edge of the rows, about 40 px at 4K, which this is meant to catch.
 
 ## 29. Set your own rune ratings in the app
 
-**What:** a window in the app that shows every rune under its category, where the owner moves
-runes between categories. The colours say what each category means, the same ones as the widget.
-With it, **go through the shipped ratings again.**
+**What:** every rune rated per character, in named presets that no update changes, shared as
+`#RateMyRunes` text.
 
 **Why:** what makes a rune bad depends on the build (owner, 2026-12-29). A caster that lives off
 ailments is badly hurt by runes that protect monsters from shock, chill or ignite; another
 character has other problems. One fixed list can't say that.
 
-**Where things are**
+**Where:** [EXPEDITION_RUNE_TRACKING.md](notes/expedition/EXPEDITION_RUNE_TRACKING.md#ratings-and-presets);
+the data and its refresh in [the data README](renderer/public/data/expedition/README.md).
 
-- Ratings: `renderer/public/data/expedition/rune-ratings.json`. 10 of the 34 runes are rated;
-  the rest show as "no opinion recorded". An installed build can't edit it, as it sits inside
-  `app.asar`.
-- Loading and verdict: `rune-value.ts` (`loadRuneRatings`, `runeVerdict`). Colours and the danger
-  mark: `rune-display.ts`. One rune's name: `RuneName.vue`, to reuse in the window. All in
-  `renderer/src/web/expedition-check/`.
-- Settings: `settings-expedition.vue`, stored in `ExpeditionWidget`
-  (`renderer/src/web/overlay/widgets.ts`).
-
-**Already known**
-
-- **One group per rune** (owner, 2026-12-29), which says both how well it pays and whether it is
-  dangerous: Great, Good, Risky, Poor, Avoid, Neutral.
-- **Our docs lack the effect of 20 runes** (`EXPEDITION_LEAGUE_MECHANIC.md` §5, "Tier not
-  confirmed"). Without the effects nobody can tell which ones hurt a build. Vision reflects shock
-  and chill; which runes protect against ailments is not looked up yet.
-- **Bait** is only in the Krillson's Bay Key recipe.
-
-**First step:** get all 34 effects from poe2db. Then go through the ratings with the owner, and
-draw the window before building it.
-
-**Suggested, for the owner to decide**
-
-- ~~Save only the changes, on top of the shipped ratings.~~ Decided otherwise 2026-12-29: a preset is
-  a full list, so changing the shipped ratings can't change it.
-- Show each rune's effect in the window, as that is what the choice rests on.
-
-**Must stay true:** prices and rune detection don't change; with rune tracking off, nothing is
-loaded; rows stay one line.
+**Must stay true:** prices and rune detection don't change; with rune tracking off, the widget
+loads no ratings and detects no runes; rows stay one line.
 
 **When all of it is built: look up what poe2db doesn't say** (owner, 2026-12-29). Until then the
 texts say only what poe2db says. Say which source each addition comes from, and how sure it is.
@@ -746,8 +719,9 @@ texts say only what poe2db says. Say which source each addition comes from, and 
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 
-**Status:** being built, task by task: `notes/plans/2026-12-29-rune-presets.md`, from the design in
-`notes/specs/2026-12-29-rune-presets-design.md`. §30, which it builds on, is done.
+**Status:** built, not done. Still to come: the final audit and the owner's in-game check
+(`notes/plans/2026-12-29-rune-presets.md`, task 7), then the research above. Design:
+`notes/specs/2026-12-29-rune-presets-design.md`.
 
 ---
 
@@ -802,6 +776,21 @@ Both are upstream's.
 can't be done for our pages alone without Save meaning two things. Each write is broadcast back
 and closes the settings window. Cancel needs a replacement, and half-typed hotkeys must not
 apply. The file would be written far more often, so §31 comes first.
+
+**Status:** open, nothing started.
+
+---
+
+## 33. A skill for the other game data
+
+**What:** what `update-expedition-data` does for runes, for the rest of the outside data: quest
+tracker files, and whatever else a patch or league makes stale.
+
+**Why:** the procedures are spread over several docs, and nothing says which to run after a patch.
+
+**Where:** [EXTERNAL_RESOURCES.md](notes/EXTERNAL_RESOURCES.md) lists each source and its
+procedure; §6 and §22 are related. The model is `.claude/skills/update-expedition-data/`: the
+skill gives the order, the data's README holds the steps.
 
 **Status:** open, nothing started.
 

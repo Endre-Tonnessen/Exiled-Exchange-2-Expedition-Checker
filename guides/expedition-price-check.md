@@ -2,7 +2,7 @@
 
 Puts a poe.ninja price next to every reward row of the Expedition "Runeshape
 Combinations" panel, on a hotkey. An experimental layer flags good and dangerous
-runes. [Back to the README](../README.md#expedition-price-check)
+runes, rated [as you choose](#rating-runes). [Back to the README](../README.md#expedition-price-check)
 
 ## Setup
 
@@ -37,7 +37,7 @@ Worth knowing:
 - **With name** adds the reward's name at the end of the row, to check what was read when a price looks wrong.
 - **Show automatically when the panel opens** (experimental) needs no hotkey, but scans the screen all the time.
 - **Off** is the default for rune tracking; while chosen, no rune analysis runs. The rune choices are experimental.
-- **Rune preset** picks the ratings that colour the runes, and **Edit rune ratings** opens the tab where you change them. Both show while rune tracking is on.
+- **Rune preset** picks the ratings that colour the runes, and **Edit rune ratings** opens the [Rune ratings tab](#rating-runes). Both show while rune tracking is on.
 - **Troubleshooting** (collapsed) can list the raw text OCR read.
 
 ## Rune markers
@@ -60,8 +60,52 @@ names just the gold-framed ones; **Every rune** names all of them, in the game's
 | Grey | Affects this Remnant only. |
 | `runes ?` | The frames could not be read, so check the game. |
 
-Ratings are community opinion, in
-[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json); most runes are not rated.
+The "currently" runes are those of **Default**, the ratings shipped with the app. They are
+opinion, in [`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json).
+
+## Rating runes
+
+What makes a rune bad depends on your character, so you can rate every rune yourself. A set of
+ratings is a **preset**. Open the Expedition widget's settings and pick **Rune ratings** in the
+menu. To see the ratings in game, choose **Gold-framed runes** or **Every rune** under
+**Rune tracking**.
+
+- **Drag a rune** to another row: Great, Good, Risky, Poor, Avoid or Neutral. The rows are the
+  looks in the table above; Neutral is white in game and grey here.
+- **Point at or click a rune** to read what it does, normally and with a Power rune. Point at a
+  row's name to see what the group means.
+- A blue dot marks a rune you rate differently from Default. **new** marks a rune added by an
+  update, until you click or move it.
+- **Save** keeps your changes; **Cancel** drops them.
+
+### Presets
+
+- **Default** can't be changed. Moving a rune while it is selected makes a preset, "My preset",
+  from Default plus your change.
+- **New** copies the selected preset. **Rename**, **Delete** and **Reset** (back to today's
+  Default) work on your own presets; Delete and Reset ask first.
+- Pick the preset that fits the character you play, here or under **Rune tracking**. The app
+  doesn't switch by itself, and the in-game box has no menu for it.
+- **An app update never changes your presets.** A rune added by an update is Neutral in them.
+  Default users get our new ratings.
+
+### Share and Import
+
+**Share** copies the selected preset as text, to paste into a chat:
+
+```
+#RateMyRunes v1: Storm sorcerer
+Great: opulent, power
+Good: bond, death, rebirth, soul, time
+Risky: oath
+Poor: bloodletting, toxic
+Avoid: tempest, vision
+// Made with https://github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
+```
+
+A rune not listed is Neutral, and `-` means an empty row. To use someone's text, press
+**Import**, paste it, chat around it and all, and press **Import** again. It becomes a new preset
+(with a number if the name is taken), and the app lists any runes it skipped. **Save** to keep it.
 
 ## Limitations
 

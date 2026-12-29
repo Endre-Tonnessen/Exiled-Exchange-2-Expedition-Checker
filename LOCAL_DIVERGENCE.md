@@ -135,7 +135,7 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 3. Expedition Price Check
 
-- **Files:** 33 new files (`renderer/src/web/expedition-check/`,
+- **Files:** our own new files (`renderer/src/web/expedition-check/`,
   `main/src/vision/`, `renderer/public/data/expedition/`, specs) plus additive
   hooks into upstream files: `ipc/types.ts`, `main/src/shortcuts/Shortcuts.ts`,
   `main/src/vision/link-{main,worker}.ts`, `main/src/vision/utils.ts`,
