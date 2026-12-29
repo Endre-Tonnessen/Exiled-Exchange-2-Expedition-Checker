@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { openWidgetSettings, settingsToOpenOnAdd } from "@/web/expedition-check/open-on-add";
+import { settingsToOpenOnAdd } from "@/web/expedition-check/open-on-add";
+import { openWidgetSettings } from "@/web/overlay/open-widget-settings";
 import type { Widget } from "@/web/overlay/widgets";
 
 const w = (wmId: number, wmType: string, fresh = false) =>

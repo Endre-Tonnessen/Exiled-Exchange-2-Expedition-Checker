@@ -756,14 +756,14 @@ the questions above. §30 comes first.
 ## 30. Widgets you add once, which keep their settings
 
 **What:** a widget kind of our own: at most one copy, Remove turns it off, "+" brings it back
-with every setting. Expedition is the first to use it. The Save fix goes with it: Save doesn't
-write the file until the overlay loses focus.
+with every setting. Expedition is the first to use it. The Save fix went with it: Save now
+writes the file at once.
 
 **Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
 tools need the same.
 
-**Status:** designed and tried in a spike, not built:
-`notes/specs/2026-12-29-add-once-widget-design.md`. Before §29.
+**Status:** built (`renderer/src/web/overlay/add-once.ts`); the owner's in-game check is owed
+(`notes/plans/2026-12-29-add-once-widget.md`, at the end).
 
 ---
 

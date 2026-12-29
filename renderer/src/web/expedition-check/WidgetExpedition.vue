@@ -119,6 +119,7 @@ export default {
   widget: {
     type: "expedition-check",
     instances: "multi",
+    addOnce: true,
     trNameKey: "expedition_check.name",
   } satisfies WidgetSpec,
 };
@@ -142,7 +143,8 @@ import type { WidgetManager } from "../overlay/interfaces";
 import type { ExpeditionWidget } from "../overlay/widgets";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
-import { openWidgetSettings, settingsToOpenOnAdd } from "./open-on-add";
+import { openWidgetSettings } from "../overlay/open-widget-settings";
+import { settingsToOpenOnAdd } from "./open-on-add";
 import { looksLikeGemReward, normalize, parseLine } from "./parsing";
 import { buildExactPriceIndex, lookupPrice, priceKeyForRow } from "./price-key";
 import { isMirrorDream, priceLabel } from "./price-label";
@@ -285,9 +287,9 @@ props.config.wmFlags = [];
 
 // The scan hotkey is a GLOBAL shortcut, registered by main from the host config
 // (see Config.ts's "expedition-check" branch, which turns this widget's hotkey
-// and region into an "ocr-text" action). Main is only told about that config on
-// two occasions: app startup, and pressing Save in settings. Creating a widget
-// is neither - so a freshly added widget's hotkey did nothing at all until the
+// and region into an "ocr-text" action). Main is only told about that config at
+// app startup, on Save in settings, and when an add-once widget is turned off or on
+// (OverlayWindow.vue). Creating a widget is none of these - so a freshly added widget's hotkey did nothing at all until the
 // user happened to open its settings and save, which looked like the widget had
 // failed to start.
 //
@@ -687,6 +689,10 @@ function flashScanAck() {
 }
 
 onUnmounted(() => {
+  // A reply still on its way would otherwise start the scan timer of a widget that is
+  // gone, and keep it running for the rest of the session.
+  ocrListener.abort();
+  runesListener.abort();
   stopWatching();
   if (scanAckTimer !== null) clearTimeout(scanAckTimer);
   if (restartTimer !== null) clearTimeout(restartTimer);
@@ -870,7 +876,7 @@ function priceColorClass(row: DisplayRow): string {
   return "text-gray-100";
 }
 
-Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
+const ocrListener = Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   if (!isOnlyCopy || e.target !== "expedition-price") return;
   // Expresses interest right when we're about to need fresh prices, matching how
   // other widgets (e.g. item-search) drive usePoeninja()'s lazy/throttled fetch.
@@ -959,7 +965,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   }
 });
 
-Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
+const runesListener = Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   if (!isOnlyCopy || e.target !== "expedition-price") return;
   // A late reply arriving after the layer was switched off must not repopulate
   // the display - the request that produced it was already in flight.
