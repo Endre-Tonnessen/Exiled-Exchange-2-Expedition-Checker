@@ -54,8 +54,9 @@ export function cleanName(name: string): string {
     .trim();
 }
 
-const cut = (name: string, length: number) =>
-  [...name].slice(0, length).join("").trim();
+/** By code points, so that an emoji is never cut in half. */
+export const cut = (text: string, length: number) =>
+  [...text].slice(0, length).join("").trim();
 const sameName = (a: string, b: string) =>
   cleanName(a).toLowerCase() === cleanName(b).toLowerCase();
 
@@ -111,10 +112,11 @@ type Edited = RunePresets | undefined;
 const unchanged = (raw: unknown) => raw as Edited;
 
 /** An id as the game has it now. */
-function currentId(id: string, file: RuneRatingsFile): string {
-  return (
-    Object.entries(file.renamed ?? {}).find(([old]) => old === id)?.[1] ?? id
-  );
+export function currentId(
+  id: string,
+  { renamed }: Pick<RuneRatingsFile, "renamed">,
+): string {
+  return Object.entries(renamed ?? {}).find(([old]) => old === id)?.[1] ?? id;
 }
 
 function defaultRatings(file: RuneRatingsFile): Record<string, string> {

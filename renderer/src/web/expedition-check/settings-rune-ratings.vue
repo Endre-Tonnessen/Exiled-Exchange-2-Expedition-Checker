@@ -22,7 +22,7 @@
         {{ t(":ratings_locked") }}
       </div>
 
-      <PresetBar :config="config" :file="file" />
+      <PresetBar :config="config" :file="file" :runes="ids()" />
       <div v-if="showMade" class="text-xs text-yellow-400">
         {{ t(":preset_made", [made]) }}
       </div>

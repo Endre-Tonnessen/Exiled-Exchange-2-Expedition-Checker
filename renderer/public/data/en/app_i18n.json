@@ -376,7 +376,21 @@
     "preset_too_long": "At most 40 characters.",
     "preset_ask_delete": "Delete \"{0}\"?",
     "preset_ask_reset": "Make \"{0}\" a copy of Default again?",
-    "preset_made": "Default stays as it is. Your change is in a new preset, \"{0}\"."
+    "preset_made": "Default stays as it is. Your change is in a new preset, \"{0}\".",
+    "preset_share": "Share",
+    "preset_import": "Import",
+    "preset_close": "Close",
+    "share_paste_label": "Paste a shared preset",
+    "share_yours": "Your preset",
+    "share_copied": "Copied. Paste it anywhere to share it.",
+    "share_copy_hint": "Press Ctrl+C to copy.",
+    "share_not_a_preset": "This isn't a shared preset. It should start with #RateMyRunes.",
+    "share_newer": "This preset was made with a newer version. Update the app to import it.",
+    "share_empty": "This preset has no ratings in it.",
+    "share_too_long": "This text is too long to be a preset.",
+    "share_imported": "Imported \"{0}\".",
+    "share_skipped": "Skipped: {0}.",
+    "share_skipped_more": "Skipped: {0} and {1} more."
   },
   "quest_tracker": {
     "name": "Quest tracker",

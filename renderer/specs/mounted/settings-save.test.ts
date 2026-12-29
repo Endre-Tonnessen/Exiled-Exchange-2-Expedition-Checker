@@ -3,6 +3,7 @@ import {
   SETTINGS_ID,
   boot,
   echoLastSave,
+  emit,
   flush,
   lastSaved,
   saves,
@@ -63,6 +64,25 @@ describe("the settings window", () => {
     await flush();
     expect(app.expedition()!.anchor.x).toBeCloseTo(71);
     expect(expeditionIn(lastSaved()).anchor.x).toBeCloseTo(71);
+  });
+
+  it("a save in another window arrives here, and an old copy can't overwrite it", async () => {
+    const app = await openSettings();
+    app.settings().configClone.fontSize = 20;
+    const runePresets = {
+      version: 1,
+      active: "Storm",
+      presets: [{ name: "Storm", ratings: { tempest: "avoid" } }],
+    };
+    emit("MAIN->CLIENT::config-changed", {
+      contents: JSON.stringify({ ...app.config(), runePresets }),
+    });
+    await flush();
+    expect(app.config().runePresets).toEqual(runePresets);
+    expect(
+      app.config().widgets.find((w) => w.wmId === SETTINGS_ID)!.wmWants,
+    ).toBe("hide");
+    expect(app.settings().configClone).toBeNull();
   });
 
   it("Cancel writes nothing and changes nothing", async () => {

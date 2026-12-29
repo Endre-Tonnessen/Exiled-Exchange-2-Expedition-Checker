@@ -5,11 +5,11 @@ Read [EXPEDITION_LEAGUE_MECHANIC.md](./EXPEDITION_LEAGUE_MECHANIC.md) first: thi
 assumes the gilded/succession-rune mechanic it describes. Measured accuracy lives in
 `main/specs/fixtures/README.md`, open bugs in [FINDINGS.md](./FINDINGS.md).
 
-| # | Feature | Status (2026-12-15) |
+| # | Feature | Status (2026-12-29) |
 | --- | --- | --- |
 | 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and the gilded rune slots, one answer per panel column (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
-| 3 | Glossary tooltip | **Built in part.** `runeTitle()` shows name, rating and rationale from `rune-ratings.json`'s `why`; no verified effect-text table was compiled. |
+| 3 | Glossary tooltip | **Built.** The in-game tooltip (`runeTitle()`) shows name, group and our reason; what each rune does is in the Rune ratings tab. |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |
 | 5 | Weighted row recommendation | Not started. Rows are ranked on price alone. |
 
@@ -95,6 +95,27 @@ runes.
 - **One group per rune** (`rune-groups.ts`; owner, 2026-12-29): Great, Good, Risky, Poor, Avoid,
   Neutral. The selected preset decides (`rune-presets.ts`); without one, the shipped Default.
 
+## Ratings and presets
+
+The player's side is in the [guide](../../guides/expedition-price-check.md#rating-runes), the
+four data files in [their README](../../renderer/public/data/expedition/README.md).
+
+| File (`renderer/src/web/expedition-check/`) | Job |
+| --- | --- |
+| `rune-groups.ts` | group ids and which carry `!` |
+| `rune-presets.ts` | read, resolve and edit the stored presets; pure |
+| `rune-share.ts` | the `#RateMyRunes` text, both ways; pure |
+| `rune-info.ts` | our wording and the symbols, for the tab |
+| `settings-rune-ratings.vue`, `PresetBar.vue`, `PresetMenu.vue`, `RuneChip.vue`, `rune-drag.ts` | the tab |
+
+- **A preset lists every rune it rates** and never falls back to Default, so changing Default
+  can't change a preset or its export (owner, 2026-12-29).
+- **Presets are in the app's config** (`runePresets`), not on the widget, so they outlive it.
+  Only Save writes them.
+- **Reading never throws and never drops what it doesn't know,** so an older app version loses
+  nothing. A newer `version` shows Default and locks editing.
+- **A renamed rune is read through `renamed`** in `rune-ratings.json`.
+
 ## Still open
 
 ### 4. Per-run carried set ("don't double-dip")
@@ -117,8 +138,8 @@ a highlight to the Rune that will be propagated"; the version is unsourced, AUDI
 One blended score per row: the reward price plus the weights of the new, not-yet-carried
 gilded runes in it, so the "take worse currency now for a better rune" trade-off is one
 signal. No authoritative rune-value source exists (the source project shipped
-hand-authored, user-editable weights too), so start from a guess, make it editable, and
-tune from play. **Ships last:** it reads gilding through Feature 4, and gilding is the
+hand-authored, user-editable weights too); the selected preset's groups are the place to
+start, tuned from play. **Ships last:** it reads gilding through Feature 4, and gilding is the
 weak point, so a blended score on an unreliable flag would recommend exactly the wrong
 row. **Difficulty: M.**
 

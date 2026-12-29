@@ -52,7 +52,7 @@ Start with `README.md` there.
 | `TIER_FROM_IDENTITY.md` | Detail for ROADMAP §8: why tier need not be read from pixels | reference |
 | `OCR_REFACTOR_FOLLOWUPS.md` | Detail for ROADMAP §18: follow-ups and the not-scheduled list | reference |
 | `main/specs/fixtures/README.md` | Rune-detection fixtures: schema, how to add one, the measured scores and replay numbers | living |
-| `renderer/public/data/expedition/README.md` | The four rune data files, how each refreshes | living |
+| `renderer/public/data/expedition/README.md` | The four rune data files, and what to do after a patch | living |
 | `renderer/scripts/doc-images/README.md` | The tool that renders the Expedition setup images | living |
 
 ## Quest tracker (`notes/quest-tracker/`)
@@ -91,5 +91,7 @@ Start with `README.md` there.
 | --- | --- | --- |
 | `.claude/skills/analyze-prior-art/` | Procedure for analysing a clone in `external/` | living |
 | `.claude/skills/run-app/` | How to launch the app in the DevVM | living |
+| `.claude/skills/sync-upstream/` | Order of work for merging an upstream release | living |
+| `.claude/skills/update-expedition-data/` | Order of work for the rune data after a patch | living |
 | `.github/release-notes-template.md` | Template for release notes | living |
 | `NOTICE.md` files under `main/specs/fixtures/images/external/` and `renderer/specs/fixtures/expedition/` | Licence and source of imported third-party fixtures | record |
