@@ -110,7 +110,8 @@ a placeholder, not TypeScript), and without the `--` npx swallows flags like
 `--noEmit` itself, so `tsc` emits a `.js` beside every source file.
 
 `npm test` in either package starts **watch** mode — use `npx --no -- vitest run`
-for a one-shot. The rune-detection suite prints an accuracy table and fails only on a
+for a one-shot. `renderer` has two test projects, both in that run: `unit`, and `mounted`
+(`specs/mounted/`), which mounts the real overlay and settings window. The rune-detection suite prints an accuracy table and fails only on a
 drop; see `main/specs/fixtures/README.md`.
 
 Running the app needs two shells that both stay up — `renderer && npm run dev`

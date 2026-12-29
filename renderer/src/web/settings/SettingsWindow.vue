@@ -299,10 +299,14 @@ export default defineComponent({
       t,
       save() {
         updateConfig(configClone.value!);
-        saveConfig();
         pushHostConfig();
 
         wm.hide(props.config.wmId);
+        // Fork: saveConfig() refuses while this window is shown, so calling it before
+        // hide() left the change unsaved until the overlay lost focus. The tick lets
+        // widgets react first: the Expedition box follows its region, and saving
+        // its old place would send that back and move the box again.
+        nextTick(() => saveConfig());
       },
       cancel() {
         wm.hide(props.config.wmId);
