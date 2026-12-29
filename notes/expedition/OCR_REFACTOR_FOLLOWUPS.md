@@ -24,8 +24,7 @@ Moved out of `ROADMAP.md` §18 on 2026-12-15 to keep that file a short plan. The
   contract, and an installed build actually containing the OCR script (the docs audit
   found it missing once).
 - The B5 price-side fix (shared normaliser, option 3), guarded by the OCR replay floor.
-- A `rune-ratings.json` override in the user data folder: the shipped file sits inside
-  `app.asar`, so an installed build can't edit it (`notes/expedition/README.md`).
+- Ratings the owner can edit: now `ROADMAP.md` §29.
 - RH 1280 OCR phantoms (G6; exile-appraiser's vertical-text retry is a lead).
 - Two-band rows beyond what the Task 5 search zone catches (no tool solves it).
 - New captures, only if the release PR's "Not verified" list can't be answered otherwise: ultrawide, a hovered row, two gilded runes in our own capture.
