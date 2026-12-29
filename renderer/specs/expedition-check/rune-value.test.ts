@@ -20,8 +20,8 @@ const table: CombinationTable = {
   ],
 };
 const ratings: RuneVerdicts = new Map([
-  ["opulent", { group: "great", why: "rarity" }],
-  ["oath", { group: "risky", why: "allies" }],
+  ["opulent", { group: "great" }],
+  ["oath", { group: "risky" }],
 ]);
 const strip = (count: number, tiers: Record<number, "blue"> = {}) => ({
   cells: Array.from({ length: count }, (_, i) => ({ tier: tiers[i] ?? ("none" as const) })),
@@ -74,9 +74,9 @@ describe("resolveRowRunes (name-first)", () => {
 
   it("each rune gets its verdict; one without is Neutral, as is every rune while they load", () => {
     const shown = (verdicts: RuneVerdicts | null) =>
-      resolveRowRunes(table, verdicts, "Skill Level 20: Skyfall", null, []).map((r) => [r.group, r.why]);
-    expect(shown(ratings)).toEqual([["great", "rarity"], ["risky", "allies"], ["neutral", null]]);
-    expect(shown(null)).toEqual(Array(3).fill(["neutral", null]));
+      resolveRowRunes(table, verdicts, "Skill Level 20: Skyfall", null, []).map((r) => r.group);
+    expect(shown(ratings)).toEqual(["great", "risky", "neutral"]);
+    expect(shown(null)).toEqual(Array(3).fill("neutral"));
   });
 
   it("an ambiguous name gives no runes", () => {

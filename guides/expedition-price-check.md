@@ -60,6 +60,8 @@ names just the gold-framed ones; **Every rune** names all of them, in the game's
 | Grey | Affects this Remnant only. |
 | `runes ?` | The frames could not be read, so check the game. |
 
+While the overlay has the mouse, point at a rune's name to read what it does.
+
 The "currently" runes are those of **Default**, the ratings shipped with the app. They are
 opinion, in [`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json).
 
@@ -77,8 +79,8 @@ menu. To see the ratings in game, choose **Gold-framed runes** or **Every rune**
 - A blue dot marks a rune you rate differently from Default. **new** marks a rune added by an
   update, until you click or move it.
 - **Save** keeps your changes; **Cancel** drops them. "Not saved yet" shows while your
-  presets have changes to save. Save before you go back to playing: a price check on an item closes the settings and drops
-  what isn't saved.
+  presets have changes to save. Save before you go back to playing: a price check on an item closes
+  the settings and drops what isn't saved.
 
 ### Presets
 

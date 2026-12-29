@@ -42,7 +42,7 @@ const URL =
 
 const verdicts = (groups: Record<string, RuneGroup>): RuneVerdicts =>
   new Map(
-    Object.entries(groups).map(([id, group]) => [id, { group, why: null }]),
+    Object.entries(groups).map(([id, group]) => [id, { group }]),
   );
 
 /** A successful read as plain data, or the refusal. */
