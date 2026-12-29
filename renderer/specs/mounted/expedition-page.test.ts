@@ -7,6 +7,7 @@ import {
   EXPEDITION_ID,
   boot,
   defaultStored,
+  emit,
   flush,
   lastSaved,
   saves,
@@ -193,6 +194,87 @@ it("with tracking off, the examples follow the preset and there is no menu or bu
   expect(button(k("edit_ratings"))).toBeDefined();
 });
 
+/** The text and the price's colour of each example row on a card. */
+const rows = (label: string) =>
+  [...card(label).querySelectorAll(".widget-default-style")].map((el) => {
+    const price = [...el.querySelectorAll("span")].find((span) =>
+      /^[\d.]+ exalted$/.test(span.textContent!.trim()),
+    )!;
+    return {
+      text: el.textContent!.trim(),
+      colour: /text-(\w+)-\d+/.exec(price.className)![1],
+    };
+  });
+const colours = (label: string) => rows(label).map((r) => r.colour);
+
+it("the cards show what they choose", async () => {
+  await open({
+    expedition: {
+      trackRunes: true,
+      rewardNames: "hidden",
+      colorCodeValues: true,
+    },
+  });
+  expect(rows("names_shown")[0].text).toContain("regal orb");
+  expect(rows("names_hidden")[0].text).not.toContain("regal orb");
+  expect(colours("colors_rank")).toEqual(["green", "yellow", "red"]);
+  expect(colours("colors_plain")).toEqual(["gray", "gray", "gray"]);
+  expect(rows("runes_gilded")[0].text).toContain("opulent");
+  expect(rows("runes_gilded")[0].text).not.toContain("arcane");
+  expect(rows("runes_all")[0].text).toContain("arcane");
+  expect(card("runes_gilded").textContent).toContain(k("runes_gilded_sub"));
+  expect(card("runes_all").textContent).toContain(k("runes_all_sub"));
+
+  // The other cards follow the names and colours chosen.
+  expect(colours("names_shown")).toEqual(["green"]);
+  expect(colours("runes_all")).toEqual(["red", "green"]);
+  expect(rows("runes_all")[0].text).not.toContain("witchcraft");
+  await press(card("colors_plain"));
+  await press(card("names_shown"));
+  expect(colours("names_shown")).toEqual(["gray"]);
+  expect(colours("runes_all")).toEqual(["gray", "gray"]);
+  expect(rows("runes_all")[0].text).toContain("witchcraft");
+});
+
+it("the green box shows while the page does, and goes with it", async () => {
+  await open({ expedition: { trackRunes: true } });
+  const box = () => document.body.textContent!.includes(k("fit_label"));
+  expect(page().textContent).toContain(k("ocr_status_unknown"));
+  // Not while the game has the focus.
+  expect(box()).toBe(false);
+  emit("MAIN->OVERLAY::focus-change", {
+    game: false,
+    overlay: true,
+    usingHotkey: false,
+  });
+  await flush();
+  expect(box()).toBe(true);
+  await press(button(k("edit_ratings"))!);
+  expect(box()).toBe(false);
+  await press(button(k("name"))!);
+  expect(box()).toBe(true);
+});
+
+it("Edit rune ratings hands the keyboard focus to the tab", async () => {
+  await open({ expedition: { trackRunes: true } });
+  button(k("edit_ratings"))!.focus();
+  await press(button(k("edit_ratings"))!);
+  expect(document.activeElement!.textContent!.trim()).toBe(k("ratings_title"));
+
+  // From the menu the focus is already somewhere sensible.
+  await press(button(k("name"))!);
+  const entry = button(k("ratings_name"))!;
+  entry.focus();
+  await press(entry);
+  expect(document.activeElement).toBe(entry);
+});
+
+it("the preset menu is named by the text beside it", async () => {
+  await open({ expedition: { trackRunes: true } });
+  expect(menu().hasAttribute("aria-label")).toBe(false);
+  expect(menu().closest("label")!.textContent).toContain(k("rune_preset"));
+});
+
 it("Off has no example", async () => {
   await open();
   expect(["runes_off", "runes_gilded", "runes_all"].map(examples)).toEqual([
@@ -216,6 +298,7 @@ it("the preset menu is disabled for presets of a newer version", async () => {
     runePresets: { ...storm, version: 2 as 1 },
   });
   expect(menu().disabled).toBe(true);
+  expect(page().textContent).toContain(k("ratings_locked"));
 });
 
 it("every setting still writes its field", async () => {
@@ -248,6 +331,11 @@ it("every setting still writes its field", async () => {
 
   await press(card("names_hidden"));
   expect(widget().rewardNames).toBe("hidden");
+  await press(card("names_shown"));
+  expect(widget().rewardNames).toBe("shown");
+  await press(card("names_hidden"));
+  await press(card("colors_plain"));
+  expect(widget().colorCodeValues).toBe(false);
   await press(card("colors_rank"));
   expect(widget().colorCodeValues).toBe(true);
 

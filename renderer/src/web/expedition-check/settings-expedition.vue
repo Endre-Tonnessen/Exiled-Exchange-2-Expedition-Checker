@@ -150,8 +150,9 @@
       </PreviewPicker>
 
       <div v-if="runeChoice !== 'off'" class="flex items-center gap-2">
-        <span>{{ t(":rune_preset") }}</span>
-        <PresetMenu :config="props.config" />
+        <label class="flex items-center gap-2">
+          {{ t(":rune_preset") }} <PresetMenu :config="props.config" />
+        </label>
         <button
           type="button"
           class="rounded bg-green-700 hover:bg-green-600 text-white px-3 py-0.5"
@@ -159,6 +160,10 @@
         >
           {{ t(":edit_ratings") }}
         </button>
+      </div>
+      <!-- The menu is greyed out then: say why. -->
+      <div v-if="runeChoice !== 'off' && presetsLocked" class="text-xs text-yellow-400">
+        {{ t(":ratings_locked") }}
       </div>
     </SettingsSection>
 
@@ -282,7 +287,7 @@ import {
   RUNE_CARD_ROWS,
   previewRow,
 } from "./settings-preview";
-import { resolvePreset } from "./rune-presets";
+import { readPresets, resolvePreset } from "./rune-presets";
 import { loadRuneRatings, type RuneRatingsFile } from "./rune-value";
 import type { RuneDisplayMode } from "./rune-display";
 import type { RewardNames } from "./reward-names";
@@ -292,6 +297,7 @@ const props = defineProps(configProp<ExpeditionWidget>());
 // so unsaved changes on this page are still there.
 const emit = defineEmits<{ (e: "openPage", page: Component): void }>();
 const editRatings = () => emit("openPage", SettingsRuneRatings);
+const presetsLocked = computed(() => readPresets(props.config.runePresets).locked);
 
 const wm = inject<WidgetManager>("wm")!;
 // Same alias as WidgetExpedition.vue: top-level binding so the template unwraps it.
