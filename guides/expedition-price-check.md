@@ -76,7 +76,8 @@ menu. To see the ratings in game, choose **Gold-framed runes** or **Every rune**
   row's name to see what the group means.
 - A blue dot marks a rune you rate differently from Default. **new** marks a rune added by an
   update, until you click or move it.
-- **Save** keeps your changes; **Cancel** drops them.
+- **Save** keeps your changes; **Cancel** drops them. Save before you go back to playing: a price
+  check on an item closes the settings and drops what isn't saved.
 
 ### Presets
 
@@ -106,6 +107,7 @@ Avoid: tempest, vision
 A rune not listed is Neutral, and `-` means an empty row. To use someone's text, press
 **Import**, paste it, chat around it and all, and press **Import** again. It becomes a new preset
 (with a number if the name is taken), and the app lists any runes it skipped. **Save** to keep it.
+The text is also a good backup of a preset.
 
 ## Limitations
 

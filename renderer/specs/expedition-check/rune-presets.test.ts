@@ -454,6 +454,7 @@ it("a value from a newer app: Default shown, locked, and no edit touches it", ()
   expect(groups(raw)).toEqual(DEFAULTS);
   for (const next of [
     selectPreset(raw, "Bow"),
+    selectPreset(raw, null),
     createPreset(raw, "X", file),
     renamePreset(raw, "X"),
     deletePreset(raw),
