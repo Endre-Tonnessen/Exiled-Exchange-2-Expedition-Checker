@@ -291,44 +291,194 @@ types, and `rune-value.ts` imports nothing from it.
 ### Task 3: The Rune ratings tab
 
 **Files:**
-- Create: `ec/rune-info.ts`, `ec/settings-rune-ratings.vue`; `ec/RuneChip.vue` and `ec/PresetBar.vue`, its two parts;
-  tests `specs/mounted/rune-ratings-tab.test.ts`, `specs/expedition-check/i18n-keys.test.ts`
-- Modify: `src/web/settings/SettingsWindow.vue` (import, menu entry), `app_i18n.json`, `LOCAL_DIVERGENCE.md`
+- Create: `ec/rune-info.ts`, `ec/rune-drag.ts`, `ec/settings-rune-ratings.vue` (the tab), `ec/RuneChip.vue`,
+  `ec/PresetMenu.vue`, `ec/PresetBar.vue`; tests `specs/mounted/rune-ratings-tab.test.ts`,
+  `specs/mounted/rune-drag.test.ts`, `specs/expedition-check/i18n-keys.test.ts`
+- Modify: `src/web/settings/SettingsWindow.vue` (two lines), `ec/rune-value.ts` (export `fetchJson`),
+  `app_i18n.json`, `LOCAL_DIVERGENCE.md`
 
-**Interfaces:**
-- Consumes: task 1's files, all of task 2's `rune-presets.ts`.
-- Produces: `loadRuneInfo(): Promise<RuneInfo[]>`, `RuneInfo = { id; normal; power; colour; image: string | null }`,
-  alphabetical, `[]` when a file failed. `PresetBar.vue` props `config: Config`, `file: RuneRatingsFile`,
-  `runes: string[]`; it writes `config.runePresets`.
+**Interfaces:** consumes `rune-texts.json` and all of task 2's `rune-presets.ts`. Produces:
 
-- [ ] **Step 1: Try dragging first**, in the real settings window in dev mode, overlay window included:
-  native drag events. If they fail in the overlay, `vuedraggable` with `forceFallback`. The
-  result goes in a comment. Without the game this shows the window, not the game underneath.
-- [ ] **Step 2: Failing mounted tests:**
-  - the menu lists Expedition, then Rune ratings, tracking on or off; off shows the one line
-  - all 34 runes, each in its group's row, alphabetical
-  - drag a rune: "My preset" is there, the blue dot shows, `saves()` is empty; Save: one save, holding
-    Default's runes and that move; Cancel: `config().runePresets` as before
-  - a drop outside a row, on its own row, and an aborted drag change nothing
-  - New, Rename, Delete, Reset, each through its button; Delete and Reset ask first; Rename, Delete
-    and Reset disabled on Default
-  - a name being typed is kept by Save when valid, dropped when empty or taken, dropped by Escape
-  - Delete, then Cancel: the preset is still there
-  - the "new" tag: none at the first visit; a rune missing from the stored list has it until clicked
-    or moved
-  - a failed `rune-ratings.json` or `runes.json`: a message, nothing can be dragged, Save stores no
-    `knownRunes`; a newer `version`: locked, Save leaves it untouched
-  - the box: "Point at a rune to see what it does.", then name, both texts and image; Bait without image
-- [ ] **Step 3: Run** `npx --no -- vitest run --project mounted`. Expected: FAIL.
-- [ ] **Step 4: Implement** from the mockup and the spec's "Rune ratings tab". The preset menu gives
-  Default the value `null`, never its name: a hand-edited file may hold a preset called "Default".
-  Edits return `undefined` when nothing is stored and nothing changed. The name field commits on
-  blur, which comes before the click on Save; the row's own Cancel uses `mousedown.prevent`.
-- [ ] **Step 5: `i18n-keys.test.ts`:** every `t(":key")` in `ec/*.vue` and `ec/*.ts` exists in `expedition_check`,
-  and every key there is used. Keys built at run time are listed in the test, each with its file.
-- [ ] **Step 6: Look at it** in browser mode at 1920x1080: all 34 runes and the box without scrolling, also
-  with six presets' worth of long names. Screenshot to the owner.
-- [ ] **Step 7:** full check, ledger row for `SettingsWindow.vue`, commit "Rate runes by dragging them", PR, merge.
+```ts
+// rune-info.ts
+export interface RuneInfo { id: string; normal: string; power: string; colour: "gold" | "purple" | "blue" | null; image: string | null }
+export function loadRuneInfo(): Promise<RuneInfo[]>;   // alphabetical, fetched once; [] when the file failed
+
+// rune-drag.ts; call it in setup
+export function useRuneDrag(onDrop: (runeId: string, group: RuneGroup) => void): {
+  dragged: Ref<string | null>;                         // null until the mouse has moved 4 px
+  over: Ref<RuneGroup | null>;                         // the row under the pointer
+  position: Ref<{ x: number; y: number }>;             // for the name that follows the pointer
+  start(runeId: string, e: MouseEvent): void;          // on mousedown
+};
+
+// settings-rune-ratings.vue: defineProps(configProp<ExpeditionWidget>())
+// RuneChip.vue:   props { rune: RuneInfo; group: RuneGroup; differs: boolean; isNew: boolean; selected: boolean }
+// PresetMenu.vue: props { config: Config }             only the <select>; task 4 uses it too
+// PresetBar.vue:  props { config: Config; file: RuneRatingsFile }
+```
+
+No component declares emits. `RuneChip`'s root is one element, so the tab puts `@mousedown`, `@click`,
+`@keydown` and `@mouseenter` straight on it. Task 5 adds a `runes: string[]` prop to `PresetBar`
+for Import, and passes it from the tab.
+
+**In detail**
+
+*The menu entry.* One import, and `[[SettingsExpedition, SettingsRuneRatings]]` in `menuByType`. The entry
+follows the widget's type, not its settings, so it shows with tracking on and off. The window opens
+on the first page, as now. The menu text is `t(component.name)`, so the tab needs a plain `<script>`
+with `name: "expedition_check.ratings_name"`, as `settings-expedition.vue` has.
+
+*Dragging: plain mouse events*, not native drag and not `vuedraggable`. The green region box already drags
+this way over the game (`startDrag` in `settings-expedition.vue`), and mouse events can be tested here.
+Nothing in the app uses native drag: both `vuedraggable` lists set `force-fallback`, which turns it off;
+the history doesn't say why. No code was found that blocks native drag, but nothing proves that it
+works in the see-through overlay window. `vuedraggable` moves elements itself, while our rows are
+computed from the preset.
+
+*How a drag runs.* `start` takes the left button only and listens on `document` for `mousemove` and
+`mouseup`. The row is `target.closest("[data-group]")` of the event. It ends without a drop on: mouseup
+outside a row, `keydown` Escape, window `blur`, a `mousemove` with `buttons === 0`, unmount. Blur is
+the one that counts in the overlay: Escape there closes the overlay, and the page never sees the
+key (`handleExtraCommands` in `main/src/windowing/OverlayWindow.ts`).
+- Don't call `preventDefault` on mousedown: it would stop the name field from losing focus. Use
+  `select-none` against text selection.
+- Use `removeEventListener`: `boot.ts` drops the options of `addEventListener`, so `{ once }` does nothing in tests.
+- The name that follows the pointer is `fixed` and `pointer-events-none`, inside the tab and not
+  teleported, so it is hidden together with the window.
+
+*Click.* Dragging is the only way to move a rune (spec, owner). A click, Enter or Space only keeps the
+rune's explanation in the box and removes its "new" tag.
+
+*Who owns what.* The tab loads the files and holds the drag, the clicked and the pointed-at rune.
+`PresetBar` holds the typed name and the open question. The presets are only in `config.runePresets`,
+the settings window's copy: nobody keeps a second copy or watches it.
+
+*Writing.* Always `props.config.runePresets = edit(props.config.runePresets, ...)`, without a check. A refused
+edit gives back the same value, which Vue ignores. `undefined` only comes back when nothing was stored;
+Save goes through JSON, which drops it.
+
+*Loading.* The tab waits for `loadRuneInfo()` and `loadRuneRatings()` together. Then one of:
+
+| State | When | Shows |
+|---|---|---|
+| loading | not both answered | the title |
+| failed | no rune infos, or `file.runes` is empty | the title and the message; no preset row, no groups. Both loaders keep a failure until the app restarts, so the text says that |
+| locked | `readPresets(raw).locked` | the message; Default's ratings; no drag; the whole preset row disabled |
+| ready | otherwise | everything |
+
+*Known runes.* `markKnown(raw, ids)` runs once, when both files have loaded, not in failed or locked. It writes
+to the copy, so nothing is saved until the player presses Save, on any page; Cancel drops it. After a
+click or a move: `markKnown(raw, ids, id)`.
+
+*Rune data.* `loadRuneInfo` reads `rune-texts.json` only. **Differs from the spec**, which also loads
+`runes.json`: that file would add nothing the tab shows, and a data test already keeps the ids of the
+two equal. `image` is null when `colour` is null; only Bait has neither.
+
+*The preset menu.* The options' values are positions: 0 is Default, then `readPresets().names`. **Not
+`null`** as planned before: Vue 3.2 compares option values as text, so a preset called "null" would
+show as Default. A hand-made preset called "Default" works too.
+
+*Typing a name.* New opens an empty field, Rename one with the current name.
+- Enter or OK: a good name is used; a taken or too long one shows why and stays open; an empty
+  one closes the field.
+- Leaving the field and its two buttons (`focusout` on their wrapper, `relatedTarget` not inside it): a good
+  name is used, any other is dropped. The browser does this before the click on Save arrives, so
+  Save needs no change. It also covers starting a drag, or opening another page.
+- Escape and the row's Cancel drop it. In the overlay Escape closes the overlay instead, so there a
+  good name is used, in the copy only. Dropping it would also lose names on Alt+Tab.
+- Closing sets the state first, so a `focusout` from the field's removal does nothing.
+
+*A move while Default is active* shows `preset_made` with the new preset's name under the preset row, for as
+long as that preset is the active one.
+
+*Looks* as in the mockup: rows, chips, colour dot, blue dot, "new", and the 7 rem box at the bottom
+(sticky). Sizes in rem, since the window grows with the font size setting. The chip is a
+`<span role="button" tabindex="0">`. The box shows the pointed-at rune or group, else the clicked rune, else the
+hint; it doesn't change during a drag. Leave room at the right of the preset row for Share and Import.
+
+*Texts*, all at the end of the `expedition_check` block, English only as today:
+
+| Keys | Texts |
+|---|---|
+| `ratings_name`, `ratings_title`, `rune_normal`, `rune_power` | Rune ratings · Drag runes to rate them #RateMyRunes · Normal · With Power |
+| `ratings_off` | Rune tracking is off, so these ratings are not shown in game. |
+| `ratings_failed` | The rune data could not be loaded. Restart the app to try again. |
+| `ratings_locked` | Your presets were saved by a newer version of the app. Update the app to use them. |
+| `ratings_hint`, `ratings_new`, `ratings_differs` | Point at a rune to see what it does. · new · Changed from Default |
+| `group_<id>` | Great · Good · Risky · Poor · Avoid · Neutral (the `!` comes from `isDanger`) |
+| `meaning_<id>` | the "Meaning" column of the spec's "The groups", with a full stop |
+| `preset`, `preset_default`, `preset_name` | Preset · Default · Name |
+| `preset_` + `new`, `rename`, `delete`, `reset`, `ok`, `cancel`, `yes`, `no` | New · Rename · Delete · Reset · OK · Cancel · Yes · No |
+| `preset_taken`, `preset_too_long` | There is already a preset called "{0}". · At most 40 characters. |
+| `preset_ask_delete`, `preset_ask_reset` | Delete "{0}"? · Make "{0}" a copy of Default again? |
+| `preset_made` | Default stays as it is. Your change is in a new preset, "{0}". |
+
+**What each test file catches**
+
+| Test file | Breaks when |
+|---|---|
+| `rune-drag.test.ts` | an aborted drag still drops, a click counts as a drag, or listeners stay behind |
+| `rune-ratings-tab.test.ts` | an edit doesn't reach Save, something is saved without the player, or a failed load or newer version can be edited |
+| `i18n-keys.test.ts` | a text is missing, or left over |
+| only by looking | dragging in a real window, the real order of focus and click, fit without scrolling, colours |
+
+happy-dom, checked: mouse and focus events work, and `focus()` on another element gives `focusout` with
+`relatedTarget`. But `click()` doesn't move the focus, so tests call `button.focus()` and then `button.click()`.
+Its `DragEvent` ignores `dataTransfer`, and it has no layout.
+
+- [ ] **Step 1: Failing tests of the drag**, `rune-drag.test.ts`: a small component with two `[data-group]` rows
+  and one rune. A move of 3 px then mouseup: no drop, `dragged` stays null. A drag to the other row:
+  `onDrop` once, with rune and group; `over` follows the pointer. Each way of ending listed above: no drop,
+  `dragged` and `over` null, and a later mouseup on a row does nothing. Right button: nothing.
+- [ ] **Step 2: Run** `npx --no -- vitest run --project mounted specs/mounted/rune-drag.test.ts`: FAIL. **Implement**: PASS.
+- [ ] **Step 3: Try it, at most half an hour.** Add the menu entry and a bare tab: six rows, a few names.
+  Start the app with the `run-app` skill. In browser mode: drag, release outside the rows, outside
+  the browser window, press Escape. Then the overlay window, if it opens without the game; it
+  attaches by window title, so `windowTitle` set to another open window may do (not tried). If it doesn't
+  open, write that down and go on. If mouse dragging fails: `vuedraggable` with `force-fallback`,
+  `:sort="false"`, one shared `group` and `revertOnSpill` (without it, a release outside the rows still moves
+  the rune). Then stop and tell the session, as steps 1 and 4 change. The result goes in a comment.
+- [ ] **Step 4: Failing tests of the tab**, `rune-ratings-tab.test.ts`. Boot with the shipped `rune-ratings.json` and
+  `rune-texts.json` in `files`, `openWidgetSettings`, click the menu entry. Texts show as their keys. Runes are
+  found by `data-rune`, rows by `data-group`.
+  - "is second in the menu, tracking on or off"; `ratings_off` shows only when off
+  - "shows all 34 runes in Default's groups, alphabetical"
+  - "a drag on Default makes My preset": the rune is in its new row with the blue dot, `preset_made` shows,
+    `saves()` is empty. Save: one save; `runePresets` holds Default's ratings and the move
+  - "Cancel leaves the presets as they were", after a move and after Delete
+  - "a drop on its own row or outside changes nothing": `configClone.runePresets.presets` is empty
+  - "opening the tab saves nothing": Cancel: no save, no `runePresets` in `config()`. Save: `knownRunes` has
+    34 ids, `active` is null, `presets` is empty
+  - New, Rename, Delete, Reset through their buttons; No on a question changes nothing; Rename,
+    Delete and Reset are disabled on Default
+  - "Save keeps a name being typed": focus and click Save: saved under that name. Empty or taken: the
+    other changes are saved, no preset is added
+  - Enter on a taken name: `preset_taken`, still open. Escape and Cancel: closed, nothing added
+  - "a preset called null, or Default, can be selected and is shown as selected"
+  - "new" tag: none at the first visit; with `knownRunes` lacking `fire`, only Fire has it; gone after
+    a click, and after a move; still there after Cancel and opening again
+  - "a failed file", each of the two in turn: `ratings_failed`, no runes, no preset row; Save stores no
+    `runePresets`
+  - "a newer version": `ratings_locked`, a drag does nothing, buttons and menu disabled, Save leaves the
+    value as it was
+  - the box: the hint; a pointed-at rune's name, both texts and image; a clicked one stays; Bait without
+    image; a group's meaning
+- [ ] **Step 5: Run**: FAIL. **Implement** `rune-info.ts`, the three parts, the tab and the texts: PASS.
+- [ ] **Step 6: `i18n-keys.test.ts`** (project `unit`) reads `ec/*.vue` and `ec/*.ts` as text. A key counts as used when it
+  stands there as a whole string, `":key"` with any quote, or as `expedition_check.key`. Keys built at run time
+  are listed in the test, each with its file: `fit_good` and `fit_bad` (`RegionGuide.vue`), `ocr_status_*`
+  (`scan-status.ts`), `legend_*` (`settings-preview.ts`), `group_*` and `meaning_*` (from `RUNE_GROUPS`). Tests: every used
+  or listed key exists; every key is used or listed. Today's keys pass. See it fail once each way.
+- [ ] **Step 7: Look at it** in browser mode at 1920x1080: all 34 runes and the box without scrolling, with
+  Default, with a preset with a 40-character name, and with 25 runes in one row (the box
+  must stay in view). Type a name and click
+  Save with the real mouse: it is kept. Screenshot to the owner.
+- [ ] **Step 8:** full check. Ledger: row 3 (the `expedition-check` case lists two pages), row 4 (the new texts).
+  Commit "Rate runes by dragging them", audit, PR, merge.
+
+**Not verified until the owner plays:** dragging over the running game (test build `runes2`), and leaving the overlay
+in the middle of a drag or a name.
 
 ---
 

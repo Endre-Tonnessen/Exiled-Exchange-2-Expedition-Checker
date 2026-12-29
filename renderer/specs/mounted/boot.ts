@@ -223,6 +223,8 @@ export async function boot(
     /** what the app gets for a file under public/, by file name; anything else fails */
     files?: Record<string, unknown>;
     prices?: Array<{ name: string; primaryValue: number }>;
+    /** real texts for a test that needs them; any other text shows as its key */
+    messages?: Record<string, Record<string, string>>;
   } = {},
 ) {
   unmountApp();
@@ -264,7 +266,7 @@ export async function boot(
     createI18n({
       legacy: false,
       locale: "en",
-      messages: { en: {} },
+      messages: { en: opts.messages ?? {} },
       missingWarn: false,
       fallbackWarn: false,
     }),
