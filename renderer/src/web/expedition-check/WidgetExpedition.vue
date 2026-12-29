@@ -287,9 +287,9 @@ props.config.wmFlags = [];
 
 // The scan hotkey is a GLOBAL shortcut, registered by main from the host config
 // (see Config.ts's "expedition-check" branch, which turns this widget's hotkey
-// and region into an "ocr-text" action). Main is only told about that config on
-// two occasions: app startup, and pressing Save in settings. Creating a widget
-// is neither - so a freshly added widget's hotkey did nothing at all until the
+// and region into an "ocr-text" action). Main is only told about that config at
+// app startup, on Save in settings, and when an add-once widget is turned off or on
+// (OverlayWindow.vue). Creating a widget is none of these - so a freshly added widget's hotkey did nothing at all until the
 // user happened to open its settings and save, which looked like the widget had
 // failed to start.
 //

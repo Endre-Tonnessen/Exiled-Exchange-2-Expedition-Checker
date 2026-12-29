@@ -78,8 +78,8 @@ Typecheck passes. **Not tested:** Electron, the real hotkey, the game, browser m
 
 The seven above, plus: `add-once.ts` alone; removal with a late scan reply in continuous mode;
 a widget with a cleared hotkey; a config broadcast while off; an off widget in browser mode;
-every `addOnce` widget in the registry goes through remove and re-add, so a future tool is
-covered without new tests. These need the real `Config.ts`, which `specs/vitest.setup.ts`
+every `addOnce` widget in the registry is checked for being declared right. A future tool
+still needs its own test that its timers and listeners stop. These need the real `Config.ts`, which `specs/vitest.setup.ts`
 mocks, so they get a vitest config of their own.
 
 ## Approaches considered

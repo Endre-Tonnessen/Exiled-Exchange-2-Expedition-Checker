@@ -1,5 +1,6 @@
-// Every widget the app really has. A new tool with `addOnce: true` is covered here without a
-// test of its own. Kept apart from boot.ts, which replaces the registry.
+// Every widget the app really has: a new tool with `addOnce: true` is checked here for being
+// declared right. That it stops its own work when removed needs a test of its own, like
+// add-once.test.ts. Kept apart from boot.ts, which replaces the registry.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isOff, turnOff, turnOn } from "@/web/overlay/add-once";
 import type { Widget, WidgetSpec } from "@/web/overlay/widgets";

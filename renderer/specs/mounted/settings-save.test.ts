@@ -7,6 +7,7 @@ import {
   lastSaved,
   saves,
   sent,
+  shortcuts,
   unmountApp,
 } from "./boot";
 import { afterEach, describe, expect, it } from "vitest";
@@ -43,6 +44,14 @@ describe("the settings window", () => {
     expect(lastSaved().fontSize).toBe(20);
     await blur();
     expect(saves()).toHaveLength(1);
+  });
+
+  it("Save tells main about a changed hotkey", async () => {
+    const app = await openSettings();
+    expeditionIn(app.settings().configClone).hotkey = "F9";
+    app.settings().save();
+    await flush();
+    expect(shortcuts()).toContain("F9");
   });
 
   it("a changed region keeps the results box in its new place", async () => {

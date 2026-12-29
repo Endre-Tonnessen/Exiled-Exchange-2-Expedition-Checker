@@ -36,23 +36,17 @@ function settingsOf(widget: Widget | undefined) {
 
 /** Holds the widget's own Delete button, as a user does. */
 async function holdDelete() {
+  const wasFake = vi.isFakeTimers();
+  if (!wasFake) vi.useFakeTimers();
   const buttons = document.querySelectorAll(`#widget-${EXPEDITION_ID} button`);
-  vi.useFakeTimers();
   buttons[buttons.length - 1].dispatchEvent(new Event("mousedown"));
   await vi.advanceTimersByTimeAsync(1100);
-  vi.useRealTimers();
+  if (!wasFake) vi.useRealTimers();
 }
 
 async function add(app: App) {
   app.wm.create("expedition-check");
   await flush();
-}
-
-async function pass(ms: number) {
-  vi.useFakeTimers();
-  scanReply();
-  await vi.advanceTimersByTimeAsync(ms);
-  vi.useRealTimers();
 }
 
 afterEach(() => {
@@ -92,12 +86,22 @@ describe("removing the Expedition widget and adding it again", () => {
     expect(settingsShown(app)).toBe(false);
   });
 
-  it("a scan that finishes after removal starts nothing", async () => {
+  it("scans no more, not even when a last reply arrives", async () => {
+    // Fake before the app starts: a timer made with the real clock would never fire here,
+    // and one left running would go unnoticed.
+    vi.useFakeTimers();
     await boot({ expedition: { continuousScan: true } });
+    sent.length = 0;
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(scanRequests()).toBeGreaterThan(0);
+
     await holdDelete();
     await flush();
     sent.length = 0;
-    await pass(20_000);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(scanRequests()).toBe(0);
+    scanReply();
+    await vi.advanceTimersByTimeAsync(20_000);
     expect(scanRequests()).toBe(0);
   });
 

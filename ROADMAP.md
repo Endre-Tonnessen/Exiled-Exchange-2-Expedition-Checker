@@ -756,8 +756,8 @@ the questions above. §30 comes first.
 ## 30. Widgets you add once, which keep their settings
 
 **What:** a widget kind of our own: at most one copy, Remove turns it off, "+" brings it back
-with every setting. Expedition is the first to use it. The Save fix goes with it: Save doesn't
-write the file until the overlay loses focus.
+with every setting. Expedition is the first to use it. The Save fix went with it: Save now
+writes the file at once.
 
 **Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
 tools need the same.

@@ -10,6 +10,10 @@
 // off in place instead: it stays in the config, isn't mounted, and gets no hotkeys
 // (getConfigForHost). "+" turns the same widget on again.
 //
+// What the widget itself must do: stop its timers and Host.onEvent listeners in onUnmounted,
+// as a listener left behind works on for a widget that is gone. It can't use "menu::skip" for
+// itself; turning it on removes that flag.
+//
 // Work in main/ that looks for a widget by itself, outside the widget loop in
 // getConfigForHost, must check isOff() too.
 
