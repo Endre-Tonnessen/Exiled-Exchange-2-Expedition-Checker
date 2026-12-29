@@ -43,6 +43,9 @@ normal browser (port 8584 in dev; `--listen=127.0.0.1:<port>` fixes it in a pack
 build). Widgets and settings work there; screenshots, OCR, hotkeys and the overlay
 over the game don't.
 
+**Dev mode never writes the settings file** (`ConfigStore.ts`), so a change that must
+survive a restart needs a test build ([RELEASING.md](RELEASING.md)).
+
 ## Formatting
 
 ```shell
