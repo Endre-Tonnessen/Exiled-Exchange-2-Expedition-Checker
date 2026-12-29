@@ -29,8 +29,9 @@ const settingsShown = (app: App) =>
 
 /** Everything but where the window manager keeps its own notes. */
 function settingsOf(widget: Widget | undefined) {
-  const { wmWants, wmZorder, wmFlags, ...settings } = widget!;
-  return JSON.parse(JSON.stringify(settings));
+  const own = ["wmWants", "wmZorder", "wmFlags"];
+  const entries = Object.entries(widget!).filter(([key]) => !own.includes(key));
+  return JSON.parse(JSON.stringify(Object.fromEntries(entries)));
 }
 
 /** Holds the widget's own Delete button, as a user does. */
