@@ -4,7 +4,9 @@
   tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 -->
 <template>
-  <div class="flex flex-col gap-1">
+  <div ref="root" class="flex flex-col gap-1">
+    <!-- Always here, for screen readers: one that comes with its text is not read out. -->
+    <div role="status" class="sr-only">{{ message }}</div>
     <!-- Sharing takes the row's place. Unlike the name field it stays when it is left: the
          player goes to Discord to copy the text. -->
     <div
@@ -38,7 +40,7 @@
         <button type="button" class="btn" @click="closeBox">
           {{ t(box === "import" ? ":preset_cancel" : ":preset_close") }}
         </button>
-        <span class="note said">{{ message }}</span>
+        <span class="note said" aria-hidden="true">{{ message }}</span>
       </div>
     </div>
     <!-- The name is typed in the row itself: Electron has no prompt(). A press on the row
@@ -56,13 +58,13 @@
           v-model="typing.name"
           class="select-text rounded bg-gray-900 px-1"
           @keydown.enter="finish()"
-          @keydown.esc.stop.prevent="typing = null"
+          @keydown.esc.stop.prevent="stopTyping"
         />
       </label>
       <button type="button" class="ok" @click="finish()">
         {{ t(":preset_ok") }}
       </button>
-      <button type="button" class="btn" @click="typing = null">
+      <button type="button" class="btn" @click="stopTyping">
         {{ t(":preset_cancel") }}
       </button>
     </div>
@@ -75,7 +77,7 @@
       <button type="button" class="ok" @click="answerYes">
         {{ t(":preset_yes") }}
       </button>
-      <button type="button" class="btn" @click="asking = null">
+      <button type="button" class="btn" @click="stopAsking">
         {{ t(":preset_no") }}
       </button>
     </div>
@@ -134,7 +136,9 @@
         </button>
       </span>
     </div>
-    <div v-if="!box && message" class="note text-xs">{{ message }}</div>
+    <div v-if="!box && message" class="note text-xs" aria-hidden="true">
+      {{ message }}
+    </div>
     <div v-if="typing?.problem" class="text-xs text-yellow-400">
       {{
         t(typing.problem === "taken" ? ":preset_taken" : ":preset_too_long", [
@@ -182,12 +186,31 @@ const typing = ref<{
   problem: "taken" | "too-long" | null;
 } | null>(null);
 const asking = ref<"delete" | "reset" | null>(null);
+const root = ref<HTMLElement | null>(null);
 const field = ref<HTMLInputElement | null>(null);
 
 function type(mode: "new" | "rename") {
   const name = mode === "rename" ? presets.value.active! : "";
   typing.value = { mode, name, problem: null };
   nextTick(() => field.value?.focus());
+}
+
+/** The focus goes with whatever was open: without this the next Tab starts at the window's top. */
+function backToRow() {
+  nextTick(() => {
+    if (document.activeElement === document.body)
+      root.value?.querySelector("select")?.focus();
+  });
+}
+
+function stopTyping() {
+  typing.value = null;
+  backToRow();
+}
+
+function stopAsking() {
+  asking.value = null;
+  backToRow();
 }
 
 /**
@@ -208,6 +231,8 @@ function finish(leaving = false) {
     return;
   }
   typing.value = null;
+  // Not when leaving: the focus is on its way to what was clicked.
+  if (!leaving) backToRow();
   if (problem || current.name === renaming) return;
   props.config.runePresets =
     current.mode === "new"
@@ -228,7 +253,7 @@ function answerYes() {
     asking.value === "delete"
       ? deletePreset(raw)
       : resetPreset(raw, props.file);
-  asking.value = null;
+  stopAsking();
 }
 
 const box = ref<"import" | "share" | null>(null);
@@ -258,14 +283,24 @@ function forget(e: Event) {
   if ((e.target as Element).closest("button")) note.value = null;
 }
 
+let copies = 0;
+
 async function share() {
+  const copy = ++copies;
+  const preset = presets.value.active;
+  // The answer may take a while. By then the player may have pressed Share again, chosen
+  // another preset, opened something or been told something else.
+  const late = () =>
+    copy !== copies ||
+    preset !== presets.value.active ||
+    Boolean(box.value || typing.value || asking.value || note.value);
+  note.value = null;
   try {
     // Also throws where there is no clipboard at all.
     await navigator.clipboard.writeText(shareText.value);
-    say(t(":share_copied"));
+    if (!late()) say(t(":share_copied"));
   } catch {
-    // The player may have opened something else by now.
-    if (box.value || typing.value || asking.value) return;
+    if (late()) return;
     box.value = "share";
     say(t(":share_copy_hint"));
     nextTick(() => {
@@ -284,6 +319,7 @@ function closeBox() {
   box.value = null;
   pasted.value = "";
   note.value = null;
+  backToRow();
 }
 
 // The browser pastes by itself: the app never reads the clipboard.

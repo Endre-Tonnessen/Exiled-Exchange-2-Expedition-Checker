@@ -232,7 +232,68 @@ describe("what a paste does to a preset", () => {
     [
       "chat with a colon",
       H + "Great: fire\nme: thank you all\nAvoid: oath",
+      // The chat hid a group: said, not kept.
+      { groups: fire, skipped: ["Avoid"] },
+    ],
+    [
+      "chat with a label before the header",
+      "so good: #RateMyRunes v1: Storm Great: fire Avoid: oath",
+      { name: "Storm", groups: { fire: "great", oath: "avoid" } },
+    ],
+    [
+      "only the first line break lost",
+      "#RateMyRunes v1: Storm Great: opulent\nGood: bond\n// x\nGreat: stuff",
+      { name: "Storm", groups: { opulent: "great", bond: "good" } },
+    ],
+    [
+      "lines lost, and a label in the name",
+      "#RateMyRunes v1: My Poor: man Great: fire Good: - Risky: - Poor: toxic Avoid: tempest // Made with x",
+      {
+        name: "My Poor: man",
+        groups: { fire: "great", toxic: "poor", tempest: "avoid" },
+        skipped: [],
+      },
+    ],
+    [
+      "bullets",
+      "- #RateMyRunes v1: X\n- Great: fire\n* Good: -\n> • Avoid: oath",
+      { groups: { fire: "great", oath: "avoid" }, skipped: [] },
+    ],
+    [
+      "wrapped after the colon",
+      H + "Great: fire\nAvoid:\n\ntempest, vision",
+      { groups: { fire: "great", ...both }, skipped: [] },
+    ],
+    [
+      "an empty group before the next",
+      H + "Avoid:\nGreat: fire",
       { groups: fire, skipped: [] },
+    ],
+    [
+      "a header in the chat before it",
+      "Post a #RateMyRunes v1: text here\nor #RateMyRunes v2: soon\n" +
+        "#RateMyRunes v1: Real\nGreat: fire",
+      { name: "Real", groups: fire },
+    ],
+    [
+      "a link in the chat",
+      H + "https://example.com\nGreat: fire\nhttps://example.com",
+      { groups: fire, skipped: [] },
+    ],
+    [
+      "a comma before a blank line, and before the next preset",
+      H + "Avoid: tempest,\n\nvision,\n#RateMyRunes v1: Y\nGreat: fire",
+      { name: "X", groups: both, skipped: [] },
+    ],
+    [
+      "quoted twice, with a blank line first",
+      "&gt; &gt; #RateMyRunes v1: X\n\n> > Great: fire",
+      { name: "X", groups: fire },
+    ],
+    [
+      "unknown groups first, and twice",
+      H + "Mythic: power\nMythic: oath\nGreat: fire",
+      { groups: fire, skipped: ["Mythic"] },
     ],
     ["after the link", H + "Great: fire\n// x\nAvoid: oath", { groups: fire }],
     [
@@ -328,6 +389,11 @@ describe("what a paste does to a preset", () => {
 });
 
 describe("what gets written", () => {
+  it("a name without the marks a paste loses", () => {
+    const text = formatShare("**OP** `x`", verdicts(fire as typeof R));
+    expect(text.split("\n")[0]).toBe("#RateMyRunes v1: OP x");
+  });
+
   it("an id that could break a line is not written", () => {
     const text = formatShare(
       "N",

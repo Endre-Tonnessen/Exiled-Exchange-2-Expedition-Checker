@@ -101,12 +101,16 @@ async function start(
   opts: {
     runePresets?: unknown;
     messages?: Record<string, Record<string, string>>;
+    renamed?: Record<string, string>;
   } = {},
 ) {
   const config = defaultStored({ trackRunes: true });
   const app = await boot({
     stored: JSON.stringify({ ...config, runePresets: opts.runePresets }),
-    files,
+    files: {
+      ...files,
+      "rune-ratings.json": { ...ratings, renamed: opts.renamed },
+    },
     messages: opts.messages,
   });
   openWidgetSettings(app.wm, EXPEDITION_ID);
@@ -210,12 +214,96 @@ describe("Share", () => {
   });
 });
 
+describe("a slow clipboard", () => {
+  /** Share, with the answer still to come. */
+  async function shareSlowly() {
+    let answer!: { yes: () => void; no: (e: Error) => void };
+    clipboard.writeText.mockImplementationOnce(
+      () =>
+        new Promise((_resolve, _reject) => {
+          answer = { yes: _resolve, no: _reject };
+        }),
+    );
+    await press(k("preset_share"));
+    return answer;
+  }
+
+  it("says nothing about another preset", async () => {
+    await start({ runePresets: storm });
+    let answer = await shareSlowly();
+    await choose(0);
+    answer.yes();
+    await flush();
+    expect(shows(k("share_copied"))).toBe(false);
+
+    await choose(1);
+    answer = await shareSlowly();
+    await choose(0);
+    answer.no(new Error("refused"));
+    await flush();
+    expect(area()).toBeNull();
+  });
+
+  it("doesn't replace what was said since", async () => {
+    await start({ runePresets: storm });
+    let answer = await shareSlowly();
+    await importText("hello");
+    answer.yes();
+    await flush();
+    expect(shows(k("share_not_a_preset"))).toBe(true);
+    await press(k("preset_cancel"));
+
+    answer = await shareSlowly();
+    await press(k("preset_import"));
+    answer.no(new Error("refused"));
+    await flush();
+    expect(area()!.readOnly).toBe(false);
+  });
+});
+
+it("the keyboard focus stays in the row", async () => {
+  await start({ runePresets: storm });
+  const closing: Array<[string, () => Promise<void>]> = [
+    [k("preset_import"), () => press(k("preset_cancel"))],
+    [
+      k("preset_import"),
+      async () => {
+        await paste(text("Bow"));
+        await press(k("preset_import"));
+      },
+    ],
+    [k("preset_new"), () => press(k("preset_cancel"))],
+    [k("preset_delete"), () => press(k("preset_no"))],
+    [k("preset_delete"), () => press(k("preset_yes"))],
+  ];
+  for (const [open, close] of closing) {
+    await press(open);
+    await close();
+    expect(document.activeElement).toBe(menu());
+    await choose(1);
+  }
+});
+
+it("messages are announced", async () => {
+  await start();
+  const status = one('[role="status"]')!;
+  expect(status.textContent).toBe("");
+  await importText("hello");
+  expect(status.textContent).toBe(k("share_not_a_preset"));
+  await paste(text("Bow"));
+  await press(k("preset_import"));
+  expect(one('[role="status"]')).toBe(status);
+  expect(status.textContent).toBe(k("share_imported"));
+});
+
 describe("Import", () => {
   it("adds the preset and selects it, for Save to keep", async () => {
     const app = await start();
     await press(k("preset_import"));
     expect(document.activeElement).toBe(area());
     expect(area()!.hasAttribute("maxlength")).toBe(false);
+    // The window's text can't be selected otherwise.
+    expect(area()!.className).toContain("select-text");
     expect(shows(k("share_paste_label"))).toBe(true);
     expect(one("select")).toBeNull();
     await paste(text("Bow", "Great: fire\nAvoid: oath"));
@@ -273,8 +361,10 @@ describe("Import", () => {
     );
     expect(shows('Imported "Bow".')).toBe(true);
     expect(shows("Skipped: a1, a2, a3, a4, a5 and 2 more.")).toBe(true);
-    await importText(text("Axe", "Great: fire, a1, a2"), "Import");
-    expect(shows("Skipped: a1, a2.")).toBe(true);
+    await importText(text("Axe", "Great: fire, a1, a2, a3, a4, a5"), "Import");
+    expect(shows("Skipped: a1, a2, a3, a4, a5.")).toBe(true);
+    await importText(text("Axe"), "Import");
+    expect(shows('Imported "Axe (2)".')).toBe(true);
     await importText(text("Mace"), "Import");
     expect(shows("Skipped")).toBe(false);
   });
@@ -309,6 +399,8 @@ describe("Import", () => {
     const app = await start({ runePresets: storm });
     await press(k("preset_import"));
     await paste(text("Bow"));
+    const outside = vi.fn();
+    document.addEventListener("keydown", outside);
     if (how === "Cancel") await press(k("preset_cancel"));
     else {
       area()!.dispatchEvent(
@@ -316,10 +408,26 @@ describe("Import", () => {
       );
       await flush();
     }
+    document.removeEventListener("keydown", outside);
+    // Escape closes the whole window where it gets through.
+    expect(outside).not.toHaveBeenCalled();
     expect(area()).toBeNull();
     expect(inWindow(app).presets).toEqual(storm.presets);
     await press(k("preset_import"));
     expect(area()!.value).toBe("");
+  });
+
+  it("starts empty again after an import", async () => {
+    await start();
+    await importText(text("Bow"));
+    await press(k("preset_import"));
+    expect(area()!.value).toBe("");
+  });
+
+  it("reads a rune's old name", async () => {
+    const app = await start({ renamed: { gale: "tempest" } });
+    await importText(text("Bow", "Avoid: gale"));
+    expect(inWindow(app).presets[0].ratings).toEqual({ tempest: "avoid" });
   });
 
   it("Cancel in the window drops the import", async () => {
