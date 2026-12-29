@@ -280,12 +280,31 @@ no machine paths; use invented names (dev mode's scenarios use them).
 **Done (#40):** a widget drags by its empty top area (`Widget.vue`,
 `LOCAL_DIVERGENCE.md` row 12). Item check and Delve grid keep `move-handles="none"`.
 
-**Open — the owner wants to revisit this (2026-12-15):**
-- **Make ALL screens movable, settings screens included.** Settings is a fixed window
-  and Price check is docked to the stash/inventory side; neither is a `Widget`, so the
-  drag above doesn't reach them.
-- **The Move button.** It stays for choosing the anchor corner (which way a widget
-  grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
+**Work item: no window is fixed in place** (owner, 2026-12-15, repeated 2026-12-29).
+Every window in the app can be moved, settings menus included.
+
+Fixed today (from reading the code; not checked in the running app):
+
+| Window | How it is placed |
+| --- | --- |
+| Settings, all its pages | Centred at a fixed size (`.window` in `SettingsWindow.vue`) |
+| Price check | Docked beside the stash or inventory (`PriceCheckWindow.vue`) |
+| Item check, map check included | `move-handles="none"` (`WidgetItemCheck.vue`) |
+| Delve grid | `move-handles="none"` (`WidgetDelveGrid.vue`) |
+
+Plan:
+
+1. List every window on screen, popups included, to complete the table.
+2. Settings first: reuse the widget drag (`background-drag.ts`), keep the spot in the
+   config, and start centred as today.
+3. Price check: it starts docked as today, and a dragged spot is kept. Decide whether
+   stash and inventory checks each keep their own.
+4. Item check and Delve grid: find out why dragging is off, then turn it on. Delve grid
+   is lined up over the game, so it may need a handle instead of a background drag.
+5. Give a way back to the default spot, and never let a window end up off screen.
+
+**Also open:** the Move button. It stays for choosing the anchor corner (which way a
+widget grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
 
 **How the widget drag is built:** [notes/platform/WIDGET_DRAG.md](notes/platform/WIDGET_DRAG.md).
 
