@@ -485,28 +485,141 @@ in the middle of a drag or a name.
 ### Task 4: The shorter Expedition page
 
 **Files:**
-- Modify: `ec/settings-expedition.vue`, `ec/settings-preview.ts`, `SettingsWindow.vue`, `app_i18n.json`,
-  `scripts/doc-images/images.mjs`, `LOCAL_DIVERGENCE.md`
-- Test: `specs/mounted/expedition-page.test.ts`, `settings-preview.test.ts`
+- Modify: `ec/settings-expedition.vue`, `ec/settings-preview.ts`, `SettingsWindow.vue` (one attribute), `app_i18n.json`,
+  `scripts/doc-images/images.mjs`, `guides/expedition-price-check.md`, `LOCAL_DIVERGENCE.md` (row 3),
+  `docs/reference-images/Expedition{Settings,RuneDisplay,SetupStep3}.png`
+- Test: `specs/mounted/expedition-page.test.ts`, `specs/expedition-check/settings-preview.test.ts`,
+  `specs/expedition-check/i18n-keys.test.ts`
+- Also `SettingsSection.vue` (the title's size). Unchanged: `PresetMenu.vue`, `PreviewPicker.vue`
 
-**Interfaces:** `settings-expedition.vue` emits `openPage` with a component; in `SettingsWindow.vue` one attribute
-on `<component>` handles it: `@open-page="selectedComponent = $event"`.
+**Interfaces:**
 
-- [ ] **Step 1: Failing mounted tests** (the real page: `vi.doUnmock` before `boot()`):
-  - "Edit rune ratings" opens the tab, with unsaved changes on the first page kept
-  - the preset menu changes the example rows' colours at once, and only Save changes the widget
-  - the example rows show the active preset with tracking off as well
-  - every setting of today's page still writes the same field: hotkey, region, names, price colours,
-    off / gilded / all, continuous scan, interval, raw OCR
-- [ ] **Step 2: Run**, expected FAIL. **Implement** the spec's "Expedition page". Off has no example; the
-  other two have two rows. The legend, `RUNE_LEGEND` and their texts are deleted.
-- [ ] **Step 3:** `i18n-keys.test.ts` passes, so no dead text is left.
-- [ ] **Step 4:** look at it in browser mode; check that no other settings page logs a Vue warning about
-  `openPage`. Screenshot to the owner.
-- [ ] **Step 5:** render the images again with `npm run doc-images`; the player guide's text on this page
-  follows, "runes ?" included. Full check, commit "Expedition settings: less text, a preset menu", PR, merge.
-- [ ] **Step 6: Test build `runes2`.** Owner, in game: drag runes with the game behind the window, Save,
+```ts
+// settings-expedition.vue; imports SettingsRuneRatings from "./settings-rune-ratings.vue"
+defineEmits<{ (e: "openPage", page: Component): void }>();
+// SettingsWindow.vue, on <component>:  @open-page="selectedComponent = $event"
+
+// settings-preview.ts (PREVIEW_ROWS and previewRow() stay as they are)
+export const RUNE_CARD_ROWS: PreviewRow[];   // PREVIEW_ROWS[0], [1]
+export const PRICE_CARD_ROWS: PreviewRow[];  // PREVIEW_ROWS[1], [2], [0]: green, yellow, red, as in the mockup
+export const NAME_PREVIEW_ROW: PreviewRow;   // today's "2x regal orb"; replaces NAME_PREVIEW_ROWS
+// deleted: RUNE_LEGEND
+```
+
+**In detail**
+
+*Opening the tab.* The template assignment sets the window's `shallowRef`, and the menu entry lights up because it is
+the same component object. `configClone` is only replaced when the window is shown or hidden, so unsaved changes
+stay. No circular import: the ratings page imports nothing of this one. Every page gets the listener. All 17 pages
+were parsed: all but this one have a single `div` root, so Vue 3.2.37 attaches it as an unused DOM listener, without
+a warning. This page has two roots (`div`, `Teleport`), so it must declare the emit, or Vue warns.
+
+*The preset row* is under the rune cards: the label "Rune preset", `<PresetMenu :config="props.config" />`, and a
+green button (the classes of Reset region) "Edit rune ratings". **Hidden while Off, as in the mockup.** The cards
+show the preset's colours whether tracking is on or off. `PresetMenu` needs only `config.runePresets`, not the
+ratings file: it works before the file has loaded and when it failed. When locked it is disabled and shows Default.
+
+*Example rows.* Name cards: one row each, `NAME_PREVIEW_ROW`. Its name is short, so "With name" isn't cut off (the
+mockup's long name would be). Colour cards: `PRICE_CARD_ROWS`, price only. Off: none. The other two rune cards:
+`RUNE_CARD_ROWS` through `previewRow()`, following the name and colour settings. **The mockup shows other rows**
+(wisdom and "2x orb of chance"). Under Default those have only one coloured gold-framed rune, Oath. Ours show
+Great (opulent), Risky (oath) and Neutral (wisdom), and plain grey runes in both rows. `runeRows` keeps its
+computed, so a preset change shows at once.
+
+*Layout.* The two price pickers sit directly in the "Prices" section, without wrapper `div`s or questions. Each
+gets `:aria-label`, which lands on its `radiogroup`; so does the rune picker (`section_runes`). The rune section's
+title gets the size of the others (owner, 2026-12-29) and keeps its "experimental" mark: `SettingsSection.vue`
+drops the larger size.
+
+**Inventory of today's page.** It has no links.
+
+| Today | Then |
+|---|---|
+| "Setup"; hotkey field | stays; label "Scan Runeshape panel" → "Scan hotkey" |
+| Reset region | stays |
+| "Fit the green box tightly around the reward rows, then Save." | "Fit the green box tightly around the rewards." |
+| OCR status (three texts) | stays |
+| "Region tips and exact values", `RegionGuide`, x, y, width, height | stays |
+| Green box, its label, the guide while dragging | stays |
+| "What each row tells you" | "Prices" |
+| "Did it read the row correctly?", "What is it worth?" | gone |
+| "Price only"; "With name" + "to double-check" | stays; the sub text goes |
+| "Coloured" + "best is green"; "Plain" | "Coloured by value", no sub text; "Plain" stays |
+| "Rune tracking" + "experimental" | stays |
+| Yellow "Fiddly: ..." line | gone |
+| "Which runes do I get?", the rule sentence | gone |
+| "No runes", with one example | "Off", without |
+| "Only the runes that stay" | "Gold-framed runes", sub "they last for the rest of the chain" |
+| "Every rune" + "in the order the game shows them" | "Every rune", sub "grey ones only affect this Remnant" |
+| Legend, six lines, with its "runes ?" | gone; the guide's table explains them. The widget still shows "runes ?" |
+| "These ratings are opinions, not game data." | gone. **Not in the spec's "Gone" list**; the mockup lacks it, the guide says it |
+| (new) | "Rune preset" menu, "Edit rune ratings" |
+| "Scanning", checkbox, "experimental", "Scan every ... seconds" | stays |
+| "No hotkey needed, but scans the screen all the time while the game runs." | "Scans the screen all the time while the game runs." |
+| "Troubleshooting", "Show the text OCR read" | stays |
+
+*Texts* (`expedition_check`, English only; put new keys beside the ones they replace, not at the block's end):
+
+| Change | Keys |
+|---|---|
+| new value | `scan_key`, `region_hint`, `section_display` ("Prices"), `colors_rank`, `runes_off`, `runes_gilded`, `runes_all_sub`, `continuous_scan_notice` |
+| new | `names_label` "Reward name", `price_label` "Price colour", `runes_gilded_sub`, `rune_preset` "Rune preset", `edit_ratings` "Edit rune ratings" |
+| deleted | `ask_names`, `ask_price`, `ask_runes`, `names_shown_sub`, `colors_rank_sub`, `runes_fit`, `runes_rule`, `rune_ratings_notice`, `legend_great`, `legend_dangerous`, `legend_rated`, `legend_unrated`, `legend_plain`, `legend_unread` |
+
+`runes_unread` stays: `ExpeditionRow.vue` shows it.
+
+**What each test file catches**
+
+| Test file | Breaks when |
+|---|---|
+| `expedition-page.test.ts` | the tab doesn't open or loses changes, a setting writes another field, examples ignore the preset, or Vue warns |
+| `settings-preview.test.ts` | the two card rows no longer tell the modes and groups apart |
+| `i18n-keys.test.ts` | a text is missing, or a dead one is left |
+| only by looking | layout, names cut off, the scroll position after "Edit rune ratings", the doc images |
+
+- [ ] **Step 1: Failing tests of the rows**, `settings-preview.test.ts`. Delete the legend test. "the rune cards show a
+  great and a dangerous gold-framed rune": the gilded groups of `RUNE_CARD_ROWS` under Default contain `great`,
+  `risky` and `neutral`. "each rune card row has a plain and a gilded rune". "the colour cards show three prices,
+  best first": classes green, yellow, red. The short-name test checks `NAME_PREVIEW_ROW`. The other tests stay.
+- [ ] **Step 2: Failing mounted tests**, `expedition-page.test.ts`. The real page is already unmocked there; the existing
+  test stays. Pass `rune-ratings.json` and `rune-texts.json`. Buttons and texts are found by their keys.
+  - "Edit rune ratings opens the tab and keeps unsaved changes" (`trackRunes: true`): click "Price only", click the
+    button: `ratings_title` shows, `saves()` is empty. Click the menu's `name` entry: the card is still checked.
+    Save: `rewardNames` is `hidden`.
+  - "no Vue warning about the page event": spy on `console.warn`, open both pages and use the button: no call
+    mentions `openPage`.
+  - "the preset menu recolours the examples at once; only Save changes the widget" (`trackRunes: true`, preset
+    "Storm"): choose Default (`selectedIndex` + `change`): opulent loses `bg-red-800`; `config().runePresets.active`
+    is still "Storm". Save: the saved `active` is null.
+  - "with tracking off, the examples follow the preset and there is no menu or button"; clicking the gilded card
+    brings both.
+  - "Off has no example": rows per rune card are 0, 2, 2.
+  - "the menu works when the ratings file failed"; "is disabled for a newer version".
+  - "every setting still writes its field", then Save and check `lastSaved()`: hotkey (`keyup` with code F9 on
+    `input.font-poe`), Reset region, one of x/y/width/height, names, price colour, off / gilded / all (`trackRunes` and
+    `runeDisplay`), continuous scan, interval (seconds to `pollIntervalMs`), raw OCR.
+- [ ] **Step 3: Run** both files: the new tests FAIL, except those on settings that already work. **Implement**
+  `settings-preview.ts`, the page, the attribute and the texts: PASS. Delete the `settings-preview.ts` entry of
+  `BUILT` in `i18n-keys.test.ts`; that test passes, so no dead text is left.
+- [ ] **Step 4:** look at it in browser mode (`run-app`), at the top and scrolled down; the tab opens at its top; no Vue
+  warning on any settings page. Screenshot to the owner.
+- [ ] **Step 5: Images and guide.** In `images.mjs`: `section("What each row tells you")` → `section("Prices")` (the
+  `children[1]`, `[2]` indexes still fit), and in `ExpeditionRuneDisplay.png` wait for the "Edit rune ratings" button
+  instead of `/no opinion recorded/i` (already stale today). Fix both comments that mention the legend. Render
+  `--only ExpeditionSettings.png` and `--only ExpeditionRuneDisplay.png`; `ExpeditionSetupStep3.png` needs a game
+  screenshot from the owner (`--background`). In the guide: "Each question is answered by a picture" goes; "No runes"
+  → "Off"; "Only the runes that stay" → "Gold-framed runes"; new alt text "Rune tracking choices and the preset menu";
+  one bullet on the preset menu and "Edit rune ratings". Keep the table's `runes ?` row ("The frames could not be
+  read, so check the game.") and the sentence that ratings are opinion: they replace the legend.
+- [ ] **Step 6:** full check. Ledger row 3: `SettingsWindow.vue`'s `<component>` also has the `@open-page` listener.
+  Commit "Expedition settings: less text, a preset menu", audit, PR, merge.
+- [ ] **Step 7: Test build `runes2`.** Owner, in game: drag runes with the game behind the window, Save,
   scan; switch preset, scan; quit and start, all still there; Oath, Avoid and Great told apart at a glance.
+
+**Owner, 2026-12-29:** yes to this plan: no preset menu or button while tracking is Off, our two example rows,
+the "Rune tracking" title in the normal size. The screenshot for `ExpeditionSetupStep3.png` comes later.
+
+**Not verified until the owner plays:** how the page looks over the running game.
 
 ---
 

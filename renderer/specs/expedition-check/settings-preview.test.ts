@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND, previewRow } from "@/web/expedition-check/settings-preview";
+import {
+  NAME_PREVIEW_ROW,
+  PREVIEW_ROWS,
+  PRICE_CARD_ROWS,
+  RUNE_CARD_ROWS,
+  previewRow,
+} from "@/web/expedition-check/settings-preview";
 import { loadCombinationTable } from "./replay-support";
 import { resolveRecipe } from "@/web/expedition-check/rune-identity";
 import { resolvePreset } from "@/web/expedition-check/rune-presets";
@@ -15,11 +21,14 @@ const shipped: RuneRatingsFile = JSON.parse(
 // is meant to teach; otherwise two cards could look identical.
 describe("PREVIEW_ROWS", () => {
   const shown = PREVIEW_ROWS.map((r) => previewRow(r, resolvePreset(null, shipped)));
+  const runeCards = RUNE_CARD_ROWS.map((r) => previewRow(r, resolvePreset(null, shipped)));
   const gilded = shown.map((r) => r.row.runes.filter((x) => x.carriesForward));
 
-  it("has a gilded great rune, a gilded dangerous one and ordinary gilded runes (R61)", () => {
-    const groups = gilded.flat().map((r) => r.group);
-    expect(groups).toEqual(expect.arrayContaining(["great", "risky", "good", "neutral"]));
+  it("the rune cards show a great and a dangerous gold-framed rune (R61)", () => {
+    const groups = runeCards
+      .flatMap((r) => r.row.runes.filter((x) => x.carriesForward))
+      .map((r) => r.group);
+    expect(groups).toEqual(expect.arrayContaining(["great", "risky", "neutral"]));
   });
 
   it("follows the selected preset, and is Neutral without ratings", () => {
@@ -43,8 +52,19 @@ describe("PREVIEW_ROWS", () => {
     }
   });
 
-  it("has a plain rune in every row, so Every rune differs from Only the runes that stay", () => {
-    expect(PREVIEW_ROWS.every((r) => r.row.runes.some((x) => !x.carriesForward))).toBe(true);
+  it("each rune card row has a plain and a gilded rune, so the three choices differ", () => {
+    for (const { row } of RUNE_CARD_ROWS) {
+      expect(row.runes.some((x) => x.carriesForward)).toBe(true);
+      expect(row.runes.some((x) => !x.carriesForward)).toBe(true);
+    }
+  });
+
+  it("the colour cards show three prices, best first", () => {
+    expect(PRICE_CARD_ROWS.map((r) => r.priceClass)).toEqual([
+      "text-green-400",
+      "text-yellow-400",
+      "text-red-400",
+    ]);
   });
 
   it("has three distinct prices, so Coloured differs visibly from Plain", () => {
@@ -60,13 +80,7 @@ describe("PREVIEW_ROWS", () => {
   });
 });
 
-// The legend is written by hand, so a changed Default would leave it teaching the old one.
-it("the legend shows the shipped ratings", () => {
-  const verdicts = resolvePreset(null, shipped);
-  for (const { runeId, group } of RUNE_LEGEND.flatMap((l) => l.runes))
-    expect({ runeId, group }).toEqual({ runeId, group: verdicts.get(runeId!)?.group ?? "neutral" });
-});
-
-it("NAME_PREVIEW_ROWS have names short enough for a half-width card", () => {
-  expect(NAME_PREVIEW_ROWS.every((r) => `${r.row.quantity}x ${r.row.displayName}`.length <= 16)).toBe(true);
+it("NAME_PREVIEW_ROW has a name short enough for a half-width card", () => {
+  const { quantity, displayName } = NAME_PREVIEW_ROW.row;
+  expect(`${quantity}x ${displayName}`.length).toBeLessThanOrEqual(16);
 });

@@ -165,7 +165,7 @@ export async function flush() {
   for (let i = 0; i < 10; i++) await nextTick();
 }
 
-function emit(name: string, detail: unknown) {
+export function emit(name: string, detail: unknown) {
   host.bus.dispatchEvent(new CustomEvent(name, { detail }));
 }
 
