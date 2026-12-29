@@ -43,7 +43,7 @@ export function verdictOf(verdicts: RuneVerdicts | null, runeId: string): RuneVe
 let combinationsPromise: Promise<CombinationTable> | null = null;
 let ratingsPromise: Promise<RuneRatingsFile> | null = null;
 
-async function fetchJson<T>(path: string, fallback: T, label: string): Promise<T> {
+export async function fetchJson<T>(path: string, fallback: T, label: string): Promise<T> {
   try {
     const resp = await fetch(`${import.meta.env.BASE_URL}${path}`);
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
