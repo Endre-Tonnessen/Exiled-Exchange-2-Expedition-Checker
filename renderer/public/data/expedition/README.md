@@ -1,8 +1,21 @@
 # Expedition rune data
 
-Two files, fetched at runtime by `renderer/src/web/expedition-check/rune-value.ts`
-rather than bundled into the app. They are very different kinds of thing and
-should be treated differently.
+Four files, served beside the app rather than bundled into it. They are different kinds of
+thing and should be treated differently:
+
+| File | What | Written by |
+|---|---|---|
+| `rune-combinations.json` | which runes make which reward | script |
+| `runes.json` | the game's text for each rune | script |
+| `rune-texts.json` | our plain wording of that text | hand |
+| `rune-ratings.json` | how much each rune is wanted: opinion | hand |
+
+`renderer/src/web/expedition-check/rune-value.ts` loads the first and the last. Nothing in the
+app reads the two in the middle yet; the Rune ratings tab will (ROADMAP §29).
+
+**After a patch that touches Expedition**, run both scripts from `renderer/`, first with
+`--dry-run`, then the renderer tests. Every rune id is listed once, in
+`renderer/scripts/rune-ids.mjs`; a new one fails both scripts until it's added there.
 
 ## `rune-combinations.json` — game data
 
@@ -60,7 +73,7 @@ It lists added (`+`), removed (`-`) and re-tiered (`~`) recipes, and refuses to
 write a table that fails the checks in
 `specs/expedition-check/rune-combinations-data.test.ts`: at least 324 recipes,
 2-10 runes each, only known rune ids, no exact duplicates. A new rune id fails on
-purpose; add it to `KNOWN_RUNES` in the script once it's understood. Removed or
+purpose; add it to `KNOWN_RUNES` in `scripts/rune-ids.mjs` once it's understood. Removed or
 changed recipes deserve a look before committing: identity resolution trusts this
 file completely. Then run the renderer tests. If a changed or removed recipe is in our
 captures, put the old one in `main/specs/fixtures/old-recipes.json` and name it in those
@@ -78,6 +91,35 @@ sources: all of them come from poe2db. Checked 2026-12-10 against RuneHelper's
 names, the same (quantity, ordered runes) per name, and RuneHelper's `level` equals our
 `tier`'s lower bound for all 322. So the table has no scraping error RuneHelper doesn't
 share; whether poe2db itself is right is not settled.
+
+## `runes.json` and the symbols — game data
+
+The game's own text for all 34 runes, normal and with a Power rune on the same Remnant, line
+by line as poe2db shows it. Game stats without a sentence stay in ("maximum life % to gain as
+total ward [70]"), as some numbers stand nowhere else. The symbols are in
+`renderer/public/images/expedition/runes/<id>.webp`.
+
+**Source.** <https://poe2db.tw/us/Verisium_Remnant>, tab "Monster Runes". Fetched 2026-12-29.
+
+**Refreshing.** From `renderer/`:
+
+```shell
+node scripts/update-runes.mjs --dry-run   # fetch, check, list changes
+node scripts/update-runes.mjs             # same, then write texts and symbols
+```
+
+It refuses a page with a missing, unknown or doubled rune, or one without a text or symbol.
+**Bait** has neither here: poe2db lists it with Power's. A corrected page is read as it is.
+
+## `rune-texts.json` — our wording, by hand
+
+What each rune does in plain words, normal and with Power, and the symbol's colour as on the
+reward panel. Rules: the game's numbers and nothing the game text doesn't say. Where both game
+texts are equal, Power says "No difference listed."
+
+`for` holds the game text a wording was written from. When a refresh changes that text,
+`specs/expedition-check/runes-data.test.ts` fails for the rune: reread the wording, correct
+it, then copy the new text into `for`.
 
 ## `rune-ratings.json` — opinion, and meant to be edited
 

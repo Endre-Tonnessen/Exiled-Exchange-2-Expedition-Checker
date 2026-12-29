@@ -18,48 +18,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { KNOWN_RUNES } from "./rune-ids.mjs";
 
 export const SOURCE_URL = "https://poe2db.tw/Runeshape_Combinations";
-
-// Every rune id poe2db's recipes used on 2026-12-10. A new id fails the checks
-// on purpose: it means GGG added a rune (or the page changed), and someone
-// should look before the table ships. Add it here once it's understood.
-export const KNOWN_RUNES = new Set([
-  "adaptive",
-  "arcane",
-  "bait",
-  "bloodletting",
-  "bond",
-  "celestial",
-  "cold",
-  "cyclonic",
-  "death",
-  "earth",
-  "electrocuting",
-  "fire",
-  "life",
-  "lightning",
-  "momentum",
-  "moon",
-  "oath",
-  "opulent",
-  "power",
-  "prismatic",
-  "protective",
-  "rage",
-  "rebirth",
-  "sky",
-  "soul",
-  "stone",
-  "tempest",
-  "tidal",
-  "time",
-  "toxic",
-  "vision",
-  "volcanic",
-  "ward",
-  "wisdom",
-]);
 
 // poe2db's recipe count on 2026-12-26. A refresh may grow past it; shrinking
 // below it means the scrape lost rows, which is how the old table went wrong.
@@ -106,7 +67,7 @@ export function checkCombinations(table, { minCount = MIN_RECIPES } = {}) {
   return problems;
 }
 
-function decodeEntities(s) {
+export function decodeEntities(s) {
   return s
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) =>

@@ -729,8 +729,8 @@ draw the window before building it.
 
 **Suggested, for the owner to decide**
 
-- Save only the changes, on top of the shipped ratings, so later updates still reach the runes
-  the owner left alone. Give each rune and the whole list a reset.
+- ~~Save only the changes, on top of the shipped ratings.~~ Decided otherwise 2026-12-29: a preset is
+  a full list, so changing the shipped ratings can't change it.
 - Show each rune's effect in the window, as that is what the choice rests on.
 
 **Open questions**
