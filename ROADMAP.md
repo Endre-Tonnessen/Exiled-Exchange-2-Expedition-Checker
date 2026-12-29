@@ -762,8 +762,8 @@ write the file until the overlay loses focus.
 **Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
 tools need the same.
 
-**Status:** designed and tried in a spike, not built:
-`notes/specs/2026-12-29-add-once-widget-design.md`. Before §29.
+**Status:** built (`renderer/src/web/overlay/add-once.ts`); the owner's in-game check is owed
+(`notes/plans/2026-12-29-add-once-widget.md`, at the end).
 
 ---
 

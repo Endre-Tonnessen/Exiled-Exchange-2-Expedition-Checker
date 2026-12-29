@@ -7,6 +7,7 @@ import type { StashSearchWidget } from "./stash-search/widget";
 import type { ItemCheckWidget } from "./item-check/widget";
 import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
+import { isOff } from "./overlay/add-once";
 import { LibraryWidget } from "./library/widget";
 
 const _config = shallowRef<Config | null>(null);
@@ -812,6 +813,7 @@ function getConfigForHost(): HostConfig {
     }
   }
   for (const widget of config.widgets) {
+    if (isOff(widget)) continue;
     if (widget.wmType === "stash-search") {
       const stashSearch = widget as StashSearchWidget;
       if (!stashSearch.enableHotkeys) continue;

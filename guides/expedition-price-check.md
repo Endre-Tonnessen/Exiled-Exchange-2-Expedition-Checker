@@ -33,6 +33,7 @@ Hover the widget and click **Edit**. Each question is answered by a picture: cli
 
 Worth knowing:
 
+- **Deleting the widget only turns it off.** Its hotkey and scanning stop. Add it again from the widget bar and every setting is back.
 - **With name** adds the reward's name at the end of the row, to check what was read when a price looks wrong.
 - **Show automatically when the panel opens** (experimental) needs no hotkey, but scans the screen all the time.
 - **No runes** is the default; while chosen, no rune analysis runs. The rune choices are experimental.

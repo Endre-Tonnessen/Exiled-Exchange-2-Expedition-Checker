@@ -10,6 +10,8 @@ export interface Widget {
 export interface WidgetSpec {
   type: string;
   instances: "single" | "multi";
+  /** Fork: at most one, and removing it keeps its settings (add-once.ts). */
+  addOnce?: boolean;
   trNameKey?: string;
   initInstance?: () => Widget;
   defaultInstances?: () => Widget[];

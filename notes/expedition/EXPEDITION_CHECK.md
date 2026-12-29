@@ -230,7 +230,7 @@ renderer/src/web/expedition-check/
   settings-preview.ts                               sample rows for the previews (real recipes, example prices)
   settings-hider.ts                                 hides Settings while the region box is dragged
   RegionGuide.vue                                   how to place the box, shown while it is dragged
-  open-on-add.ts                                    opens the settings when the widget is added
+  open-on-add.ts                                    opens the settings when the widget is added the first time
   scan-status.ts                                    last scan's outcome, shared by widget and settings
   region.ts, region-follow.ts                       defaultRegion; the widget follows region edits by value
   parsing.ts                                        normalize / parseLine / resolveGemKey
