@@ -48,18 +48,16 @@ afterEach(() => {
 });
 
 function mouse(type: string, id: string, x = 0, more: MouseEventInit = {}) {
-  document
-    .getElementById(id)!
-    .dispatchEvent(
-      new MouseEvent(type, {
-        bubbles: true,
-        clientX: x,
-        clientY: 0,
-        buttons: 1,
-        button: 0,
-        ...more,
-      }),
-    );
+  document.getElementById(id)!.dispatchEvent(
+    new MouseEvent(type, {
+      bubbles: true,
+      clientX: x,
+      clientY: 0,
+      buttons: 1,
+      button: 0,
+      ...more,
+    }),
+  );
 }
 
 const poor = () => document.querySelector('[data-group="poor"]') as HTMLElement;
@@ -135,6 +133,24 @@ describe("dragging a rune", () => {
     mouse("mouseup", "other", 40, { button: 2, buttons: 0 });
     expect(drag.dragged.value).toBeNull();
     expect(onDrop).not.toHaveBeenCalled();
+  });
+
+  it("goes on when another button is clicked on the way", () => {
+    const { onDrop, drag } = mount();
+    mouse("mousedown", "rune");
+    mouse("mousemove", "other", 40);
+    mouse("mouseup", "other", 40, { button: 2, buttons: 1 });
+    expect(onDrop).not.toHaveBeenCalled();
+    expect(drag.dragged.value).toBe("fire");
+    mouse("mouseup", "other", 40, { buttons: 0 });
+    expect(onDrop.mock.calls).toEqual([["fire", "poor"]]);
+  });
+
+  it("lets the pressed mouse take the focus from the name field", () => {
+    mount();
+    const e = new MouseEvent("mousedown", { bubbles: true, cancelable: true });
+    document.getElementById("rune")!.dispatchEvent(e);
+    expect(e.defaultPrevented).toBe(false);
   });
 
   it("leaves no listener behind", () => {

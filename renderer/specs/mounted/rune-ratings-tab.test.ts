@@ -30,6 +30,19 @@ const load = (name: string) =>
 const ratings = load("rune-ratings.json");
 const texts = load("rune-texts.json");
 const files = { "rune-ratings.json": ratings, "rune-texts.json": texts };
+/** Only the texts that name something; the rest show as their keys. */
+const NAMING = {
+  expedition_check: Object.fromEntries(
+    Object.entries<string>(
+      JSON.parse(
+        readFileSync(
+          resolve(__dirname, "../../public/data/en/app_i18n.json"),
+          "utf8",
+        ),
+      ).expedition_check,
+    ).filter(([, text]) => text.includes("{0}")),
+  ),
+};
 const ALL: string[] = Object.keys(texts.runes).sort();
 
 const DEFAULT: Record<string, string> = Object.fromEntries(
@@ -130,12 +143,14 @@ async function start(
     runePresets?: unknown;
     files?: Record<string, unknown>;
     trackRunes?: boolean;
+    messages?: Record<string, Record<string, string>>;
   } = {},
 ) {
   const config = defaultStored({ trackRunes: opts.trackRunes ?? true });
   const app = await boot({
     stored: JSON.stringify({ ...config, runePresets: opts.runePresets }),
     files: opts.files ?? files,
+    messages: opts.messages,
   });
   await open(app);
   sent.length = 0;
@@ -224,6 +239,37 @@ describe("moving runes", () => {
     await choose(0);
     expect(tab().textContent).not.toContain(k("preset_made"));
     expect(groupOf("fire")).toBe("neutral");
+  });
+
+  it("the note about the new preset is for a move on Default only, and goes when the change is undone", async () => {
+    await start({ runePresets: storm() });
+    await drag("fire", row("avoid"));
+    expect(tab().textContent).not.toContain(k("preset_made"));
+    await choose(0);
+    await drag("fire", row("avoid"));
+    expect(tab().textContent).toContain(k("preset_made"));
+    await press(k("preset_reset"));
+    await press(k("preset_yes"));
+    expect(tab().textContent).not.toContain(k("preset_made"));
+  });
+
+  it("works with tracking off", async () => {
+    await start({ trackRunes: false });
+    await drag("fire", row("avoid"));
+    expect(groupOf("fire")).toBe("avoid");
+  });
+
+  it("shows the name at the pointer and the row it would land in", async () => {
+    await start();
+    mouse(chip("fire"), "mousedown");
+    mouse(row("great"), "mousemove", 40);
+    await flush();
+    expect(one("[data-dragged]")!.textContent!.trim()).toBe("fire");
+    expect(all(".over")).toEqual([row("great")]);
+    mouse(row("great"), "mouseup", 40, 0);
+    await flush();
+    expect(one("[data-dragged]")).toBeNull();
+    expect(all(".over")).toEqual([]);
   });
 
   it("Cancel leaves the presets as they were, after a move and after Delete", async () => {
@@ -342,6 +388,62 @@ describe("the preset row", () => {
       ]);
     },
   );
+
+  it("leaving the field with a taken name closes it", async () => {
+    const app = await start({ runePresets: storm() });
+    await press(k("preset_new"));
+    await type("Storm");
+    chip("fire").focus();
+    await flush();
+    expect(input()).toBeNull();
+    expect(inWindow(app).presets).toHaveLength(1);
+  });
+
+  it("a press on the row beside the field, or on its label, keeps the field", async () => {
+    await start();
+    await press(k("preset_new"));
+    const label = input()!.closest("label")!;
+    for (const el of [label, label.parentElement!]) {
+      const e = new MouseEvent("mousedown", {
+        bubbles: true,
+        cancelable: true,
+      });
+      el.dispatchEvent(e);
+      expect(e.defaultPrevented).toBe(true);
+    }
+    const inField = new MouseEvent("mousedown", {
+      bubbles: true,
+      cancelable: true,
+    });
+    input()!.dispatchEvent(inField);
+    expect(inField.defaultPrevented).toBe(false);
+  });
+
+  it("Rename may change only the capitals of the name", async () => {
+    const app = await start({ runePresets: storm() });
+    await press(k("preset_rename"));
+    await type("storm");
+    await key(input()!, "Enter");
+    expect(inWindow(app).presets.map((p) => p.name)).toEqual(["storm"]);
+  });
+
+  it("the questions and notes name the preset", async () => {
+    await start({ runePresets: storm(), messages: NAMING });
+    await press(k("preset_delete"));
+    expect(tab().textContent).toContain('Delete "Storm"?');
+    await press(k("preset_no"));
+    await press(k("preset_reset"));
+    expect(tab().textContent).toContain('Make "Storm" a copy');
+    await press(k("preset_no"));
+    await press(k("preset_new"));
+    await type("Storm");
+    await key(input()!, "Enter");
+    expect(tab().textContent).toContain('a preset called "Storm"');
+    await key(input()!, "Escape");
+    await choose(0);
+    await drag("fire", row("avoid"));
+    expect(tab().textContent).toContain('in a new preset, "My preset"');
+  });
 
   it("a taken or too long name shows why; Escape and Cancel give up", async () => {
     const app = await start({ runePresets: storm() });
@@ -490,6 +592,26 @@ describe("the box", () => {
     expect(box().textContent).toContain(k("meaning_risky"));
     await hover(row("risky").querySelector("[data-group-name]")!, false);
     expect(box().textContent).toContain(texts.runes.bait.normal);
+  });
+
+  it("lets go of the dragged rune when the drag ends", async () => {
+    await start();
+    await hover(chip("fire"));
+    mouse(chip("fire"), "mousedown");
+    mouse(row("great"), "mousemove", 40);
+    await flush();
+    await hover(chip("fire"), false);
+    mouse(row("great"), "mouseup", 40, 0);
+    await flush();
+    expect(box().textContent).toContain(k("ratings_hint"));
+  });
+
+  it("the runes can be reached and chosen with the keyboard", async () => {
+    await start();
+    expect(all("[data-rune]").every((el) => el.tabIndex === 0)).toBe(true);
+    await key(chip("fire"), "Enter");
+    expect(chip("fire").getAttribute("aria-pressed")).toBe("true");
+    expect(chip("cold").getAttribute("aria-pressed")).toBe("false");
   });
 
   it("doesn't change during a drag", async () => {

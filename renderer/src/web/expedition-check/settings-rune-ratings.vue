@@ -19,10 +19,7 @@
       </div>
 
       <PresetBar :config="config" :file="file" />
-      <div
-        v-if="made && made === presets.active"
-        class="text-xs text-yellow-400"
-      >
+      <div v-if="showMade" class="text-xs text-yellow-400">
         {{ t(":preset_made", [made]) }}
       </div>
 
@@ -100,6 +97,7 @@
       <!-- Not teleported, so that it is hidden together with the window. -->
       <div
         v-if="drag.dragged.value"
+        data-dragged
         class="pointer-events-none fixed rounded border border-blue-400 bg-gray-900 px-2"
         style="z-index: 3"
         :style="{
@@ -120,7 +118,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue";
+import { computed, ref, shallowRef, watch } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import { configProp } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
@@ -185,8 +183,14 @@ const rows = computed(() => {
 /** The clicked rune. */
 const selected = ref<string | null>(null);
 const pointed = shallowRef<{ rune?: string; group?: RuneGroup } | null>(null);
-/** The preset that a move on Default made, to say so. */
+/** The preset that a move on Default made, to say so while it holds a change. */
 const made = ref<string | null>(null);
+const showMade = computed(
+  () =>
+    made.value !== null &&
+    made.value === presets.value.active &&
+    rows.value.some((row) => row.chips.some((chip) => chip.differs)),
+);
 
 const drag = useRuneDrag((runeId, group) => {
   if (locked.value) return;
@@ -211,6 +215,11 @@ function choose(runeId: string) {
 function point(target: typeof pointed.value) {
   if (!drag.dragged.value) pointed.value = target;
 }
+// The pointer left the dragged rune unnoticed, so forget it, or the box would go on
+// explaining it.
+watch(drag.dragged, (runeId) => {
+  if (runeId === null) pointed.value = null;
+});
 
 const shown = computed(() => {
   const group = pointed.value?.group;

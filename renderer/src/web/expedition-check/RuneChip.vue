@@ -10,6 +10,7 @@
     tabindex="0"
     class="chip"
     :class="[group, { danger: isDanger(group), selected }]"
+    :aria-pressed="selected"
     :data-rune="rune.id"
     :data-differs="differs || undefined"
   >
@@ -70,7 +71,9 @@ const { t } = useI18nNs("expedition_check");
 .chip.danger {
   border-color: theme("colors.red.600");
 }
+/* The app removes every focus outline (App.vue), so the keyboard needs this ring. */
 .chip:hover,
+.chip:focus-visible,
 .chip.selected {
   box-shadow: 0 0 0 1px theme("colors.blue.400");
 }

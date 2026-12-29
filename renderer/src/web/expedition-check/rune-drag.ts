@@ -48,6 +48,8 @@ export function useRuneDrag(
   }
 
   function up(e: MouseEvent) {
+    // Another button, clicked while the left one still holds the rune.
+    if (e.button !== 0) return;
     const runeId = dragged.value;
     const group = rowOf(e.target);
     end();

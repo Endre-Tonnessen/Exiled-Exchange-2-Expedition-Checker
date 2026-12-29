@@ -5,9 +5,10 @@
 -->
 <template>
   <div class="flex flex-col gap-1">
-    <!-- The name is typed in the row itself: Electron has no prompt(). -->
-    <div v-if="typing" class="bar" @focusout="leave">
-      <label>
+    <!-- The name is typed in the row itself: Electron has no prompt(). A press on the row
+         beside the field, or on its label, must not count as leaving the field. -->
+    <div v-if="typing" class="bar" @focusout="leave" @mousedown.self.prevent>
+      <label @mousedown.self.prevent>
         {{ t(":preset_name") }}
         <input
           ref="field"
