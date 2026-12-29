@@ -626,31 +626,184 @@ the "Rune tracking" title in the normal size. The screenshot for `ExpeditionSetu
 ### Task 5: Share and Import
 
 **Files:**
-- Create: `ec/rune-share.ts`, `specs/expedition-check/rune-share.test.ts`
-- Modify: `ec/PresetBar.vue`, `app_i18n.json`, `specs/mounted/rune-ratings-tab.test.ts`
+- Create: `ec/rune-share.ts`, `specs/expedition-check/rune-share.test.ts`, `specs/mounted/rune-share.test.ts`
+- Modify: `ec/PresetBar.vue`, `ec/settings-rune-ratings.vue` (passes `:runes="ids()"`), `app_i18n.json`
+- Ledger row 4 stays true if the new keys go at the end of the `expedition_check` block.
 
 **Interfaces (produces):**
 
 ```ts
+// rune-share.ts. Pure. Imports toGroup/RuneGroup, cleanName and MAX_NAME, and the RuneVerdicts type.
+export const SHARE_MAX_TEXT = 4000;
 export function formatShare(name: string, verdicts: RuneVerdicts): string;
 export function parseShare(text: string, current: string[], renamed: Record<string, string>):
   | { ok: true; name: string; groups: Map<string, RuneGroup>; skipped: string[] }
   | { ok: false; error: "not-a-preset" | "newer" | "empty" | "too-long" };
+
+// PresetBar.vue: props { config: Config; file: RuneRatingsFile; runes: string[] }
 ```
 
-- [ ] **Step 1: Port the kit's 17 tests** to vitest, then add failing ones for what the spec has and the
-  draft lacks: a header inside a line; `**`, backticks, `>`, `&gt;`, zero-width characters; a comma
-  that continues a line; line breaks turned into spaces; chat after the groups that looks like a
-  group line; `v1.1` is `newer`; old ids through `renamed`, and old and new id in one text.
-- [ ] **Step 2: Failing round trip:** 500 presets from a seeded generator, all runes and groups, odd names:
-  `parseShare(formatShare(...))` gives the same groups, also after each paste damage above.
-- [ ] **Step 3: Run**, expected FAIL. **Implement**, expected PASS.
-- [ ] **Step 4: The tab**, failing mounted tests first: Share copies the active preset, Default included;
-  a refused clipboard shows the text, selected; Import adds and selects a new preset, a second time
-  as "(2)"; each error has its message and changes nothing; skipped runes are named; pasted
-  markup is shown as text; Cancel in the settings window drops the import. The app never reads the
-  clipboard.
-- [ ] **Step 5:** full check, look at it in browser mode, commit "Share rune presets as #RateMyRunes text", PR, merge.
+**The draft** (`.superpowers/rune-presets-kit/rune-share.mjs`): its 17 tests pass. Keep the output lines, the link line,
+the refusal order, `skipped`, "Imported preset" for an empty name, and first preset only. Run against it, these fail:
+a header inside a line; `**`, backticks, `>`, `&gt;`, zero-width characters (all `not-a-preset`); line breaks turned into
+spaces (`empty`); a comma continuing a line (the next line is lost); chat after the groups (`Good: bond` is imported);
+`v1.1` (`not-a-preset`, must be `newer`). Its `formatShare` also writes any id, so an id holding a line break adds a line.
+
+**Decisions**
+
+*Writing.* The five groups always, ids sorted, `-` when empty, Neutral never. Only ids matching
+`^[a-z][a-z0-9_-]{0,29}$` (a test holds every shipped id to it). The name goes through `cleanName`, then 40 code points.
+Default is shared under the name "Default", from `resolvePreset`, so the reader gets "Default (2)".
+
+*Reading, in this order.*
+1. Over 4000 characters (`text.length`): `too-long`, before any other work.
+2. Remove `\p{Cf}`, backticks and `**` everywhere. Split into lines, trim, remove leading `>` and `&gt;` marks.
+3. Header: `#RateMyRunes\s+v([\d.]{1,12})\s*:` anywhere in a line, any case. `1` is read. A number starting with 0, or
+   no number: `not-a-preset`. Any other (`1.1`, `2`): `newer`.
+4. Lost line breaks: split the lines after the header before ` Great:` (and the other four labels) and before ` //`.
+   Split the header line too, but only when the next non-blank line is no group line, so a name keeps "Great:".
+5. A line ending in a comma takes the next non-blank line, unless that one is a header, starts `//` or has a known label.
+6. A group line is one word, a colon, the rest. A known label not yet seen always counts. An unknown label counts when
+   each comma item is a single word: its label is reported. Everything else is no group line.
+7. Stop at `//`, at a second header, and, once a known group line was read, at a line that is no group line or repeats a
+   label. Blank lines never stop. A repeated label is what catches chat like `Good: luck`.
+8. No known group line: `empty`. A line with `-` counts, so an empty preset imports.
+
+*Ids.* Lowercased. Old ids are looked up with `Object.entries(renamed)`, never `renamed[id]`. Then `current`, then "first
+time counts". `skipped` holds what was typed, each once, cut to 30 code points. Groups are a `Map`, never a plain object.
+No pattern nests a repeat, and the length is checked first.
+
+*Copying.* `await navigator.clipboard.writeText(text)` inside `try`, which also covers a missing `navigator.clipboard`.
+The page is `http://localhost` (secure context), main sets no permission handler, and the click has focused the window.
+The renderer has never used this API, so **it is unproven in the overlay**. On failure the text shows in a read-only
+box, focused and selected. No `execCommand`. Main's `editMenu` gives Ctrl+C, Ctrl+V and Ctrl+A in the overlay.
+
+*The box* replaces the preset row, as in the mockup: a label, a `textarea` (9 rows, `w-full select-text font-mono
+text-xs`, `spellcheck="false"`, **no `maxlength`**, which would cut silently), then the buttons and the message.
+- Import view: Import, Cancel. Share view: Close; the text is a computed value, so it can't go stale after a drag.
+- Paste is the browser's own. No paste handler, no clipboard read. Enter makes a new line; only the button imports.
+- Escape: closes it in browser mode (`@keydown.esc.stop.prevent`). In the overlay Escape closes the overlay, and the box
+  and its text are still there on return (the window is hidden with `v-show`).
+- **Leaving it keeps it**, unlike the name field: the player goes to Discord to copy. No `focusout` here.
+- Cancel drops the text. Save drops text that was not imported (Import is the action). Opening another page drops it.
+- While it is open the menu and the other buttons are gone, so no typing or asking state can overlap. Drags still work.
+- An error keeps the box and the text, and goes away on the next input.
+- The tab may scroll while the box is open. Without it, the runes must still fit: Share and Import go at the right of the
+  preset row (`ml-auto`). Update the style comment that reserves that room.
+
+*Buttons.* Share works for Default. Both are disabled when locked. A failed load shows no preset row, as today.
+
+*Importing.* `props.config.runePresets = addImported(raw, result.name, result.groups)`. Nothing else. `addImported`
+already picks a free name ("(2)", "default" taken, cut to 40) and selects it. The message shows the name from
+`readPresets(...)` afterwards, not `result.name`. `knownRunes` is untouched.
+
+*Messages* sit under the preset row, yellow, `break-words`. Each is kept with the preset it was said about and shows
+only while that preset is active. A click on any button of the row clears it. At most five skipped items are listed.
+Map the four errors to keys with a literal object of `":share_..."` strings, so `i18n-keys.test.ts` sees them.
+
+*Texts* (`expedition_check`, English only):
+
+| Key | Text |
+|---|---|
+| `preset_share`, `preset_import`, `preset_close` | Share · Import · Close |
+| `share_paste_label`, `share_yours` | Paste a shared preset · Your preset |
+| `share_copied` | Copied. Paste it anywhere to share it. |
+| `share_copy_hint` | Press Ctrl+C to copy. |
+| `share_not_a_preset` | This isn't a shared preset. It should start with #RateMyRunes. |
+| `share_newer` | This preset was made with a newer version. Update the app to import it. |
+| `share_empty` | This preset has no ratings in it. |
+| `share_too_long` | This text is too long to be a preset. |
+| `share_imported` | Imported "{0}". |
+| `share_skipped`, `share_skipped_more` | Skipped: {0}. · Skipped: {0} and {1} more. |
+
+*Round trip.* Share then Import gives the same groups for Default, a full preset and an empty one. Old ids come out as
+current ones. **A rune this version doesn't know is written by Share, then skipped and named by Import** (spec: unknown
+runes are skipped). The original preset keeps it. A rating in an unknown group is not written: it shows as Neutral here.
+
+**Build steps**
+
+- [ ] **Step 1: Failing tests**, `specs/expedition-check/rune-share.test.ts`. Port the 17 draft tests (`ratings` object
+  becomes the `groups` map; `formatShare` takes verdicts). Then `it.each` over this table.
+  `H` = `#RateMyRunes v1: X\n`; current = all shipped ids; renamed = `{ gale: "tempest" }`.
+
+| Test name | Input | Expected |
+|---|---|---|
+| a header inside a line | `look: #RateMyRunes v1: X\nGreat: fire` | name X, fire great |
+| bold and backticks | `**#RateMyRunes v1: X**\n` then `` `Great: fire` `` | name X, fire great |
+| quoted | `> #RateMyRunes v1: X\n> Great: fire`, and the same with `&gt; ` | fire great |
+| zero-width | `\u200b#RateMy\u200bRunes v1: X\nGreat\u200b: fi\u200bre` | fire great |
+| a comma continues | `H Avoid: tempest,\nvision` | both avoid |
+| a comma before the link | `H Avoid: tempest,\n// Made with x` | tempest avoid, skipped [] |
+| lines lost | `#RateMyRunes v1: Storm Great: opulent Good: - Avoid: tempest // Made with https://x y` | name Storm, two runes, skipped [] |
+| a name with a label | `#RateMyRunes v1: Great: build\nGreat: fire` | name "Great: build" |
+| chat repeats a label | `H Great: fire\nGood: -\nGood: oath` | oath absent |
+| chat ends it | `H Great: fire\nnice one\nAvoid: oath` | oath absent |
+| chat with a colon | `H Great: fire\nme: thank you all\nAvoid: oath` | oath absent, skipped [] |
+| after the link | `H Great: fire\n// x\nAvoid: oath` | oath absent |
+| blank lines, fences | a `formatShare` text, blank lines between, in ``` fences | same groups |
+| unknown group | `H Great: fire\nMythic: power\nAvoid: oath` | two runes, skipped ["Mythic"] |
+| `v1.1`, `v2`, `v10` | header and `Great: fire` | `newer` |
+| `v0`, `v.`, no number | the same | `not-a-preset` |
+| 4000 and 4001 characters | `H Great: fire` padded with a chat line | ok, `too-long` |
+| an old id | `H Avoid: gale` | tempest avoid, skipped [] |
+| old and new id | `H Great: tempest\nAvoid: gale`, and swapped | tempest once, first line wins, other id skipped |
+| object keys | `H Great: constructor, __proto__, toString` | groups empty, three skipped |
+| renamed is no prototype | renamed `{}`, `H Great: constructor` | skipped, no throw |
+| hostile long input | 3900 spaces, commas, `>` or `#RateMyRunes ` repeated | returns, never throws |
+
+  Also: "an id that could break a line is not written" (`"a\nAvoid: oath"`, `"a, b"`: the text has 7 lines and reads back
+  without them); "the name is one line, 40 code points"; "every shipped id can be written".
+- [ ] **Step 2: Failing round trip**, same file: "500 seeded presets keep their groups, also after a paste" (a small seeded
+  generator in the test; all runes and groups; names with emoji, `:`, `<b>`, `{0}`, `__proto__`, 90 characters).
+  Damage: CRLF, `> `, `&gt; `, fences, `**` per line, zero-width characters, breaks turned into spaces, chat before and
+  after. "Default, a full and an empty preset round trip" through `resolvePreset`, the two functions and `addImported`.
+  "a preset with an unknown rune: the rest arrives, the rune is named".
+- [ ] **Step 3:** run `npx --no -- vitest run --project unit specs/expedition-check/rune-share.test.ts`: FAIL.
+  **Implement**: PASS.
+- [ ] **Step 4: Failing mounted tests**, `specs/mounted/rune-share.test.ts`, set up as `rune-ratings-tab.test.ts` is.
+  Put a fake `navigator.clipboard` with `writeText`, `readText` and `read` spies by `Object.defineProperty`
+  (`configurable: true`); remove it in `afterEach`.
+
+| Test name | Asserts |
+|---|---|
+| Share copies Default | `writeText` once; the text parses to the shipped groups; `share_copied` shows; no save |
+| Share copies the active preset | its groups and its name |
+| a refused clipboard shows the text | `writeText` rejects: textarea value is the text, `selectionStart` 0, `selectionEnd` its length, `share_copy_hint`; Close removes it |
+| no clipboard at all | `navigator.clipboard` undefined: the same view |
+| Import adds and selects | menu shows the name; rows match; `app.config()` unchanged; Save sends it |
+| a second time is "(2)" | two presets, the first unchanged |
+| "Default" becomes "Default (2)" | menu text |
+| each error | the four texts' keys; `inWindow(app).presets` unchanged; box and text stay; typing clears the message |
+| skipped are named | with real texts: five items, `and 2 more` |
+| markup is only text | name `<img src=x>`, item `<b>x</b>`: no `img` outside the info box, no `b`; `{1}` in a name stays `{1}` |
+| leaving keeps the box | window `blur`, focus on a chip: the textarea and its text are still there, no save |
+| Escape and Cancel close it | box gone, nothing added |
+| Cancel in the window drops the import | `app.config().runePresets` as before, no save |
+| Save with text not imported | the preset is not added |
+| locked | both buttons disabled |
+| the message follows its preset | choose another preset: the message is gone |
+| never reads the clipboard | after all of Share and Import, `readText` and `read` not called |
+
+- [ ] **Step 5:** run: FAIL. **Implement** `PresetBar.vue`, the prop and the texts: PASS.
+- [ ] **Step 6:** full check. In browser mode (`run-app`): Share, paste into a text editor, paste back, Import; the row and
+  the box at font sizes 16 and 24. Commit "Share rune presets as #RateMyRunes text", audit, PR, merge.
+
+**What each test file catches**
+
+| Test file | Breaks when |
+|---|---|
+| `expedition-check/rune-share.test.ts` | a paste is misread, chat gets in, a round trip changes a group, or hostile text throws |
+| `mounted/rune-share.test.ts` | an import is saved unasked, changes a preset, loses the box on leaving, renders markup, or reads the clipboard |
+| `i18n-keys.test.ts` | a text is missing, or left over |
+| only by looking | the real copy, Ctrl+V, C and A over the game, layout and names that wrap |
+
+happy-dom, checked: `textarea.select()` sets the selection, and `navigator.clipboard` can be replaced. It can't show a
+real paste, so tests set the value and send `input`.
+
+**Not verified until the owner plays:** Share and Ctrl+V in the overlay; going to Discord and back with the box open;
+what Discord really does to the text (checked in task 7).
+
+**Owner, 2026-12-29:** yes to this plan: Save drops pasted text that was not imported, and a shared Default arrives as "Default (2)".
 
 ---
 
