@@ -26,6 +26,7 @@ const host = vi.hoisted(() => ({
   sent: [] as Sent[],
   bus: new EventTarget(),
   stored: "",
+  prices: [] as Array<{ name: string; primaryValue: number }>,
 }));
 
 vi.mock("@/web/background/IPC", () => ({
@@ -46,9 +47,9 @@ vi.mock("@/web/background/IPC", () => ({
 vi.mock("@/web/background/Prices", () => ({
   displayRounding: (x: number) => x,
   usePoeninja: () => ({
-    getFlatPriceEntries: () => [],
+    getFlatPriceEntries: () => host.prices,
     queuePricesFetch() {},
-    autoCurrency: (x: unknown) => x,
+    autoCurrency: (min: number) => ({ min, max: min, currency: "div" }),
   }),
 }));
 vi.mock("@/web/background/Leagues", () => ({
@@ -176,13 +177,28 @@ export function echoLastSave() {
 }
 
 /** One finished scan of a reward panel. */
-export function scanReply() {
+export function scanReply(texts = ["3x Exalted Orb"]) {
   emit("MAIN->CLIENT::ocr-text", {
     target: "expedition-price",
     pressTime: 1,
     ocrTime: 1,
     paragraphs: [],
-    rows: [{ text: "3x Exalted Orb", y: 0.1, height: 0.05 }],
+    rows: texts.map((text, i) => ({ text, y: 0.1 + i * 0.1, height: 0.05 })),
+  });
+}
+
+/** The rune half of the same scan: which slots of the panel are in a gold frame. No strips:
+ * names come from the reward text. */
+export function runesReply(gildedColumns: boolean[], cellsPerRow: number[]) {
+  emit("MAIN->CLIENT::expedition-runes", {
+    target: "expedition-price",
+    pressTime: 1,
+    gildedColumns,
+    rows: cellsPerRow.map((n, i) => ({
+      y: 0.1 + i * 0.1,
+      height: 0.05,
+      cells: Array.from({ length: n }, () => ({ tier: "none" })),
+    })),
   });
 }
 
@@ -201,16 +217,26 @@ export function unmountApp() {
 }
 
 export async function boot(
-  opts: { expedition?: object; stored?: string } = {},
+  opts: {
+    expedition?: object;
+    stored?: string;
+    /** what the app gets for a file under public/, by file name; anything else fails */
+    files?: Record<string, unknown>;
+    prices?: Array<{ name: string; primaryValue: number }>;
+  } = {},
 ) {
   unmountApp();
   sent.length = 0;
   host.bus = new EventTarget();
   host.stored = opts.stored ?? JSON.stringify(defaultStored(opts.expedition));
-  globalThis.fetch = vi.fn(async () => ({
-    ok: false,
-    json: async () => ({}),
-  })) as unknown as typeof fetch;
+  host.prices = opts.prices ?? [];
+  // The app fetches each data file once and keeps it, so other files need fresh modules.
+  if (opts.files) vi.resetModules();
+  const files = opts.files ?? {};
+  globalThis.fetch = vi.fn(async (url: string) => {
+    const name = url.split("/").at(-1)!;
+    return { ok: name in files, json: async () => files[name] ?? {} };
+  }) as unknown as typeof fetch;
 
   const C = await import("@/web/Config");
   await C.initConfig();

@@ -7,10 +7,11 @@
 //
 // A gilded rune affects the Remnant it is picked on and every later one in the explosion
 // chain; a plain rune affects its own Remnant only (owner, from play). So only gilded runes
-// get a rating's colour or the danger mark: a plain Oath must not look like the Oath that
+// get their group's colour or the danger mark: a plain Oath must not look like the Oath that
 // follows you. A row can have several gilded runes; nothing here may assume one.
 
-import type { ResolvedRune, RuneRating } from "./rune-value";
+import { isDanger, type RuneGroup } from "./rune-groups";
+import type { ResolvedRune } from "./rune-value";
 
 /** "gilded": only the runes that stay. "all": every rune, in the order the game shows them. */
 export type RuneDisplayMode = "gilded" | "all";
@@ -37,14 +38,20 @@ export function gildingUnread(runes: ResolvedRune[], priced: boolean): boolean {
   return runes.length === 0 ? priced : runes.some((r) => r.carriesForward === null);
 }
 
-// The one rating that can outweigh a price gets a filled background. Colour says how well a
-// rune pays; danger is a separate mark (showsDanger), as a dangerous rune can pay well.
-const RATING_CLASS: Record<RuneRating, string> = {
+// The two groups that can outweigh a price are filled: green to take it, red to leave it.
+// Risky pays well, so it has Good's colour and the warning goes around it.
+const GROUP_CLASS: Record<RuneGroup, string> = {
   great: "text-green-200 bg-green-800 px-1 rounded",
   good: "text-green-400",
-  neutral: "text-gray-200",
+  risky: "text-green-400",
   poor: "text-orange-400",
-  unrated: "text-gray-200",
+  avoid: "text-white",
+  neutral: "text-gray-200",
+};
+
+const DANGER_FRAME: Partial<Record<RuneGroup, string>> = {
+  risky: "rounded border border-red-600 px-1",
+  avoid: "rounded border border-red-400 bg-red-800 px-1",
 };
 
 /** Gold like the game's own frame. */
@@ -52,13 +59,18 @@ const GILDED_UNDERLINE = "underline underline-offset-2 decoration-yellow-500";
 
 export function runeClass(rune: ResolvedRune): string {
   return rune.carriesForward
-    ? `${RATING_CLASS[rune.rating]} ${GILDED_UNDERLINE}`
+    ? `${GROUP_CLASS[rune.group]} ${GILDED_UNDERLINE}`
     : "text-gray-500";
 }
 
-/** Whether to mark the rune as dangerous. Gilded only, like the rating's colour. */
+/** The box around the name and its "!". Gilded only, like the group's colour. */
+export function runeFrame(rune: ResolvedRune): string {
+  return (rune.carriesForward && DANGER_FRAME[rune.group]) || "";
+}
+
+/** Whether to mark the rune with "!". Gilded only. */
 export function showsDanger(rune: ResolvedRune): boolean {
-  return rune.dangerous && rune.carriesForward === true;
+  return isDanger(rune.group) && rune.carriesForward === true;
 }
 
 /** Tooltip. Only reachable while the overlay is focused, so nothing may live only here. */
@@ -68,8 +80,7 @@ export function runeTitle(rune: ResolvedRune): string {
     : rune.carriesForward === null
       ? "\nFrame not read: check the game."
       : "";
-  const rating = rune.dangerous ? `${rune.rating}, dangerous` : rune.rating;
-  return `${rune.runeId ?? "unidentified rune"} (${rating})${frame}\n${rune.why ?? ""}`.trim();
+  return `${rune.runeId ?? "unidentified rune"} (${rune.group})${frame}\n${rune.why ?? ""}`.trim();
 }
 
 /** One row as ExpeditionRow.vue renders it. Lives here rather than in that
