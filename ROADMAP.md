@@ -280,12 +280,31 @@ no machine paths; use invented names (dev mode's scenarios use them).
 **Done (#40):** a widget drags by its empty top area (`Widget.vue`,
 `LOCAL_DIVERGENCE.md` row 12). Item check and Delve grid keep `move-handles="none"`.
 
-**Open — the owner wants to revisit this (2026-12-15):**
-- **Make ALL screens movable, settings screens included.** Settings is a fixed window
-  and Price check is docked to the stash/inventory side; neither is a `Widget`, so the
-  drag above doesn't reach them.
-- **The Move button.** It stays for choosing the anchor corner (which way a widget
-  grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
+**Work item: no window is fixed in place** (owner, 2026-12-15, repeated 2026-12-29).
+Every window in the app can be moved, settings menus included.
+
+Fixed today (from reading the code; not checked in the running app):
+
+| Window | How it is placed |
+| --- | --- |
+| Settings, all its pages | Centred at a fixed size (`.window` in `SettingsWindow.vue`) |
+| Price check | Docked beside the stash or inventory (`PriceCheckWindow.vue`) |
+| Item check, map check included | `move-handles="none"` (`WidgetItemCheck.vue`) |
+| Delve grid | `move-handles="none"` (`WidgetDelveGrid.vue`) |
+
+Plan:
+
+1. List every window on screen, popups included, to complete the table.
+2. Settings first: reuse the widget drag (`background-drag.ts`), keep the spot in the
+   config, and start centred as today.
+3. Price check: it starts docked as today, and a dragged spot is kept. Decide whether
+   stash and inventory checks each keep their own.
+4. Item check and Delve grid: find out why dragging is off, then turn it on. Delve grid
+   is lined up over the game, so it may need a handle instead of a background drag.
+5. Give a way back to the default spot, and never let a window end up off screen.
+
+**Also open:** the Move button. It stays for choosing the anchor corner (which way a
+widget grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
 
 **How the widget drag is built:** [notes/platform/WIDGET_DRAG.md](notes/platform/WIDGET_DRAG.md).
 
@@ -669,6 +688,108 @@ edge of the rows, about 40 px at 4K, which this is meant to catch.
 **First step:** repeat the placement sweep; no placement that reads right today may be lost.
 
 **Related:** §27 idea 5 finds the panel by itself, which would make this unnecessary.
+
+**Status:** open, nothing started.
+
+---
+
+## 29. Set your own rune ratings in the app
+
+**What:** a window in the app that shows every rune under its category, where the owner moves
+runes between categories. The colours say what each category means, the same ones as the widget.
+With it, **go through the shipped ratings again.**
+
+**Why:** what makes a rune bad depends on the build (owner, 2026-12-29). A caster that lives off
+ailments is badly hurt by runes that protect monsters from shock, chill or ignite; another
+character has other problems. One fixed list can't say that.
+
+**Where things are**
+
+- Ratings: `renderer/public/data/expedition/rune-ratings.json`. 10 of the 34 runes are rated;
+  the rest show as "no opinion recorded". An installed build can't edit it, as it sits inside
+  `app.asar`.
+- Loading and verdict: `rune-value.ts` (`loadRuneRatings`, `runeVerdict`). Colours and the danger
+  mark: `rune-display.ts`. One rune's name: `RuneName.vue`, to reuse in the window. All in
+  `renderer/src/web/expedition-check/`.
+- Settings: `settings-expedition.vue`, stored in `ExpeditionWidget`
+  (`renderer/src/web/overlay/widgets.ts`).
+
+**Already known**
+
+- **Rating and danger are separate** (2026-12-27): colour is how well a rune pays, the red outline
+  and `!` mean dangerous. "Bad for my build" is closer to danger than to pay, so the window must
+  let the owner set both.
+- **Our docs lack the effect of 20 runes** (`EXPEDITION_LEAGUE_MECHANIC.md` §5, "Tier not
+  confirmed"). Without the effects nobody can tell which ones hurt a build. Vision reflects shock
+  and chill; which runes protect against ailments is not looked up yet.
+- **Bait** is only in the Krillson's Bay Key recipe.
+
+**First step:** get all 34 effects from poe2db. Then go through the ratings with the owner, and
+draw the window before building it.
+
+**Suggested, for the owner to decide**
+
+- Save only the changes, on top of the shipped ratings, so later updates still reach the runes
+  the owner left alone. Give each rune and the whole list a reset.
+- Show each rune's effect in the window, as that is what the choice rests on.
+
+**Open questions**
+
+- One set of ratings, or one per character? If several, how to switch: by hand, or from the
+  character the quest tracker already knows?
+- Are today's categories enough (great, good, neutral, poor, no opinion, plus dangerous), or does
+  "my build can't handle this" need its own look?
+- Moving runes: drag and drop, or a click on a category? Is it a part of the settings or a window
+  of its own?
+
+**Must stay true:** prices and rune detection don't change; with rune tracking off, nothing is
+loaded; rows stay one line.
+
+**Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
+is another tool's personal rune order.
+
+**Status:** designed, not built: `notes/specs/2026-12-29-rune-presets-design.md`, which answers
+the questions above. §30 comes first.
+
+---
+
+## 30. Widgets you add once, which keep their settings
+
+**What:** a widget kind of our own: at most one copy, Remove turns it off, "+" brings it back
+with every setting. Expedition is the first to use it. The Save fix goes with it: Save doesn't
+write the file until the overlay loses focus.
+
+**Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
+tools need the same.
+
+**Status:** designed and tried in a spike, not built:
+`notes/specs/2026-12-29-add-once-widget-design.md`. Before §29.
+
+---
+
+## 31. Write the settings file safely
+
+**What:** write to a temporary file, rename it, and keep one backup to fall back on.
+
+**Why:** all settings are one file, rewritten whole. An empty or unreadable file starts the app
+on defaults, and the next save overwrites it; invalid JSON stopped the interface from
+loading in a test (2026-12-29). A crash during a write could cause either.
+
+**Where:** `main/src/host-files/ConfigStore.ts`, `initConfig` in `renderer/src/web/Config.ts`.
+Both are upstream's.
+
+**Status:** open. Owner: its own item, not part of §29 or §30.
+
+---
+
+## 32. Save settings as they change
+
+**What:** no Save button; a change is kept at once. Nice to have (owner, 2026-12-29).
+
+**Known so far:** the settings window edits a copy of the whole config, for every page, so this
+can't be done for our pages alone without Save meaning two things. Each write is broadcast back
+and closes the settings window. Cancel needs a replacement, and half-typed hotkeys must not
+apply. The file would be written far more often, so §31 comes first.
 
 **Status:** open, nothing started.
 

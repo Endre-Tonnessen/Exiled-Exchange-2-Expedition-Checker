@@ -95,7 +95,7 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   being bundled, meant to stay editable in an installed build. **It does not**
   (docs audit, 2026-12-10): `renderer/dist` is packed inside `app.asar`
   (`main/electron-builder.yml`), so an installed build has no loose file to edit.
-  An override in the user data folder is on the ROADMAP §18 list. It's opinion;
+  Editing them in the app is ROADMAP §29. It's opinion;
   most runes are deliberately `unrated`.
 - `ExpeditionRow.vue` is rendered by both the widget and the settings preview,
   so the preview can't drift. Presentation rules live in `rune-display.ts`,
