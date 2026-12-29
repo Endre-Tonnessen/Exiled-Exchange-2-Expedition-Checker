@@ -5,6 +5,16 @@ import { makeIndexFilesPlugin } from "./src/assets/vite-plugin-make-indexes.ts";
 export default defineConfig({
   plugins: [tsconfigPaths(), makeIndexFilesPlugin()],
   test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          exclude: ["specs/mounted/**", "**/node_modules/**"],
+        },
+      },
+      "./vitest.mounted.config.ts",
+    ],
     includeSource: ["src/**/*.{js,ts}"],
     globals: true,
     setupFiles: ["./specs/vitest.setup.ts"],
