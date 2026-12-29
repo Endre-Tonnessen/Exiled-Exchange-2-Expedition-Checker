@@ -10,12 +10,42 @@ thing and should be treated differently:
 | `rune-texts.json` | our plain wording of that text | hand |
 | `rune-ratings.json` | how much each rune is wanted: opinion | hand |
 
-`renderer/src/web/expedition-check/rune-value.ts` loads the first and the last. Nothing in the
-app reads the two in the middle yet; the Rune ratings tab will (ROADMAP §29).
+The widget loads `rune-combinations.json` and `rune-ratings.json`. The Rune ratings tab also
+loads `rune-texts.json` and the symbols. The app doesn't read `runes.json`; the tests hold the
+wording to it.
 
-**After a patch that touches Expedition**, run both scripts from `renderer/`, first with
-`--dry-run`, then the renderer tests. Every rune id is listed once, in
-`renderer/scripts/rune-ids.mjs`; a new one fails both scripts until it's added there.
+## After a patch
+
+For a patch or league that touches Expedition. The `update-expedition-data` skill gives an agent
+the order. Run from `renderer/`.
+
+1. **Dry run** both scripts: they fetch, check and list changes, and write nothing.
+
+   ```shell
+   node scripts/update-rune-combinations.mjs --dry-run
+   node scripts/update-runes.mjs --dry-run
+   ```
+
+2. **If a rune is new, renamed or gone**, the scripts or the tests fail. Every rune id is listed
+   once, in `renderer/scripts/rune-ids.mjs` (`KNOWN_RUNES`). Find out which case it is, then:
+
+   | Case | Change |
+   |---|---|
+   | New | Add it to `KNOWN_RUNES`, to the end of `EVER_SHIPPED` in `specs/expedition-check/rune-ratings-data.test.ts`, and to `rune-texts.json`. |
+   | Renamed | As new, but replace the old id in `KNOWN_RUNES`, `rune-texts.json` and `rune-ratings.json`, and add `"renamed": { "oldid": "newid" }` beside `runes` in `rune-ratings.json`, every old id straight to the current one. Never just swap the id: presets would lose the choice. |
+   | Gone | Remove it from `KNOWN_RUNES`, `rune-texts.json` and `rune-ratings.json`, and add it to `REMOVED` in that test. Presets keep their choice, unused. |
+
+   Then dry run again.
+
+3. **Write:** run both scripts without `--dry-run`. What each one refuses is below.
+4. **Reread the wordings.** `specs/expedition-check/runes-data.test.ts` names each rune whose
+   game text changed. It also lists the symbol colours, so a new rune goes there too.
+5. **Rate new runes with the owner.** Until then they are Neutral. A changed Default is also the
+   owner's call ([below](#rune-ratingsjson--opinion-the-default-preset)).
+6. **Update the docs:** the recipe count and "Last refresh" below, the table in
+   [mechanic doc's rune table](../../../../notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md#5-rune-tiers-blue--purple--gold-and-known-effects), and the dates in
+   `notes/EXTERNAL_RESOURCES.md`.
+7. **Run the renderer tests:** `npx --no -- vitest run`.
 
 ## `rune-combinations.json` — game data
 
@@ -73,11 +103,10 @@ It lists added (`+`), removed (`-`) and re-tiered (`~`) recipes, and refuses to
 write a table that fails the checks in
 `specs/expedition-check/rune-combinations-data.test.ts`: at least 324 recipes,
 2-10 runes each, only known rune ids, no exact duplicates. A new rune id fails on
-purpose; add it to `KNOWN_RUNES` in `scripts/rune-ids.mjs` once it's understood. Removed or
-changed recipes deserve a look before committing: identity resolution trusts this
-file completely. Then run the renderer tests. If a changed or removed recipe is in our
+purpose ([After a patch](#after-a-patch)). Removed or changed recipes deserve a look before
+committing: identity resolution trusts this file completely. If a changed or removed recipe is in our
 captures, put the old one in `main/specs/fixtures/old-recipes.json` and name it in those
-captures' truth files (`oldRecipes`, `main/specs/fixtures/README.md`, Schema). Raise
+captures' truth files (`oldRecipes`, `main/specs/fixtures/README.md`, Schema). Set
 `MIN_RECIPES` in the script to the new count.
 
 **Last refresh, 2026-12-26** (322 to 324): added Ancient Runes of Blades, Extraction and
@@ -141,9 +170,6 @@ the group we gave it. How well-supported the first ratings were is in
 **Changing Default is the owner's call,** and `specs/expedition-check/rune-ratings-data.test.ts`
 holds the current choice. It never changes a preset a player made: those list their own runes
 (`renderer/src/web/expedition-check/rune-presets.ts`).
-
-**When GGG renames a rune,** add `"renamed": { "oldid": "newid" }` beside `runes`, every old id
-straight to the current one. Presets then keep their choice.
 
 Expect ratings to shift between patches. Oath is disputed: the game text only says a monster
 summons allies, and "immortal waves, no loot" is unconfirmed. It is `risky`: profitable but

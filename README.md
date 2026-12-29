@@ -68,6 +68,10 @@ Expedition widget's settings.
 Underlined runes are in a gold frame and stay. **Green** ones pay well, **filled green** ones are
 worth taking a lower price for, and a **red outline with `!`** means dangerous.
 
+What is dangerous depends on your character, so you can
+[rate every rune yourself](./guides/expedition-price-check.md#rating-runes), keep presets and
+share them as `#RateMyRunes` text.
+
 **All markers:** [Rune markers](./guides/expedition-price-check.md#rune-markers).
 
 ## Campaign quest tracker

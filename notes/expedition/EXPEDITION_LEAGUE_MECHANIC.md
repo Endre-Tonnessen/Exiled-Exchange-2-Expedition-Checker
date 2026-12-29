@@ -73,29 +73,49 @@ name they share a line; otherwise the row grows taller and the name drops below 
 ## 5. Rune tiers: blue / purple / gold, and known effects
 
 Gold is best, purple in the middle, blue the baseline. Purple mostly adds rewards *and* a lot of
-difficulty, blue only difficulty **[P 08:53]**. Effects are poe2db's text; tiers are measured from our
-captures (§5.1) unless noted.
+difficulty, blue only difficulty **[P 08:53]**. The colour is the rune symbol's, checked against
+poe2db's symbols; Opulent's is blue there and gold on the reward panel (§5.1). The effects are our
+plain wording of poe2db's text, fetched 2026-12-29. Both come from
+[`rune-texts.json`](../../renderer/public/data/expedition/rune-texts.json); the game's own text is in
+[`runes.json`](../../renderer/public/data/expedition/runes.json). Bait has neither a colour nor a text
+on poe2db.
 
-| Tier | Rune | Effect |
-|---|---|---|
-| Gold | Opulent | Increased Monster Rarity |
-| Purple | Power | Strengthens all other Runic Modifiers on the Remnant |
-| Purple | Bond | More Rare Monsters with more modifiers; may transfer one on death |
-| Purple | Time *(tier from RuneshapePriceChecker's catalog and the video [P 15:06])* | Slain Monsters may respawn as a higher Rarity |
-| Purple | Death | Slain Monsters may merge into stronger ones |
-| Purple | Oath | May spawn a Monster that summons Allies *(§4)* |
-| Purple | Life | Shared Life |
-| Purple | Soul | Union of Souls |
-| Blue | Rage | Periodically Enrage |
-| Blue | Sky | Conjures Elemental Tornados |
-| Blue | Stone | Armoured; increased Stun Threshold; Earthly Prison |
-| Blue | Vision | Reflects Curses; chance to reflect Shock and Chill |
-| Blue | Volcanic | Extra Fire Damage; all Damage can Ignite; Ignited Ground Trails |
-| Blue | Ward | Protected by Runic Ward |
-
-**Tier not confirmed:** Adaptive, Arcane, Bait, Bloodletting, Celestial, Cold, Cyclonic, Earth,
-Electrocuting, Fire, Lightning, Momentum, Moon, Prismatic, Protective, Rebirth, Tempest, Tidal,
-Toxic, Wisdom. Bait appears only in the Krillson's Bay Key recipe.
+| Colour | Rune | Effect | With a Power rune |
+|---|---|---|---|
+| Gold | Opulent | Monsters have a higher rarity. | Stronger, but by how much isn't listed. |
+| Purple | Bond | More Rare monsters, with more modifiers. A slain Rare may pass one modifier on (25%). | Chance to pass a modifier on: 50%. |
+| Purple | Death | Slain monsters may merge into stronger ones. | No difference listed. |
+| Purple | Life | Monsters share their life and are 25% tougher. Regenerate life 80% slower. | 50% tougher. Regenerate life 60% slower. |
+| Purple | Oath | May spawn a monster that summons allies. | No difference listed. |
+| Purple | Power | Makes the other runes on the same Remnant stronger, and the reward better. | Doesn't apply: this is the Power rune. |
+| Purple | Soul | "Union of Souls". The game doesn't say what it does. | No difference listed. |
+| Purple | Time | Slain monsters may come back at a higher rarity. | No difference listed. |
+| Blue | Adaptive | Adapts to the element that hits hardest: 30% less damage from it. | Twice as strong. |
+| Blue | Arcane | Extra energy shield, 30% of maximum life. A stunning nova when it breaks. | Energy shield: 60% of maximum life. |
+| Blue | Bloodletting | Leeches life, and hits cause Corrupted Blood equal to 40% of the hit's damage. You can't leech from them. | Leeches more: 260% of physical attack damage, up from 190%. |
+| Blue | Celestial | May explode on death with fire, cold or lightning. | No difference listed. |
+| Blue | Cold | 10% extra cold damage. | 20% extra cold damage. |
+| Blue | Cyclonic | Hits break your armour, wither you and may lower your resistances. | No difference listed. |
+| Blue | Earth | The Remnant raises spires from the ground. | No difference listed. |
+| Blue | Electrocuting | 10% extra lightning damage, which builds up electrocution. Leaves shocked ground. | 20% extra lightning damage. Electrocutes you faster. |
+| Blue | Fire | 10% extra fire damage. | 20% extra fire damage. |
+| Blue | Lightning | 10% extra lightning damage. | 20% extra lightning damage. |
+| Blue | Momentum | 15% faster. Slowing them works half as well. | 30% faster, and can't be slowed below normal speed. |
+| Blue | Moon | The Remnant calls down moon beams. | No difference listed. |
+| Blue | Prismatic | +15% to elemental resistances. Any of their hits can ignite, chill and shock you. | +30% to elemental resistances, and 20% extra damage of a random element. |
+| Blue | Protective | From time to time, gains a shield that protects at close range. | No difference listed. |
+| Blue | Rage | Enrages from time to time. | No difference listed. |
+| Blue | Rebirth | Slain monsters may come back to life. | No difference listed. |
+| Blue | Sky | The Remnant creates elemental tornados. | No difference listed. |
+| Blue | Stone | Armoured, with 100% increased stun threshold. Uses Earthly Prison. | 200% increased stun threshold, and twice the extra armour. |
+| Blue | Tempest | 60% chance to avoid being shocked or chilled. Any of their hits can shock and chill you. | Can't be shocked or chilled at all. Shocks and chills you much more easily. |
+| Blue | Tidal | The Remnant sends out tidal waves. | No difference listed. |
+| Blue | Toxic | 35% chance to poison you, and all damage from their hits makes the poison stronger. May leave toxic bombs on death. | 70% chance to poison you. |
+| Blue | Vision | Reflects curses. 20% chance to reflect shock and chill. | 60% chance to reflect shock and chill. |
+| Blue | Volcanic | 15% extra fire damage. Any hit can ignite you. Leaves burning ground. | 30% extra fire damage. |
+| Blue | Ward | Runic Ward worth 35% of maximum life. While it holds: +20% damage, +15% speed. | Ward 70%, damage +40%, speed +30%. |
+| Blue | Wisdom | Monsters give +100% experience. | +200% experience. |
+| None | Bait | No known effect. Only used for Krillson's Bay Key. | No known effect. |
 
 ### 5.1 Where the tier actually appears on screen — measured, 2026-09-17
 
@@ -117,11 +137,11 @@ as one collapses them, which is exactly what went wrong.
 exactly one ink colour — 23 identities, 78 observations, **zero conflicts** —
 including seven identities that appear in two or three unrelated captures
 (`life` in three, `oath` in two, `power`, `soul`, `vision`, `celestial`,
-`adaptive`). And it agrees with §5's table, which was compiled independently from
-in-game tooltips, on **all eight of its entries that these captures contained**
+`adaptive`). And it agrees with the table §5 then had, which was compiled independently
+from in-game tooltips, on **all eight of its entries that these captures contained**
 (`Time` and `Sky` were in no fixture then), under this mapping:
 
-| §5 says | Ink measured | Runes |
+| That table said | Ink measured | Runes |
 | --- | --- | --- |
 | Gold | gold ink | Opulent |
 | Purple | purple ink | Oath, Bond |
@@ -130,8 +150,8 @@ in-game tooltips, on **all eight of its entries that these captures contained**
 So **blue is the baseline tier and gets no special colouring at all** — a blue
 rune is simply an uncoloured one. There is no blue ink: every "black" glyph
 measures at hue 11–15, one single population, with no dark-blue subgroup hiding
-in it. **Death, Life, Power and Soul** also measure as purple ink; their tier in §5
-comes from this measurement.
+in it. **Death, Life, Power and Soul** also measure as purple ink, which matches
+their symbols on poe2db.
 
 **The plate frame is not a tier.** `oath` is blue-framed in `Basic_test_1` and
 plain-framed in both `full_live_images` and `opulent_rune_example` — same rune,
@@ -156,7 +176,8 @@ is its cage and its *glyph*; its frame is the ordinary brown one.
 **Consequence for tooling.** The tier is a static property of the rune shape, and
 identity is already resolved in the renderer from the reward text
 (`EXPEDITION_RUNE_TRACKING.md`). So the tier does not need to be read from pixels
-**at all** — it can come from a 34-row lookup table keyed by rune id. The only
+**at all** — it can come from a lookup table keyed by rune id (`colour` in
+`rune-texts.json` is one). The only
 genuinely per-instance thing in a cell is the **cage**, which is randomised per
 Remnant (§4) and must be read from the panel. `ROADMAP.md` item 8 has that entry.
 

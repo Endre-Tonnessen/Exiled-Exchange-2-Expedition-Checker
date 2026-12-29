@@ -16,13 +16,13 @@ every pixel problem this feature has had. Only the **cage** is genuinely
 per-instance and has to come from the panel.
 
 **What that would mean concretely:**
-- A `tier` column on whatever table `rune-identity.ts` already keys by rune id.
-  §5.1 has 9 entries confirmed two ways and 4 more (`death`, `life`, `power`,
-  `soul`) confirmed from the fixtures alone; the rest are unobserved.
+- The table exists since 2026-12-29: `colour` in
+  `renderer/public/data/expedition/rune-texts.json`, for all 34 runes (none for Bait).
+  Only the Rune ratings tab reads it.
 - `ClassifiedCell.tier` and `RuneCellResult.tier` lose their reason to exist.
   They are plumbed all the way to `rune-value.ts` but **nothing reads them** —
   no rating, no display branch — so deleting them is close to free. Check
-  `settings-expedition.vue`'s mock builder, which sets `tier: "none"`.
+  `settings-preview.ts`, which sets `tier: "none"`.
 - The fixture `tier` field would stop being a detector metric. It is still worth
   keeping as a *frame* metric if the blue frame turns out to matter (below);
   otherwise it goes, and the suite grades cages and geometry only.
