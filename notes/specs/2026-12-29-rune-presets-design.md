@@ -5,6 +5,9 @@ Decisions marked **(owner)** were made on 2026-12-29 over clickable mockups; the
 proposal. The last mockup is `.superpowers/brainstorm/276-1798549800/content/expedition-settings-share-2.html`
 (local, gitignored). Where this text and the mockup differ, this text wins.
 
+Built after the [add-once widget and the Save fix](2026-12-29-add-once-widget-design.md).
+Audited on 2026-12-29; the findings are worked in below.
+
 ## Why
 
 What makes a rune bad depends on the character. Tempest gives monsters 60% avoidance of shock
@@ -16,7 +19,8 @@ are one fixed list that an installed build can't edit.
 - Rate every rune per character, in named presets that are easy to switch.
 - Show what each rune does, normally and with a Power rune, so the choice is informed.
 - An app update never overwrites a user's choices, and still reaches the runes they left alone.
-- A game patch that adds, removes or changes runes needs new data files, not new code.
+- A game patch that adds, removes or changes runes needs new data and one shared list of rune ids
+  (today `KNOWN_RUNES` in `update-rune-combinations.mjs`), no other code.
 - Less text on the Expedition settings page.
 
 **Not goals:** switching presets on the in-game box; choosing a preset from the character
@@ -52,13 +56,13 @@ All in our own folders, so upstream merges don't touch them.
 | File | Written by | Holds |
 |---|---|---|
 | `renderer/public/data/expedition/runes.json` | script | per rune: id, the game's own text (normal, with Power); plus source and fetch date |
-| `renderer/public/data/expedition/rune-texts.json` | hand | per rune: our plain wording (normal, with Power), symbol colour, and `for`: the game text it was written from; plus `renamed` (old id to new id) |
-| `renderer/public/data/expedition/rune-ratings.json` | hand | the Default: group, why, source, confidence per rated rune |
+| `renderer/public/data/expedition/rune-texts.json` | hand | per rune: our plain wording (normal, with Power), symbol colour, and `for`: the two game texts it was written from (normal, with Power) |
+| `renderer/public/data/expedition/rune-ratings.json` | hand | the Default: group, why, source, confidence per rated rune; plus `renamed` (old id to new id), here because the widget loads this file |
 | `renderer/public/images/expedition/runes/<id>.webp` | script | the symbol (owner agreed to publish them) |
 
 - **Source:** <https://poe2db.tw/us/Verisium_Remnant>, section `MonsterRunes`. It has a Normal
   and a Power text for all 34 runes. The pages per rune lack the numbers. The page calls
-  Volcanic "Gasp", and lists Bait with Power's text; both need an explicit exception.
+  Volcanic "Gasp", and lists Bait with Power's text; both need an explicit exception, which also passes once poe2db corrects them.
 - **Why two text files:** the generated file can be rewritten without losing hand work, and
   `for` makes a stale wording visible: when the game text changes, a test fails until someone
   has reread the wording.
@@ -74,8 +78,8 @@ All in our own folders, so upstream merges don't touch them.
 ## Where presets are saved
 
 A new optional top-level field in the app's config, `runePresets`, not a field of the widget:
-removing the Expedition widget from the overlay deletes the widget's own settings
-(`Widget.vue`, `wm.remove`), and that must not take the presets along.
+presets belong to the player's characters, not to one widget, and must survive even a widget
+that is really deleted.
 
 ```ts
 interface RunePresets {
@@ -89,12 +93,20 @@ interface RunePresets {
 - **Default is not stored.** It is the shipped file and read-only. Changing a rune while
   Default is selected makes a preset, "My preset", and changes that (owner).
 - **A preset holds only its differences.** Dragging a rune back to its Default group removes
-  the entry, so it follows Default again.
+  the entry, so it follows Default again. **An imported preset holds every rune**, so a later
+  change to Default can't alter what the sender rated.
+- **Editing or resetting a rune also removes the entries under its old ids.** Otherwise a rename
+  followed by a drag back to Default would bring the old choice back.
 - **`configVersion` is left alone.** It is upstream's counter; using it would collide with
   their next migration. Our own `version` covers our shape.
 - **Reading never throws and never deletes.** Unknown runes, unknown groups and unknown fields
   stay in the config untouched and are ignored when resolving. So going back to an older app
-  version, and forward again, loses nothing.
+  version, and forward again, loses nothing. New and Reset: a copy keeps unknown entries, Reset
+  clears the preset completely.
+- **A higher `version`** shows Default and locks the tab, so an older app can't mix its shape in.
+  A `runePresets` of the wrong type reads as empty and is replaced only by an edit and Save.
+- **Names** are unique without regard to case. If a damaged file has two alike, the first is
+  used. A number such as "(2)" counts towards the 40 characters; the name is cut to fit.
 - **Nothing is written by reading.** Presets change only through Save in the settings window,
   as every other setting (owner: normal Save and Cancel, no autosave, no reminder).
 
@@ -112,7 +124,9 @@ interface RunePresets {
 
 **The "new" tag:** `knownRunes` is set to all current runes the first time the tab is opened
 and saved. After that, a rune not in it is new. No list yet means no tags, so nobody starts
-with 34 of them.
+with 34 of them. It goes into the settings copy when the tab opens, so saving any page stores it.
+Renamed runes are compared through `renamed`. An empty list is never stored, and editing is
+blocked until the Default has loaded, so a failed load can't make every rune new.
 
 ## The code
 
@@ -137,11 +151,11 @@ The rune's tooltip shows our `why` only while the rune is in the group we gave i
 our reasoning would contradict the user's choice.
 
 **Upstream files:** `Config.ts` (the optional field and a type import), `SettingsWindow.vue`
-(the tab's import, its entry in `menuByType`, and a listener so a page can open another one),
+(the tab's import, its entry in `menuByType`, and one attribute so a page can open another one),
 and the `expedition_check` block in `app_i18n.json`. Nothing under `main/`.
 
 **When rune tracking is off:** nothing is loaded for the widget and no work is done, as today.
-The rune files load when the tab is opened.
+The settings pages load the rune files when opened, tracking on or off: the example rows need them.
 
 ## The settings window
 
@@ -151,7 +165,7 @@ The rune files load when the tab is opened.
   "Rune tracking is off, so these ratings are not shown in game."
 - Preset row: menu, New, Rename, Delete, Reset, and on the right Share and Import. **New**
   copies the selected preset. Names are typed in the row itself (Electron has no `prompt`),
-  40 characters at most, unique; "Default" is taken. Delete and Reset ask first, in the row.
+  40 characters at most, unique; "Default" is taken. Save while a name is being typed keeps it if valid. Delete and Reset ask first, in the row.
   Rename, Delete and Reset are disabled for Default.
 - Six rows, one per group, in the group's colour, all 34 runes visible without scrolling.
   A rune shows a dot in its symbol's colour, its name, `!` for risky and avoid, a small blue dot when it
@@ -187,13 +201,19 @@ Avoid: tempest, vision
 ```
 
 - **Header:** `#RateMyRunes v<number>:` and the name. Case doesn't matter.
+- **Share writes the resolved groups**, Default's own ratings included, not the stored differences.
+- **Finding the preset:** zero-width characters, backticks, bold marks and leading `>` (also as
+  `&gt;`) are stripped, and the header may stand anywhere in a line. Reading stops at the `//` line,
+  or at the first line that isn't a group line once groups have started, so chat after it is not
+  read. A group line ending in a comma continues on the next line. Line breaks turned into spaces
+  are read too.
 - **Group lines:** label, colon, rune ids separated by commas; `-` is empty. All five are
   always written. The labels belong to the format: renaming a group in the app doesn't change v1.
 - **Neutral** is not written. A rune not listed is neutral, even where the reader's Default
   rates it, so the result matches the sender's.
-- **Lines starting with `//`** and any other text around the preset are ignored. (`//`, not
+- **The `//` line** and any other text around the preset are ignored. (`//`, not
   `#`: Discord turns `# ` into a heading.)
-- **Refused, changing nothing:** no header (`not-a-preset`), a higher version (`newer`), no
+- **Refused, changing nothing:** no header (`not-a-preset`), a higher version, `v1.1` included (`newer`), no
   known group line (`empty`), over 4000 characters (`too-long`).
 - **Skipped and reported:** unknown runes and groups; a rune listed twice counts the first time.
   Old rune ids are read through `renamed`. A second preset in the same text is ignored.
@@ -208,8 +228,9 @@ A tested draft of this module is in `.superpowers/brainstorm/276-1798549800/` (`
 ## Tests
 
 No new packages: vitest and happy-dom are already here.
-Mounting a page needs `@vitejs/plugin-vue` in `renderer/vitest.config.ts`, which is upstream's file:
-one line, or a config of our own for these tests.
+Tests that mount a page use the vitest config of our own from the add-once work: it needs
+`vue({ template: { transformAssetUrls: { tags: {} } } })` for the example images, and the real
+`Config.ts` instead of the mock in `specs/vitest.setup.ts`.
 
 | What must not break | Test |
 |---|---|
@@ -218,13 +239,15 @@ one line, or a config of our own for these tests.
 | presets | each row of "What happens when things change"; each edit; edits don't mutate their input |
 | damaged config | a table of broken values (null, wrong types, duplicates, `__proto__`, newer version): never throws, never drops what it doesn't know |
 | older and newer apps | a preset saved with unknown fields survives read, edit and save |
-| sharing | the 17 draft tests; share then import gives the same groups for generated random presets |
+| renames | rename, edit, back to Default: the old choice stays gone; the widget itself, by its own loading path, sees a renamed rune |
+| Save | Save in the real `SettingsWindow` sends one `save-config` holding the presets |
+| sharing | the 17 draft tests; pastes with quotes, code fences, bold, chat after the preset, wrapped lines; share then import gives the same groups for generated random presets |
 | looks | each group's classes and `!`; plain runes stay grey in every group |
 | prices | the same rows get the same prices with every preset, and with tracking off |
 | detection | the replay baseline is unchanged; no file under `main/` in the diff |
 | off means off | with tracking off, no rune file is fetched and nothing is resolved |
 | the tab | mounted in happy-dom: move, new, rename, delete, reset, import, locked Default, Cancel |
-| texts | every `t(":key")` the two pages use exists, and no unused key is left in the block |
+| texts | every `t(":key")` the two pages use exists; no unused key is left, counting keys used by the widget and its rows, and keys built at run time |
 
 CI runs only on release PRs into `main`, so both suites are also run by hand before each merge
 into the release branch. Dragging over the game can't be tested automatically: the owner
