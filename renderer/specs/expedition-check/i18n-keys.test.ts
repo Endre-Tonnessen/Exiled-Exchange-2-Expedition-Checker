@@ -41,14 +41,6 @@ const BUILT: Record<string, string[]> = {
     "ocr_status_failed",
     "ocr_status_unknown",
   ],
-  "settings-preview.ts": [
-    "legend_great",
-    "legend_dangerous",
-    "legend_rated",
-    "legend_unrated",
-    "legend_plain",
-    "legend_unread",
-  ],
   "settings-rune-ratings.vue": RUNE_GROUPS.flatMap((g) => [
     `group_${g}`,
     `meaning_${g}`,

@@ -261,11 +261,11 @@ and writes the real settings.
 
 **Check** (start it from Explorer, not a VS Code terminal; see the traps above):
 
-1. Settings, then the Expedition Price Check widget: leave **Track succession
-   runes (experimental)** off. Put the game's Runeshape Combinations panel on screen
-   and press the **Scan Runeshape panel** hotkey as the first press after starting
+1. Settings, then the Expedition Price Check widget: leave **Rune tracking**
+   on **Off**. Put the game's Runeshape Combinations panel on screen
+   and press the **Scan hotkey** as the first press after starting
    the app. Note how long until the price column shows. Quit the app.
-2. Start it again. Turn **Track succession runes (experimental)** on (the capture
+2. Start it again. Set **Rune tracking** to **Gold-framed runes** (the capture
    region must already fit the panel). Again make the first press after starting
    the app. Compare: the price column must appear as fast as in step 1, since the
    OpenCV load runs in parallel with the OCR.

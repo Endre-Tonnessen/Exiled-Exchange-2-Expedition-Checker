@@ -4,12 +4,8 @@
   tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 -->
 <template>
-  <select
-    v-model="choice"
-    :disabled="presets.locked"
-    :aria-label="t(':preset')"
-    class="menu"
-  >
+  <!-- Named by the <label> each page puts around it. -->
+  <select v-model="choice" :disabled="presets.locked" class="menu">
     <option :value="0">{{ t(":preset_default") }}</option>
     <option v-for="(name, i) in presets.names" :key="name" :value="i + 1">
       {{ name }}

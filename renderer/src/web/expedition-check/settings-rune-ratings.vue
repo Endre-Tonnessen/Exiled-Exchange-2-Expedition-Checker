@@ -5,7 +5,11 @@
 -->
 <template>
   <div class="flex select-none flex-col gap-[0.4375rem] p-2 text-sm">
-    <h3 class="text-base font-semibold leading-5 text-white">
+    <h3
+      ref="heading"
+      tabindex="-1"
+      class="text-base font-semibold leading-5 text-white"
+    >
       {{ t(":ratings_title") }}
     </h3>
 
@@ -118,7 +122,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch } from "vue";
+import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useI18nNs } from "@/web/i18n";
 import { configProp } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
@@ -178,6 +182,13 @@ const rows = computed(() => {
     group,
     chips: chips.filter((chip) => chip.group === group),
   }));
+});
+
+// "Edit rune ratings" goes away with its page, and the keyboard focus with it: without this
+// the next Tab would start at the top of the window.
+const heading = ref<HTMLElement | null>(null);
+onMounted(() => {
+  if (document.activeElement === document.body) heading.value?.focus();
 });
 
 /** The clicked rune. */

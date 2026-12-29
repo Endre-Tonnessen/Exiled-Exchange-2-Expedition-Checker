@@ -27,7 +27,7 @@ runes. [Back to the README](../README.md#expedition-price-check)
 
 ## Settings
 
-Hover the widget and click **Edit**. Each question is answered by a picture: click the row you want to see in game.
+Hover the widget and click **Edit**, then click the example row you want to see in game.
 
 ![Settings for the reward name and the price colours](../docs/reference-images/ExpeditionSettings.png)
 
@@ -36,16 +36,17 @@ Worth knowing:
 - **Deleting the widget only turns it off.** Its hotkey and scanning stop. Add it again from the widget bar and every setting is back. If you gave its hotkey to something else meanwhile, neither works until you change one.
 - **With name** adds the reward's name at the end of the row, to check what was read when a price looks wrong.
 - **Show automatically when the panel opens** (experimental) needs no hotkey, but scans the screen all the time.
-- **No runes** is the default; while chosen, no rune analysis runs. The rune choices are experimental.
+- **Off** is the default for rune tracking; while chosen, no rune analysis runs. The rune choices are experimental.
+- **Rune preset** picks the ratings that colour the runes, and **Edit rune ratings** opens the tab where you change them. Both show while rune tracking is on.
 - **Troubleshooting** (collapsed) can list the raw text OCR read.
 
 ## Rune markers
 
 A rune in a gold frame affects the Remnant you pick it on **and every later one** in the
-explosion chain. The others affect only their own Remnant. So **Only the runes that stay**
+explosion chain. The others affect only their own Remnant. So **Gold-framed runes**
 names just the gold-framed ones; **Every rune** names all of them, in the game's order.
 
-![Rune choices and what the colours mean](../docs/reference-images/ExpeditionRuneDisplay.png)
+![Rune tracking choices and the preset menu](../docs/reference-images/ExpeditionRuneDisplay.png)
 
 | Look | Meaning |
 | --- | --- |

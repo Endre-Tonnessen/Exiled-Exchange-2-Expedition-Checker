@@ -79,24 +79,14 @@ export function previewRow(sample: PreviewRow, verdicts: RuneVerdicts | null): P
   return { ...sample, row: { ...sample.row, runes } };
 }
 
-/** For the names cards, which are half as wide. */
-export const NAME_PREVIEW_ROWS: PreviewRow[] = [
-  {
-    priceClass: "text-red-400",
-    row: { quantity: 1, displayName: "chaos orb", priceText: "14 exalted", runes: [] },
-  },
-  {
-    priceClass: "text-green-400",
-    row: { quantity: 2, displayName: "regal orb", priceText: "33 exalted", runes: [] },
-  },
-];
+/** The rune cards: a great and a dangerous gold-framed rune, and plain ones in both rows. */
+export const RUNE_CARD_ROWS = [PREVIEW_ROWS[0], PREVIEW_ROWS[1]];
 
-/** What each look means; `key` is the text's i18n key. No runes: the "runes ?" marker. */
-export const RUNE_LEGEND: Array<{ key: string; runes: ResolvedRune[] }> = [
-  { key: "legend_great", runes: [rune(0, "opulent", true, "great")] },
-  { key: "legend_dangerous", runes: [rune(0, "oath", true, "risky")] },
-  { key: "legend_rated", runes: [rune(0, "bond", true, "good"), rune(1, "toxic", true, "poor")] },
-  { key: "legend_unrated", runes: [rune(0, "tidal", true)] },
-  { key: "legend_plain", runes: [rune(0, "tidal")] },
-  { key: "legend_unread", runes: [] },
-];
+/** The colour cards: green, yellow, red. */
+export const PRICE_CARD_ROWS = [PREVIEW_ROWS[1], PREVIEW_ROWS[2], PREVIEW_ROWS[0]];
+
+/** For the names cards, which are half as wide: a name short enough not to be cut off. */
+export const NAME_PREVIEW_ROW: PreviewRow = {
+  priceClass: "text-green-400",
+  row: { quantity: 2, displayName: "regal orb", priceText: "33 exalted", runes: [] },
+};
