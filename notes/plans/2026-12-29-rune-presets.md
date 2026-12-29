@@ -6,7 +6,7 @@
 update can overwrite, and can share them as text.
 
 **Architecture:** the shipped data says what each rune does and holds the Default ratings. The
-config holds only what the player changed. Pure modules turn the two into one verdict per rune,
+config holds the player's presets, each a full list of its rated runes. Pure modules turn the two into one verdict per rune,
 which the widget and the settings pages show.
 
 **Tech Stack:** Vue 3.2, TypeScript, vitest (projects `unit` and `mounted`), Node scripts. All installed.
@@ -170,7 +170,7 @@ export interface ResolvedRune { index; runeId; group: RuneGroup; why: string | n
 // rune-presets.ts
 export type RuneVerdicts = ReadonlyMap<string, { group: RuneGroup; why: string | null }>; // absent = neutral
 export interface RunePresets { version: 1; active: string | null; presets: StoredPreset[]; knownRunes?: string[] }
-export interface StoredPreset { name: string; ratings: Record<string, string>; complete?: true }
+export interface StoredPreset { name: string; ratings: Record<string, string> }           // a rune not listed is neutral
 export function resolvePreset(raw: unknown, file: RuneRatingsFile): RuneVerdicts;     // of the active preset
 export function readPresets(raw: unknown): { locked: boolean; active: string | null; names: string[] };
 export function differsFromDefault(raw: unknown, runeId: string, file: RuneRatingsFile): boolean;
@@ -179,12 +179,12 @@ export function freeName(raw: unknown, wanted: string): string;                 
 export function newRunes(raw: unknown, current: string[], file: RuneRatingsFile): string[];
 // Edits: pure, return the new value; a locked or impossible edit returns `raw` itself.
 export function selectPreset(raw, name: string | null): RunePresets;
-export function createPreset(raw, name: string): RunePresets;                         // a copy of the active one
+export function createPreset(raw, name: string, file: RuneRatingsFile): RunePresets;  // a copy of the active one
 export function renamePreset(raw, name: string): RunePresets;                         // these three: the active one
 export function deletePreset(raw): RunePresets;
-export function resetPreset(raw): RunePresets;
+export function resetPreset(raw, file: RuneRatingsFile): RunePresets;                 // a copy of today's Default
 export function moveRune(raw, runeId: string, group: RuneGroup, file: RuneRatingsFile): RunePresets;
-export function addImported(raw, name: string, groups: ReadonlyMap<string, RuneGroup>, current: string[]): RunePresets;
+export function addImported(raw, name: string, groups: ReadonlyMap<string, RuneGroup>): RunePresets;
 export function markKnown(raw, current: string[], seen?: string): RunePresets;        // seen: one tag clicked away
 ```
 
@@ -192,28 +192,29 @@ export function markKnown(raw, current: string[], seen?: string): RunePresets;  
 written with `obj[key]` on a plain object: use `Object.entries` and `Object.fromEntries`, so
 `__proto__` is only a name.
 
-**`complete`** is new against the spec ([question 1](#questions-for-the-owner)): an imported preset has it,
-and so does a copy of one. In such a preset `moveRune` always stores the choice. Reset removes it.
-
 - [ ] **Step 1: Failing tests of the edits**, `rune-presets.test.ts`. Every edit test also freezes its
   input deeply, and runs once with unknown fields at each level, which must survive.
-  - moving a rune stores it; back to its Default group removes the entry; to the group it is in: `raw` itself
-  - a move while Default is active creates and selects "My preset", or "My preset (2)" when taken
-  - New copies the active preset, unknown entries included, and selects it; from Default it is empty
-  - Rename keeps the preset selected; Delete selects Default; Reset empties `ratings`
+  - moving a rune stores it, also when that is its Default group; to Neutral removes the entry and those
+    under its old ids; to the group it is in: `raw` itself
+  - a move while Default is active creates and selects "My preset", holding all of Default plus the move, or "My preset (2)" when taken
+  - New copies the active preset, unknown entries included, and selects it; from Default it lists every
+    rune Default rates
+  - Rename keeps the preset selected; Delete selects Default; Reset gives Default's ratings
   - names: trimmed, 40 characters at most counted as code points, unique without regard to case,
     "default" taken; `freeName` cuts the name so the number fits
-  - `addImported` stores every current rune, neutral ones too, and `complete`
-  - in a complete preset, a rune dragged back to its Default group stays stored
+  - `addImported` stores exactly the groups given, without the neutral ones, and selects it
 - [ ] **Step 2: Failing tests of updates**, `rune-presets-updates.test.ts`: one per row of the spec's
   "What happens when things change", each as old file, saved config, new file, expected verdicts.
-  And: rename, move, back to Default: the old id's entry is gone. An older app's shape with
+  For presets made by a move, by New and by import alike: with every group in Default changed, and with
+  Default emptied, the verdicts' groups and `formatShare`'s input are the same as before.
+  And: rename, move, then to Neutral: the old id's entry is gone. An older app's shape with
   `version: 2` gives Default, locked, every edit returns `raw`. `newRunes` is empty without a list,
   and for a renamed rune; `markKnown` with no current runes returns `raw`.
 - [ ] **Step 3: Failing table of damaged values:** `undefined`, `null`, `5`, `"x"`, `[]`, `{}`, `presets: null`,
   a preset without a name, without ratings, two of the same name (first wins), ratings of `null`,
   numbers and arrays, a `__proto__` rune and preset, an `active` that isn't there. For each:
-  nothing throws, the verdicts are Default's, and `raw` is unchanged. An edit works afterwards.
+  nothing throws and `raw` is unchanged. Without a usable active preset the verdicts are Default's; what
+  is unusable inside one is neutral. An edit works afterwards.
 - [ ] **Step 4: Run** `npx --no -- vitest run --project unit specs/expedition-check/rune-presets`. Expected: FAIL.
   **Implement** the two modules. Expected: PASS.
 - [ ] **Step 5: The shipped Default.** `rune-ratings.json`: `rating` becomes `group`, `dangerous` goes, the
@@ -271,8 +272,8 @@ and so does a copy of one. In such a preset `moveRune` always stores the choice.
 - [ ] **Step 2: Failing mounted tests:**
   - the menu lists Expedition, then Rune ratings, tracking on or off; off shows the one line
   - all 34 runes, each in its group's row, alphabetical
-  - drag a rune: "My preset" is there, the blue dot shows, `saves()` is empty; Save: one save with only
-    that rune; Cancel: `config().runePresets` as before
+  - drag a rune: "My preset" is there, the blue dot shows, `saves()` is empty; Save: one save, holding
+    Default's runes and that move; Cancel: `config().runePresets` as before
   - a drop outside a row, on its own row, and an aborted drag change nothing
   - New, Rename, Delete, Reset, each through its button; Delete and Reset ask first; Rename, Delete
     and Reset disabled on Default
@@ -381,13 +382,6 @@ docs", `notes/README.md`, `CLAUDE.md` where it is no longer true.
   `EXPEDITION_RUNE_TRACKING.md`, spec and plan deleted. The release waits for the owner's word.
 
 ---
-
-## Questions for the owner
-
-1. **Imported presets and updates.** Answered 2026-12-29: a changed Default must not change presets
-   users already made. That goes further than the `complete` flag above, which covers imported
-   presets only: **settle how every preset stores its runes before task 2 starts**, then correct
-   the spec and task 2.
 
 ## Wordings for the owner
 
