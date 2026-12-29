@@ -708,19 +708,22 @@ the data and its refresh in [the data README](renderer/public/data/expedition/RE
 **Must stay true:** prices and rune detection don't change; with rune tracking off, the widget
 loads no ratings and detects no runes; rows stay one line.
 
-**When all of it is built: look up what poe2db doesn't say** (owner, 2026-12-29). Until then the
-texts say only what poe2db says. Say which source each addition comes from, and how sure it is.
+**What poe2db's rune texts don't say, looked up 2026-12-29:**
 
-- **No effect given:** Soul ("Union of Souls"), Bait, and how much Power adds to Opulent.
-- **No number given:** the chances of Death, Time, Rebirth, Celestial and Oath; how often Rage and
-  Protective act; how strong Cyclonic's effects are; how hard the Remnant's own attacks hit (Earth,
-  Moon, Sky, Tidal).
+- **Found:** Soul, from poe2db's [Union of Souls](https://poe2db.tw/us/Union_of_Souls); what
+  Protective's shield does, from [Proximity Shield](https://poe2db.tw/us/Proximity_Shield)
+  (the rune's "Verisium" variant is assumed to work the same); Oath's
+  monsters spend their ward, from the
+  [0.5.5 notes](https://www.pathofexile.com/forum/view-thread/4000864).
+- **Still unknown:** Bait's effect; how much Power adds to Opulent; the chances of Death, Time,
+  Rebirth, Celestial and Oath; how often Rage and Protective act; how strong Cyclonic's effects
+  are; how hard the Remnant's own attacks hit (Earth, Moon, Sky, Tidal).
 
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 
-**Status:** built, not done. Still to come: the final audit and the owner's in-game check
-(`notes/plans/2026-12-29-rune-presets.md`, task 7), then the research above. Design:
+**Status:** built, not done. Still to come: the owner's in-game check
+(`notes/plans/2026-12-29-rune-presets.md`, task 7). Design:
 `notes/specs/2026-12-29-rune-presets-design.md`.
 
 ---

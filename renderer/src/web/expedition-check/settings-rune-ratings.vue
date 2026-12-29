@@ -5,13 +5,22 @@
 -->
 <template>
   <div class="flex select-none flex-col gap-[0.4375rem] p-2 text-sm">
-    <h3
-      ref="heading"
-      tabindex="-1"
-      class="text-base font-semibold leading-5 text-white"
-    >
-      {{ t(":ratings_title") }}
-    </h3>
+    <!-- On the title's line, as the tab has no height to spare. -->
+    <div class="flex items-baseline justify-between gap-2">
+      <h3
+        ref="heading"
+        tabindex="-1"
+        class="text-base font-semibold leading-5 text-white"
+      >
+        {{ t(":ratings_title") }}
+      </h3>
+      <span
+        v-if="unsaved"
+        data-unsaved
+        class="whitespace-nowrap text-xs text-yellow-400"
+        >{{ t(":ratings_unsaved") }}</span
+      >
+    </div>
 
     <div v-if="failed" class="text-yellow-400">{{ t(":ratings_failed") }}</div>
     <template v-else-if="file">
@@ -124,6 +133,7 @@ export default {
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useI18nNs } from "@/web/i18n";
+import { AppConfig } from "@/web/Config";
 import { configProp } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
 import PresetBar from "./PresetBar.vue";
@@ -138,6 +148,7 @@ import {
   newRunes,
   readPresets,
   resolvePreset,
+  samePresets,
 } from "./rune-presets";
 import { loadRuneRatings, verdictOf, type RuneRatingsFile } from "./rune-value";
 
@@ -154,6 +165,10 @@ const failed = ref(false);
 const ids = () => infos.value.map((rune) => rune.id);
 const presets = computed(() => readPresets(props.config.runePresets));
 const locked = computed(() => presets.value.locked);
+// An item price check closes the window and drops what isn't saved, without asking.
+const unsaved = computed(
+  () => !samePresets(props.config.runePresets, AppConfig().runePresets),
+);
 
 Promise.all([loadRuneInfo(), loadRuneRatings()]).then(([runes, ratings]) => {
   if (runes.length === 0 || ratings.runes.length === 0) {

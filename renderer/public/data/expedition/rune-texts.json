@@ -338,7 +338,7 @@
       }
     },
     "oath": {
-      "normal": "May spawn a monster that summons allies.",
+      "normal": "May spawn a monster that spends its ward to summon allies.",
       "power": "No difference listed.",
       "colour": "purple",
       "for": {
@@ -426,7 +426,7 @@
       }
     },
     "protective": {
-      "normal": "From time to time, gains a shield that protects at close range.",
+      "normal": "From time to time, gains a shield that blocks direct damage from outside it.",
       "power": "No difference listed.",
       "colour": "blue",
       "for": {
@@ -496,7 +496,7 @@
       }
     },
     "soul": {
-      "normal": "\"Union of Souls\". The game doesn't say what it does.",
+      "normal": "A slain monster's soul passes to a packmate: 6% tougher, 2% more damage.",
       "power": "No difference listed.",
       "colour": "purple",
       "for": {

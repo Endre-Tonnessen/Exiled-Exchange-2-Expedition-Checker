@@ -56,6 +56,11 @@ it("runes.json says where it came from and when", () => {
   expect(new Date(facts.fetchedUtc).getTime()).not.toBeNaN();
 });
 
+// Numbers from another poe2db page, where the rune's own text only names the effect.
+const NUMBERS_ELSEWHERE: Record<string, string[]> = {
+  soul: ["6", "2"], // https://poe2db.tw/us/Union_of_Souls
+};
+
 describe("our wording", () => {
   it.each(all)("%s: written from the text the game has now", (id) => {
     const { normal, power } = game(id);
@@ -71,7 +76,10 @@ describe("our wording", () => {
       // "260% ..., up from 190%": the one wording that names the normal number as well.
       const text = wordings[id][side].replace(/, up from \d+%/, "");
       expect(text.trim()).not.toBe("");
-      const known = game(id)[side]?.join("\n").match(/\d+/g) ?? [];
+      const known = [
+        ...(game(id)[side]?.join("\n").match(/\d+/g) ?? []),
+        ...(NUMBERS_ELSEWHERE[id] ?? []),
+      ];
       for (const n of text.match(/\d+/g) ?? [])
         expect(known, text).toContain(n);
     }
