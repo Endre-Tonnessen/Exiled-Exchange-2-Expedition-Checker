@@ -48,11 +48,11 @@ rules, texts and layout; this plan holds names, order and tests. Read both.
 
 | Task | Branch | Who | Owner checks |
 |---|---|---|---|
-| 1 Rune data | `feat/rune-data` | session | |
+| 1 Rune data | `feat/rune-data` | session, then an audit agent | |
 | 2 Groups and presets | `feat/rune-groups-presets` | session, then an Opus review of the diff | test build `runes1` |
-| 3 Rune ratings tab | `feat/rune-ratings-tab` | session | |
-| 4 Shorter Expedition page | `feat/expedition-page-shorter` | session | test build `runes2` |
-| 5 Share and Import | `feat/rune-share` | a Sonnet agent (pure module), session (the row in the tab) | |
+| 3 Rune ratings tab | `feat/rune-ratings-tab` | session, then an audit agent | |
+| 4 Shorter Expedition page | `feat/expedition-page-shorter` | session, then an audit agent | test build `runes2` |
+| 5 Share and Import | `feat/rune-share` | a Sonnet agent (pure module), session (the row in the tab), then an audit agent | |
 | 6 Skill and docs | `docs/rune-presets` | a Sonnet agent, session checks | |
 | 7 Final audit | `fix/rune-presets-audit` | a fresh Opus agent, session fixes | test build `runes3` |
 
@@ -384,12 +384,14 @@ docs", `notes/README.md`, `CLAUDE.md` where it is no longer true.
 
 ## Questions for the owner
 
-1. **Imported presets and updates.** The spec removes a rune's entry when it is dragged back to its
-   Default group, so it follows Default again. In an imported preset that would let a later update
-   move a rune the player placed there by hand. Proposed: an imported preset stores every choice,
-   always. In the player's own presets the spec's rule stays.
+1. **Imported presets and updates.** Answered 2026-12-29: a changed Default must not change presets
+   users already made. That goes further than the `complete` flag above, which covers imported
+   presets only: **settle how every preset stores its runes before task 2 starts**, then correct
+   the spec and task 2.
 
 ## Wordings for the owner
+
+Agreed 2026-12-29, checked against the live poe2db page the same day.
 
 Comparing the draft with the game text line by line gave four cases where Power does more than we say.
 
