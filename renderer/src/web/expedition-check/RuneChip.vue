@@ -12,13 +12,11 @@
     :class="[group, { danger: isDanger(group), selected }]"
     :aria-pressed="selected"
     :data-rune="rune.id"
-    :data-differs="differs || undefined"
   >
     <span v-if="rune.colour" class="colour" :class="rune.colour"></span>
     {{ rune.id }}
     <span v-if="isDanger(group)" class="bang">!</span>
     <span v-if="isNew" class="new">{{ t(":ratings_new") }}</span>
-    <span v-if="differs" class="differs" :title="t(':ratings_differs')"></span>
   </span>
 </template>
 
@@ -30,8 +28,6 @@ import { isDanger, type RuneGroup } from "./rune-groups";
 defineProps<{
   rune: RuneInfo;
   group: RuneGroup;
-  /** rated differently than in Default */
-  differs: boolean;
   isNew: boolean;
   selected: boolean;
 }>();
@@ -111,11 +107,5 @@ const { t } = useI18nNs("expedition_check");
   font-size: 0.6875rem;
   line-height: 0.875rem;
   font-weight: 700;
-}
-.differs {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: theme("colors.blue.400");
 }
 </style>

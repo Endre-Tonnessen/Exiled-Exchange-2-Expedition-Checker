@@ -798,6 +798,24 @@ skill gives the order, the data's README holds the steps.
 
 ---
 
+## 34. README: show the rune ratings
+
+**What:** redesign the README around rating runes per character, with a picture of the Rune ratings
+tab and of rated runes in game.
+
+**Why:** the owner sees it as a selling point (2026-12-30). The example: a sorcerer who lives off
+ailments (Cast on Ailment, Spark). Tempest gives monsters 60% avoidance of shock and chill, and
+Vision may reflect them, so both are marked Avoid and stand out in red. Another character doesn't
+care. Default is a starting point, not the truth: say so.
+
+**Where:** `README.md`, "Rune detection"; the example as `#RateMyRunes` text is Default with
+`Avoid: tempest, vision`. The effects are in `renderer/public/data/expedition/rune-texts.json`.
+§15 has the rules for screenshots.
+
+**Status:** open. After §29 is finished, before or with the release that ships it.
+
+---
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
