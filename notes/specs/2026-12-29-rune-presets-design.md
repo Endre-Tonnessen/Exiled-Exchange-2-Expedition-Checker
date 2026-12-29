@@ -19,7 +19,7 @@ are one fixed list that an installed build can't edit.
 
 - Rate every rune per character, in named presets that are easy to switch.
 - Show what each rune does, normally and with a Power rune, so the choice is informed.
-- An app update never overwrites a user's choices, and still reaches the runes they left alone.
+- An app update never changes a preset. Whoever uses Default gets our new ratings.
 - A game patch that adds, removes or changes runes needs new data and one shared list of rune ids
   (today `KNOWN_RUNES` in `update-rune-combinations.mjs`), no other code.
 - Less text on the Expedition settings page.
@@ -86,24 +86,24 @@ that is really deleted.
 interface RunePresets {
   version: 1;
   active: string | null;          // a preset's name; null is Default
-  presets: Array<{ name: string; ratings: Record<string, string> }>; // only the differences
+  presets: Array<{ name: string; ratings: Record<string, string> }>; // every rated rune; not listed = neutral
   knownRunes?: string[];          // for the "new" tag
 }
 ```
 
 - **Default is not stored.** It is the shipped file and read-only. Changing a rune while
-  Default is selected makes a preset, "My preset", and changes that (owner).
-- **A preset holds only its differences.** Dragging a rune back to its Default group removes
-  the entry, so it follows Default again. **An imported preset holds every rune**, so a later
-  change to Default can't alter what the sender rated.
-- **Editing or resetting a rune also removes the entries under its old ids.** Otherwise a rename
-  followed by a drag back to Default would bring the old choice back.
+  Default is selected makes a preset, "My preset", as a copy of Default with that change (owner).
+- **A preset lists every rune it rates; a rune not listed is neutral** (owner, 2026-12-29). It never
+  looks at Default, so a later change to Default can't alter it or an export of it. Made here or
+  imported, presets work the same.
+- **Moving a rune also removes the entries under its old ids.** Otherwise a rename followed by a
+  drag to Neutral would bring the old choice back.
 - **`configVersion` is left alone.** It is upstream's counter; using it would collide with
   their next migration. Our own `version` covers our shape.
 - **Reading never throws and never deletes.** Unknown runes, unknown groups and unknown fields
   stay in the config untouched and are ignored when resolving. So going back to an older app
-  version, and forward again, loses nothing. New and Reset: a copy keeps unknown entries, Reset
-  clears the preset completely.
+  version, and forward again, loses nothing. New: a copy keeps unknown entries. Reset:
+  the preset becomes a copy of today's Default.
 - **A higher `version`** shows Default and locks the tab, so an older app can't mix its shape in.
   A `runePresets` of the wrong type reads as empty and is replaced only by an edit and Save.
 - **Names** are unique without regard to case. If a damaged file has two alike, the first is
@@ -115,8 +115,8 @@ interface RunePresets {
 
 | Change in an update | A user's preset | The tab |
 |---|---|---|
-| Default rates a rune differently | their choice stays; runes they left alone follow | |
-| a rune is added | follows Default (neutral unless we rate it) | "new" tag until clicked or moved |
+| Default rates a rune differently | unchanged | the blue dot shows where it differs |
+| a rune is added | neutral, also when Default rates it | "new" tag until clicked or moved |
 | a rune is removed | the entry stays, unused | not shown |
 | a removed rune returns | the old choice applies again | shown, no tag |
 | a rune is renamed | read through `renamed`; the new id wins if both exist | shown under the new name |
@@ -202,7 +202,7 @@ Avoid: tempest, vision
 ```
 
 - **Header:** `#RateMyRunes v<number>:` and the name. Case doesn't matter.
-- **Share writes the resolved groups**, Default's own ratings included, not the stored differences.
+- **Share writes the preset's own list.** For Default it writes the shipped ratings.
 - **Finding the preset:** zero-width characters, backticks, bold marks and leading `>` (also as
   `&gt;`) are stripped, and the header may stand anywhere in a line. Reading stops at the `//` line,
   or at the first line that isn't a group line once groups have started, so chat after it is not
@@ -268,7 +268,7 @@ checks it.
 
 | Question | Picked | Not picked, and why |
 |---|---|---|
-| What a preset stores | differences from Default | a full copy: updates would never reach it |
+| What a preset stores | every rated rune | differences from Default: changing Default would change presets and their exports (owner) |
 | Where | top-level config field | the widget: lost when it is removed. A file of its own: needs new code in `main/` |
 | Danger | a group | a separate mark: two settings per rune (owner) |
 | How data reaches users | with each release (owner) | download from GitHub: possible later, the files are ready for it. Reading poe2db live: unchecked data, and every user loads their site |
