@@ -61,3 +61,8 @@ SOFTWARE.
   its own normaliser, so they are not raw OCR text.
 - The expected values are the tools', never filled in from our code's output. Where we
   disagree, the test lists the case in `KNOWN_DISAGREEMENTS` with a reason.
+
+# monster-runes.html
+
+The "Monster Runes" tab of https://poe2db.tw/us/Verisium_Remnant, saved 2026-12-29, used by
+`../../expedition-check/update-runes.test.ts`. Hover links are removed.

@@ -729,8 +729,8 @@ draw the window before building it.
 
 **Suggested, for the owner to decide**
 
-- Save only the changes, on top of the shipped ratings, so later updates still reach the runes
-  the owner left alone. Give each rune and the whole list a reset.
+- ~~Save only the changes, on top of the shipped ratings.~~ Decided otherwise 2026-12-29: a preset is
+  a full list, so changing the shipped ratings can't change it.
 - Show each rune's effect in the window, as that is what the choice rests on.
 
 **Open questions**
@@ -744,6 +744,14 @@ draw the window before building it.
 
 **Must stay true:** prices and rune detection don't change; with rune tracking off, nothing is
 loaded; rows stay one line.
+
+**When all of it is built: look up what poe2db doesn't say** (owner, 2026-12-29). Until then the
+texts say only what poe2db says. Say which source each addition comes from, and how sure it is.
+
+- **No effect given:** Soul ("Union of Souls"), Bait, and how much Power adds to Opulent.
+- **No number given:** the chances of Death, Time, Rebirth, Celestial and Oath; how often Rage and
+  Protective act; how strong Cyclonic's effects are; how hard the Remnant's own attacks hit (Earth,
+  Moon, Sky, Tidal).
 
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
