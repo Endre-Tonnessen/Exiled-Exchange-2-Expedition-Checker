@@ -58,7 +58,7 @@
       }
     },
     "bloodletting": {
-      "normal": "Leeches life, and hits cause Corrupted Blood. You can't leech from them.",
+      "normal": "Leeches life, and hits cause Corrupted Blood equal to 40% of the hit's damage. You can't leech from them.",
       "power": "Leeches more: 260% of physical attack damage, up from 190%.",
       "colour": "blue",
       "for": {
