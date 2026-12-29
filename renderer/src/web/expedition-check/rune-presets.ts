@@ -10,8 +10,10 @@
 //
 // The stored value may come from a hand-edited file or another version of the app, so it is
 // `unknown` everywhere here. Reading never throws and ignores what it can't use. Editing
-// returns a new value and keeps what it can't use, so going back to an older version and
-// forward again loses nothing. An edit that can't be done returns the value it was given.
+// returns a new value and keeps the presets, runes, groups and fields it can't use, so going back
+// to an older version and forward again loses nothing. Only a part of the wrong type altogether
+// (a text where the list of presets should be) is replaced, and only by an edit the player
+// makes. An edit that can't be done returns the very value it was given.
 
 import { toGroup, type RuneGroup } from "./rune-groups";
 import type { RuneRatingsFile, RuneVerdicts } from "./rune-value";
@@ -103,7 +105,10 @@ function edited(
   };
 }
 
-const unchanged = (raw: unknown) => raw as RunePresets;
+/** What an edit gives: undefined when nothing is stored and nothing was changed. */
+type Edited = RunePresets | undefined;
+
+const unchanged = (raw: unknown) => raw as Edited;
 
 /** An id as the game has it now. */
 function currentId(id: string, file: RuneRatingsFile): string {
@@ -151,6 +156,10 @@ export function resolvePreset(
   ]) {
     const group = toGroup(value);
     if (group) groups.set(currentId(id, file), group);
+  }
+  // Neutral isn't stored, but we may have a reason for it.
+  for (const [id, { group }] of defaults) {
+    if (group === "neutral" && !groups.has(id)) groups.set(id, group);
   }
   return new Map(
     [...groups].map(([id, group]) => {
@@ -213,7 +222,7 @@ export function freeName(raw: unknown, wanted: string): string {
   return name;
 }
 
-export function selectPreset(raw: unknown, name: string | null): RunePresets {
+export function selectPreset(raw: unknown, name: string | null): Edited {
   const { locked, usable } = view(raw);
   if (locked || (name !== null && !usable.some((p) => p.name === name)))
     return unchanged(raw);
@@ -225,7 +234,7 @@ export function createPreset(
   raw: unknown,
   name: string,
   file: RuneRatingsFile,
-): RunePresets {
+): Edited {
   const { locked, active } = view(raw);
   if (locked || nameProblem(raw, name)) return unchanged(raw);
   // Default hasn't loaded: the copy would be empty.
@@ -246,7 +255,7 @@ export function createPreset(
 function withActive(
   raw: unknown,
   change: (preset: StoredPreset) => StoredPreset,
-): RunePresets {
+): Edited {
   const { active } = view(raw);
   if (!active) return unchanged(raw);
   return edited(raw, (list) => ({
@@ -256,17 +265,15 @@ function withActive(
   }));
 }
 
-export function renamePreset(raw: unknown, name: string): RunePresets {
+export function renamePreset(raw: unknown, name: string): Edited {
   const { active } = view(raw);
   if (!active || nameProblem(raw, name, active.name)) return unchanged(raw);
   const clean = cleanName(name);
-  return {
-    ...withActive(raw, (preset) => ({ ...preset, name: clean })),
-    active: clean,
-  };
+  const renamed = withActive(raw, (preset) => ({ ...preset, name: clean }));
+  return renamed && { ...renamed, active: clean };
 }
 
-export function deletePreset(raw: unknown): RunePresets {
+export function deletePreset(raw: unknown): Edited {
   const { active } = view(raw);
   if (!active) return unchanged(raw);
   return edited(raw, (list) => ({
@@ -276,7 +283,7 @@ export function deletePreset(raw: unknown): RunePresets {
 }
 
 /** Makes the selected preset a copy of today's Default. */
-export function resetPreset(raw: unknown, file: RuneRatingsFile): RunePresets {
+export function resetPreset(raw: unknown, file: RuneRatingsFile): Edited {
   if (file.runes.length === 0) return unchanged(raw);
   return withActive(raw, (preset) => ({
     ...preset,
@@ -290,8 +297,9 @@ export function moveRune(
   runeId: string,
   group: RuneGroup,
   file: RuneRatingsFile,
-): RunePresets {
-  if (view(raw).locked) return unchanged(raw);
+): Edited {
+  // A file that failed to load has no renames either, so an old id would go unnoticed.
+  if (view(raw).locked || file.runes.length === 0) return unchanged(raw);
   if ((resolvePreset(raw, file).get(runeId)?.group ?? "neutral") === group)
     return unchanged(raw);
   const own = view(raw).active
@@ -315,7 +323,7 @@ export function addImported(
   raw: unknown,
   name: string,
   groups: ReadonlyMap<string, RuneGroup>,
-): RunePresets {
+): Edited {
   if (view(raw).locked) return unchanged(raw);
   const free = freeName(raw, name);
   const ratings = Object.fromEntries(
@@ -348,14 +356,21 @@ export function newRunes(
   return current.filter((id) => !known.includes(id));
 }
 
-/** Starts the list when there is none; `seen` adds one rune, whose tag then goes. */
+/**
+ * Starts the list when there is none; `seen` adds one rune, whose tag then goes. It runs when the
+ * tab opens, which is no edit of the player's, so it leaves a damaged value alone.
+ */
 export function markKnown(
   raw: unknown,
   current: string[],
   seen?: string,
-): RunePresets {
+): Edited {
   // No current runes means that they failed to load, not that there are none.
   if (view(raw).locked || current.length === 0) return unchanged(raw);
+  const damaged = isDict(raw)
+    ? raw.presets !== undefined && !Array.isArray(raw.presets)
+    : raw !== undefined && raw !== null;
+  if (damaged) return unchanged(raw);
   const known = knownRunes(raw);
   if (!known) return edited(raw, () => ({ knownRunes: current }));
   if (seen === undefined || known.includes(seen)) return unchanged(raw);

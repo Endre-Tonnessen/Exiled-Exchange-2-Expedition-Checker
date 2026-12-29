@@ -57,6 +57,7 @@ describe("how a rune looks", () => {
     expect(look("risky", true).text).toBe(look("good", true).text);
     expect(look("risky", true).frame).toMatch(/border-red-600/);
     expect(look("avoid", true).frame).toMatch(/bg-red-800/);
+    expect(look("avoid", true).text).toMatch(/text-white/);
     for (const group of RUNE_GROUPS) {
       expect(look(group, true).text).toContain("decoration-yellow-500");
       expect(look(group, true).mark).toBe(group === "risky" || group === "avoid");

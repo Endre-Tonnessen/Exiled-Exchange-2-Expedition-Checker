@@ -53,15 +53,17 @@ const stored = (active: string | null, ...presets: object[]) =>
 
 const groups = (raw: unknown) =>
   Object.fromEntries(
-    [...resolvePreset(raw, file)].map(([id, v]) => [id, v.group]),
+    [...resolvePreset(raw, file)]
+      .filter(([, v]) => v.group !== "neutral") // the same as not listed
+      .map(([id, v]) => [id, v.group]),
   );
-const ratingsOf = (raw: RunePresets, name: string) =>
-  raw.presets.find((p) => p?.name === name)?.ratings;
+const ratingsOf = (raw: RunePresets | undefined, name: string) =>
+  raw!.presets.find((p) => p?.name === name)?.ratings;
 
-function expectUnknownKept(raw: RunePresets) {
+function expectUnknownKept(raw: RunePresets | undefined) {
   expect(raw).toMatchObject({ version: 1, future: { a: 1 } });
-  expect(raw.presets).toContainEqual({ notAPreset: true });
-  expect(raw.presets).toContain(null);
+  expect(raw!.presets).toContainEqual({ notAPreset: true });
+  expect(raw!.presets).toContain(null);
 }
 
 describe("moveRune", () => {
@@ -77,7 +79,7 @@ describe("moveRune", () => {
       nova: "good",
       opulent: "great",
     });
-    expect(next.presets[0]).toMatchObject({ colour: "red" });
+    expect(next!.presets[0]).toMatchObject({ colour: "red" });
     expectUnknownKept(next);
   });
 
@@ -97,7 +99,7 @@ describe("moveRune", () => {
   it("on Default makes a preset with all of Default and the change", () => {
     for (const raw of [undefined, stored(null)]) {
       const next = moveRune(raw, "soul", "avoid", file);
-      expect(next.active).toBe("My preset");
+      expect(next!.active).toBe("My preset");
       expect(ratingsOf(next, "My preset")).toEqual({
         ...DEFAULTS,
         soul: "avoid",
@@ -109,7 +111,7 @@ describe("moveRune", () => {
       "avoid",
       file,
     );
-    expect(second.active).toBe("My preset (2)");
+    expect(second!.active).toBe("My preset (2)");
     expect(ratingsOf(second, "my PRESET")).toEqual({});
   });
 
@@ -128,8 +130,8 @@ describe("createPreset", () => {
       colour: "red",
     });
     const next = createPreset(raw, " Storm ", file);
-    expect(next.active).toBe("Storm");
-    expect(next.presets.find((p) => p?.name === "Storm")).toEqual({
+    expect(next!.active).toBe("Storm");
+    expect(next!.presets.find((p) => p?.name === "Storm")).toEqual({
       name: "Storm",
       ratings: { soul: "poor", nova: "superb" },
       colour: "red",
@@ -160,24 +162,24 @@ describe("renamePreset, deletePreset, resetPreset, selectPreset", () => {
 
   it("rename keeps it selected, in place, with its ratings; case alone may change", () => {
     const next = renamePreset(raw, "Longbow");
-    expect(next.active).toBe("Longbow");
-    expect(next.presets[0]).toEqual(preset("Longbow", { soul: "avoid" }));
-    expect(renamePreset(raw, "BOW").active).toBe("BOW");
+    expect(next!.active).toBe("Longbow");
+    expect(next!.presets[0]).toEqual(preset("Longbow", { soul: "avoid" }));
+    expect(renamePreset(raw, "BOW")!.active).toBe("BOW");
     expect(renamePreset(raw, "storm")).toBe(raw);
     expectUnknownKept(next);
   });
 
   it("delete removes only the selected one and selects Default", () => {
     const next = deletePreset(raw);
-    expect(next.active).toBeNull();
+    expect(next!.active).toBeNull();
     expect(readPresets(next).names).toEqual(["Storm"]);
-    expect(groups(next)).toEqual({ ...DEFAULTS, wisdom: "neutral" });
+    expect(groups(next)).toEqual(DEFAULTS);
     expectUnknownKept(next);
   });
 
   it("reset makes it a copy of today's Default", () => {
     const next = resetPreset(raw, file);
-    expect(next.active).toBe("Bow");
+    expect(next!.active).toBe("Bow");
     expect(ratingsOf(next, "Bow")).toEqual(DEFAULTS);
     expect(ratingsOf(next, "Storm")).toEqual({ soul: "poor" });
     expectUnknownKept(next);
@@ -188,8 +190,8 @@ describe("renamePreset, deletePreset, resetPreset, selectPreset", () => {
   });
 
   it("select switches, and refuses a preset that isn't there", () => {
-    expect(selectPreset(raw, "Storm").active).toBe("Storm");
-    expect(selectPreset(raw, null).active).toBeNull();
+    expect(selectPreset(raw, "Storm")!.active).toBe("Storm");
+    expect(selectPreset(raw, null)!.active).toBeNull();
     expect(selectPreset(raw, "Nope")).toBe(raw);
     expectUnknownKept(selectPreset(raw, null));
   });
@@ -206,6 +208,9 @@ it("nothing is made from Default while it isn't loaded: the preset would lack it
   const raw = stored(null, preset("Bow"));
   expect(createPreset(raw, "X", { runes: [] })).toBe(raw);
   expect(moveRune(raw, "soul", "avoid", { runes: [] })).toBe(raw);
+  // On a preset of one's own too: the renames are in the same file.
+  const own = selectPreset(raw, "Bow");
+  expect(moveRune(own, "soul", "avoid", { runes: [] })).toBe(own);
 });
 
 describe("names", () => {
@@ -245,7 +250,7 @@ describe("addImported", () => {
 
   it("stores exactly what was shared and selects it", () => {
     const next = addImported(stored("Bow", preset("Bow")), "Bow", shared);
-    expect(next.active).toBe("Bow (2)");
+    expect(next!.active).toBe("Bow (2)");
     expect(ratingsOf(next, "Bow (2)")).toEqual({
       tempest: "avoid",
       bond: "good",
@@ -285,6 +290,27 @@ describe("resolvePreset", () => {
       ],
     };
     expect(resolvePreset(null, twice).get("a")!.group).toBe("good");
+  });
+});
+
+it("a copy of Default keeps our reasons, also for a rune we call Neutral", () => {
+  const copy = resolvePreset(createPreset(undefined, "Copy", file), file);
+  expect([...copy].sort()).toEqual([...resolvePreset(undefined, file)].sort());
+});
+
+describe("starting the list of known runes writes nothing over damaged presets", () => {
+  // It runs when the tab opens, not because the player changed something.
+  it.each([
+    [[{ name: "Bow" }]],
+    ["x"],
+    [5],
+    [{ version: 1, active: "Bow", presets: { 0: preset("Bow") } }],
+  ])("%j", (raw) => {
+    expect(markKnown(raw, ["soul"])).toBe(raw);
+  });
+  it("but starts it where nothing or null is stored", () => {
+    for (const raw of [undefined, null])
+      expect(markKnown(raw, ["soul"])?.knownRunes).toEqual(["soul"]);
   });
 });
 
@@ -350,11 +376,11 @@ describe("damaged or odd stored values", () => {
     (_, value) => {
       const raw = freeze(value);
       const before = JSON.stringify(raw);
-      expect(groups(raw)).toEqual({ ...DEFAULTS, wisdom: "neutral" });
+      expect(groups(raw)).toEqual(DEFAULTS);
       expect(readPresets(raw)).toMatchObject({ locked: false, active: null });
       const next = moveRune(raw, "soul", "avoid", file);
       expect(groups(next)).toMatchObject({ ...DEFAULTS, soul: "avoid" });
-      expect(next.version).toBe(1);
+      expect(next!.version).toBe(1);
       expect(JSON.stringify(raw)).toBe(before);
     },
   );
@@ -378,7 +404,7 @@ describe("damaged or odd stored values", () => {
     );
     expect(readPresets(raw)).toMatchObject({ active: "Bow", names: ["Bow"] });
     const next = moveRune(raw, "soul", "great", file);
-    expect(next.presets.slice(0, 2).map((p) => p.ratings.soul)).toEqual([
+    expect(next!.presets.slice(0, 2).map((p) => p.ratings.soul)).toEqual([
       "great",
       "poor",
     ]);
@@ -425,7 +451,7 @@ it("a value from a newer app: Default shown, locked, and no edit touches it", ()
     knownRunes: ["a"],
   });
   expect(readPresets(raw)).toEqual({ locked: true, active: null, names: [] });
-  expect(groups(raw)).toEqual({ ...DEFAULTS, wisdom: "neutral" });
+  expect(groups(raw)).toEqual(DEFAULTS);
   for (const next of [
     selectPreset(raw, "Bow"),
     createPreset(raw, "X", file),

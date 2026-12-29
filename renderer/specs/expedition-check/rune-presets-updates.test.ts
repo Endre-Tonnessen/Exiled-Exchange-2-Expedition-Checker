@@ -24,7 +24,9 @@ const before: RuneRatingsFile = {
 };
 const groups = (raw: unknown, file: RuneRatingsFile) =>
   Object.fromEntries(
-    [...resolvePreset(raw, file)].map(([id, v]) => [id, v.group]),
+    [...resolvePreset(raw, file)]
+      .filter(([, v]) => v.group !== "neutral") // the same as not listed
+      .map(([id, v]) => [id, v.group]),
   );
 /** Through the settings file, as between two versions of the app. */
 const restart = <T>(raw: T): T => JSON.parse(JSON.stringify(raw));
@@ -169,6 +171,13 @@ describe('the "new" tag', () => {
     ]);
   });
 
+  it("a rune already seen isn't stored twice, and a newer app's value has no tags", () => {
+    expect(markKnown(known, now, "soul")).toBe(known);
+    expect(newRunes({ version: 2, knownRunes: ["bond"] }, now, before)).toEqual(
+      [],
+    );
+  });
+
   it("a renamed or returning rune isn't new", () => {
     const after = { ...before, renamed: { tempest: "storm" } };
     expect(newRunes(known, ["bond", "soul", "storm"], after)).toEqual([]);
@@ -190,11 +199,11 @@ describe('the "new" tag', () => {
     (knownRunes) => {
       const raw = { version: 1, active: null, presets: [], knownRunes };
       expect(newRunes(raw, now, before)).toEqual([]);
-      expect(markKnown(raw, now).knownRunes).toEqual(now);
+      expect(markKnown(raw, now)!.knownRunes).toEqual(now);
     },
   );
 
   it("doesn't touch the presets", () => {
-    expect(markKnown(made["by New"], now)).toMatchObject(made["by New"]);
+    expect(markKnown(made["by New"], now)).toMatchObject(made["by New"]!);
   });
 });

@@ -60,3 +60,33 @@ describe("shipped rune-ratings.json", () => {
     }
   });
 });
+
+// Presets keep the ids they were made with, so an id we ever shipped must lead somewhere. Only
+// ever add to this list: a new rune at the end, never a change to what is there.
+const EVER_SHIPPED = (
+  "adaptive arcane bait bloodletting bond celestial cold cyclonic death earth electrocuting fire life lightning momentum moon oath " +
+  "opulent power prismatic protective rage rebirth sky soul stone tempest tidal time toxic vision volcanic ward wisdom"
+).split(" ");
+/** Runes GGG took out of the game: their choices are kept, unused. */
+const REMOVED: string[] = [];
+
+describe("no preset loses a rune to an update", () => {
+  test("every id we ever shipped exists, is renamed or was removed", () => {
+    const lost = EVER_SHIPPED.filter(
+      (id) =>
+        !KNOWN_RUNES.has(id) &&
+        !Object.keys(ratings.renamed ?? {}).includes(id) &&
+        !REMOVED.includes(id),
+    );
+    expect(
+      lost,
+      'Renamed by GGG? Add it to "renamed" in rune-ratings.json. Gone? Add it to REMOVED.',
+    ).toEqual([]);
+  });
+
+  test("every current rune is on the list", () => {
+    expect([...KNOWN_RUNES].filter((id) => !EVER_SHIPPED.includes(id))).toEqual(
+      [],
+    );
+  });
+});

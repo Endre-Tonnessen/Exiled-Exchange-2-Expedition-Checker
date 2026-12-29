@@ -320,7 +320,9 @@ types, and `rune-value.ts` imports nothing from it.
     `knownRunes`; a newer `version`: locked, Save leaves it untouched
   - the box: "Point at a rune to see what it does.", then name, both texts and image; Bait without image
 - [ ] **Step 3: Run** `npx --no -- vitest run --project mounted`. Expected: FAIL.
-- [ ] **Step 4: Implement** from the mockup and the spec's "Rune ratings tab". The name field commits on
+- [ ] **Step 4: Implement** from the mockup and the spec's "Rune ratings tab". The preset menu gives
+  Default the value `null`, never its name: a hand-edited file may hold a preset called "Default".
+  Edits return `undefined` when nothing is stored and nothing changed. The name field commits on
   blur, which comes before the click on Save; the row's own Cancel uses `mousedown.prevent`.
 - [ ] **Step 5: `i18n-keys.test.ts`:** every `t(":key")` in `ec/*.vue` and `ec/*.ts` exists in `expedition_check`,
   and every key there is used. Keys built at run time are listed in the test, each with its file.

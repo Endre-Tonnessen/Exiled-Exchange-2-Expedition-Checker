@@ -21,6 +21,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { RunePresets } from "@/web/expedition-check/rune-presets";
+import type { ExpeditionWidget } from "@/web/overlay/widgets";
+
+const resolved = vi.hoisted(() => ({ count: 0 }));
+vi.mock("@/web/expedition-check/rune-presets", async (original) => {
+  const real =
+    await original<typeof import("@/web/expedition-check/rune-presets")>();
+  return {
+    ...real,
+    resolvePreset: (...args: Parameters<typeof real.resolvePreset>) => {
+      resolved.count++;
+      return real.resolvePreset(...args);
+    },
+  };
+});
 
 const load = (name: string) =>
   JSON.parse(
@@ -73,7 +87,12 @@ function shown(id: string) {
   );
   if (!name) return null;
   const box = name.parentElement!;
-  return { look: `${box.className} ${name.className}`, text: box.textContent };
+  const mark = name.nextElementSibling?.className ?? "";
+  return {
+    look: `${box.className} ${name.className}`,
+    text: box.textContent,
+    mark,
+  };
 }
 
 /** Every price on screen with its colour. */
@@ -104,6 +123,7 @@ describe("the selected preset colours the runes in the widget", () => {
     await scan(preset({ oath: "avoid", bloodletting: "great" }));
     expect(shown("oath")).toMatchObject({ text: "oath!" });
     expect(shown("oath")!.look).toMatch(/bg-red-800/);
+    expect(shown("oath")!.mark).toMatch(/text-white/); // red on red can't be read
     expect(shown("bloodletting")!.look).toMatch(/bg-green-800/);
     expect(shown("time")!.look).toMatch(/text-gray-200/);
   });
@@ -113,6 +133,7 @@ describe("the selected preset colours the runes in the widget", () => {
     expect(shown("ward")).toEqual({
       look: expect.stringContaining("text-gray-500"),
       text: "ward",
+      mark: "",
     });
   });
 
@@ -176,6 +197,24 @@ it("with tracking off no rune file is fetched and no rune is shown", async () =>
   await scan(preset({ oath: "avoid" }), { trackRunes: false });
   expect(fetched()).toEqual(["rune-combinations.json"]);
   expect(shown("oath")).toBeNull();
+});
+
+it("switched off after it was on, tracking doesn't resolve the presets any more", async () => {
+  const app = await scan(preset({ oath: "avoid" }));
+  expect(resolved.count).toBeGreaterThan(0);
+  app.wm.show(SETTINGS_ID);
+  await flush();
+  const clone = app.settings().configClone;
+  const widget = clone.widgets.find((w) => w.wmType === "expedition-check");
+  (widget as ExpeditionWidget).trackRunes = false;
+  app.settings().save();
+  await flush();
+  resolved.count = 0;
+  echoLastSave(); // new presets, as far as the widget can tell
+  scanReply(PANEL);
+  await flush();
+  expect(shownPrices()).toHaveLength(2);
+  expect(resolved.count).toBe(0);
 });
 
 describe("the settings file", () => {
