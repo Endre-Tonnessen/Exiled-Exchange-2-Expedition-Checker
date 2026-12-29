@@ -17,8 +17,7 @@ const rune = (
   runeId: string,
   group: RuneGroup,
   carriesForward: boolean | null,
-  why: string | null = null,
-): ResolvedRune => ({ index, runeId, group, why, carriesForward, tier: "none" });
+): ResolvedRune => ({ index, runeId, group, carriesForward, tier: "none" });
 
 describe("runesToShow", () => {
   const row = [
@@ -100,8 +99,12 @@ describe("runeTitle", () => {
     expect(runeTitle(rune(0, "a", "good", false))).not.toMatch(/every later one|not read/);
   });
 
-  it("says the group, and the reason when there is one", () => {
-    expect(runeTitle(rune(0, "oath", "risky", true, "allies"))).toMatch(/^oath \(risky\)[\s\S]*\nallies$/);
+  it("says the group and what the rune does, before what the frame means", () => {
+    const info = { normal: "Summons allies.", power: "More of them." };
+    expect(runeTitle(rune(0, "oath", "risky", true), info)).toBe(
+      "oath (risky)\nSummons allies.\nWith Power: More of them.\n\n" +
+        "Gold frame: affects this Remnant and every later one.",
+    );
     expect(runeTitle(rune(0, "oath", "avoid", false))).toBe("oath (avoid)");
   });
 });

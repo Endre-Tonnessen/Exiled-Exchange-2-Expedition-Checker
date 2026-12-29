@@ -128,13 +128,10 @@ function defaultRatings(file: RuneRatingsFile): Record<string, string> {
 }
 
 function defaultVerdicts(file: RuneRatingsFile): RuneVerdicts {
-  const verdicts = new Map<string, { group: RuneGroup; why: string | null }>();
-  for (const { id, group, why } of file.runes) {
+  const verdicts = new Map<string, { group: RuneGroup }>();
+  for (const { id, group } of file.runes) {
     if (!verdicts.has(id))
-      verdicts.set(id, {
-        group: toGroup(group) ?? "neutral",
-        why: why ?? null,
-      });
+      verdicts.set(id, { group: toGroup(group) ?? "neutral" });
   }
   return verdicts;
 }
@@ -144,9 +141,8 @@ export function resolvePreset(
   raw: unknown,
   file: RuneRatingsFile,
 ): RuneVerdicts {
-  const defaults = defaultVerdicts(file);
   const { active } = view(raw);
-  if (!active) return defaults;
+  if (!active) return defaultVerdicts(file);
 
   const groups = new Map<string, RuneGroup>();
   const entries = entriesOf(active.ratings);
@@ -159,17 +155,7 @@ export function resolvePreset(
     const group = toGroup(value);
     if (group) groups.set(currentId(id, file), group);
   }
-  // Neutral isn't stored, but we may have a reason for it.
-  for (const [id, { group }] of defaults) {
-    if (group === "neutral" && !groups.has(id)) groups.set(id, group);
-  }
-  return new Map(
-    [...groups].map(([id, group]) => {
-      const ours = defaults.get(id);
-      // Our reason is for our group; beside another choice it would argue with the player.
-      return [id, { group, why: ours?.group === group ? ours.why : null }];
-    }),
-  );
+  return new Map([...groups].map(([id, group]) => [id, { group }]));
 }
 
 export function readPresets(raw: unknown): {

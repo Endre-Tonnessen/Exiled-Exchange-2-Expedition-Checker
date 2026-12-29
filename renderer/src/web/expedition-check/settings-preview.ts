@@ -22,7 +22,7 @@ function rune(
   carriesForward = false,
   group: RuneGroup = "neutral",
 ): ResolvedRune {
-  return { index, runeId, group, why: null, carriesForward, tier: "none" };
+  return { index, runeId, group, carriesForward, tier: "none" };
 }
 
 export const PREVIEW_ROWS: PreviewRow[] = [

@@ -181,8 +181,8 @@ without an entry is Neutral.
 { "id": "oath", "group": "risky", "why": "...", "source": "...", "confidence": "..." }
 ```
 
-`group` is one of the file's own `groups`. `why` shows in the rune's tooltip while the rune is in
-the group we gave it. How well-supported the first ratings were is in
+`group` is one of the file's own `groups`. `why` is
+our record of the reason; the app doesn't show it. How well-supported the first ratings were is in
 `own/ocr-playground/rune-value/SOURCE.md`.
 
 **Changing Default is the owner's call,** and `specs/expedition-check/rune-ratings-data.test.ts`

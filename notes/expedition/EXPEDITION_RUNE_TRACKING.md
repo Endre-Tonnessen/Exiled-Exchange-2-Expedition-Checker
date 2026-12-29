@@ -9,7 +9,7 @@ assumes the gilded/succession-rune mechanic it describes. Measured accuracy live
 | --- | --- | --- |
 | 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and the gilded rune slots, one answer per panel column (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
-| 3 | Glossary tooltip | **Built.** The in-game tooltip (`runeTitle()`) shows name, group and our reason; what each rune does is in the Rune ratings tab. |
+| 3 | Glossary tooltip | **Built.** The in-game tooltip (`runeTitle()`) shows name, group and what the rune does, in the words of the Rune ratings tab (`rune-texts.json`). |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |
 | 5 | Weighted row recommendation | Not started. Rows are ranked on price alone. |
 
@@ -105,7 +105,7 @@ four data files in [their README](../../renderer/public/data/expedition/README.m
 | `rune-groups.ts` | group ids and which carry `!` |
 | `rune-presets.ts` | read, resolve and edit the stored presets; pure |
 | `rune-share.ts` | the `#RateMyRunes` text, both ways; pure |
-| `rune-info.ts` | our wording and the symbols, for the tab |
+| `rune-info.ts` | our wording and the symbols, for the tab and the tooltips |
 | `settings-rune-ratings.vue`, `PresetBar.vue`, `PresetMenu.vue`, `RuneChip.vue`, `rune-drag.ts` | the tab |
 
 - **A preset lists every rune it rates** and never falls back to Default, so changing Default
@@ -114,7 +114,18 @@ four data files in [their README](../../renderer/public/data/expedition/README.m
   Only Save writes them.
 - **Reading never throws and never drops what it doesn't know,** so an older app version loses
   nothing. A newer `version` shows Default and locks editing.
-- **A renamed rune is read through `renamed`** in `rune-ratings.json`.
+- **A renamed rune is read through `renamed`** in `rune-ratings.json`. Moving a rune also removes
+  the entries under its old ids, or the old choice would come back.
+- **An update that adds a rune** leaves it Neutral in every preset, with a "new" tag until it is
+  clicked or moved. A removed rune's choice stays stored and applies again if the rune returns.
+- **The labels in `#RateMyRunes v1` are frozen.** Renaming a group in the app must not change them,
+  or texts already shared stop working. A changed format needs `v2`.
+- **Import takes only what the player pastes;** the app never reads the clipboard.
+- **Rune data ships with each release** (owner). Reading poe2db live would use unchecked data and
+  load their site; a download from GitHub is possible later.
+- **Runes move by dragging only** (owner).
+- **Not chosen:** storing only the differences from Default (a change to Default would change every
+  preset and export); JSON or base64 as the shared text (nobody can read it in a chat).
 
 ## Still open
 

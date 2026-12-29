@@ -722,9 +722,8 @@ loads no ratings and detects no runes; rows stay one line.
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 
-**Status:** built, not done. Still to come: the owner's in-game check
-(`notes/plans/2026-12-29-rune-presets.md`, task 7). Design:
-`notes/specs/2026-12-29-rune-presets-design.md`.
+**Status:** done; tested in game by the owner, 2026-12-30, except the names' hover text, which came
+after. Not released yet.
 
 ---
 

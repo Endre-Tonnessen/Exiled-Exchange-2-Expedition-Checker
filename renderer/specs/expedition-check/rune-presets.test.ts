@@ -18,14 +18,17 @@ import {
   type RunePresets,
 } from "@/web/expedition-check/rune-presets";
 import type { RuneGroup } from "@/web/expedition-check/rune-groups";
-import type { RuneRatingsFile } from "@/web/expedition-check/rune-value";
+import {
+  verdictOf,
+  type RuneRatingsFile,
+} from "@/web/expedition-check/rune-value";
 
 const file: RuneRatingsFile = {
   runes: [
-    { id: "opulent", group: "great", why: "rarity" },
-    { id: "oath", group: "risky", why: "allies" },
+    { id: "opulent", group: "great" },
+    { id: "oath", group: "risky" },
     { id: "soul", group: "good" },
-    { id: "wisdom", group: "neutral", why: "experience" },
+    { id: "wisdom", group: "neutral" },
   ],
 };
 const DEFAULTS = { opulent: "great", oath: "risky", soul: "good" };
@@ -269,20 +272,6 @@ describe("addImported", () => {
 });
 
 describe("resolvePreset", () => {
-  it("gives our reason only while the rune is in the group we gave it", () => {
-    const own = stored(
-      "Bow",
-      preset("Bow", { opulent: "great", oath: "good" }),
-    );
-    const verdicts = resolvePreset(own, file);
-    expect(verdicts.get("opulent")).toEqual({ group: "great", why: "rarity" });
-    expect(verdicts.get("oath")).toEqual({ group: "good", why: null });
-    expect(resolvePreset(undefined, file).get("wisdom")).toEqual({
-      group: "neutral",
-      why: "experience",
-    });
-  });
-
   it("uses the first entry when the file lists a rune twice", () => {
     const twice: RuneRatingsFile = {
       runes: [
@@ -294,9 +283,11 @@ describe("resolvePreset", () => {
   });
 });
 
-it("a copy of Default keeps our reasons, also for a rune we call Neutral", () => {
+it("a copy of Default rates every rune as Default does", () => {
   const copy = resolvePreset(createPreset(undefined, "Copy", file), file);
-  expect([...copy].sort()).toEqual([...resolvePreset(undefined, file)].sort());
+  const ours = resolvePreset(undefined, file);
+  for (const { id } of file.runes)
+    expect(verdictOf(copy, id), id).toEqual(verdictOf(ours, id));
 });
 
 describe("starting the list of known runes writes nothing over damaged presets", () => {

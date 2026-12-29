@@ -11,6 +11,7 @@
 // follows you. A row can have several gilded runes; nothing here may assume one.
 
 import { isDanger, type RuneGroup } from "./rune-groups";
+import type { RuneInfo } from "./rune-info";
 import type { ResolvedRune } from "./rune-value";
 
 /** "gilded": only the runes that stay. "all": every rune, in the order the game shows them. */
@@ -73,14 +74,21 @@ export function showsDanger(rune: ResolvedRune): boolean {
   return isDanger(rune.group) && rune.carriesForward === true;
 }
 
-/** Tooltip. Only reachable while the overlay is focused, so nothing may live only here. */
-export function runeTitle(rune: ResolvedRune): string {
+/**
+ * Tooltip: what the rune does. Only reachable while the overlay is focused, so nothing may
+ * live only here. `info` is missing while the texts load and when they failed to.
+ */
+export function runeTitle(
+  rune: ResolvedRune,
+  info?: Pick<RuneInfo, "normal" | "power">,
+): string {
+  const effect = info ? `\n${info.normal}\nWith Power: ${info.power}` : "";
   const frame = rune.carriesForward
-    ? "\nGold frame: affects this Remnant and every later one."
+    ? "\n\nGold frame: affects this Remnant and every later one."
     : rune.carriesForward === null
-      ? "\nFrame not read: check the game."
+      ? "\n\nFrame not read: check the game."
       : "";
-  return `${rune.runeId ?? "unidentified rune"} (${rune.group})${frame}\n${rune.why ?? ""}`.trim();
+  return `${rune.runeId ?? "unidentified rune"} (${rune.group})${effect}${frame}`;
 }
 
 /** One row as ExpeditionRow.vue renders it. Lives here rather than in that
