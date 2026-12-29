@@ -76,8 +76,7 @@ menu. To see the ratings in game, choose **Gold-framed runes** or **Every rune**
   looks in the table above; Neutral is white in game and grey here.
 - **Point at or click a rune** to read what it does, normally and with a Power rune. Point at a
   row's name to see what the group means.
-- A blue dot marks a rune you rate differently from Default. **new** marks a rune added by an
-  update, until you click or move it.
+- **new** marks a rune added by an update, until you click or move it.
 - **Save** keeps your changes; **Cancel** drops them. "Not saved yet" shows while your
   presets have changes to save. Save before you go back to playing: a price check on an item closes
   the settings and drops what isn't saved.

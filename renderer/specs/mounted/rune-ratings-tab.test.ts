@@ -208,7 +208,6 @@ describe("the tab", () => {
         ALL.filter((id) => (DEFAULT[id] ?? "neutral") === group),
       );
     }
-    expect(all("[data-differs]")).toEqual([]);
     expect(chip("oath").textContent).toContain("!");
     expect(chip("opulent").textContent).not.toContain("!");
   });
@@ -219,9 +218,7 @@ describe("moving runes", () => {
     const app = await start();
     await drag("fire", row("avoid"));
     expect(groupOf("fire")).toBe("avoid");
-    expect(chip("fire").hasAttribute("data-differs")).toBe(true);
     expect(chip("fire").textContent).toContain("!");
-    expect(all("[data-differs]")).toHaveLength(1);
     expect(selected()).toBe("My preset");
     expect(tab().textContent).toContain(k("preset_made"));
     expect(saves()).toHaveLength(0);
@@ -410,7 +407,6 @@ describe("the preset row", () => {
     await press(k("preset_reset"));
     await press(k("preset_yes"));
     expect(groupOf("tempest")).toBe("neutral");
-    expect(all("[data-differs]")).toEqual([]);
 
     await press(k("preset_delete"));
     expect(tab().textContent).toContain(k("preset_ask_delete"));

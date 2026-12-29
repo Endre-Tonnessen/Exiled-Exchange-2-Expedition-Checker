@@ -62,7 +62,6 @@
               :key="chip.rune.id"
               :rune="chip.rune"
               :group="row.group"
-              :differs="chip.differs"
               :is-new="chip.isNew"
               :selected="selected === chip.rune.id"
               :class="{ 'opacity-40': drag.dragged.value === chip.rune.id }"
@@ -190,7 +189,6 @@ const rows = computed(() => {
   const chips = infos.value.map((rune) => ({
     rune,
     group: verdictOf(verdicts, rune.id).group,
-    differs: differsFromDefault(raw, rune.id, ratings),
     isNew: unseen.includes(rune.id),
   }));
   return RUNE_GROUPS.map((group) => ({
@@ -215,7 +213,9 @@ const showMade = computed(
   () =>
     made.value !== null &&
     made.value === presets.value.active &&
-    rows.value.some((row) => row.chips.some((chip) => chip.differs)),
+    ids().some((id) =>
+      differsFromDefault(props.config.runePresets, id, file.value!),
+    ),
 );
 
 const drag = useRuneDrag((runeId, group) => {
