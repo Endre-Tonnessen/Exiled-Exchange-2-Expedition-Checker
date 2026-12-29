@@ -249,7 +249,7 @@ written with `obj[key]` on a plain object: use `Object.entries` and `Object.from
 - [ ] **Step 12: Test build `runes1`.** Owner, in game: the new Default (Oath as before; Bloodletting and
   Toxic orange; Life and Wisdom white), prices as before. The tab doesn't exist yet, so to try a
   preset: quit the app, add this to `config.json` beside `"widgets"`, start:
-  `"runePresets":{"version":1,"active":"Storm sorcerer","presets":[{"name":"Storm sorcerer","ratings":{"tempest":"avoid","vision":"avoid"}}]},`
+  `"runePresets":{"version":1,"active":"Storm sorcerer","presets":[{"name":"Storm sorcerer","ratings":{"opulent":"great","power":"great","bond":"good","death":"good","rebirth":"good","time":"good","oath":"risky","bloodletting":"poor","toxic":"poor","tempest":"avoid","vision":"avoid"}}]},`
 
 ---
 
