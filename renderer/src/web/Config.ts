@@ -9,6 +9,7 @@ import type { ItemSearchWidget } from "./item-search/widget";
 import { registry as widgetRegistry } from "./overlay/widget-registry.js";
 import { isOff } from "./overlay/add-once";
 import { LibraryWidget } from "./library/widget";
+import type { RunePresets } from "./expedition-check/rune-presets";
 
 const _config = shallowRef<Config | null>(null);
 let _lastSavedConfig: Config | null = null;
@@ -158,6 +159,8 @@ export interface Config {
   alphas: Array<"library" | "beta-coe">;
   tipsFrequency: TipsFrequency;
   readClientLog: boolean; // default to false, opt-in only
+  /** Fork: the player's rune ratings. Read it only through rune-presets.ts. */
+  runePresets?: RunePresets;
 }
 
 export const defaultConfig = (): Config => ({

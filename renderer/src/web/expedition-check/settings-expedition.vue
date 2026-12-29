@@ -135,7 +135,7 @@
         <PreviewPicker v-model="runeChoice" :options="runeOptions" :columns="1">
           <template #preview="{ value }">
             <div
-              v-for="(sample, i) in value === 'off' ? PREVIEW_ROWS.slice(0, 1) : PREVIEW_ROWS"
+              v-for="(sample, i) in value === 'off' ? runeRows.slice(0, 1) : runeRows"
               :key="i"
               class="widget-default-style px-2 py-1 overflow-hidden"
             >
@@ -252,7 +252,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
+import { computed, inject, onBeforeUnmount, ref, shallowRef, watch } from "vue";
 import { createSettingsHider } from "./settings-hider";
 import type { WidgetManager } from "../overlay/interfaces";
 import { useI18nNs } from "@/web/i18n";
@@ -272,7 +272,9 @@ import RuneName from "./RuneName.vue";
 import SettingsSection from "./SettingsSection.vue";
 import PreviewPicker from "./PreviewPicker.vue";
 import RegionGuide from "./RegionGuide.vue";
-import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND } from "./settings-preview";
+import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND, previewRow } from "./settings-preview";
+import { resolvePreset } from "./rune-presets";
+import { loadRuneRatings, type RuneRatingsFile } from "./rune-value";
 import type { RuneDisplayMode } from "./rune-display";
 import type { RewardNames } from "./reward-names";
 
@@ -336,6 +338,15 @@ const regionX = regionField("x");
 const regionY = regionField("y");
 const regionWidth = regionField("width");
 const regionHeight = regionField("height");
+
+// The rune examples, rated as the selected preset does.
+const runeRatings = shallowRef<RuneRatingsFile | null>(null);
+loadRuneRatings().then((file) => (runeRatings.value = file));
+const runeRows = computed(() => {
+  const file = runeRatings.value;
+  const verdicts = file && resolvePreset(props.config.runePresets, file);
+  return PREVIEW_ROWS.map((sample) => previewRow(sample, verdicts));
+});
 
 // Seconds in the UI, milliseconds in the config - "3000" in a box labelled
 // "scan every" invites reading it as seconds and setting a 50-minute interval.

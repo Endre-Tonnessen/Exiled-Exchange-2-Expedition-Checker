@@ -1,20 +1,35 @@
 import { describe, it, expect } from "vitest";
-import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND } from "@/web/expedition-check/settings-preview";
+import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND, previewRow } from "@/web/expedition-check/settings-preview";
 import { loadCombinationTable } from "./replay-support";
 import { resolveRecipe } from "@/web/expedition-check/rune-identity";
-import { runeVerdict } from "@/web/expedition-check/rune-value";
+import { resolvePreset } from "@/web/expedition-check/rune-presets";
+import type { RuneRatingsFile } from "@/web/expedition-check/rune-value";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
+const shipped: RuneRatingsFile = JSON.parse(
+  readFileSync(resolve(__dirname, "../../public/data/expedition/rune-ratings.json"), "utf8"),
+);
 
 // The settings cards render these rows, so they have to contain every situation a card
 // is meant to teach; otherwise two cards could look identical.
 describe("PREVIEW_ROWS", () => {
-  const gilded = PREVIEW_ROWS.map((r) => r.row.runes.filter((x) => x.carriesForward));
+  const shown = PREVIEW_ROWS.map((r) => previewRow(r, resolvePreset(null, shipped)));
+  const gilded = shown.map((r) => r.row.runes.filter((x) => x.carriesForward));
 
   it("has a gilded great rune, a gilded dangerous one and ordinary gilded runes (R61)", () => {
-    const ratings = gilded.flat().map((r) => r.rating);
-    expect(ratings).toEqual(expect.arrayContaining(["great", "poor", "good"]));
-    expect(gilded.flat().filter((r) => r.dangerous).map((r) => r.runeId)).toEqual(["oath"]);
+    const groups = gilded.flat().map((r) => r.group);
+    expect(groups).toEqual(expect.arrayContaining(["great", "risky", "good", "neutral"]));
+  });
+
+  it("follows the selected preset, and is Neutral without ratings", () => {
+    const own = resolvePreset(
+      { version: 1, active: "X", presets: [{ name: "X", ratings: { opulent: "avoid" } }] },
+      shipped,
+    );
+    const group = (verdicts: typeof own | null) => previewRow(PREVIEW_ROWS[0], verdicts).row.runes[3].group;
+    expect([group(own), group(null)]).toEqual(["avoid", "neutral"]);
+    expect(PREVIEW_ROWS[0].row.runes[3].group).toBe("neutral"); // the sample itself stays as it was
   });
 
   it("has a row with two gilded runes", () => {
@@ -45,16 +60,11 @@ describe("PREVIEW_ROWS", () => {
   });
 });
 
-// The samples are written by hand, so a changed rating would leave them teaching the old one.
-it("preview rows and legend show the shipped ratings", () => {
-  const shipped = JSON.parse(
-    readFileSync(resolve(__dirname, "../../public/data/expedition/rune-ratings.json"), "utf8"),
-  );
-  const samples = [...PREVIEW_ROWS.flatMap((r) => r.row.runes), ...RUNE_LEGEND.flatMap((l) => l.runes)];
-  for (const { runeId, rating, dangerous } of samples) {
-    const { rating: r, dangerous: d } = runeVerdict(shipped, runeId);
-    expect({ runeId, rating, dangerous }).toEqual({ runeId, rating: r, dangerous: d });
-  }
+// The legend is written by hand, so a changed Default would leave it teaching the old one.
+it("the legend shows the shipped ratings", () => {
+  const verdicts = resolvePreset(null, shipped);
+  for (const { runeId, group } of RUNE_LEGEND.flatMap((l) => l.runes))
+    expect({ runeId, group }).toEqual({ runeId, group: verdicts.get(runeId!)?.group ?? "neutral" });
 });
 
 it("NAME_PREVIEW_ROWS have names short enough for a half-width card", () => {

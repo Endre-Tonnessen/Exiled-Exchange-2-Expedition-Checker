@@ -52,12 +52,15 @@ names just the gold-framed ones; **Every rune** names all of them, in the game's
 | Gold underline | Gold frame in the game: stays for the rest of the chain. |
 | Filled green | Worth taking a lower price for (currently Opulent and Power). |
 | Red outline and `!` | Pays well, but dangerous (currently Oath). |
-| Green, orange, white text | A plus, a minus, no opinion recorded. |
+| Filled red and `!` | Ruins the run for your character. Only in presets of your own. |
+| Green text | A plus. |
+| Orange text | A small minus (currently Bloodletting and Toxic). |
+| White text | Makes no difference, or not rated. |
 | Grey | Affects this Remnant only. |
 | `runes ?` | The frames could not be read, so check the game. |
 
 Ratings are community opinion, in
-[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json); most runes are unrated.
+[`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json); most runes are not rated.
 
 ## Limitations
 

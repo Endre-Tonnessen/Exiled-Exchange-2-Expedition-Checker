@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: MIT
 // tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
-import type { ResolvedRune } from "./rune-value";
+import type { RuneGroup } from "./rune-groups";
+import { verdictOf, type ResolvedRune, type RuneVerdicts } from "./rune-value";
 import type { ExpeditionRowData } from "./rune-display";
 
 // Sample rows for the settings cards; the rendering is the widget's own component. The
 // recipes are real and the rows could share a panel: the game gilds the same slots in every
-// row (here the 4th and 6th). Prices are examples.
+// row (here the 4th and 6th). Prices are examples. The groups come from the selected preset, see
+// previewRow().
 
 export interface PreviewRow {
   row: ExpeditionRowData;
@@ -17,11 +19,10 @@ export interface PreviewRow {
 function rune(
   index: number,
   runeId: string,
-  rating: ResolvedRune["rating"] = "unrated",
   carriesForward = false,
-  dangerous = false,
+  group: RuneGroup = "neutral",
 ): ResolvedRune {
-  return { index, runeId, rating, dangerous, why: null, carriesForward, tier: "none" };
+  return { index, runeId, group, why: null, carriesForward, tier: "none" };
 }
 
 export const PREVIEW_ROWS: PreviewRow[] = [
@@ -35,7 +36,7 @@ export const PREVIEW_ROWS: PreviewRow[] = [
         rune(0, "arcane"),
         rune(1, "bloodletting"),
         rune(2, "celestial"),
-        rune(3, "opulent", "great", true),
+        rune(3, "opulent", true),
       ],
     },
   },
@@ -46,12 +47,12 @@ export const PREVIEW_ROWS: PreviewRow[] = [
       displayName: "hedgewitch assandra s rune of wisdom",
       priceText: "51 exalted",
       runes: [
-        rune(0, "time", "good"),
+        rune(0, "time"),
         rune(1, "ward"),
         rune(2, "arcane"),
-        rune(3, "wisdom", "poor", true),
+        rune(3, "wisdom", true),
         rune(4, "sky"),
-        rune(5, "oath", "good", true, true),
+        rune(5, "oath", true),
       ],
     },
   },
@@ -62,15 +63,21 @@ export const PREVIEW_ROWS: PreviewRow[] = [
       displayName: "craiceann s rune of warding",
       priceText: "24 exalted",
       runes: [
-        rune(0, "life", "poor"),
+        rune(0, "life"),
         rune(1, "tidal"),
         rune(2, "cold"),
-        rune(3, "time", "good", true),
+        rune(3, "time", true),
         rune(4, "ward"),
       ],
     },
   },
 ];
+
+/** A sample row with the groups of the selected preset. */
+export function previewRow(sample: PreviewRow, verdicts: RuneVerdicts | null): PreviewRow {
+  const runes = sample.row.runes.map((r) => ({ ...r, ...verdictOf(verdicts, r.runeId!) }));
+  return { ...sample, row: { ...sample.row, runes } };
+}
 
 /** For the names cards, which are half as wide. */
 export const NAME_PREVIEW_ROWS: PreviewRow[] = [
@@ -86,10 +93,10 @@ export const NAME_PREVIEW_ROWS: PreviewRow[] = [
 
 /** What each look means; `key` is the text's i18n key. No runes: the "runes ?" marker. */
 export const RUNE_LEGEND: Array<{ key: string; runes: ResolvedRune[] }> = [
-  { key: "legend_great", runes: [rune(0, "opulent", "great", true)] },
-  { key: "legend_dangerous", runes: [rune(0, "oath", "good", true, true)] },
-  { key: "legend_rated", runes: [rune(0, "bond", "good", true), rune(1, "life", "poor", true)] },
-  { key: "legend_unrated", runes: [rune(0, "tidal", "unrated", true)] },
+  { key: "legend_great", runes: [rune(0, "opulent", true, "great")] },
+  { key: "legend_dangerous", runes: [rune(0, "oath", true, "risky")] },
+  { key: "legend_rated", runes: [rune(0, "bond", true, "good"), rune(1, "toxic", true, "poor")] },
+  { key: "legend_unrated", runes: [rune(0, "tidal", true)] },
   { key: "legend_plain", runes: [rune(0, "tidal")] },
   { key: "legend_unread", runes: [] },
 ];

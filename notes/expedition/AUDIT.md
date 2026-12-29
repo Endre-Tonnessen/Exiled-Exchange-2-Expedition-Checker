@@ -58,6 +58,7 @@ CX = CraftyXII's sheet, July 2026.
   then Bond, Time, Death, Rebirth, Oath and Soul as an unordered good group.
 - **R-21, R-22, R-27 (2026-12-27):** Soul is "good": the 1.0 guides rate it worth taking. Life
   ("poor loot reports") and Wisdom stay "poor". All community opinion; nobody published loot numbers.
+  **2026-12-29:** Life and Wisdom are now Neutral, Bloodletting and Toxic Poor (owner).
 - **X-3:** GNJ's data is free to use.
 
 ## Settled rows

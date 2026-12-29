@@ -136,7 +136,7 @@ import {
   nextTick,
 } from "vue";
 import { useI18nNs } from "@/web/i18n";
-import { pushHostConfig } from "@/web/Config";
+import { AppConfig, pushHostConfig } from "@/web/Config";
 import { Host } from "@/web/background/IPC";
 import { displayRounding, usePoeninja } from "@/web/background/Prices";
 import type { WidgetManager } from "../overlay/interfaces";
@@ -167,6 +167,7 @@ import {
   type RuneRatingsFile,
   type ResolvedRune,
 } from "./rune-value";
+import { resolvePreset } from "./rune-presets";
 import ExpeditionRow from "./ExpeditionRow.vue";
 import { migrateRewardNames } from "./reward-names";
 import { gildingUnread, migrateRuneDisplay } from "./rune-display";
@@ -374,6 +375,14 @@ function clearRunes() {
 // from "text but no reward rows".
 const lastEmptyLineCount = shallowRef(0);
 const runeRatings = shallowRef<RuneRatingsFile | null>(null);
+// The selected preset's groups. Null, and nothing resolved, while the layer is off or the
+// ratings are on their way. If they failed to load the file has no runes, and a preset of the
+// player's own still works.
+const runeVerdicts = computed(() =>
+  props.config.trackRunes && runeRatings.value
+    ? resolvePreset(AppConfig().runePresets, runeRatings.value)
+    : null,
+);
 
 // Pricing needs the recipe table, so it is fetched whether or not rune tracking
 // is on: one ~45KB file, no image work. Until it arrives, and if it fails, rows
@@ -827,7 +836,7 @@ function runesForTextRow(
   return runesForRewardRow(
     props.config.trackRunes,
     comboTable.value,
-    runeRatings.value,
+    runeVerdicts.value,
     raw.text,
     strip,
     columns,
@@ -980,7 +989,7 @@ const runesListener = Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
 // index would have no reactive dependency to invalidate on and could get stuck on
 // stale (or empty, pre-fetch) data forever. Building it here means it is rebuilt
 // whenever the rows are recomputed: on a change to the OCR rows, the recipe
-// table, the rune rows, the ratings or the settings. A price-feed refresh triggers
+// table, the rune rows, the ratings, the selected preset or the settings. A price-feed refresh triggers
 // it only through the exchange rate, once a row is priced. Cheap, one pass over the
 // feed.
 const rows = computed<DisplayRow[]>(() => buildRows(rawRows.value));

@@ -2,62 +2,42 @@
 // SPDX-License-Identifier: MIT
 // tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
-// Loading the two rune data files, and turning a rune id into a verdict.
-//
-// Both files live in `public/data/expedition/` and are fetched at runtime
-// rather than bundled - see that directory's README.md. For the ratings file
-// that placement is the point: it is opinion, explicitly meant to be edited,
-// and bundling it would put it out of the user's reach in an installed build.
+// Loading the recipe table and the shipped ratings, and naming a row's runes with their
+// verdicts. Both files live in `public/data/expedition/` - see its README.md. The verdicts come
+// from the selected preset (rune-presets.ts).
 
 import {
   resolveRecipe,
   type CombinationTable,
   type Combination,
 } from "./rune-identity";
+import type { RuneGroup } from "./rune-groups";
 
-/**
- * How good a rune is to PROPAGATE. Note that "unrated" is its own state, not a
- * synonym for "neutral": neutral is a claim that the rune is harmless, unrated
- * means nobody has judged it and the UI should say so. Most runes are unrated
- * on purpose - see the ratings file's own notes.
- */
-export type RuneRating = "great" | "good" | "neutral" | "poor" | "unrated";
-
-export interface RuneRatingEntry {
-  id: string;
-  rating: Exclude<RuneRating, "unrated">;
-  /** Separate from the rating, because a rune can pay well and still kill you (Oath). */
-  dangerous?: boolean;
-  why?: string;
-  source?: string;
-  confidence?: string;
-}
-
+/** The shipped ratings, which are the "Default" preset. A rune without an entry is Neutral. */
 export interface RuneRatingsFile {
-  runes: RuneRatingEntry[];
+  runes: Array<{
+    id: string;
+    group: RuneGroup;
+    why?: string;
+    source?: string;
+    confidence?: string;
+  }>;
+  /** old rune id to the current one, for the player's presets (rune-presets.ts) */
+  renamed?: Record<string, string>;
 }
 
 export interface RuneVerdict {
-  rating: RuneRating;
-  dangerous: boolean;
+  group: RuneGroup;
   why: string | null;
 }
 
-const UNRATED: RuneVerdict = { rating: "unrated", dangerous: false, why: null };
+/** By rune id, for the selected preset. A rune that isn't in it is Neutral. */
+export type RuneVerdicts = ReadonlyMap<string, RuneVerdict>;
 
-/**
- * A rune's propagation verdict. A rune with no entry reports "unrated" rather
- * than defaulting to anything - a wrong rating here would send you
- * after a bad rune, which is worse than saying nothing.
- */
-export function runeVerdict(
-  ratings: RuneRatingsFile | null,
-  runeId: string | null,
-): RuneVerdict {
-  if (!runeId || !ratings) return UNRATED;
-  const entry = ratings.runes.find((r) => r.id === runeId);
-  if (!entry) return UNRATED;
-  return { rating: entry.rating, dangerous: entry.dangerous ?? false, why: entry.why ?? null };
+const NEUTRAL: RuneVerdict = { group: "neutral", why: null };
+
+export function verdictOf(verdicts: RuneVerdicts | null, runeId: string): RuneVerdict {
+  return verdicts?.get(runeId) ?? NEUTRAL;
 }
 
 let combinationsPromise: Promise<CombinationTable> | null = null;
@@ -70,7 +50,7 @@ async function fetchJson<T>(path: string, fallback: T, label: string): Promise<T
     return (await resp.json()) as T;
   } catch (e) {
     // Degrade rather than throw: without these files every rune simply reports
-    // as unknown/unrated, which is a usable (if useless) state. Throwing here
+    // as unknown or Neutral, which is a usable (if useless) state. Throwing here
     // would take the whole widget down, including the reward pricing, which
     // still works from the parsed name alone.
     console.error(`[tonna-expedition] Failed to load ${label} - runes will show as unresolved.`, e);
@@ -88,7 +68,7 @@ export function loadCombinationTable(): Promise<CombinationTable> {
   return combinationsPromise;
 }
 
-/** The propagation ratings. Fetched once. */
+/** The shipped ratings. Fetched once. No runes means that it failed to load. */
 export function loadRuneRatings(): Promise<RuneRatingsFile> {
   ratingsPromise ??= fetchJson<RuneRatingsFile>(
     "data/expedition/rune-ratings.json",
@@ -104,8 +84,7 @@ export interface ResolvedRune {
    * runes at all (name-first), so null is not produced; the type keeps it for callers
    * that build a rune of their own. */
   runeId: string | null;
-  rating: RuneRating;
-  dangerous: boolean;
+  group: RuneGroup;
   why: string | null;
   /** this slot propagates to every later encounter in the chain; null when
    * vision did not settle it (no detection, or the panel's rows disagree). Null is "unknown", never "not gilded". */
@@ -171,7 +150,7 @@ export function trustedColumns(
  */
 export function resolveRowRunes(
   table: CombinationTable,
-  ratings: RuneRatingsFile | null,
+  verdicts: RuneVerdicts | null,
   rewardText: string,
   strip: RowStrip | null,
   gildedColumns: GildedColumns,
@@ -182,13 +161,12 @@ export function resolveRowRunes(
   const slots = found.recipe.runes;
   const aligned = cells.length === slots.length;
   return slots.map((runeId, index) => {
-    const verdict = runeVerdict(ratings, runeId);
+    const { group, why } = verdictOf(verdicts, runeId);
     return {
       index,
       runeId,
-      rating: verdict.rating,
-      dangerous: verdict.dangerous,
-      why: verdict.why,
+      group,
+      why,
       carriesForward: gildedColumns[index] ?? null,
       tier: aligned ? cells[index].tier : "none",
     };
@@ -203,13 +181,13 @@ export function resolveRowRunes(
 export function runesForRewardRow(
   trackRunes: boolean,
   table: CombinationTable | null,
-  ratings: RuneRatingsFile | null,
+  verdicts: RuneVerdicts | null,
   rewardText: string,
   strip: RowStrip | null,
   gildedColumns: GildedColumns,
 ): ResolvedRune[] {
   if (!trackRunes || !table) return [];
-  return resolveRowRunes(table, ratings, rewardText, strip, gildedColumns);
+  return resolveRowRunes(table, verdicts, rewardText, strip, gildedColumns);
 }
 
 export type { CombinationTable, Combination };

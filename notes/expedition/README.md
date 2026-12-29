@@ -91,12 +91,9 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   misses), so an over-wide calibration can still yield zero rune rows while prices keep
   resolving — a confusing failure worth suspecting early (the widget now shows a hint). There is no resolution
   scaling: it was tried and removed (rows found 270 to 195, FINDINGS R33).
-- `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
-  being bundled, meant to stay editable in an installed build. **It does not**
-  (docs audit, 2026-12-10): `renderer/dist` is packed inside `app.asar`
-  (`main/electron-builder.yml`), so an installed build has no loose file to edit.
-  Editing them in the app is ROADMAP §29. It's opinion;
-  most runes are deliberately `unrated`.
+- `rune-ratings.json` is the Default preset: opinion, and most runes are Neutral. A player's own
+  presets are in the app's config (`runePresets`), each a full list that never looks at Default,
+  so changing Default can't change them (`rune-presets.ts`).
 - `ExpeditionRow.vue` is rendered by both the widget and the settings preview,
   so the preview can't drift. Presentation rules live in `rune-display.ts`,
   parameterised by mode.
