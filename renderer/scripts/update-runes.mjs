@@ -21,13 +21,17 @@ import {
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { KNOWN_RUNES } from "./rune-ids.mjs";
-import { decodeEntities } from "./update-rune-combinations.mjs";
+import { decodeEntities, fromFileArg } from "./update-rune-combinations.mjs";
 
 export const SOURCE_URL = "https://poe2db.tw/us/Verisium_Remnant";
 const SYMBOL_HOST = "https://cdn.poe2db.tw/";
 
 // poe2db lists Bait with the Power rune's text and symbol, so nothing is known about it.
 const MAY_LACK_TEXT = "bait";
+
+// The image's name ends in the rune's name, which shows when the page mixes two up. The game
+// files call Volcanic "Gasp".
+const SYMBOL_NAME = { volcanic: "gasp" };
 
 /**
  * @typedef {object} RuneFact
@@ -119,19 +123,30 @@ export function parseMonsterRunes(html) {
 export function checkRunes(runes) {
   const problems = [];
   const seen = new Set();
-  const symbols = new Map();
   for (const { id, symbol, normal, power } of runes) {
     if (!KNOWN_RUNES.has(id)) problems.push(`${id}: unknown rune`);
     if (seen.has(id)) problems.push(`${id}: listed twice`);
     seen.add(id);
     if (id === MAY_LACK_TEXT && !symbol && !normal && !power) continue;
-    if (!normal?.length) problems.push(`${id}: no normal text`);
-    if (!power?.length) problems.push(`${id}: no Power text`);
+    // Title, "Monsters gain:" and at least one effect.
+    if (!normal || normal.length < 3) problems.push(`${id}: no normal text`);
+    if (!power || power.length < 3) problems.push(`${id}: no Power text`);
+    else if (normal && power[0] !== normal[0])
+      problems.push(`${id}: its Power text is titled "${power[0]}"`);
+    if (
+      [...(normal ?? []), ...(power ?? [])].some((l) =>
+        /^(Player|Normal|Power):/.test(l),
+      )
+    )
+      problems.push(`${id}: text from another part of the card`);
     if (!symbol?.startsWith(SYMBOL_HOST) || !symbol.endsWith(".webp"))
       problems.push(`${id}: no usable symbol (${symbol})`);
-    else if (symbols.has(symbol))
-      problems.push(`${id}: same symbol as ${symbols.get(symbol)}`);
-    else symbols.set(symbol, id);
+    else if (
+      ![id, SYMBOL_NAME[id] ?? id].some((n) =>
+        symbol.toLowerCase().endsWith(`${n}.webp`),
+      )
+    )
+      problems.push(`${id}: symbol of another rune (${symbol})`);
   }
   for (const id of KNOWN_RUNES)
     if (!seen.has(id)) problems.push(`${id}: missing`);
@@ -198,9 +213,7 @@ async function main(args) {
   const here = dirname(fileURLToPath(import.meta.url));
   const target = resolve(here, "../public/data/expedition/runes.json");
   const symbolDir = resolve(here, "../public/images/expedition/runes");
-  const fromFile = args.includes("--from-file")
-    ? args[args.indexOf("--from-file") + 1]
-    : null;
+  const fromFile = fromFileArg(args);
 
   const html = fromFile
     ? readFileSync(fromFile, "utf8")

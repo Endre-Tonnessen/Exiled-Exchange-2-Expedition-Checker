@@ -108,13 +108,16 @@ node scripts/update-runes.mjs --dry-run   # fetch, check, list changes
 node scripts/update-runes.mjs             # same, then write texts and symbols
 ```
 
-It refuses a page with a missing, unknown or doubled rune, or one without a text or symbol.
+It refuses a page with a missing, unknown or doubled rune, one without a text or symbol, or one
+where either belongs to another rune.
 **Bait** has neither here: poe2db lists it with Power's. A corrected page is read as it is.
 
 ## `rune-texts.json` — our wording, by hand
 
 What each rune does in plain words, normal and with Power, and the symbol's colour as on the
-reward panel. Rules: the game's numbers and nothing the game text doesn't say. Where both game
+reward panel. Rules: the game's numbers and nothing the game text doesn't say, with two exceptions: Bait names
+the one reward that uses it (from the recipes), and Power's "reward better" is from poe2db's own
+page for that rune. Where both game
 texts are equal, Power says "No difference listed."
 
 `for` holds the game text a wording was written from. When a refresh changes that text,

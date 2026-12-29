@@ -180,15 +180,23 @@ function diff(oldCombos, newCombos) {
   return { added, removed, retiered };
 }
 
+/** The path after --from-file, or null. A forgotten path must not become a live run. */
+export function fromFileArg(args) {
+  const at = args.indexOf("--from-file");
+  if (at === -1) return null;
+  const path = args[at + 1];
+  if (!path || path.startsWith("--"))
+    throw new Error("--from-file needs a path");
+  return path;
+}
+
 async function main(args) {
   const here = dirname(fileURLToPath(import.meta.url));
   const target = resolve(
     here,
     "../public/data/expedition/rune-combinations.json",
   );
-  const fromFile = args.includes("--from-file")
-    ? args[args.indexOf("--from-file") + 1]
-    : null;
+  const fromFile = fromFileArg(args);
 
   let html;
   if (fromFile) {

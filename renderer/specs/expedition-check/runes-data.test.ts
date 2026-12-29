@@ -65,22 +65,17 @@ describe("our wording", () => {
     ).toEqual({ normal, power });
   });
 
-  it.each(all)(
-    "%s: has both texts, and no number the game's text lacks",
-    (id) => {
-      const { normal, power } = wordings[id];
-      const source = [
-        ...(game(id).normal ?? []),
-        ...(game(id).power ?? []),
-      ].join("\n");
-      const known = new Set(source.match(/\d+/g));
-      for (const text of [normal, power]) {
-        expect(text.trim()).not.toBe("");
-        for (const n of text.match(/\d+/g) ?? [])
-          expect(known, text).toContain(n);
-      }
-    },
-  );
+  // Each text against its own side, so swapped numbers fail too.
+  it.each(all)("%s: only numbers the game's text has", (id) => {
+    for (const side of ["normal", "power"] as const) {
+      // "260% ..., up from 190%": the one wording that names the normal number as well.
+      const text = wordings[id][side].replace(/, up from \d+%/, "");
+      expect(text.trim()).not.toBe("");
+      const known = game(id)[side]?.join("\n").match(/\d+/g) ?? [];
+      for (const n of text.match(/\d+/g) ?? [])
+        expect(known, text).toContain(n);
+    }
+  });
 
   // Power is the Power rune itself, and nothing is known about Bait.
   it("says there is no difference exactly where the game lists none", () => {

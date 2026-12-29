@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { KNOWN_RUNES } from "../../scripts/rune-ids.mjs";
+import { fromFileArg } from "../../scripts/update-rune-combinations.mjs";
 import {
   checkRunes,
   diffRunes,
@@ -143,13 +144,30 @@ describe("a changed page is refused, naming the rune", () => {
       without("oath", [{ symbol: "https://example.com/x.webp" }]),
       /oath.*symbol/,
     ],
-    [
-      "two runes with one symbol",
-      without("oath", [{ symbol: rune.bond.symbol }]),
-      /symbol.*(oath|bond)/,
-    ],
   ])("%s", (_, list, problem) => {
     expect(checkRunes(list as RuneFact[]).join("\n")).toMatch(problem);
+  });
+
+  it("symbols swapped between two runes", () => {
+    const swapped = runes.map((r) =>
+      r.id === "fire"
+        ? { ...r, symbol: rune.cold.symbol }
+        : r.id === "cold"
+          ? { ...r, symbol: rune.fire.symbol }
+          : r,
+    );
+    expect(checkRunes(swapped)).toHaveLength(2);
+  });
+
+  it.each([
+    ["another rune's Power text", { power: rune.bond.power }],
+    ["a text with only a title", { normal: ["Oath Rune"] }],
+    [
+      "a neighbouring part of the card",
+      { power: [...rune.oath.power!, "Player:"] },
+    ],
+  ])("%s", (_, more) => {
+    expect(checkRunes(without("oath", [more])).join("\n")).toMatch(/^oath: /);
   });
 
   it("a renamed text label", () => {
@@ -184,4 +202,11 @@ it("isWebp tells an image from an error page", () => {
   expect(isWebp(Buffer.from("RIFF\x10\0\0\0WEBPVP8 ", "latin1"))).toBe(true);
   expect(isWebp(Buffer.from("<html>not found</html>"))).toBe(false);
   expect(isWebp(Buffer.alloc(0))).toBe(false);
+});
+
+it("--from-file without a path is refused, not read as a live run", () => {
+  expect(fromFileArg(["--dry-run"])).toBeNull();
+  expect(fromFileArg(["--from-file", "page.html"])).toBe("page.html");
+  expect(() => fromFileArg(["--from-file"])).toThrow(/path/);
+  expect(() => fromFileArg(["--from-file", "--dry-run"])).toThrow(/path/);
 });
