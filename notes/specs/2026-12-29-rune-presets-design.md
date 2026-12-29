@@ -138,7 +138,7 @@ New files in `renderer/src/web/expedition-check/`, each with one job:
 | `rune-groups.ts` | group ids and their meaning | nothing |
 | `rune-presets.ts` | read, resolve, and the edits: create, rename, delete, reset, move, select | groups |
 | `rune-share.ts` | `#RateMyRunes` text to ratings and back | groups |
-| `rune-info.ts` | loads `runes.json` and `rune-texts.json` | groups |
+| `rune-info.ts` | loads `rune-texts.json` (`runes.json` would add nothing the tab shows) | groups |
 | `settings-rune-ratings.vue` | the tab | all of the above |
 
 The first three are pure: no Vue, no config, no network. That is what makes them easy to test.

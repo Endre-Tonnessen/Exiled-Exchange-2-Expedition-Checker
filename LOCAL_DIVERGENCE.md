@@ -154,6 +154,8 @@ code rather than in generated data, costs nothing at merge time.
   `Shortcuts.ts` and `widgets.ts` are the two upstream edits most often.
   In `Config.ts`, `runePresets` is an optional field without a default or a migration: don't bump
   `configVersion` for it, that counter is upstream's.
+  In `SettingsWindow.vue`, the `expedition-check` case of `menuByType` lists two pages
+  (the widget's own and Rune ratings).
 
 ### 3b. A test runner in `main/`
 
@@ -186,7 +188,7 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 4. `expedition_check` strings in `app_i18n.json`
 
-- **Files:** `renderer/public/data/en/app_i18n.json` (+27, one contiguous block)
+- **Files:** `renderer/public/data/en/app_i18n.json` (one contiguous block, the Rune ratings tab's texts at its end)
 - **Why it exists:** the widget's UI strings have to live where the app loads
   strings from.
 - **This is the one local edit to generated, tracked data**, so it is the one row

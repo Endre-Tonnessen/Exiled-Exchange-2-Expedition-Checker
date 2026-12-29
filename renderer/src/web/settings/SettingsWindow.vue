@@ -142,6 +142,7 @@ import SettingsItemSearch from "../item-search/settings-item-search.vue";
 import SettingsLeveling from "../leveling/settings-leveling.vue";
 import SettingsLibrary from "../library/settings-library.vue";
 import SettingsExpedition from "../expedition-check/settings-expedition.vue";
+import SettingsRuneRatings from "../expedition-check/settings-rune-ratings.vue";
 import SettingsQuestTracker from "../quest-tracker/settings-quest-tracker.vue";
 import { disableWidget, enableWidget, findWidget } from "./utils";
 
@@ -355,7 +356,7 @@ function menuByType(type?: string) {
     case "library":
       return [[SettingsLibrary]];
     case "expedition-check":
-      return [[SettingsExpedition]];
+      return [[SettingsExpedition, SettingsRuneRatings]];
     case "quest-tracker":
       return [[SettingsQuestTracker]];
     default:
