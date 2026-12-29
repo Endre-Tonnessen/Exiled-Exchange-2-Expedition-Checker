@@ -94,7 +94,7 @@ It lives in `public/data/` so that it can be fetched at runtime rather than bund
 **The original aim, that it stays editable in an installed build, does not hold
 (corrected 2026-12-10):** `renderer/dist` is packed inside `app.asar`
 (`main/electron-builder.yml`), so an installed build has no loose copy to edit. Making
-it editable (an override in the user data folder, say) is on the ROADMAP §18 list; no
+it editable in the app is ROADMAP §29; no
 code has changed yet. Each entry carries a `why`, a `source`, and an honest
 `confidence`; the provenance of the first ratings, including which claims are well-supported
 and which came from search summaries behind a 403, is in

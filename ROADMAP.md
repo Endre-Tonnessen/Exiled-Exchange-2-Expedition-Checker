@@ -674,6 +674,65 @@ edge of the rows, about 40 px at 4K, which this is meant to catch.
 
 ---
 
+## 29. Set your own rune ratings in the app
+
+**What:** a window in the app that shows every rune under its category, where the owner moves
+runes between categories. The colours say what each category means, the same ones as the widget.
+With it, **go through the shipped ratings again.**
+
+**Why:** what makes a rune bad depends on the build (owner, 2026-12-29). A caster that lives off
+ailments is badly hurt by runes that protect monsters from shock, chill or ignite; another
+character has other problems. One fixed list can't say that.
+
+**Where things are**
+
+- Ratings: `renderer/public/data/expedition/rune-ratings.json`. 10 of the 34 runes are rated;
+  the rest show as "no opinion recorded". An installed build can't edit it, as it sits inside
+  `app.asar`.
+- Loading and verdict: `rune-value.ts` (`loadRuneRatings`, `runeVerdict`). Colours and the danger
+  mark: `rune-display.ts`. One rune's name: `RuneName.vue`, to reuse in the window. All in
+  `renderer/src/web/expedition-check/`.
+- Settings: `settings-expedition.vue`, stored in `ExpeditionWidget`
+  (`renderer/src/web/overlay/widgets.ts`).
+
+**Already known**
+
+- **Rating and danger are separate** (2026-12-27): colour is how well a rune pays, the red outline
+  and `!` mean dangerous. "Bad for my build" is closer to danger than to pay, so the window must
+  let the owner set both.
+- **Our docs lack the effect of 20 runes** (`EXPEDITION_LEAGUE_MECHANIC.md` §5, "Tier not
+  confirmed"). Without the effects nobody can tell which ones hurt a build. Vision reflects shock
+  and chill; which runes protect against ailments is not looked up yet.
+- **Bait** is only in the Krillson's Bay Key recipe.
+
+**First step:** get all 34 effects from poe2db. Then go through the ratings with the owner, and
+draw the window before building it.
+
+**Suggested, for the owner to decide**
+
+- Save only the changes, on top of the shipped ratings, so later updates still reach the runes
+  the owner left alone. Give each rune and the whole list a reset.
+- Show each rune's effect in the window, as that is what the choice rests on.
+
+**Open questions**
+
+- One set of ratings, or one per character? If several, how to switch: by hand, or from the
+  character the quest tracker already knows?
+- Are today's categories enough (great, good, neutral, poor, no opinion, plus dangerous), or does
+  "my build can't handle this" need its own look?
+- Moving runes: drag and drop, or a click on a category? Is it a part of the settings or a window
+  of its own?
+
+**Must stay true:** prices and rune detection don't change; with rune tracking off, nothing is
+loaded; rows stay one line.
+
+**Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
+is another tool's personal rune order.
+
+**Status:** not started. Owner's request, 2026-12-29.
+
+---
+
 ## Adding to this file
 
 Keep an entry to: what, why, where the code is, what's already been figured out,
