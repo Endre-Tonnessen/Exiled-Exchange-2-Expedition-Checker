@@ -706,7 +706,7 @@ character has other problems. One fixed list can't say that.
 the data and its refresh in [the data README](renderer/public/data/expedition/README.md).
 
 **Must stay true:** prices and rune detection don't change; with rune tracking off, the widget
-loads nothing; rows stay one line.
+loads no ratings and detects no runes; rows stay one line.
 
 **When all of it is built: look up what poe2db doesn't say** (owner, 2026-12-29). Until then the
 texts say only what poe2db says. Say which source each addition comes from, and how sure it is.

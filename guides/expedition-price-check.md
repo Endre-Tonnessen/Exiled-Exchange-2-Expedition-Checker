@@ -67,10 +67,11 @@ opinion, in [`rune-ratings.json`](../renderer/public/data/expedition/rune-rating
 
 What makes a rune bad depends on your character, so you can rate every rune yourself. A set of
 ratings is a **preset**. Open the Expedition widget's settings and pick **Rune ratings** in the
-menu.
+menu. To see the ratings in game, choose **Gold-framed runes** or **Every rune** under
+**Rune tracking**.
 
 - **Drag a rune** to another row: Great, Good, Risky, Poor, Avoid or Neutral. The rows are the
-  looks in the table above; Neutral is white.
+  looks in the table above; Neutral is white in game and grey here.
 - **Point at or click a rune** to read what it does, normally and with a Power rune. Point at a
   row's name to see what the group means.
 - A blue dot marks a rune you rate differently from Default. **new** marks a rune added by an
@@ -83,8 +84,8 @@ menu.
   from Default plus your change.
 - **New** copies the selected preset. **Rename**, **Delete** and **Reset** (back to today's
   Default) work on your own presets; Delete and Reset ask first.
-- Pick the preset for each character here or under **Rune tracking**. It can't be switched on the
-  in-game box.
+- Pick the preset that fits the character you play, here or under **Rune tracking**. The app
+  doesn't switch by itself, and the in-game box has no menu for it.
 - **An app update never changes your presets.** A rune added by an update is Neutral in them.
   Default users get our new ratings.
 

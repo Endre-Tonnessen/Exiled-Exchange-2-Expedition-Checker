@@ -27,17 +27,23 @@ the order. Run from `renderer/`.
    ```
 
 2. **If a rune is new, renamed or gone**, the scripts or the tests fail. Every rune id is listed
-   once, in `renderer/scripts/rune-ids.mjs` (`KNOWN_RUNES`). Find out which case it is, then:
+   once, in `renderer/scripts/rune-ids.mjs` (`KNOWN_RUNES`). A rename shows as one new and one
+   gone rune: confirm it in the patch notes or with the owner. Then:
 
    | Case | Change |
    |---|---|
-   | New | Add it to `KNOWN_RUNES`, to the end of `EVER_SHIPPED` in `specs/expedition-check/rune-ratings-data.test.ts`, and to `rune-texts.json`. |
+   | New | Add it to `KNOWN_RUNES`, to the end of `EVER_SHIPPED` in `specs/expedition-check/rune-ratings-data.test.ts`, and to `rune-texts.json`, in alphabetical order; fill its `for` from `runes.json` after step 3. |
    | Renamed | As new, but replace the old id in `KNOWN_RUNES`, `rune-texts.json` and `rune-ratings.json`, and add `"renamed": { "oldid": "newid" }` beside `runes` in `rune-ratings.json`, every old id straight to the current one. Never just swap the id: presets would lose the choice. |
    | Gone | Remove it from `KNOWN_RUNES`, `rune-texts.json` and `rune-ratings.json`, and add it to `REMOVED` in that test. Presets keep their choice, unused. |
 
+   `EVER_SHIPPED` and `REMOVED` only ever grow. When a **rated** rune is renamed or gone, the
+   test "the groups are the owner's choice" fails too: change its list with the owner.
+
    Then dry run again.
 
-3. **Write:** run both scripts without `--dry-run`. What each one refuses is below.
+3. **Write:** run both scripts without `--dry-run`. What each one refuses is below. The recipe
+   script refuses fewer recipes than before. If the patch notes confirm that recipes are gone,
+   lower `MIN_RECIPES` in it to the new count.
 4. **Reread the wordings.** `specs/expedition-check/runes-data.test.ts` names each rune whose
    game text changed. It also lists the symbol colours, so a new rune goes there too.
 5. **Rate new runes with the owner.** Until then they are Neutral. A changed Default is also the
@@ -45,7 +51,12 @@ the order. Run from `renderer/`.
 6. **Update the docs:** the recipe count and "Last refresh" below, the table in
    [mechanic doc's rune table](../../../../notes/expedition/EXPEDITION_LEAGUE_MECHANIC.md#5-rune-tiers-blue--purple--gold-and-known-effects), and the dates in
    `notes/EXTERNAL_RESOURCES.md`.
-7. **Run the renderer tests:** `npx --no -- vitest run`.
+7. **Run the renderer tests:** `npx --no -- vitest run`. Some hold numbers that follow the data:
+   the recipe count (`rune-identity.test.ts`), the rune count
+   (`specs/mounted/rune-ratings-tab.test.ts`), and `update-runes.test.ts`, whose fixture
+   `specs/fixtures/expedition/monster-runes.html` is the page's Monster Runes section. Update
+   them. If `rune-replay` fails, never re-record its baseline for a data change, which would lower
+   its floors: older captures are graded with the recipes of their day (`old-recipes.json`, below).
 
 ## `rune-combinations.json` — game data
 

@@ -231,4 +231,4 @@ untested; see [ROADMAP §5](../../ROADMAP.md).
 - Palsteron, [Ultimate PoE2 Expedition Guide for Patch 1.0](https://www.youtube.com/watch?v=LWTuJyAirXg).
 - [Gnejs Expedition pages](https://poe.gnejs.app/poe2/expedition), compared in
   [poe-gnejs-expedition.md](../prior-art/poe-gnejs-expedition.md).
-- §5: RuneshapePriceChecker's rune catalog (MIT), for effects and the first tiers.
+- §5: poe2db for effects and colours; RuneshapePriceChecker's rune catalog (MIT) for Time's first tier.
