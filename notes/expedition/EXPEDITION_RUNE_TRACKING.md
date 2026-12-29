@@ -92,6 +92,8 @@ runes.
   Remnant, and the choice promises "only the runes that stay".
 - **`runes ?` when the frames could not be read,** because gilding is the least reliable step
   and "no gilding found" must not look like "missed it".
+- **One group per rune** (`rune-groups.ts`; owner, 2026-12-29): Great, Good, Risky, Poor, Avoid,
+  Neutral. The selected preset decides (`rune-presets.ts`); without one, the shipped Default.
 
 ## Still open
 

@@ -124,42 +124,27 @@ texts are equal, Power says "No difference listed."
 `specs/expedition-check/runes-data.test.ts` fails for the rune: reread the wording, correct
 it, then copy the new text into `for`.
 
-## `rune-ratings.json` — opinion, and meant to be edited
+## `rune-ratings.json` — opinion: the Default preset
 
-**Not game data.** A judgement about how much you want each rune propagated
-through the rest of an Expedition chain, seeded from community write-ups
-because this repo's owner is not an expert in the mechanic — which is the whole
-reason the feature exists.
-
-Ten runes are rated; every other rune is deliberately absent and displays as
-**unrated** rather than defaulting to neutral. A wrong rating here is worse
-than no rating, because it would send you after a bad rune.
-
-It lives in `public/data/` so that it can be fetched at runtime rather than bundled.
-**The original aim, that it stays editable in an installed build, does not hold
-(corrected 2026-12-10):** `renderer/dist` is packed inside `app.asar`
-(`main/electron-builder.yml`), so an installed build has no loose copy to edit. Making
-it editable in the app is ROADMAP §29; no
-code has changed yet. Each entry carries a `why`, a `source`, and an honest
-`confidence`; the provenance of the first ratings, including which claims are well-supported
-and which came from search summaries behind a 403, is in
-`own/ocr-playground/rune-value/SOURCE.md`.
-
-Expect ratings to shift between patches. The `oath` entry is disputed: game text only
-says a monster summons allies, and "immortal waves, no loot" is unconfirmed. It is
-rated `good` and marked `dangerous`: profitable but dangerous (owner decision 2026-12-27).
-Re-check after a major update.
-
-### Editing it
-
-Add or change an entry under `runes`:
+**Not game data.** How much each rune is wanted when it stays for the rest of an Expedition
+chain, from community write-ups and the owner's judgement. The app calls it **Default**. A rune
+without an entry is Neutral.
 
 ```json
-{ "id": "oath", "rating": "good", "dangerous": true, "why": "...", "source": "...", "confidence": "..." }
+{ "id": "oath", "group": "risky", "why": "...", "source": "...", "confidence": "..." }
 ```
 
-`rating` must be one of `great`, `good`, `neutral`, `poor`. `dangerous` is optional and
-separate from the rating: the widget adds a red outline and `!`. Remove an
-entry entirely to put that rune back to `unrated`. The file is read once at
-startup, so restart the app (or reopen the overlay) after editing. In a dev
-checkout this works; in an installed build it does not, see above.
+`group` is one of the file's own `groups`. `why` shows in the rune's tooltip while the rune is in
+the group we gave it. How well-supported the first ratings were is in
+`own/ocr-playground/rune-value/SOURCE.md`.
+
+**Changing Default is the owner's call,** and `specs/expedition-check/rune-ratings-data.test.ts`
+holds the current choice. It never changes a preset a player made: those list their own runes
+(`renderer/src/web/expedition-check/rune-presets.ts`).
+
+**When GGG renames a rune,** add `"renamed": { "oldid": "newid" }` beside `runes`, every old id
+straight to the current one. Presets then keep their choice.
+
+Expect ratings to shift between patches. Oath is disputed: the game text only says a monster
+summons allies, and "immortal waves, no loot" is unconfirmed. It is `risky`: profitable but
+dangerous (owner, 2026-12-27). Re-check after a major update.

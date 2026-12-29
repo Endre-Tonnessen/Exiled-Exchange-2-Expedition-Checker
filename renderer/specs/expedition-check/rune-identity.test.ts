@@ -16,7 +16,6 @@ import {
   type Combination,
   type CombinationTable,
 } from "@/web/expedition-check/rune-identity";
-import { runeVerdict } from "@/web/expedition-check/rune-value";
 
 const realTable: CombinationTable = JSON.parse(
   readFileSync(
@@ -311,35 +310,6 @@ describe("resolveRecipe - against the real shipped table", () => {
     expect(bad).toEqual([]);
     // ~5s alone, longer under a loaded full run: ~36k fuzzy scans of the table.
   }, 60_000);
-});
-
-describe("runeVerdict", () => {
-  const ratings = {
-    runes: [
-      { id: "opulent", rating: "great" as const, why: "rarity on every later encounter" },
-      { id: "oath", rating: "good" as const, dangerous: true, why: "summons allies" },
-    ],
-  };
-
-  it("returns the recorded rating and reason", () => {
-    expect(runeVerdict(ratings, "oath")).toEqual({
-      rating: "good",
-      dangerous: true,
-      why: "summons allies",
-    });
-  });
-
-  it("reports unrated - never neutral - for a rune with no entry", () => {
-    // The distinction matters: neutral is a claim that the rune is harmless,
-    // unrated means nobody has judged it. Defaulting to neutral would quietly
-    // imply a recommendation nobody made.
-    expect(runeVerdict(ratings, "bond")).toEqual({ rating: "unrated", dangerous: false, why: null });
-  });
-
-  it("reports unrated for an unidentified rune or a missing ratings file", () => {
-    expect(runeVerdict(ratings, null).rating).toBe("unrated");
-    expect(runeVerdict(null, "opulent").rating).toBe("unrated");
-  });
 });
 
 // Ported from the removed lookupCombination tests: what they pinned (a first real

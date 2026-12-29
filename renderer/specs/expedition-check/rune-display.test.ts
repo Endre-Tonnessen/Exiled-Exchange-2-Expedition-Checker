@@ -3,27 +3,29 @@ import {
   gildingUnread,
   migrateRuneDisplay,
   runeClass,
+  runeFrame,
   runeTitle,
   runesToShow,
   showsDanger,
   type RuneDisplayMode,
 } from "@/web/expedition-check/rune-display";
+import { RUNE_GROUPS, type RuneGroup } from "@/web/expedition-check/rune-groups";
 import type { ResolvedRune } from "@/web/expedition-check/rune-value";
 
 const rune = (
   index: number,
   runeId: string,
-  rating: ResolvedRune["rating"],
+  group: RuneGroup,
   carriesForward: boolean | null,
-  dangerous = false,
-): ResolvedRune => ({ index, runeId, rating, dangerous, why: null, carriesForward, tier: "none" });
+  why: string | null = null,
+): ResolvedRune => ({ index, runeId, group, why, carriesForward, tier: "none" });
 
 describe("runesToShow", () => {
   const row = [
     rune(0, "time", "good", false),
     rune(1, "wisdom", "poor", true),
     rune(2, "opulent", "great", null),
-    rune(3, "tidal", "unrated", true),
+    rune(3, "tidal", "neutral", true),
   ];
 
   // FINDINGS R61: naming only great and dangerous left 266 of 322 recipes blank, which looked
@@ -33,7 +35,7 @@ describe("runesToShow", () => {
   });
 
   it("gilded: a plain dangerous rune is not shown, it does not stay (owner)", () => {
-    expect(runesToShow([rune(0, "oath", "good", false, true)], "gilded")).toEqual([]);
+    expect(runesToShow([rune(0, "oath", "risky", false)], "gilded")).toEqual([]);
   });
 
   it("all: every rune in the game's order", () => {
@@ -41,36 +43,41 @@ describe("runesToShow", () => {
   });
 });
 
-describe("runeClass", () => {
-  it("only a gilded rune gets its rating's colour and the gold underline", () => {
-    expect(runeClass(rune(0, "a", "good", true))).toMatch(/text-green-400.*decoration-yellow-500/);
-    expect(runeClass(rune(0, "a", "great", true))).toMatch(/bg-green-800.*decoration-yellow-500/);
-    expect(runeClass(rune(0, "a", "unrated", true))).toContain("decoration-yellow-500");
-  });
+describe("how a rune looks", () => {
+  const look = (group: RuneGroup, carries: boolean | null) => {
+    const r = rune(0, "a", group, carries);
+    return { text: runeClass(r), frame: runeFrame(r), mark: showsDanger(r) };
+  };
 
-  it("a plain or unread rune looks the same whatever its rating: no alarm for this Remnant only", () => {
-    const plain = runeClass(rune(0, "a", "unrated", false));
-    for (const carries of [false, null]) {
-      expect(runeClass(rune(0, "a", "poor", carries))).toBe(plain);
-      expect(runeClass(rune(0, "a", "great", carries))).toBe(plain);
+  it("a gilded rune shows its group", () => {
+    expect(look("great", true).text).toMatch(/bg-green-800/);
+    expect(look("good", true).text).toMatch(/text-green-400/);
+    expect(look("poor", true).text).toMatch(/text-orange-400/);
+    expect(look("neutral", true).text).toMatch(/text-gray-200/);
+    expect(look("risky", true).text).toBe(look("good", true).text);
+    expect(look("risky", true).frame).toMatch(/border-red-600/);
+    expect(look("avoid", true).frame).toMatch(/bg-red-800/);
+    expect(look("avoid", true).text).toMatch(/text-white/);
+    for (const group of RUNE_GROUPS) {
+      expect(look(group, true).text).toContain("decoration-yellow-500");
+      expect(look(group, true).mark).toBe(group === "risky" || group === "avoid");
     }
-    expect(plain).not.toMatch(/bg-|decoration/);
-  });
-});
-
-describe("showsDanger", () => {
-  it("marks a gilded dangerous rune, whatever its rating", () => {
-    expect(showsDanger(rune(0, "oath", "good", true, true))).toBe(true);
-    expect(showsDanger(rune(0, "power", "great", true, false))).toBe(false);
   });
 
-  it("does not mark a plain or unread one: it affects this Remnant only, or is unknown", () => {
-    expect(showsDanger(rune(0, "oath", "good", false, true))).toBe(false);
-    expect(showsDanger(rune(0, "oath", "good", null, true))).toBe(false);
+  it("no two groups look the same", () => {
+    const looks = RUNE_GROUPS.map((group) => JSON.stringify(look(group, true)));
+    expect(new Set(looks).size).toBe(RUNE_GROUPS.length);
   });
 
-  it("leaves the rating's colour alone, so a dangerous rune can still read as a plus", () => {
-    expect(runeClass(rune(0, "oath", "good", true, true))).toBe(runeClass(rune(0, "bond", "good", true)));
+  it("only the two dangerous groups get a frame", () => {
+    for (const group of ["great", "good", "poor", "neutral"] as const)
+      expect(look(group, true).frame).toBe("");
+  });
+
+  it("a plain or unread rune looks the same in every group: no alarm for this Remnant only", () => {
+    for (const group of RUNE_GROUPS)
+      for (const carries of [false, null])
+        expect(look(group, carries)).toEqual({ text: "text-gray-500", frame: "", mark: false });
   });
 });
 
@@ -93,9 +100,9 @@ describe("runeTitle", () => {
     expect(runeTitle(rune(0, "a", "good", false))).not.toMatch(/every later one|not read/);
   });
 
-  it("says that a rune is dangerous", () => {
-    expect(runeTitle(rune(0, "a", "good", true, true))).toContain("(good, dangerous)");
-    expect(runeTitle(rune(0, "a", "good", true))).not.toContain("dangerous");
+  it("says the group, and the reason when there is one", () => {
+    expect(runeTitle(rune(0, "oath", "risky", true, "allies"))).toMatch(/^oath \(risky\)[\s\S]*\nallies$/);
+    expect(runeTitle(rune(0, "oath", "avoid", false))).toBe("oath (avoid)");
   });
 });
 

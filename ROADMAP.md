@@ -716,9 +716,8 @@ character has other problems. One fixed list can't say that.
 
 **Already known**
 
-- **Rating and danger are separate** (2026-12-27): colour is how well a rune pays, the red outline
-  and `!` mean dangerous. "Bad for my build" is closer to danger than to pay, so the window must
-  let the owner set both.
+- **One group per rune** (owner, 2026-12-29), which says both how well it pays and whether it is
+  dangerous: Great, Good, Risky, Poor, Avoid, Neutral.
 - **Our docs lack the effect of 20 runes** (`EXPEDITION_LEAGUE_MECHANIC.md` §5, "Tier not
   confirmed"). Without the effects nobody can tell which ones hurt a build. Vision reflects shock
   and chill; which runes protect against ailments is not looked up yet.
@@ -732,15 +731,6 @@ draw the window before building it.
 - ~~Save only the changes, on top of the shipped ratings.~~ Decided otherwise 2026-12-29: a preset is
   a full list, so changing the shipped ratings can't change it.
 - Show each rune's effect in the window, as that is what the choice rests on.
-
-**Open questions**
-
-- One set of ratings, or one per character? If several, how to switch: by hand, or from the
-  character the quest tracker already knows?
-- Are today's categories enough (great, good, neutral, poor, no opinion, plus dangerous), or does
-  "my build can't handle this" need its own look?
-- Moving runes: drag and drop, or a click on a category? Is it a part of the settings or a window
-  of its own?
 
 **Must stay true:** prices and rune detection don't change; with rune tracking off, nothing is
 loaded; rows stay one line.
@@ -756,8 +746,8 @@ texts say only what poe2db says. Say which source each addition comes from, and 
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 
-**Status:** designed, not built: `notes/specs/2026-12-29-rune-presets-design.md`, which answers
-the questions above. §30, which it builds on, is done.
+**Status:** being built, task by task: `notes/plans/2026-12-29-rune-presets.md`, from the design in
+`notes/specs/2026-12-29-rune-presets-design.md`. §30, which it builds on, is done.
 
 ---
 

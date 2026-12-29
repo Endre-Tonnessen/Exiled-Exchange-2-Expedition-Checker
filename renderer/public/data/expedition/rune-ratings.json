@@ -1,92 +1,101 @@
 {
   "_curatedBy": "Endre-Tonnessen (tonna-expedition)",
   "_note": "These ratings are subjective and may not be optimal. Review and update them, especially after a new league or balance patch.",
-  "_description": "How GOOD each Ezomyte Runeshape is to PROPAGATE. This is a VALUE JUDGEMENT, not game data - unlike rune-icons/manifest.json (what a rune is) or rune-combinations/data.json (which runes make what), what follows is opinion and is meant to be edited. Seeded 2026-09-14 from community write-ups (see SOURCE.md for who said what and how much to trust it), because the project owner is not an expert in this mechanic - which is the whole reason the tool exists. Runes with no entry report 'unrated' rather than defaulting to neutral.",
-  "ratings": {
-    "great": "Pays the propagation slot back on every later encounter - take it over a better immediate reward.",
-    "good": "Worth propagating.",
-    "neutral": "Situational - no clear consensus either way.",
-    "poor": "Adds difficulty without adding reward."
+  "_description": "The Default preset: how much each rune is wanted when it stays for the rest of the chain. OPINION, not game data (that is runes.json). A rune without an entry is Neutral. Players make their own presets in the app; a change here never changes those.",
+  "groups": {
+    "great": "Worth taking a lower price for.",
+    "good": "A plus.",
+    "risky": "Pays well, but can kill you.",
+    "poor": "A small minus.",
+    "avoid": "Ruins the run. Depends on the character, so Default has none.",
+    "neutral": "Makes no difference, or not rated yet."
   },
-  "_dangerous": "Optional, separate from the rating: \"dangerous\": true marks a rune that can kill you, however well it pays. The widget outlines it in red with a '!'.",
   "_principle": "The rule every source agrees on: favour runes that PAY YOU BACK - rarity, quantity, currency, artifacts - over runes that only add difficulty. And a rune already propagating adds nothing if picked again, so a row whose highlighted rune you already carry is a wasted pick.",
+  "_renamed": "When GGG renames a rune, add \"renamed\": { \"oldid\": \"newid\" } beside \"runes\", always straight to the current id, so presets keep their choice.",
   "runes": [
     {
       "id": "opulent",
-      "rating": "great",
+      "group": "great",
       "why": "Increased Monster Rarity on every remaining encounter. Described as 'the most valuable rune by far' and one to 'prioritise above all else'; the classic case for taking a worse immediate reward. In a gold frame it affects the Remnant you pick it on and every later one, so reach it EARLY.",
       "source": "mmopixel Expedition farming guide + boostmatch Remnants guide (community write-ups); tier 'gold' independently in rune-icons/manifest.json",
       "confidence": "high - multiple independent write-ups agree and it matches the mechanic's own logic"
     },
     {
       "id": "oath",
-      "rating": "good",
-      "dangerous": true,
+      "group": "risky",
       "why": "Profitable but DANGEROUS (owner decision 2026-12-27). Game text (poe2db) says only that a monster summons allies: more monsters to kill, in this fight and every later one in the chain. Take it if your build copes. 'Immortal waves, no loot' (timesaver.gg and others) is UNCONFIRMED; a community thread reports the opposite (several extra waves work like a large pack-size buff, with a bug that can leave monsters unkillable, July 2026). Re-check after a patch.",
       "source": "poe2db Oath Rune (game text: 'A Monster summons Allies'); disputed community reports: timesaver.gg (bad pick) versus the r/PathOfExile2 thread of 2026-07-25 (strong). Our notes/expedition/AUDIT.md rows M-47 and R-17.",
       "confidence": "low - community sources contradict each other and the game text settles neither side; the rating is the owner's judgement"
     },
     {
       "id": "life",
-      "rating": "poor",
+      "group": "neutral",
       "why": "Shared Life: the pack shares its life, so monsters are tankier with no reward attached. Older write-ups warn against stacking it with Soul.",
       "source": "Community opinion, read 2026-12-27: C tier, 'Poor loot reports' and a suggested skip in the guides read; Raid Relay calls it 'Fine'. Not game text.",
       "confidence": "low - community opinion only; no one published loot numbers"
     },
     {
       "id": "soul",
-      "rating": "good",
+      "group": "good",
       "why": "Union of Souls. Each kill makes the rest of the pack stronger (Raid Relay), so fights get harder as they go, but guides rate it worth taking. Older write-ups warn against stacking it with Life.",
       "source": "Community opinion, read 2026-12-27: Worst Guides Ever (A tier), Conquest Capped (A tier, seen only in a search summary), epoe.io (worth considering), Palsteron ('nice'), Raid Relay ('Fine'). Effect name from the game.",
       "confidence": "medium - several guides agree, but all are opinion; no one published loot numbers"
     },
     {
       "id": "wisdom",
-      "rating": "poor",
+      "group": "neutral",
       "why": "Increased Experience - a reward modifier, but not one that pays in loot. Community routing advice is explicitly to SKIP Wisdom when taking it would break an Opulent chain, and that it can be worth passing on a high-slot Remnant that forces Wisdom. Worth having only when nothing better is on offer.",
       "source": "community opinion (routing advice; the guide named earlier is dropped as a weak source). Not game text.",
       "confidence": "low - community opinion. CORRECTS an earlier guess in this file that rated Wisdom 'good' purely because experience is a reward rather than a difficulty modifier. Left as a warning about seeding ratings from first principles."
     },
     {
       "id": "bond",
-      "rating": "good",
+      "group": "good",
       "why": "Increased chance to spawn Rare Monsters, and Rare Monsters have more Monster Modifiers; Rare Monsters may transfer a Mod on death (poe2db). More and stronger Rares means more rare drops, at the price of harder fights.",
       "source": "Gnejs site top list (community; Bond is in its top six); effect text from poe2db Bond Rune. Rating is community opinion.",
       "confidence": "medium - the Gnejs top list and the strategy thread both rank Bond high; the effect text is game data"
     },
     {
       "id": "power",
-      "rating": "great",
+      "group": "great",
       "why": "Upgrades all other Runic Modifiers on the Remnant to a more powerful and rewarding variant (poe2db Power Rune). Strengthens whatever else you propagate, so it pays most next to a good rune.",
       "source": "Palsteron's 1.0 Expedition video [20:02] puts Power first by far; also in the Gnejs site's top six. Effect text from poe2db Power Rune. In the top group by owner decision, 2026-12-27.",
       "confidence": "medium - one strong source plus a community list; no loot numbers"
     },
     {
       "id": "time",
-      "rating": "good",
+      "group": "good",
       "why": "Slain Monsters may respawn as a higher Rarity (effect text from RuneshapePriceChecker's catalog; single source).",
       "source": "Gnejs site top list (community; Time is in its top six). Rating is community opinion.",
       "confidence": "medium - on the Gnejs list and in the strategy thread; effect text single-source"
     },
     {
       "id": "death",
-      "rating": "good",
+      "group": "good",
       "why": "Slain Monsters may merge into stronger Monsters (effect text from RuneshapePriceChecker's catalog; single source).",
       "source": "Gnejs site top list (community; Death is in its top six). Rating is community opinion.",
       "confidence": "medium - on the Gnejs list and in the strategy thread; effect text single-source"
     },
     {
       "id": "rebirth",
-      "rating": "good",
+      "group": "good",
       "why": "Chance to Rebirth on death (effect text from RuneshapePriceChecker's catalog; single source).",
       "source": "Gnejs site top list (community; Rebirth is in its top six, not in the strategy thread). Rating is community opinion.",
       "confidence": "low - one community list only; effect text single-source"
+    },
+    {
+      "id": "bloodletting",
+      "group": "poor",
+      "why": "Monsters leech life, their hits cause Corrupted Blood, and you can't leech from them. Harder fights with nothing in return.",
+      "source": "owner's judgement, 2026-12-29; effect from poe2db (runes.json)",
+      "confidence": "medium - the effect is game text, the rating is opinion"
+    },
+    {
+      "id": "toxic",
+      "group": "poor",
+      "why": "Monsters poison you and may leave toxic bombs on death. Harder fights with nothing in return.",
+      "source": "owner's judgement, 2026-12-29; effect from poe2db (runes.json)",
+      "confidence": "medium - the effect is game text, the rating is opinion"
     }
-  ],
-  "_unrated": "Every other rune - including sky, ward, rage, stone, vision, volcanic, adaptive, arcane, celestial, prismatic, protective, tempest, tidal, toxic, cold, fire, lightning, electrocuting, bloodletting, cyclonic, earth, momentum, moon - has no entry on purpose. No community source found that rates them for PROPAGATION specifically, and inventing a rating risks sending you after a bad rune. They display as 'unrated'.",
-  "_suggestedLadder": {
-    "note": "Owner decision 2026-12-27: Opulent and Power on top, then an UNORDERED group of good runes. NOT read by any code.",
-    "order": ["opulent", "power"],
-    "good_unordered": ["bond", "time", "death", "rebirth", "oath", "soul"]
-  }
+  ]
 }

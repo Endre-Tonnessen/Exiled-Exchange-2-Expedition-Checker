@@ -152,6 +152,8 @@ code rather than in generated data, costs nothing at merge time.
   the entry on top of upstream's version; never resolve by taking a whole hunk
   from either side, because that is how a registration goes missing silently.
   `Shortcuts.ts` and `widgets.ts` are the two upstream edits most often.
+  In `Config.ts`, `runePresets` is an optional field without a default or a migration: don't bump
+  `configVersion` for it, that counter is upstream's.
 
 ### 3b. A test runner in `main/`
 
