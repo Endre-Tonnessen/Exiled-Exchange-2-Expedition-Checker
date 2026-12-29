@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { KNOWN_RUNES } from "../../scripts/rune-ids.mjs";
-import { RUNE_GROUPS } from "@/web/expedition-check/rune-groups";
+import { RUNE_GROUPS, toGroup } from "@/web/expedition-check/rune-groups";
 import type { RuneRatingsFile } from "@/web/expedition-check/rune-value";
 
 const ratings: RuneRatingsFile & { groups: Record<string, string> } =
@@ -69,6 +69,19 @@ const EVER_SHIPPED = (
 ).split(" ");
 /** Runes GGG took out of the game: their choices are kept, unused. */
 const REMOVED: string[] = [];
+
+/** Every group a preset may have been saved with. Only ever add to this list too. */
+const GROUPS_EVER_SHIPPED = "great good risky poor avoid neutral".split(" ");
+
+test("no preset loses a rating to a renamed group", () => {
+  expect(
+    GROUPS_EVER_SHIPPED.filter((group) => toGroup(group) === null),
+    "Renamed a group? Add the old name to RENAMED_GROUPS in rune-groups.ts.",
+  ).toEqual([]);
+  expect(
+    RUNE_GROUPS.filter((group) => !GROUPS_EVER_SHIPPED.includes(group)),
+  ).toEqual([]);
+});
 
 describe("no preset loses a rune to an update", () => {
   test("every id we ever shipped exists, is renamed or was removed", () => {

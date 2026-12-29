@@ -14,7 +14,7 @@
 // repeat, so none can run away on a long line.
 
 import type { RuneGroup } from "./rune-groups";
-import { MAX_NAME, cleanName } from "./rune-presets";
+import { MAX_NAME, cleanName, currentId, cut } from "./rune-presets";
 import type { RuneVerdicts } from "./rune-value";
 
 export const SHARE_MAX_TEXT = 4000;
@@ -41,9 +41,6 @@ const LOST_BEFORE_LABEL = /\s(?=(?:Great|Good|Risky|Poor|Avoid):)/i;
 const LOST_BEFORE_LINK = /\s(?=\/\/)/;
 /** Bold and code marks, which a chat program shows as looks and drops from a copy. */
 const MARKS = /`|\*\*/g;
-
-const cut = (text: string, length: number) =>
-  [...text].slice(0, length).join("").trim();
 
 export function formatShare(name: string, verdicts: RuneVerdicts): string {
   const line = ([label, group]: (typeof LABELS)[number]) => {
@@ -216,9 +213,7 @@ function parseOne(
     read = true;
     for (const typed of parsed.items) {
       if (typed === "" || typed === "-") continue;
-      const lower = typed.toLowerCase();
-      const id =
-        Object.entries(renamed).find(([old]) => old === lower)?.[1] ?? lower;
+      const id = currentId(typed.toLowerCase(), { renamed });
       if (current.includes(id) && !groups.has(id)) groups.set(id, parsed.group);
       else skipped.add(cut(typed, MAX_SKIPPED));
     }
