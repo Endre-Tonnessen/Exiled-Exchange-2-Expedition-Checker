@@ -378,7 +378,9 @@ docs", `notes/README.md`, `CLAUDE.md` where it is no longer true.
 - [ ] **Step 2:** findings to the owner, the agreed ones fixed with a test each, full check, merge.
 - [ ] **Step 3: Test build `runes3`** and the owner's last check: task 4's list, plus Share into Discord and
   Import back.
-- [ ] **Step 4:** when the owner says it works: ROADMAP §29 done, lasting parts of the spec into
+- [ ] **Step 4: Research** the effects poe2db doesn't give, listed in ROADMAP §29. New wordings go to the
+  owner with their sources first.
+- [ ] **Step 5:** when the owner says it works: ROADMAP §29 done, lasting parts of the spec into
   `EXPEDITION_RUNE_TRACKING.md`, spec and plan deleted. The release waits for the owner's word.
 
 ---

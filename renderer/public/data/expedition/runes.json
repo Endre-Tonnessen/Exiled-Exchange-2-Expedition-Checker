@@ -1,0 +1,598 @@
+{
+  "source": "https://poe2db.tw/us/Verisium_Remnant",
+  "fetchedUtc": "2026-12-29T16:42:31Z",
+  "runes": [
+    {
+      "id": "adaptive",
+      "normal": [
+        "Adaptive Rune",
+        "Monsters gain:",
+        "Adaptation",
+        "Adapt 1 times to the highest Elemental Damage Type of each Hit you take",
+        "30% less Damage taken of each Elemental Damage Type per matching Adaptation",
+        "adaptation duration ms [4000]",
+        "base max adaptations [1]"
+      ],
+      "power": [
+        "Adaptive Rune",
+        "Monsters gain:",
+        "Adaptation",
+        "Adapt 1 times to the highest Elemental Damage Type of each Hit you take",
+        "30% less Damage taken of each Elemental Damage Type per matching Adaptation",
+        "adaptation duration ms [4000]",
+        "base max adaptations [1]",
+        "double adaptation effect [1]"
+      ]
+    },
+    {
+      "id": "arcane",
+      "normal": [
+        "Arcane Rune",
+        "Monsters gain:",
+        "Extra Energy Shield",
+        "Trigger a Stunning nova when Energy Shield is depleted",
+        "base maximum life % to gain as total energy shield [30]"
+      ],
+      "power": [
+        "Arcane Rune",
+        "Monsters gain:",
+        "Extra Energy Shield",
+        "Trigger a Stunning nova when Energy Shield is depleted",
+        "base maximum life % to gain as total energy shield [60]"
+      ]
+    },
+    {
+      "id": "bait",
+      "normal": null,
+      "power": null
+    },
+    {
+      "id": "bloodletting",
+      "normal": [
+        "Bloodletting Rune",
+        "Monsters gain:",
+        "Life Leech",
+        "Cannot have Life Leeched from",
+        "Inflicts Corrupted Blood on Hit",
+        "Leech 190% of Physical Attack Damage as Life",
+        "Hits Inflict Corrupted Blood equal to 40% of Damage",
+        "base cannot have energy shield leeched from [1]",
+        "base cannot have life leeched from [1]"
+      ],
+      "power": [
+        "Bloodletting Rune",
+        "Monsters gain:",
+        "Life Leech",
+        "Cannot have Life Leeched from",
+        "Inflicts Corrupted Blood on Hit",
+        "Leech 260% of Physical Attack Damage as Life",
+        "Hits Inflict Corrupted Blood equal to 40% of Damage",
+        "base cannot have energy shield leeched from [1]",
+        "base cannot have life leeched from [1]"
+      ]
+    },
+    {
+      "id": "bond",
+      "normal": [
+        "Bond Rune",
+        "Monsters gain:",
+        "Rare Monsters may transfer a Mod on death",
+        "Remnant gains:",
+        "Increased chance to spawn Rare Monsters",
+        "Rare Monsters have more Monster Modifiers",
+        "chance % to transfer rare mod and heal rare monster within 80 units on death [25]"
+      ],
+      "power": [
+        "Bond Rune",
+        "Monsters gain:",
+        "Rare Monsters may transfer a Mod on death",
+        "Remnant gains:",
+        "Increased chance to spawn Rare Monsters",
+        "Rare Monsters have more Monster Modifiers",
+        "chance % to transfer rare mod and heal rare monster within 80 units on death [50]"
+      ]
+    },
+    {
+      "id": "celestial",
+      "normal": [
+        "Celestial Rune",
+        "Monsters gain:",
+        "Chance for a Fire Explosion on Death",
+        "Chance for a Cold Explosion on Death",
+        "Chance for a Lightning Explosion on Death",
+        "dummy expedition rune celestial [1]"
+      ],
+      "power": [
+        "Celestial Rune",
+        "Monsters gain:",
+        "Chance for a Fire Explosion on Death",
+        "Chance for a Cold Explosion on Death",
+        "Chance for a Lightning Explosion on Death",
+        "dummy expedition rune celestial [1]"
+      ]
+    },
+    {
+      "id": "cold",
+      "normal": [
+        "Cold Rune",
+        "Monsters gain:",
+        "Extra Cold Damage",
+        "Gain 10% of Damage as Extra Cold Damage"
+      ],
+      "power": [
+        "Cold Rune",
+        "Monsters gain:",
+        "Extra Cold Damage",
+        "Gain 20% of Damage as Extra Cold Damage"
+      ]
+    },
+    {
+      "id": "cyclonic",
+      "normal": [
+        "Cyclonic Rune",
+        "Monsters gain:",
+        "Chance to inflict Exposure on Hit",
+        "Armour Break on Hit",
+        "Wither on Hit"
+      ],
+      "power": [
+        "Cyclonic Rune",
+        "Monsters gain:",
+        "Chance to inflict Exposure on Hit",
+        "Armour Break on Hit",
+        "Wither on Hit"
+      ]
+    },
+    {
+      "id": "death",
+      "normal": [
+        "Death Rune",
+        "Monsters gain:",
+        "Slain Monsters may merge into stronger Monsters"
+      ],
+      "power": [
+        "Death Rune",
+        "Monsters gain:",
+        "Slain Monsters may merge into stronger Monsters"
+      ]
+    },
+    {
+      "id": "earth",
+      "normal": [
+        "Earth Rune",
+        "Remnant gains:",
+        "Conjures Earthly Spires"
+      ],
+      "power": [
+        "Earth Rune",
+        "Remnant gains:",
+        "Conjures Earthly Spires"
+      ]
+    },
+    {
+      "id": "electrocuting",
+      "normal": [
+        "Electrocuting Rune",
+        "Monsters gain:",
+        "Extra Lightning Damage",
+        "Lightning Damage Electrocutes",
+        "Shocked Ground Trails",
+        "Gain 10% of Damage as Extra Lightning Damage",
+        "Lightning damage from Hits Contributes to Electrocution Buildup",
+        "active skill electrocutes as though dealt damage +% final [-50]",
+        "dummy expedition rune electrocuting [1]"
+      ],
+      "power": [
+        "Electrocuting Rune",
+        "Monsters gain:",
+        "Extra Lightning Damage",
+        "Lightning Damage Electrocutes",
+        "Shocked Ground Trails",
+        "Gain 20% of Damage as Extra Lightning Damage",
+        "Lightning damage from Hits Contributes to Electrocution Buildup",
+        "active skill electrocutes as though dealt damage +% final [-15]",
+        "dummy expedition rune electrocuting [1]"
+      ]
+    },
+    {
+      "id": "fire",
+      "normal": [
+        "Fire Rune",
+        "Monsters gain:",
+        "Extra Fire Damage",
+        "Gain 10% of Damage as Extra Fire Damage"
+      ],
+      "power": [
+        "Fire Rune",
+        "Monsters gain:",
+        "Extra Fire Damage",
+        "Gain 20% of Damage as Extra Fire Damage"
+      ]
+    },
+    {
+      "id": "life",
+      "normal": [
+        "Life Rune",
+        "Monsters gain:",
+        "Shared Life",
+        "80% reduced Life Regeneration rate",
+        "monster difficulty tankiness +% [25]"
+      ],
+      "power": [
+        "Life Rune",
+        "Monsters gain:",
+        "Shared Life",
+        "60% reduced Life Regeneration rate",
+        "monster difficulty tankiness +% [50]"
+      ]
+    },
+    {
+      "id": "lightning",
+      "normal": [
+        "Lightning Rune",
+        "Monsters gain:",
+        "Extra Lightning Damage",
+        "Gain 10% of Damage as Extra Lightning Damage"
+      ],
+      "power": [
+        "Lightning Rune",
+        "Monsters gain:",
+        "Extra Lightning Damage",
+        "Gain 20% of Damage as Extra Lightning Damage"
+      ]
+    },
+    {
+      "id": "momentum",
+      "normal": [
+        "Momentum Rune",
+        "Monsters gain:",
+        "Increased Movement Speed",
+        "Movement Speed Cannot be Slowed below base",
+        "50% less Slowing Potency of Debuffs on me",
+        "15% increased Movement Speed"
+      ],
+      "power": [
+        "Momentum Rune",
+        "Monsters gain:",
+        "Increased Movement Speed",
+        "Movement Speed Cannot be Slowed below base",
+        "50% less Slowing Potency of Debuffs on me",
+        "30% increased Movement Speed",
+        "Movement Speed cannot be modified to below base value"
+      ]
+    },
+    {
+      "id": "moon",
+      "normal": [
+        "Moon Rune",
+        "Remnant gains:",
+        "Conjures moon beams"
+      ],
+      "power": [
+        "Moon Rune",
+        "Remnant gains:",
+        "Conjures moon beams"
+      ]
+    },
+    {
+      "id": "oath",
+      "normal": [
+        "Oath Rune",
+        "Monsters gain:",
+        "May spawn a Monster that summons Allies"
+      ],
+      "power": [
+        "Oath Rune",
+        "Monsters gain:",
+        "May spawn a Monster that summons Allies"
+      ]
+    },
+    {
+      "id": "opulent",
+      "normal": [
+        "Opulent Rune",
+        "Monsters gain:",
+        "Increased Monster Rarity",
+        "has opulent rune mod [1]"
+      ],
+      "power": [
+        "Opulent Rune",
+        "Monsters gain:",
+        "Increased Monster Rarity",
+        "has opulent rune mod [1]",
+        "has opulent rune mod with power [1]"
+      ]
+    },
+    {
+      "id": "power",
+      "normal": [
+        "Power Rune",
+        "Runes gain:",
+        "Empowered",
+        "dummy expedition rune power [1]"
+      ],
+      "power": [
+        "Power Rune",
+        "Runes gain:",
+        "Empowered",
+        "dummy expedition rune power [1]"
+      ]
+    },
+    {
+      "id": "prismatic",
+      "normal": [
+        "Prismatic Rune",
+        "Monsters gain:",
+        "All Damage can Shock",
+        "All Damage can Chill",
+        "All Damage can Ignite",
+        "Increased Elemental Resistances",
+        "+15% to all Elemental Resistances",
+        "All Damage from Hits Contributes to Flammability and Ignite Magnitudes",
+        "All Damage from Hits Contributes to Chill Magnitude",
+        "All Damage from Hits Contributes to Shock Chance"
+      ],
+      "power": [
+        "Prismatic Rune",
+        "Monsters gain:",
+        "All Damage can Shock",
+        "All Damage can Chill",
+        "All Damage can Ignite",
+        "Increased Elemental Resistances",
+        "Gain 20% of Damage as Extra Damage of a random Element",
+        "+30% to all Elemental Resistances",
+        "All Damage from Hits Contributes to Flammability and Ignite Magnitudes",
+        "All Damage from Hits Contributes to Chill Magnitude",
+        "All Damage from Hits Contributes to Shock Chance"
+      ]
+    },
+    {
+      "id": "protective",
+      "normal": [
+        "Protective Rune",
+        "Monsters gain:",
+        "Periodically gain Verisium Proximity Shields"
+      ],
+      "power": [
+        "Protective Rune",
+        "Monsters gain:",
+        "Periodically gain Verisium Proximity Shields"
+      ]
+    },
+    {
+      "id": "rage",
+      "normal": [
+        "Rage Rune",
+        "Monsters gain:",
+        "Periodically Enrage"
+      ],
+      "power": [
+        "Rage Rune",
+        "Monsters gain:",
+        "Periodically Enrage"
+      ]
+    },
+    {
+      "id": "rebirth",
+      "normal": [
+        "Rebirth Rune",
+        "Monsters gain:",
+        "Chance to Rebirth on death",
+        "dummy expedition rune rebirth [1]"
+      ],
+      "power": [
+        "Rebirth Rune",
+        "Monsters gain:",
+        "Chance to Rebirth on death",
+        "dummy expedition rune rebirth [1]"
+      ]
+    },
+    {
+      "id": "sky",
+      "normal": [
+        "Sky Rune",
+        "Remnant gains:",
+        "Conjures Elemental Tornados"
+      ],
+      "power": [
+        "Sky Rune",
+        "Remnant gains:",
+        "Conjures Elemental Tornados"
+      ]
+    },
+    {
+      "id": "soul",
+      "normal": [
+        "Soul Rune",
+        "Monsters gain:",
+        "Union of Souls",
+        "monster has expedition2 remnant union of souls [1]"
+      ],
+      "power": [
+        "Soul Rune",
+        "Monsters gain:",
+        "Union of Souls",
+        "monster has expedition2 remnant union of souls [1]"
+      ]
+    },
+    {
+      "id": "stone",
+      "normal": [
+        "Stone Rune",
+        "Monsters gain:",
+        "Armoured",
+        "Increased Stun Threshold",
+        "Earthly Prison",
+        "100% increased Stun Threshold",
+        "monster additional strength ratio % for armour [50]"
+      ],
+      "power": [
+        "Stone Rune",
+        "Monsters gain:",
+        "Armoured",
+        "Increased Stun Threshold",
+        "Earthly Prison",
+        "200% increased Stun Threshold",
+        "monster additional strength ratio % for armour [100]"
+      ]
+    },
+    {
+      "id": "tempest",
+      "normal": [
+        "Tempest Rune",
+        "Monsters gain:",
+        "Cannot be Shocked or Chilled",
+        "All Damage contributes to chance to Shock and Chill Magnitude",
+        "60% chance to Avoid being Chilled",
+        "60% chance to Avoid being Shocked",
+        "All Damage from Hits Contributes to Chill Magnitude",
+        "All Damage from Hits Contributes to Shock Chance"
+      ],
+      "power": [
+        "Tempest Rune",
+        "Monsters gain:",
+        "Cannot be Shocked or Chilled",
+        "All Damage contributes to chance to Shock and Chill Magnitude",
+        "Cannot be Chilled",
+        "Cannot be Shocked",
+        "60% chance to Avoid being Chilled",
+        "60% chance to Avoid being Shocked",
+        "All Damage from Hits Contributes to Chill Magnitude",
+        "All Damage from Hits Contributes to Shock Chance",
+        "active skill chill as though damage +% final [100]",
+        "active skill shock chance +% final [100]"
+      ]
+    },
+    {
+      "id": "tidal",
+      "normal": [
+        "Tidal Rune",
+        "Remnant gains:",
+        "Conjures Tidal Waves"
+      ],
+      "power": [
+        "Tidal Rune",
+        "Remnant gains:",
+        "Conjures Tidal Waves"
+      ]
+    },
+    {
+      "id": "time",
+      "normal": [
+        "Time Rune",
+        "Monsters gain:",
+        "Slain Monsters may respawn as a higher Rarity"
+      ],
+      "power": [
+        "Time Rune",
+        "Monsters gain:",
+        "Slain Monsters may respawn as a higher Rarity"
+      ]
+    },
+    {
+      "id": "toxic",
+      "normal": [
+        "Toxic Rune",
+        "Monsters gain:",
+        "Chance to Poison on Hit",
+        "Chance for Toxic Volatiles on death",
+        "All Damage from Hits Contributes to Poison Magnitude",
+        "All Damage from Hits Contributes to Poison Magnitude",
+        "35% chance to Poison on Hit"
+      ],
+      "power": [
+        "Toxic Rune",
+        "Monsters gain:",
+        "Chance to Poison on Hit",
+        "Chance for Toxic Volatiles on death",
+        "All Damage from Hits Contributes to Poison Magnitude",
+        "All Damage from Hits Contributes to Poison Magnitude",
+        "70% chance to Poison on Hit"
+      ]
+    },
+    {
+      "id": "vision",
+      "normal": [
+        "Vision Rune",
+        "Monsters gain:",
+        "Reflect Curses",
+        "Chance to Reflect Shock",
+        "Chance to Reflect Chill",
+        "Curse Reflection",
+        "reflect chills % chance [20]",
+        "reflect shocks % chance [20]"
+      ],
+      "power": [
+        "Vision Rune",
+        "Monsters gain:",
+        "Reflect Curses",
+        "Chance to Reflect Shock",
+        "Chance to Reflect Chill",
+        "Curse Reflection",
+        "reflect chills % chance [60]",
+        "reflect shocks % chance [60]"
+      ]
+    },
+    {
+      "id": "volcanic",
+      "normal": [
+        "Volcanic Rune",
+        "Monsters gain:",
+        "Extra Fire Damage",
+        "All Damage can Ignite",
+        "Ignited Ground Trails",
+        "Gain 15% of Damage as Extra Fire Damage",
+        "All Damage from Hits Contributes to Flammability and Ignite Magnitudes",
+        "dummy expedition rune gasp [1]"
+      ],
+      "power": [
+        "Volcanic Rune",
+        "Monsters gain:",
+        "Extra Fire Damage",
+        "All Damage can Ignite",
+        "Ignited Ground Trails",
+        "Gain 30% of Damage as Extra Fire Damage",
+        "All Damage from Hits Contributes to Flammability and Ignite Magnitudes",
+        "dummy expedition rune gasp [1]"
+      ]
+    },
+    {
+      "id": "ward",
+      "normal": [
+        "Ward Rune",
+        "Monsters gain:",
+        "Protected by Runic Ward",
+        "80% reduced Runic Ward Regeneration Rate",
+        "damage +% while on ward [20]",
+        "maximum life % to gain as total ward [35]",
+        "movement velocity +% while on ward [15]",
+        "skill speed +% while on ward [15]"
+      ],
+      "power": [
+        "Ward Rune",
+        "Monsters gain:",
+        "Protected by Runic Ward",
+        "80% reduced Runic Ward Regeneration Rate",
+        "damage +% while on ward [40]",
+        "maximum life % to gain as total ward [70]",
+        "movement velocity +% while on ward [30]",
+        "skill speed +% while on ward [30]"
+      ]
+    },
+    {
+      "id": "wisdom",
+      "normal": [
+        "Wisdom Rune",
+        "Monsters gain:",
+        "Increased Experience",
+        "monster slain experience +% [100]"
+      ],
+      "power": [
+        "Wisdom Rune",
+        "Monsters gain:",
+        "Increased Experience",
+        "monster slain experience +% [200]"
+      ]
+    }
+  ]
+}
