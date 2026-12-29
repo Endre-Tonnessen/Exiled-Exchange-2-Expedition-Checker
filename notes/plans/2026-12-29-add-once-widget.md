@@ -91,7 +91,7 @@ projects: [
 ],
 ```
 
-- [ ] **Step 2: Write `boot.ts`** from the spike's harness (`.superpowers/brainstorm/add-once-spike.test.ts`,
+- [ ] **Step 2: Write `boot.ts`** from the spike's harness (`.superpowers/rune-presets-kit/add-once-spike.test.ts`,
   local and gitignored; without it, rebuild: mock `background/IPC`, `Prices`, `Leagues`, `client-log`,
   `@/assets/data`, the other settings pages and `widget-registry`). `unmount` always runs in
   `afterEach`, and every test starts with a fresh event bus and an empty document: in the spike,

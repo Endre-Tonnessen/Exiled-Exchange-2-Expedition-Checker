@@ -2,7 +2,7 @@
 
 Working paper for [ROADMAP §29](../../ROADMAP.md#29-set-your-own-rune-ratings-in-the-app).
 Decisions marked **(owner)** were made on 2026-12-29 over clickable mockups; the rest is a
-proposal. The last mockup is `.superpowers/brainstorm/276-1798549800/content/expedition-settings-share-2.html`
+proposal. The last mockup is `.superpowers/rune-presets-kit/expedition-settings-share-2.html`
 (local, gitignored). Where this text and the mockup differ, this text wins.
 
 Built after the [add-once widget and the Save fix](2026-12-29-add-once-widget-design.md).
@@ -222,7 +222,7 @@ Avoid: tempest, vision
 - **Share** copies to the clipboard. If that fails, the text is shown, selected, to copy by hand.
   **Import** reads only what the user pastes into its box; the app never reads the clipboard.
 
-A tested draft of this module is in `.superpowers/brainstorm/276-1798549800/` (`rune-share.mjs`,
+A tested draft of this module is in `.superpowers/rune-presets-kit/` (`rune-share.mjs`,
 `test.mjs`, 17 tests).
 
 ## Tests
@@ -272,6 +272,26 @@ checks it.
 | Danger | a group | a separate mark: two settings per rune (owner) |
 | How data reaches users | with each release (owner) | download from GitHub: possible later, the files are ready for it. Reading poe2db live: unchecked data, and every user loads their site |
 | Shared text | readable lines | JSON or base64: nobody can read it in a chat |
+
+## Build order
+
+Seven tasks, each its own branch and PR, the app working after each. Its plan is written after the
+owner has checked the add-once widget in game.
+
+1. Rune data: files, images, script, data tests
+2. Groups and presets: the riskiest, as it holds the rules that keep a user's choices
+3. The Rune ratings tab: try dragging in the real settings window first
+4. The shorter Expedition page (after 3: both edit `app_i18n.json`)
+5. Share and Import
+6. The skill and the docs
+7. A final audit by a fresh agent
+
+The owner checks after 2, after 4 and after 7.
+
+**Working material**, local and gitignored, in `.superpowers/rune-presets-kit/`: the saved poe2db
+page and a parser for it, the 33 symbols, our draft wording for all 34 runes
+(`draft-texts.json`, shown to the owner in the mockup), the last mockup, and the sharing draft
+with its tests.
 
 ## Left to the builder
 
