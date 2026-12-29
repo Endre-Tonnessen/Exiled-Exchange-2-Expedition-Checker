@@ -86,9 +86,9 @@ on poe2db.
 | Purple | Bond | More Rare monsters, with more modifiers. A slain Rare may pass one modifier on (25%). | Chance to pass a modifier on: 50%. |
 | Purple | Death | Slain monsters may merge into stronger ones. | No difference listed. |
 | Purple | Life | Monsters share their life and are 25% tougher. Regenerate life 80% slower. | 50% tougher. Regenerate life 60% slower. |
-| Purple | Oath | May spawn a monster that summons allies. | No difference listed. |
+| Purple | Oath | May spawn a monster that spends its ward to summon allies. | No difference listed. |
 | Purple | Power | Makes the other runes on the same Remnant stronger, and the reward better. | Doesn't apply: this is the Power rune. |
-| Purple | Soul | "Union of Souls". The game doesn't say what it does. | No difference listed. |
+| Purple | Soul | A slain monster's soul passes to a packmate: 6% tougher, 2% more damage. | No difference listed. |
 | Purple | Time | Slain monsters may come back at a higher rarity. | No difference listed. |
 | Blue | Adaptive | Adapts to the element that hits hardest: 30% less damage from it. | Twice as strong. |
 | Blue | Arcane | Extra energy shield, 30% of maximum life. A stunning nova when it breaks. | Energy shield: 60% of maximum life. |
@@ -103,7 +103,7 @@ on poe2db.
 | Blue | Momentum | 15% faster. Slowing them works half as well. | 30% faster, and can't be slowed below normal speed. |
 | Blue | Moon | The Remnant calls down moon beams. | No difference listed. |
 | Blue | Prismatic | +15% to elemental resistances. Any of their hits can ignite, chill and shock you. | +30% to elemental resistances, and 20% extra damage of a random element. |
-| Blue | Protective | From time to time, gains a shield that protects at close range. | No difference listed. |
+| Blue | Protective | From time to time, gains a shield that blocks direct damage from outside it. | No difference listed. |
 | Blue | Rage | Enrages from time to time. | No difference listed. |
 | Blue | Rebirth | Slain monsters may come back to life. | No difference listed. |
 | Blue | Sky | The Remnant creates elemental tornados. | No difference listed. |

@@ -311,6 +311,7 @@ describe("Import", () => {
     expect(area()).toBeNull();
     expect(selected()).toBe("Bow");
     expect(shows(k("share_imported"))).toBe(true);
+    expect(shows(k("ratings_unsaved"))).toBe(true);
     expect(runesIn("great")).toEqual(["fire"]);
     expect(runesIn("avoid")).toEqual(["oath"]);
     expect(app.config().runePresets).toBeUndefined();

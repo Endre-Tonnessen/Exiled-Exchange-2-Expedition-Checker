@@ -320,6 +320,28 @@ export function moveRune(
   }));
 }
 
+/**
+ * Whether two stored values hold the same presets with the same one selected. The runes seen
+ * don't count: opening the tab writes them, and the player changed nothing.
+ */
+export function samePresets(a: unknown, b: unknown): boolean {
+  // As text, since the ids and groups in a hand-edited file can be anything.
+  const content = (raw: unknown) => {
+    const { usable, active } = view(raw);
+    return JSON.stringify({
+      active: active?.name ?? null,
+      presets: usable.map(({ name, ratings }) => ({
+        name,
+        // A rune left out is Neutral, so naming it as Neutral says the same.
+        ratings: entriesOf(ratings)
+          .filter(([, group]) => group !== "neutral")
+          .sort(([x], [y]) => (x < y ? -1 : 1)),
+      })),
+    });
+  };
+  return content(a) === content(b);
+}
+
 /** Adds a shared preset under a free name and selects it. */
 export function addImported(
   raw: unknown,
