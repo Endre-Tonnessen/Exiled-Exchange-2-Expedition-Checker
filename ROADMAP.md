@@ -749,7 +749,7 @@ loaded; rows stay one line.
 is another tool's personal rune order.
 
 **Status:** designed, not built: `notes/specs/2026-12-29-rune-presets-design.md`, which answers
-the questions above. §30 comes first.
+the questions above. §30, which it builds on, is done.
 
 ---
 
@@ -762,8 +762,22 @@ writes the file at once.
 **Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
 tools need the same.
 
-**Status:** built (`renderer/src/web/overlay/add-once.ts`); the owner's in-game check is owed
-(`notes/plans/2026-12-29-add-once-widget.md`, at the end).
+**A new tool gets it** with `addOnce: true` in its widget spec; the head of
+`renderer/src/web/overlay/add-once.ts` says what the tool must do itself.
+
+**Ruled out**
+
+- Copying the settings out on removal and back on "+": a second place for the same data.
+- Upstream's `single` (the XP tracker): it exists for everyone and isn't listed under "+".
+- Converting the quest tracker: its hand ticks are forgotten on removal on purpose.
+
+**Known limits**
+
+- An older app version doesn't know the off flag: the widget comes back hidden, with its hotkey
+  active and its settings intact.
+- A hand-edited file with two Expedition copies, the newer one off, is not cleaned up.
+
+**Status:** done (#150, #151), checked in game by the owner on 2026-12-29.
 
 ---
 

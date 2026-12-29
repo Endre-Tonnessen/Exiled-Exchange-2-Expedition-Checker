@@ -5,7 +5,8 @@ Decisions marked **(owner)** were made on 2026-12-29 over clickable mockups; the
 proposal. The last mockup is `.superpowers/rune-presets-kit/expedition-settings-share-2.html`
 (local, gitignored). Where this text and the mockup differ, this text wins.
 
-Built after the [add-once widget and the Save fix](2026-12-29-add-once-widget-design.md).
+Built after the add-once widget and the Save fix
+([ROADMAP §30](../../ROADMAP.md#30-widgets-you-add-once-which-keep-their-settings)), both done.
 Audited on 2026-12-29; the findings are worked in below.
 
 ## Why
@@ -275,8 +276,7 @@ checks it.
 
 ## Build order
 
-Seven tasks, each its own branch and PR, the app working after each. Its plan is written after the
-owner has checked the add-once widget in game.
+Seven tasks, each its own branch and PR, the app working after each.
 
 1. Rune data: files, images, script, data tests
 2. Groups and presets: the riskiest, as it holds the rules that keep a user's choices
