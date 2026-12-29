@@ -748,7 +748,50 @@ loaded; rows stay one line.
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 
-**Status:** not started. Owner's request, 2026-12-29.
+**Status:** designed, not built: `notes/specs/2026-12-29-rune-presets-design.md`, which answers
+the questions above. §30 comes first.
+
+---
+
+## 30. Widgets you add once, which keep their settings
+
+**What:** a widget kind of our own: at most one copy, Remove turns it off, "+" brings it back
+with every setting. Expedition is the first to use it. The Save fix goes with it: Save doesn't
+write the file until the overlay loses focus.
+
+**Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
+tools need the same.
+
+**Status:** designed and tried in a spike, not built:
+`notes/specs/2026-12-29-add-once-widget-design.md`. Before §29.
+
+---
+
+## 31. Write the settings file safely
+
+**What:** write to a temporary file, rename it, and keep one backup to fall back on.
+
+**Why:** all settings are one file, rewritten whole. An empty or unreadable file starts the app
+on defaults, and the next save overwrites it; invalid JSON stopped the interface from
+loading in a test (2026-12-29). A crash during a write could cause either.
+
+**Where:** `main/src/host-files/ConfigStore.ts`, `initConfig` in `renderer/src/web/Config.ts`.
+Both are upstream's.
+
+**Status:** open. Owner: its own item, not part of §29 or §30.
+
+---
+
+## 32. Save settings as they change
+
+**What:** no Save button; a change is kept at once. Nice to have (owner, 2026-12-29).
+
+**Known so far:** the settings window edits a copy of the whole config, for every page, so this
+can't be done for our pages alone without Save meaning two things. Each write is broadcast back
+and closes the settings window. Cancel needs a replacement, and half-typed hotkeys must not
+apply. The file would be written far more often, so §31 comes first.
+
+**Status:** open, nothing started.
 
 ---
 
