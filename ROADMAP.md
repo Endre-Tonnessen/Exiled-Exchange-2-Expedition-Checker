@@ -745,6 +745,14 @@ draw the window before building it.
 **Must stay true:** prices and rune detection don't change; with rune tracking off, nothing is
 loaded; rows stay one line.
 
+**When all of it is built: look up what poe2db doesn't say** (owner, 2026-12-29). Until then the
+texts say only what poe2db says. Say which source each addition comes from, and how sure it is.
+
+- **No effect given:** Soul ("Union of Souls"), Bait, and how much Power adds to Opulent.
+- **No number given:** the chances of Death, Time, Rebirth, Celestial and Oath; how often Rage and
+  Protective act; how strong Cyclonic's effects are; how hard the Remnant's own attacks hit (Earth,
+  Moon, Sky, Tidal).
+
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 

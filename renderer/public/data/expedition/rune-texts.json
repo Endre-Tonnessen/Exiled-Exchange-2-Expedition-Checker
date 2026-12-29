@@ -257,8 +257,8 @@
       }
     },
     "life": {
-      "normal": "Monsters share their life and are 25% tougher.",
-      "power": "50% tougher.",
+      "normal": "Monsters share their life and are 25% tougher. Regenerate life 80% slower.",
+      "power": "50% tougher. Regenerate life 60% slower.",
       "colour": "purple",
       "for": {
         "normal": [
@@ -394,8 +394,8 @@
       }
     },
     "prismatic": {
-      "normal": "15% more elemental resistances. Any of their hits can ignite, chill and shock you.",
-      "power": "30% resistances, and 20% extra damage of a random element.",
+      "normal": "+15% to elemental resistances. Any of their hits can ignite, chill and shock you.",
+      "power": "+30% to elemental resistances, and 20% extra damage of a random element.",
       "colour": "blue",
       "for": {
         "normal": [
@@ -496,7 +496,7 @@
       }
     },
     "soul": {
-      "normal": "\"Union of Souls\". What it does exactly isn't known.",
+      "normal": "\"Union of Souls\". The game doesn't say what it does.",
       "power": "No difference listed.",
       "colour": "purple",
       "for": {
@@ -515,8 +515,8 @@
       }
     },
     "stone": {
-      "normal": "Armoured, with 100% more stun threshold. Uses Earthly Prison.",
-      "power": "200% more stun threshold, and twice the extra armour.",
+      "normal": "Armoured, with 100% increased stun threshold. Uses Earthly Prison.",
+      "power": "200% increased stun threshold, and twice the extra armour.",
       "colour": "blue",
       "for": {
         "normal": [
@@ -605,7 +605,7 @@
       }
     },
     "toxic": {
-      "normal": "35% chance to poison you. May leave toxic bombs on death.",
+      "normal": "35% chance to poison you, and all damage from their hits makes the poison stronger. May leave toxic bombs on death.",
       "power": "70% chance to poison you.",
       "colour": "blue",
       "for": {
@@ -684,8 +684,8 @@
       }
     },
     "ward": {
-      "normal": "Runic Ward worth 35% of maximum life. While it holds: 20% more damage, 15% faster.",
-      "power": "Ward 70%, damage 40%, speed 30%.",
+      "normal": "Runic Ward worth 35% of maximum life. While it holds: +20% damage, +15% speed.",
+      "power": "Ward 70%, damage +40%, speed +30%.",
       "colour": "blue",
       "for": {
         "normal": [
@@ -711,8 +711,8 @@
       }
     },
     "wisdom": {
-      "normal": "Monsters give 100% more experience.",
-      "power": "200% more experience.",
+      "normal": "Monsters give +100% experience.",
+      "power": "+200% experience.",
       "colour": "blue",
       "for": {
         "normal": [
