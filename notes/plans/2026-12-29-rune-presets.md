@@ -490,7 +490,7 @@ in the middle of a drag or a name.
   `docs/reference-images/Expedition{Settings,RuneDisplay,SetupStep3}.png`
 - Test: `specs/mounted/expedition-page.test.ts`, `specs/expedition-check/settings-preview.test.ts`,
   `specs/expedition-check/i18n-keys.test.ts`
-- Unchanged: `PresetMenu.vue`, `PreviewPicker.vue`, `SettingsSection.vue`
+- Also `SettingsSection.vue` (the title's size). Unchanged: `PresetMenu.vue`, `PreviewPicker.vue`
 
 **Interfaces:**
 
@@ -528,7 +528,8 @@ computed, so a preset change shows at once.
 
 *Layout.* The two price pickers sit directly in the "Prices" section, without wrapper `div`s or questions. Each
 gets `:aria-label`, which lands on its `radiogroup`; so does the rune picker (`section_runes`). The rune section's
-title stays large (`:experimental`, an earlier owner wish; see the owner question below).
+title gets the size of the others (owner, 2026-12-29) and keeps its "experimental" mark: `SettingsSection.vue`
+drops the larger size.
 
 **Inventory of today's page.** It has no links.
 
@@ -615,9 +616,8 @@ title stays large (`:experimental`, an earlier owner wish; see the owner questio
 - [ ] **Step 7: Test build `runes2`.** Owner, in game: drag runes with the game behind the window, Save,
   scan; switch preset, scan; quit and start, all still there; Oath, Avoid and Great told apart at a glance.
 
-**Owner questions** (the build follows the choice named here unless told otherwise): no preset menu while tracking is
-Off, as in the mockup; our two example rows instead of the mockup's; "Rune tracking" stays in the large title,
-though the mockup's last version draws it the same size as the others.
+**Owner, 2026-12-29:** yes to this plan: no preset menu or button while tracking is Off, our two example rows,
+the "Rune tracking" title in the normal size. The screenshot for `ExpeditionSetupStep3.png` comes later.
 
 **Not verified until the owner plays:** how the page looks over the running game.
 
