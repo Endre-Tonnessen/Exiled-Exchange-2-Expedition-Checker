@@ -192,6 +192,41 @@ export function markKnown(raw, current: string[], seen?: string): RunePresets;  
 written with `obj[key]` on a plain object: use `Object.entries` and `Object.fromEntries`, so
 `__proto__` is only a name.
 
+**In detail**
+
+*What counts as usable.* `raw` is an object, not an array; `version` above 1 means locked. A preset is
+usable when it is an object with a name that isn't blank; of two alike without regard to case, the
+first. A rating is usable when `toGroup` knows it. The rest is skipped when reading and kept when
+editing: edits copy the list and replace one element.
+
+*Resolving.* No usable active preset: the file's own list, first entry per rune. Else only the preset's
+entries, in two passes: those under an old id, then those under a current one, so the current id
+wins. The file is asked only for `renamed` and `why`, never for a group.
+
+*Moving.* Drop every entry whose id, after `renamed`, is this rune; add the new one unless it is
+Neutral. While Default is active, first create "My preset" from it.
+
+*Known runes.* A list that is missing, empty or not a list of strings counts as none: no tags, and the
+next `markKnown` stores all current runes. `seen` is added to a list that exists.
+
+*Looks.* `RuneName.vue` draws the frame, `rune-display.ts` says which: `runeFrame(rune)` gives the classes
+of the box around name and `!` (risky: red outline; avoid: red fill, white `!`).
+
+*Types.* `RuneVerdicts` and `RuneRatingsFile` stay in `rune-value.ts`; `rune-presets.ts` imports only their
+types, and `rune-value.ts` imports nothing from it.
+
+**What each test file catches**
+
+| Test file | Breaks when |
+|---|---|
+| `rune-presets.test.ts` | an edit does the wrong thing, changes its input, or drops something unknown |
+| `rune-presets-updates.test.ts` | an update of ours, or of the game's runes, changes a preset |
+| `rune-ratings-data.test.ts` | the shipped Default isn't the owner's, or has a typo |
+| `rune-display.test.ts` | two groups look alike, or a rune that doesn't stay raises an alarm |
+| `settings-preview.test.ts` | the example rows stop following the ratings |
+| `mounted/rune-presets.test.ts` | the real widget ignores a preset, changes a price, loads files while off, or Save loses presets |
+| not testable here | how it looks over the game: the owner's check |
+
 - [ ] **Step 1: Failing tests of the edits**, `rune-presets.test.ts`. Every edit test also freezes its
   input deeply, and runs once with unknown fields at each level, which must survive.
   - moving a rune stores it, also when that is its Default group; to Neutral removes the entry and those
