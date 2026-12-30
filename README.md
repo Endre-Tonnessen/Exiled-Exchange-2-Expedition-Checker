@@ -46,7 +46,9 @@ in yellow.
 
 | Prices only | With name |
 | --- | --- |
-| ![A list of rewards from 3.5 to 251 exalted, the best price in green](./docs/reference-images/ExpeditionPriceRange.webp) | ![Two rewards, 164 and 8.8 exalted, each price followed by the reward's name](./docs/reference-images/ExpeditionPriceNames.webp) |
+| ![A list of rewards from 3.5 exalted to 2.4 divine, the best price in green and the worst in red](./docs/reference-images/ExpeditionPriceRange.webp) | ![Two rewards, 1.3 divine and 8.8 exalted, each price followed by the reward's name](./docs/reference-images/ExpeditionPriceNames.webp) |
+
+<sub>Example prices.</sub>
 
 **Setup and settings:** [Expedition price check guide](./guides/expedition-price-check.md).
 Adding the widget opens its settings, where you place the green box over the rewards.
@@ -58,9 +60,13 @@ beside the price, or names every rune if you prefer. Off by default: turn it on 
 **Rune tracking** in the Expedition widget's settings, and
 [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
 
+<div align="center">
+
 | Gold-framed runes | Every rune |
 | --- | --- |
 | <img src="./docs/reference-images/ExpeditionRunesThatStay.webp" width="314" alt="Three reward rows: beside each price, only the runes in gold frames are named"> | <img src="./docs/reference-images/ExpeditionRunesEvery.webp" width="477" alt="The same rows with every rune named, in the order the game shows them"> |
+
+</div>
 
 ### Rate runes for your character
 
@@ -68,7 +74,7 @@ beside the price, or names every rune if you prefer. Off by default: turn it on 
 Vision, which can reflect shock and chill. That hurts a sorcerer who lives off ailments; another
 character may not care.
 
-![Uhtred's Saga at 251 exalted, the best price, with its gold-framed Vision marked in red; a box says what Vision does and that it is rated Avoid](./docs/reference-images/ExpeditionRuneAvoid.webp)
+![Uhtred's Saga at 2.4 divine, the best price, with its gold-framed Vision marked in red; a box says what Vision does and that it is rated Avoid](./docs/reference-images/ExpeditionRuneAvoid.webp)
 
 So you decide what each rune is worth to you:
 
