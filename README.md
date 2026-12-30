@@ -40,22 +40,20 @@ community PoE2 tools into one tool for my own use.
 
 ## Expedition price check
 
-Press a hotkey with the reward panel open, and every reward gets its live
-[poe.ninja](https://poe.ninja) price: the best on screen in green, the worst in red, the rest
+Press a hotkey with the reward panel open, and rewards get their live
+[poe.ninja](https://poe.ninja) price: the best in green, the worst in red, the rest
 in yellow.
 
 | Prices only | With name |
 | --- | --- |
-| ![A list of rewards from 3.5 exalted to 2.4 divine, the best price in green and the worst in red](./docs/reference-images/ExpeditionPriceRange.webp) | ![Two rewards, 1.3 divine and 8.8 exalted, each price followed by the reward's name](./docs/reference-images/ExpeditionPriceNames.webp) |
-
-<sub>Example prices.</sub>
+| ![A list of rewards from 3.5 exalted to 1.6 divine, the best price in green and the worst in red](./docs/reference-images/ExpeditionPriceRange.webp) | ![Two rewards, 1 divine and 8.8 exalted, each price followed by the reward's name](./docs/reference-images/ExpeditionPriceNames.webp) |
 
 **Setup and settings:** [Expedition price check guide](./guides/expedition-price-check.md).
 Adding the widget opens its settings, where you place the green box over the rewards.
 
 ## Rune tracking (experimental)
 
-Runes in a gold frame stay with you for the rest of the explosion chain. The overlay names them
+Runes in gold frames affect the current and all upcoming Remnants in the explosion chain. The overlay names them
 beside the price, or names every rune if you prefer. Off by default: turn it on under
 **Rune tracking** in the Expedition widget's settings, and
 [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
@@ -71,17 +69,17 @@ beside the price, or names every rune if you prefer. Off by default: turn it on 
 ### Rate runes for your character
 
 **The best price can be the wrong pick.** Below, Uhtred's Saga is worth the most, but it comes with
-Vision, which can reflect shock and chill. That hurts a sorcerer who lives off ailments; another
-character may not care.
+Vision, which reflect ailments you inflict (shock and chill). Annoying for any Cast on Ailment build since you get hit and slowed by your own chill effect... Other builds may not care.
 
-![Uhtred's Saga at 2.4 divine, the best price, with its gold-framed Vision marked in red; a box says what Vision does and that it is rated Avoid](./docs/reference-images/ExpeditionRuneAvoid.webp)
+![Uhtred's Saga at 1.6 divine, the best price, with its gold-framed Vision marked in red; a box says what Vision does and that it is rated Avoid](./docs/reference-images/ExpeditionRuneAvoid.webp)
 
-So you decide what each rune is worth to you:
+Customize the rune labels for your own build:
 
 - **Drag it** to Great, Good, Risky, Poor, Avoid or Neutral, and the overlay marks it that way.
-- **Point at a rune**, in the settings or in the overlay, to see what it does.
-- **Keep a preset per character.** An app update never changes yours. The ratings that come with
-  the app are a starting point, not the truth.
+- **Point at a rune**, in the settings or in the overlay, to see what each rune does.
+- **Keep a profile per character.** Different builds have different needs, swap between profiles as needed. 
+
+Default ratings come with the app as a starting point, but are completely subjective.
 
 <p align="center">
   <img src="./docs/reference-images/ExpeditionRuneRatings.webp" width="700" alt="The Rune ratings tab: every rune in one of six rows from Great to Neutral, and a box that explains Tempest">
@@ -104,10 +102,10 @@ Avoid: tempest, vision
 
 ## Campaign quest tracker
 
-Shows, per character, which permanent campaign buffs (resistances, spirit, passive
+Shows, per character, some permanent campaign buffs (resistances, spirit, passive
 points, life, charm slots) you collected, which you missed, and where to get the rest.
 
-**It cannot be complete.** Since 1.0 the game log confirms only passive points and a few
+**Incomplete feature.** Since 1.0 the game log confirms only passive points and a few
 buffs; the rest are assumed taken and marked `?`. For the full record, link your account
 on [poe.ninja](https://poe.ninja) and open your character's page.
 
