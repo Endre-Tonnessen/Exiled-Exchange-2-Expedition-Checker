@@ -41,6 +41,7 @@ const BUILT: Record<string, string[]> = {
     "ocr_status_failed",
     "ocr_status_unknown",
   ],
+  "RunePopup.vue": RUNE_GROUPS.map((g) => `group_${g}`),
   "settings-rune-ratings.vue": RUNE_GROUPS.flatMap((g) => [
     `group_${g}`,
     `meaning_${g}`,

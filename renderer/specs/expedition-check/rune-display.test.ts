@@ -4,7 +4,7 @@ import {
   migrateRuneDisplay,
   runeClass,
   runeFrame,
-  runeTitle,
+  groupLook,
   runesToShow,
   showsDanger,
   type RuneDisplayMode,
@@ -92,21 +92,14 @@ describe("gildingUnread", () => {
   });
 });
 
-describe("runeTitle", () => {
-  it("says what a gold frame means, and when it was not read", () => {
-    expect(runeTitle(rune(0, "a", "good", true))).toContain("this Remnant and every later one");
-    expect(runeTitle(rune(0, "a", "good", null))).toContain("not read");
-    expect(runeTitle(rune(0, "a", "good", false))).not.toMatch(/every later one|not read/);
-  });
-
-  it("says the group and what the rune does, before what the frame means", () => {
-    const info = { normal: "Summons allies.", power: "More of them." };
-    expect(runeTitle(rune(0, "oath", "risky", true), info)).toBe(
-      "oath (risky)\nSummons allies.\nWith Power: More of them.\n\n" +
-        "Gold frame: affects this Remnant and every later one.",
-    );
-    expect(runeTitle(rune(0, "oath", "avoid", false))).toBe("oath (avoid)");
-  });
+it("a group looks the same in the pop-up as on a gilded rune", () => {
+  for (const group of RUNE_GROUPS) {
+    const gilded = rune(0, "a", group, true);
+    for (const name of runeFrame(gilded).split(" ").filter(Boolean))
+      expect(groupLook(group).split(" ")).toContain(name);
+    const text = runeClass(gilded).split(" ").find((c) => /^text-/.test(c));
+    expect(groupLook(group).split(" ")).toContain(text);
+  }
 });
 
 describe("migrateRuneDisplay", () => {

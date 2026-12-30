@@ -143,26 +143,6 @@ it("the example rows are rated by the preset selected in the window, before Save
   expect(opulent()).toBe("");
 });
 
-it("a rune's tooltip says what the rune does", async () => {
-  await open();
-  await vi.waitFor(() =>
-    expect(
-      card("runes_all")
-        .querySelector('[title^="opulent"]')!
-        .getAttribute("title"),
-    ).toContain(files["rune-texts.json"].runes.opulent.normal),
-  );
-});
-
-it("the example rows still show when the texts can't be loaded", async () => {
-  await open({ files: { "rune-ratings.json": ratings } });
-  expect(
-    card("runes_all")
-      .querySelector('[title^="opulent"]')!
-      .getAttribute("title"),
-  ).toMatch(/^opulent \(great\)\n\nGold frame/);
-});
-
 it("Edit rune ratings opens the tab and keeps unsaved changes", async () => {
   const app = await open({ expedition: { trackRunes: true } });
   await press(card("names_hidden"));

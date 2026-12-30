@@ -137,16 +137,6 @@ describe("the selected preset colours the runes in the widget", () => {
     });
   });
 
-  it("pointing at a rune says what it does; the texts are fetched once for all names", async () => {
-    const texts = load("rune-texts.json");
-    await scan(undefined, { files: { ...shipped, "rune-texts.json": texts } });
-    const oath = document.querySelector('#widget-7 [title^="oath"]')!;
-    expect(oath.getAttribute("title")).toContain(texts.runes.oath.normal);
-    expect(fetched().filter((name) => name === "rune-texts.json")).toHaveLength(
-      1,
-    );
-  });
-
   it("works when the shipped ratings fail to load", async () => {
     await scan(preset({ oath: "avoid" }), { files: recipes });
     expect(shown("oath")!.look).toMatch(/bg-red-800/);
