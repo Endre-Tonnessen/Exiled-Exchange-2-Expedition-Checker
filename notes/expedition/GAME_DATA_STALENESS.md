@@ -2,7 +2,7 @@
 
 Moved out of `ROADMAP.md` §6 on 2026-12-15 to keep that file a short plan. The section keeps its number there, with its status and the owner's decisions; this file holds the detail. `§N` below means a ROADMAP section.
 
-PoE2 is in Early Access and its data moves. This feature set rests on a pile of
+PoE2's data moves with every patch and league. This feature set rests on a pile of
 game facts, and **most of them fail silently**: a stale recipe table doesn't throw,
 it names the wrong rune with full confidence. This section maps what is exposed,
 how each thing refreshes, and what the reliable sources are.
@@ -15,7 +15,7 @@ evidence is below.
 | What | Kind | Fails how | Refreshes how | Risk |
 | --- | --- | --- | --- | --- |
 | `rune-combinations.json` (324 recipes, all of poe2db's) | poe2db data, scraped by our own script | **Silently wrong rune names.** Identity resolution is entirely this file | `renderer/scripts/update-rune-combinations.mjs`, guarded by a data test — see below | **Highest** |
-| `rune-ratings.json` (6 runes) | Hand-compiled opinion | Recommends a trap, or misses one | Hand-edited; no date stamp | High |
+| `rune-ratings.json` (12 entries) | Hand-compiled opinion | Recommends a bad rune, or misses a good one | Hand-edited; no date stamp | High |
 | `PANEL_GEOMETRY_DEFAULTS`, `DEFAULT_TIER_THRESHOLDS` | Pixel calibration | Rows/cells/cages misdetected after any UI restyle, or a new *frame* colour | Hand-tuned against captures | Medium — **but now has a tripwire** (§2) |
 | `parsing.ts` literals — `"runeshape"`, `skill\|spirit\|support`, gem level regex | UI text | Panel-open detection and gem pricing stop working | Hand-edited | Medium; also breaks under localisation |
 | `rumours/data.json` (19, incomplete) | Hand-compiled | n/a — not shipped yet | Hand-edited | Low today, inherits Highest if §5 ships |

@@ -18,8 +18,8 @@ gilded runes from pixels, names them from the combinations table, ranks them on 
 player-ordered ladder, recommends one row, and remembers which runes were already
 carried this run. It also marks Island Rumours. Their rune identity is the same
 approach as ours, reached independently. Their gilding detection is better defended
-against the hover tint than ours, and the per-run carried set — the goal our own
-mechanic doc sets — is built there and not here.
+against the hover tint than ours, and the per-run carried set, still open in our
+`EXPEDITION_RUNE_TRACKING.md`, is built there and not here.
 
 ## Features
 
@@ -73,8 +73,7 @@ mechanic doc sets — is built there and not here.
   src/App/RuneTooltipMarkService.cs, src/Runes/RuneTooltipReader.cs); a reset hotkey or
   button clears the set. The scorer then counts only not-yet-carried gilded runes.
 - How we do it today / what we lack: not built — `notes/expedition/EXPEDITION_RUNE_TRACKING.md`
-  lists "Per-Run Carried Set" as not started, and `EXPEDITION_LEAGUE_MECHANIC.md` names
-  it as the real goal. Today we flag gilded runes per row with no memory across rows or
+  lists "Per-run carried set" as not started. Today we flag gilded runes per row with no memory across rows or
   panels.
 - Proposed verdict: take — it turns rune flags into the answer the player needs. Start
   with a mark hotkey and a reset; tooltip-reading marks later (they need OCR beyond our

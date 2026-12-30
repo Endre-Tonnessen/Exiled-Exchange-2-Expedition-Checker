@@ -135,7 +135,7 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 3. Expedition Price Check
 
-- **Files:** 33 new files (`renderer/src/web/expedition-check/`,
+- **Files:** our own new files (`renderer/src/web/expedition-check/`,
   `main/src/vision/`, `renderer/public/data/expedition/`, specs) plus additive
   hooks into upstream files: `ipc/types.ts`, `main/src/shortcuts/Shortcuts.ts`,
   `main/src/vision/link-{main,worker}.ts`, `main/src/vision/utils.ts`,
@@ -152,6 +152,11 @@ code rather than in generated data, costs nothing at merge time.
   the entry on top of upstream's version; never resolve by taking a whole hunk
   from either side, because that is how a registration goes missing silently.
   `Shortcuts.ts` and `widgets.ts` are the two upstream edits most often.
+  In `Config.ts`, `runePresets` is an optional field without a default or a migration: don't bump
+  `configVersion` for it, that counter is upstream's.
+  In `SettingsWindow.vue`, the `expedition-check` case of `menuByType` lists two pages
+  (the widget's own and Rune ratings), and the `<component>` showing the page has an
+  `@open-page` listener, for the widget page's "Edit rune ratings" button.
 
 ### 3b. A test runner in `main/`
 
@@ -184,7 +189,7 @@ code rather than in generated data, costs nothing at merge time.
 
 ### 4. `expedition_check` strings in `app_i18n.json`
 
-- **Files:** `renderer/public/data/en/app_i18n.json` (+27, one contiguous block)
+- **Files:** `renderer/public/data/en/app_i18n.json` (one contiguous block, the Rune ratings tab's texts at its end)
 - **Why it exists:** the widget's UI strings have to live where the app loads
   strings from.
 - **This is the one local edit to generated, tracked data**, so it is the one row
@@ -421,6 +426,38 @@ code rather than in generated data, costs nothing at merge time.
   re-apply the fork's content on upstream's new version (README: keep ours wholesale,
   row 5). A new fork edit to an upstream-owned file joins the kept list here, in the
   same commit. Fork-only files are not affected.
+
+### 17. Save writes the settings file at once
+
+- **Files:** `renderer/src/web/settings/SettingsWindow.vue` (the order inside `save()`).
+- **Why it exists:** upstream saves before hiding the window, and `saveConfig` refuses while
+  it is shown, so nothing was written until the next blur.
+- **Drop it when:** upstream's Save writes on the click (`specs/mounted/settings-save.test.ts`
+  tells).
+- **Careful:** hide first, then save on the next tick; without the tick a moved Expedition box
+  jumps back.
+
+### 18. A test project that mounts the real app
+
+- **Files:** `renderer/vitest.config.ts` (a `projects` list), using the fork's
+  `renderer/vitest.mounted.config.ts` and `renderer/specs/mounted/`.
+- **Why it exists:** upstream's setup file mocks `Config.ts`, so Save and Delete can't be
+  tested there.
+- **Drop it when:** upstream can mount its own components in tests.
+- **Careful:** keep `extends: true` on the `unit` project, or it loses upstream's setup.
+
+### 19. Widgets you add once, which keep their settings
+
+- **Files:** `renderer/src/web/overlay/OverlayWindow.vue` (`remove` and `create` ask
+  `add-once.ts` first; off widgets left out of the rendered list; the `wm` object gets a name),
+  `renderer/src/web/overlay/widgets.ts` (`addOnce` in `WidgetSpec`),
+  `renderer/src/web/Config.ts` (`getConfigForHost` skips off widgets).
+- **Why it exists:** upstream deletes a removed widget with its settings. See the head of
+  `renderer/src/web/overlay/add-once.ts`.
+- **Drop it when:** upstream keeps the settings of a removed widget.
+- **Careful:** the template must get the list without off widgets, while the window manager's own
+  list keeps them. If upstream adds another place that reads hotkeys from the widget list, skip
+  off widgets there too. `specs/mounted/add-once.test.ts` covers it.
 
 ## When a conflict hits
 

@@ -102,6 +102,9 @@
           {{ t(":runes_none") }}
         </div>
       </template>
+      <!-- Only while the overlay has the mouse: when it goes back to the game, no
+           mouseleave comes to close the box. -->
+      <RunePopup v-if="config.trackRunes && overlayActive" :pointed="pointedRune" />
       <div
         v-if="config.showRawOcr && rawRows.length"
         class="widget-default-style mt-1 p-2 text-sm text-gray-500"
@@ -119,6 +122,7 @@ export default {
   widget: {
     type: "expedition-check",
     instances: "multi",
+    addOnce: true,
     trNameKey: "expedition_check.name",
   } satisfies WidgetSpec,
 };
@@ -129,20 +133,22 @@ import {
   shallowRef,
   computed,
   inject,
+  provide,
   watch,
   onMounted,
   onUnmounted,
   nextTick,
 } from "vue";
 import { useI18nNs } from "@/web/i18n";
-import { pushHostConfig } from "@/web/Config";
+import { AppConfig, pushHostConfig } from "@/web/Config";
 import { Host } from "@/web/background/IPC";
 import { displayRounding, usePoeninja } from "@/web/background/Prices";
 import type { WidgetManager } from "../overlay/interfaces";
 import type { ExpeditionWidget } from "../overlay/widgets";
 import Widget from "../overlay/Widget.vue";
 import { keepOneCopy } from "../overlay/keep-one-copy";
-import { openWidgetSettings, settingsToOpenOnAdd } from "./open-on-add";
+import { openWidgetSettings } from "../overlay/open-widget-settings";
+import { settingsToOpenOnAdd } from "./open-on-add";
 import { looksLikeGemReward, normalize, parseLine } from "./parsing";
 import { buildExactPriceIndex, lookupPrice, priceKeyForRow } from "./price-key";
 import { isMirrorDream, priceLabel } from "./price-label";
@@ -165,7 +171,10 @@ import {
   type RuneRatingsFile,
   type ResolvedRune,
 } from "./rune-value";
+import { resolvePreset } from "./rune-presets";
 import ExpeditionRow from "./ExpeditionRow.vue";
+import RunePopup from "./RunePopup.vue";
+import { POINTED_RUNE, type PointedRune } from "./pointed-rune";
 import { migrateRewardNames } from "./reward-names";
 import { gildingUnread, migrateRuneDisplay } from "./rune-display";
 import { followRegion, regionKey } from "./region-follow";
@@ -191,6 +200,11 @@ const wm = inject<WidgetManager>("wm")!;
 // sets this from MAIN->OVERLAY::focus-change). Aliased to a top-level binding
 // so the template gets automatic ref unwrapping.
 const overlayActive = wm.active;
+const pointedRune = shallowRef<PointedRune | null>(null);
+provide(POINTED_RUNE, pointedRune);
+watch(overlayActive, (active) => {
+  if (!active) pointedRune.value = null;
+});
 const { t } = useI18nNs("expedition_check");
 const { getFlatPriceEntries, queuePricesFetch, autoCurrency } = usePoeninja();
 
@@ -283,11 +297,18 @@ if (
 // normal play, i.e. exactly while the overlay is unfocused/click-through.
 props.config.wmFlags = [];
 
+// Dragged by a rune's name, the widget moves with the mouse: no mouseleave comes, and the box
+// would stay at the old place.
+watch(
+  () => [props.config.anchor.x, props.config.anchor.y],
+  () => (pointedRune.value = null),
+);
+
 // The scan hotkey is a GLOBAL shortcut, registered by main from the host config
 // (see Config.ts's "expedition-check" branch, which turns this widget's hotkey
-// and region into an "ocr-text" action). Main is only told about that config on
-// two occasions: app startup, and pressing Save in settings. Creating a widget
-// is neither - so a freshly added widget's hotkey did nothing at all until the
+// and region into an "ocr-text" action). Main is only told about that config at
+// app startup, on Save in settings, and when an add-once widget is turned off or on
+// (OverlayWindow.vue). Creating a widget is none of these - so a freshly added widget's hotkey did nothing at all until the
 // user happened to open its settings and save, which looked like the widget had
 // failed to start.
 //
@@ -372,6 +393,14 @@ function clearRunes() {
 // from "text but no reward rows".
 const lastEmptyLineCount = shallowRef(0);
 const runeRatings = shallowRef<RuneRatingsFile | null>(null);
+// The selected preset's groups. Null, and nothing resolved, while the layer is off or the
+// ratings are on their way. If they failed to load the file has no runes, and a preset of the
+// player's own still works.
+const runeVerdicts = computed(() =>
+  props.config.trackRunes && runeRatings.value
+    ? resolvePreset(AppConfig().runePresets, runeRatings.value)
+    : null,
+);
 
 // Pricing needs the recipe table, so it is fetched whether or not rune tracking
 // is on: one ~45KB file, no image work. Until it arrives, and if it fails, rows
@@ -687,6 +716,10 @@ function flashScanAck() {
 }
 
 onUnmounted(() => {
+  // A reply still on its way would otherwise start the scan timer of a widget that is
+  // gone, and keep it running for the rest of the session.
+  ocrListener.abort();
+  runesListener.abort();
   stopWatching();
   if (scanAckTimer !== null) clearTimeout(scanAckTimer);
   if (restartTimer !== null) clearTimeout(restartTimer);
@@ -787,7 +820,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
     const runes = runesForTextRow(raw, strips[i] ?? null, columns);
     out.push({
       quantity: parsed.quantity,
-      displayName: parsed.name,
+      displayName: parsed.label,
       priceText,
       y: raw.y,
       height: raw.height,
@@ -821,7 +854,7 @@ function runesForTextRow(
   return runesForRewardRow(
     props.config.trackRunes,
     comboTable.value,
-    runeRatings.value,
+    runeVerdicts.value,
     raw.text,
     strip,
     columns,
@@ -870,7 +903,7 @@ function priceColorClass(row: DisplayRow): string {
   return "text-gray-100";
 }
 
-Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
+const ocrListener = Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   if (!isOnlyCopy || e.target !== "expedition-price") return;
   // Expresses interest right when we're about to need fresh prices, matching how
   // other widgets (e.g. item-search) drive usePoeninja()'s lazy/throttled fetch.
@@ -959,7 +992,7 @@ Host.onEvent("MAIN->CLIENT::ocr-text", (e) => {
   }
 });
 
-Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
+const runesListener = Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
   if (!isOnlyCopy || e.target !== "expedition-price") return;
   // A late reply arriving after the layer was switched off must not repopulate
   // the display - the request that produced it was already in flight.
@@ -974,7 +1007,7 @@ Host.onEvent("MAIN->CLIENT::expedition-runes", (e) => {
 // index would have no reactive dependency to invalidate on and could get stuck on
 // stale (or empty, pre-fetch) data forever. Building it here means it is rebuilt
 // whenever the rows are recomputed: on a change to the OCR rows, the recipe
-// table, the rune rows, the ratings or the settings. A price-feed refresh triggers
+// table, the rune rows, the ratings, the selected preset or the settings. A price-feed refresh triggers
 // it only through the exchange rate, once a row is priced. Cheap, one pass over the
 // feed.
 const rows = computed<DisplayRow[]>(() => buildRows(rawRows.value));

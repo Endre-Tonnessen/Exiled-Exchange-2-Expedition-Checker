@@ -110,7 +110,8 @@ a placeholder, not TypeScript), and without the `--` npx swallows flags like
 `--noEmit` itself, so `tsc` emits a `.js` beside every source file.
 
 `npm test` in either package starts **watch** mode — use `npx --no -- vitest run`
-for a one-shot. The rune-detection suite prints an accuracy table and fails only on a
+for a one-shot. `renderer` has two test projects, both in that run: `unit`, and `mounted`
+(`specs/mounted/`), which mounts the real overlay and settings window. The rune-detection suite prints an accuracy table and fails only on a
 drop; see `main/specs/fixtures/README.md`.
 
 Running the app needs two shells that both stay up — `renderer && npm run dev`
@@ -184,7 +185,7 @@ which advisories apply. Read it before adding, removing or bumping one.
   was actually observed. Match that; don't strip them.
 - No enterprise-weight process — it's a hobby project.
 - **Branches:** all work collects on the release candidate branch,
-  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.2`; owner,
+  `release/<upstream version>-tonna.<N>` (now `release/1.0.104-tonna.3`; owner,
   2026-12-19). Each feature, fix or doc change gets its own branch (`feat/…`,
   `fix/…`, `docs/…`) off it, PR'd into it and **squash-merged**
   (`gh pr merge --squash`), one commit per PR with its reasoning in the message.

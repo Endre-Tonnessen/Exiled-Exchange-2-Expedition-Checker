@@ -20,13 +20,13 @@ const byText = (selector, text) =>
 const section = (title) =>
   `[...document.querySelectorAll('section')].find(s=>s.querySelector('h3')&&s.querySelector('h3').innerText.trim().toLowerCase().startsWith(${JSON.stringify(title.toLowerCase())}))`;
 // The settings that say what a row shows: 0 the name, 1 the price. The runes have a section.
-const ROW_SETTING = (i) => `${section("What each row tells you")}.children[${i + 1}]`;
+const ROW_SETTING = (i) => `${section("Prices")}.children[${i + 1}]`;
 const RUNES = section("Rune tracking");
 const BOX = "document.querySelector('div.fixed.cursor-move')";
 
 // The reward rows (icons and text) in the reference screenshot, as fractions of the frame:
 // from the first rune to where the rows end, as the app asks for. Green box in Step 3.
-const REGION = { x: 0.0115, y: 0.109, width: 0.2575, height: 0.5 };
+const REGION = { x: 0.0271, y: 0.1407, width: 0.2563, height: 0.4875 };
 const GUIDE = "document.querySelector('div.fixed.pointer-events-none.border-green-500')";
 
 /** Scrolls the settings pane so `sectionExpr`'s section starts at the top of it. */
@@ -100,7 +100,7 @@ export const images = [
     // The name and price cards.
     steps: async (ctx) => {
       await ctx.addExpeditionWidget();
-      await scrollSectionToTop(ctx, section("What each row tells you"));
+      await scrollSectionToTop(ctx, section("Prices"));
     },
     marks: [],
     crop: {
@@ -110,7 +110,7 @@ export const images = [
   },
   {
     file: "ExpeditionRuneDisplay.png",
-    // The rune cards with a rune choice picked, so the colour legend shows too.
+    // The rune cards with a rune choice picked, so the preset menu shows too.
     steps: async (ctx) => {
       await ctx.addExpeditionWidget();
       // The three stacked cards are taller than the settings window's 38rem cap, and a crop
@@ -122,7 +122,7 @@ export const images = [
       // Scrolled into view first: a real mouse click lands on whatever is at that point.
       await ctx.page.eval(`${card}.scrollIntoView({block:'center'})`);
       await ctx.page.click(card);
-      await ctx.page.waitFor(`/no opinion recorded/i.test(${RUNES}.innerText)`);
+      await ctx.page.waitFor(`/edit rune ratings/i.test(${RUNES}.innerText)`);
       await scrollSectionToTop(ctx, RUNES);
     },
     marks: [],

@@ -230,7 +230,7 @@ renderer/src/web/expedition-check/
   settings-preview.ts                               sample rows for the previews (real recipes, example prices)
   settings-hider.ts                                 hides Settings while the region box is dragged
   RegionGuide.vue                                   how to place the box, shown while it is dragged
-  open-on-add.ts                                    opens the settings when the widget is added
+  open-on-add.ts                                    opens the settings when the widget is added the first time
   scan-status.ts                                    last scan's outcome, shared by widget and settings
   region.ts, region-follow.ts                       defaultRegion; the widget follows region edits by value
   parsing.ts                                        normalize / parseLine / resolveGemKey
@@ -239,9 +239,10 @@ renderer/src/web/expedition-check/
   reward-names.ts                                   whether a row names its reward
   rune-identity.ts                                  reward text -> recipe -> rune names
   row-join.ts                                       pairs text rows with rune strips by vertical position
-  rune-value.ts                                     loads the two data files; ratings, gilded slots
+  rune-value.ts                                     loads recipes and Default ratings; gilded slots
   rune-display.ts                                   which runes a row shows, and their colours
-renderer/public/data/expedition/                    rune-combinations.json, rune-ratings.json (see its README)
+  rune-presets.ts, rune-groups.ts, ...              rating presets and their tab (EXPEDITION_RUNE_TRACKING.md)
+renderer/public/data/expedition/                    recipes, rune texts and ratings (see its README)
 renderer/src/web/overlay/widgets.ts                 ExpeditionWidget, ExpeditionCaptureRegion
 renderer/src/web/overlay/widget-registry.ts          registration
 renderer/src/web/settings/SettingsWindow.vue         menu routing ("expedition-check" case)

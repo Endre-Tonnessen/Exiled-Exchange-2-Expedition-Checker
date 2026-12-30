@@ -3,6 +3,7 @@ import {
   resolveRowRunes,
   trustedColumns,
   runesForRewardRow,
+  type RuneVerdicts,
 } from "@/web/expedition-check/rune-value";
 import type { CombinationTable } from "@/web/expedition-check/rune-identity";
 
@@ -18,12 +19,10 @@ const table: CombinationTable = {
     { name: "Duo Charm", level: 20, runes: ["fire", "cold"] },
   ],
 };
-const ratings = {
-  runes: [
-    { id: "opulent", rating: "great" as const, why: "rarity" },
-    { id: "oath", rating: "trap" as const, why: "no loot" },
-  ],
-};
+const ratings: RuneVerdicts = new Map([
+  ["opulent", { group: "great" }],
+  ["oath", { group: "risky" }],
+]);
 const strip = (count: number, tiers: Record<number, "blue"> = {}) => ({
   cells: Array.from({ length: count }, (_, i) => ({ tier: tiers[i] ?? ("none" as const) })),
 });
@@ -32,7 +31,7 @@ describe("resolveRowRunes (name-first)", () => {
   it("a resolved name with no strip shows its runes with carriesForward null", () => {
     const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", null, []);
     expect(runes.map((r) => r.runeId)).toEqual(["opulent", "oath", "sky"]);
-    expect(runes.map((r) => r.rating)).toEqual(["great", "trap", "unrated"]);
+    expect(runes.map((r) => r.group)).toEqual(["great", "risky", "neutral"]);
     expect(runes.every((r) => r.carriesForward === null)).toBe(true);
     expect(runes.every((r) => r.tier === "none")).toBe(true);
   });
@@ -71,6 +70,13 @@ describe("resolveRowRunes (name-first)", () => {
   it("a column the panel could not settle, or never saw, is unknown", () => {
     const runes = resolveRowRunes(table, ratings, "Skill Level 20: Skyfall", strip(3), [null, false]);
     expect(runes.map((r) => r.carriesForward)).toEqual([null, false, null]);
+  });
+
+  it("each rune gets its verdict; one without is Neutral, as is every rune while they load", () => {
+    const shown = (verdicts: RuneVerdicts | null) =>
+      resolveRowRunes(table, verdicts, "Skill Level 20: Skyfall", null, []).map((r) => r.group);
+    expect(shown(ratings)).toEqual(["great", "risky", "neutral"]);
+    expect(shown(null)).toEqual(Array(3).fill("neutral"));
   });
 
   it("an ambiguous name gives no runes", () => {

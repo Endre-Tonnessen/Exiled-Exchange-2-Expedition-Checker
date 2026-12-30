@@ -81,89 +81,89 @@
       </details>
     </SettingsSection>
 
-    <!-- One question the player has per setting, answered by a picture: every option is a
-         card with a rendered example, drawn by ExpeditionRow, the component the widget
-         itself uses. The names and price cards show those two alone, as they work without
-         rune tracking; the rune cards follow both, so each shows the whole row. -->
+    <!-- A setting is chosen by its look, so every option is a card with a rendered example,
+         drawn by ExpeditionRow, the component the widget itself uses. The names and price
+         cards leave the runes out, as they work without rune tracking; the rune cards follow
+         both, so each shows the whole row. No headings or sentences around the cards: the
+         examples say it, and the guide has the rest (owner: less text). -->
     <SettingsSection :title="t(':section_display')">
-      <div class="flex flex-col gap-1.5">
-        <div class="font-medium">{{ t(":ask_names") }}</div>
-        <PreviewPicker v-model="rewardNames" :options="nameOptions">
-          <template #preview="{ value }">
-            <div
-              v-for="(sample, i) in NAME_PREVIEW_ROWS"
-              :key="i"
-              class="widget-default-style px-2 py-1 overflow-hidden"
-            >
-              <ExpeditionRow
-                :row="sample.row"
-                :mode="null"
-                :names="asNames(value)"
-                :price-class="sample.priceClass"
-              />
-            </div>
-          </template>
-        </PreviewPicker>
-      </div>
+      <PreviewPicker
+        v-model="rewardNames"
+        :options="nameOptions"
+        :aria-label="t(':names_label')"
+      >
+        <template #preview="{ value }">
+          <div class="widget-default-style px-2 py-1 overflow-hidden">
+            <ExpeditionRow
+              :row="NAME_PREVIEW_ROW.row"
+              :mode="null"
+              :names="asNames(value)"
+              :price-class="colorCodeValues ? NAME_PREVIEW_ROW.priceClass : 'text-gray-100'"
+            />
+          </div>
+        </template>
+      </PreviewPicker>
 
-      <div class="flex flex-col gap-1.5">
-        <div class="font-medium">{{ t(":ask_price") }}</div>
-        <PreviewPicker v-model="colorCodeValues" :options="colorOptions">
-          <template #preview="{ value }">
-            <div
-              v-for="(sample, i) in PREVIEW_ROWS"
-              :key="i"
-              class="widget-default-style px-2 py-1 overflow-hidden"
-            >
-              <ExpeditionRow
-                :row="sample.row"
-                :mode="null"
-                names="hidden"
-                :price-class="value ? sample.priceClass : 'text-gray-100'"
-              />
-            </div>
-          </template>
-        </PreviewPicker>
-      </div>
+      <PreviewPicker
+        v-model="colorCodeValues"
+        :options="colorOptions"
+        :aria-label="t(':price_label')"
+      >
+        <template #preview="{ value }">
+          <div
+            v-for="(sample, i) in PRICE_CARD_ROWS"
+            :key="i"
+            class="widget-default-style px-2 py-1 overflow-hidden"
+          >
+            <ExpeditionRow
+              :row="sample.row"
+              :mode="null"
+              names="hidden"
+              :price-class="value ? sample.priceClass : 'text-gray-100'"
+            />
+          </div>
+        </template>
+      </PreviewPicker>
     </SettingsSection>
 
     <SettingsSection :title="t(':section_runes')" :experimental="t(':experimental')">
-      <div class="flex flex-col gap-1.5">
-        <div v-if="runeChoice !== 'off'" class="text-yellow-400">{{ t(":runes_fit") }}</div>
-        <div class="font-medium">{{ t(":ask_runes") }}</div>
-        <div class="text-xs text-gray-300">{{ t(":runes_rule") }}</div>
-        <PreviewPicker v-model="runeChoice" :options="runeOptions" :columns="1">
-          <template #preview="{ value }">
-            <div
-              v-for="(sample, i) in value === 'off' ? PREVIEW_ROWS.slice(0, 1) : PREVIEW_ROWS"
-              :key="i"
-              class="widget-default-style px-2 py-1 overflow-hidden"
-            >
-              <ExpeditionRow
-                :row="sample.row"
-                :mode="asMode(value)"
-                :names="rewardNames"
-                :price-class="colorCodeValues ? sample.priceClass : 'text-gray-100'"
-              />
-            </div>
-          </template>
-        </PreviewPicker>
-
-        <template v-if="runeChoice !== 'off'">
+      <PreviewPicker
+        v-model="runeChoice"
+        :options="runeOptions"
+        :columns="1"
+        :aria-label="t(':section_runes')"
+      >
+        <template #preview="{ value }">
           <div
-            class="grid gap-x-4 gap-y-1 text-xs text-gray-300 items-baseline mt-1"
-            style="grid-template-columns: auto 1fr"
+            v-for="(sample, i) in value === 'off' ? [] : runeRows"
+            :key="i"
+            class="widget-default-style px-2 py-1 overflow-hidden"
           >
-            <template v-for="item in RUNE_LEGEND" :key="item.key">
-              <span class="flex gap-x-2">
-                <span v-for="rune in item.runes" :key="rune.index" :class="runeClass(rune)">{{ rune.runeId }}</span>
-                <span v-if="!item.runes.length" class="text-gray-500">{{ t(":runes_unread") }}</span>
-              </span>
-              <span>{{ t(":" + item.key) }}</span>
-            </template>
+            <ExpeditionRow
+              :row="sample.row"
+              :mode="asMode(value)"
+              :names="rewardNames"
+              :price-class="colorCodeValues ? sample.priceClass : 'text-gray-100'"
+            />
           </div>
-          <div class="text-xs text-gray-300">{{ t(":rune_ratings_notice") }}</div>
         </template>
+      </PreviewPicker>
+
+      <div v-if="runeChoice !== 'off'" class="flex items-center gap-2">
+        <label class="flex items-center gap-2">
+          {{ t(":rune_preset") }} <PresetMenu :config="props.config" />
+        </label>
+        <button
+          type="button"
+          class="rounded bg-green-700 hover:bg-green-600 text-white px-3 py-0.5"
+          @click="editRatings"
+        >
+          {{ t(":edit_ratings") }}
+        </button>
+      </div>
+      <!-- The menu is greyed out then: say why. -->
+      <div v-if="runeChoice !== 'off' && presetsLocked" class="text-xs text-yellow-400">
+        {{ t(":ratings_locked") }}
       </div>
     </SettingsSection>
 
@@ -171,7 +171,7 @@
       <UiCheckbox v-model="continuousScan">
         {{ t(":continuous_scan") }}
         <span
-          class="ml-1 text-amber-400 text-xs border border-amber-500 rounded px-1 align-middle"
+          class="ml-1 text-orange-400 text-xs border border-orange-500 rounded px-1 align-middle"
           >{{ t(":experimental") }}</span
         >
       </UiCheckbox>
@@ -252,7 +252,15 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, ref, watch } from "vue";
+import {
+  computed,
+  inject,
+  onBeforeUnmount,
+  ref,
+  shallowRef,
+  watch,
+  type Component,
+} from "vue";
 import { createSettingsHider } from "./settings-hider";
 import type { WidgetManager } from "../overlay/interfaces";
 import { useI18nNs } from "@/web/i18n";
@@ -271,11 +279,25 @@ import ExpeditionRow from "./ExpeditionRow.vue";
 import SettingsSection from "./SettingsSection.vue";
 import PreviewPicker from "./PreviewPicker.vue";
 import RegionGuide from "./RegionGuide.vue";
-import { NAME_PREVIEW_ROWS, PREVIEW_ROWS, RUNE_LEGEND } from "./settings-preview";
-import { runeClass, type RuneDisplayMode } from "./rune-display";
+import PresetMenu from "./PresetMenu.vue";
+import SettingsRuneRatings from "./settings-rune-ratings.vue";
+import {
+  NAME_PREVIEW_ROW,
+  PRICE_CARD_ROWS,
+  RUNE_CARD_ROWS,
+  previewRow,
+} from "./settings-preview";
+import { readPresets, resolvePreset } from "./rune-presets";
+import { loadRuneRatings, type RuneRatingsFile } from "./rune-value";
+import type { RuneDisplayMode } from "./rune-display";
 import type { RewardNames } from "./reward-names";
 
 const props = defineProps(configProp<ExpeditionWidget>());
+// The settings window shows whichever page it is handed. It keeps its copy of the config,
+// so unsaved changes on this page are still there.
+const emit = defineEmits<{ (e: "openPage", page: Component): void }>();
+const editRatings = () => emit("openPage", SettingsRuneRatings);
+const presetsLocked = computed(() => readPresets(props.config.runePresets).locked);
 
 const wm = inject<WidgetManager>("wm")!;
 // Same alias as WidgetExpedition.vue: top-level binding so the template unwraps it.
@@ -336,6 +358,15 @@ const regionY = regionField("y");
 const regionWidth = regionField("width");
 const regionHeight = regionField("height");
 
+// The rune examples, rated as the selected preset does.
+const runeRatings = shallowRef<RuneRatingsFile | null>(null);
+loadRuneRatings().then((file) => (runeRatings.value = file));
+const runeRows = computed(() => {
+  const file = runeRatings.value;
+  const verdicts = file && resolvePreset(props.config.runePresets, file);
+  return RUNE_CARD_ROWS.map((sample) => previewRow(sample, verdicts));
+});
+
 // Seconds in the UI, milliseconds in the config - "3000" in a box labelled
 // "scan every" invites reading it as seconds and setting a 50-minute interval.
 // The widget clamps whatever lands here to its own sane range at use time, so
@@ -372,15 +403,15 @@ const asMode = (v: string | boolean) => (v === "off" ? null : (v as RuneDisplayM
 
 const nameOptions = computed(() => [
   { value: "hidden", label: t(":names_hidden") },
-  { value: "shown", label: t(":names_shown"), sub: t(":names_shown_sub") },
+  { value: "shown", label: t(":names_shown") },
 ]);
 const colorOptions = computed(() => [
-  { value: true, label: t(":colors_rank"), sub: t(":colors_rank_sub") },
+  { value: true, label: t(":colors_rank") },
   { value: false, label: t(":colors_plain") },
 ]);
 const runeOptions = computed(() => [
   { value: "off", label: t(":runes_off") },
-  { value: "gilded", label: t(":runes_gilded") },
+  { value: "gilded", label: t(":runes_gilded"), sub: t(":runes_gilded_sub") },
   { value: "all", label: t(":runes_all"), sub: t(":runes_all_sub") },
 ]);
 

@@ -105,13 +105,15 @@ overlay the verdict). The mechanic: `notes/expedition/EXPEDITION_LEAGUE_MECHANIC
 
 **Status:** not started. **Spike first (half an hour):** does Windows OCR read the
 handwritten italic rumour font? If yes it is a cheap, renderer-only feature; if no it
-needs a Tesseract path and the cost changes category. Also unverified in game: where
-rumours appear and whether Sagas are a separate mechanism. The list is not fixed
+needs a Tesseract path and the cost changes category. The panel is on the atlas, over an
+unopened ocean biome (2026-12-27). The list is not fixed
 (corrected 2026-12-08): at most three show at a time, so an overlay collects lines
 across draws.
 
 **Detail:** [notes/expedition/ISLAND_RUMOURS.md](notes/expedition/ISLAND_RUMOURS.md)
-(staged data, sketch, sizing).
+(staged data, sketch, sizing). **Which rumours are worth it:** the
+["Expedition Cheatsheet"](https://docs.google.com/spreadsheets/d/16YU8mSS7TdLPdmOunVjiPn_NrKVGfcnMkuMQDy8jgZA/edit?gid=0#gid=0)
+(owner, 2026-12-27); its known mistakes are listed in the detail note.
 
 ---
 
@@ -153,7 +155,7 @@ two `oath` tier misses (a blue frame nested inside a cage).
 through a static table instead of detection. Only the cage needs pixels. Nothing reads
 `tier` today, so deleting it is close to free.
 
-**Status:** do not start here. First settle what the blue frame means: one in-game
+**Status:** do not start here. The table now exists (`colour` in `rune-texts.json`, §29). First settle what the blue frame means: one in-game
 observation (open the panel, note which rune is blue-framed, move the mouse, look again).
 
 **Detail:** [notes/expedition/TIER_FROM_IDENTITY.md](notes/expedition/TIER_FROM_IDENTITY.md).
@@ -248,21 +250,20 @@ Look for prior art too (`analyze-prior-art`).
 **What:** a game-knowledge base in this repo, in our own words and with sources cited.
 Expedition comes first.
 
-**Decisions (owner):** <https://poe.gnejs.app/poe2/expedition> is the definitive
-reference for how Expedition works as a mechanic (2026-12-08). Its data is free to use
-however we like (2026-12-10); keep a source note with anything taken, as for poe2db.
+**Status:** Expedition is done for patch 1.0 (2026-12-27): the mechanic, strategy and audit docs
+in `notes/expedition/` were checked against Palsteron's 1.0 video, poe2db, the patch notes and
+the Gnejs site. The video's transcript stays out of the repo (`own/expedition-sources/`), as it
+is the author's text.
 
-**Status:** snapshot taken 2026-12-08 into `external/poe-gnejs-expedition/`
-(gitignored). The cross-check against our mechanic doc is done: 18 inconsistencies in
-[notes/prior-art/poe-gnejs-expedition.md](notes/prior-art/poe-gnejs-expedition.md), 8
-corrected, the rest open; the claim-by-claim ledger is
-[notes/expedition/AUDIT.md](notes/expedition/AUDIT.md). The site is a short player
-guide, not a deep mechanic reference, so it is a cross-check, not a replacement.
+**Decisions (owner):** <https://poe.gnejs.app/poe2/expedition> is the reference for how
+Expedition works (2026-12-08) and its data is free to use (2026-12-10); keep a source note with
+anything taken. In practice it is a short player guide, so game text outranks it.
 
-**Next:** source each open inconsistency independently, settle them with the owner one
-by one. Where the site and an observed fact disagree, record both and ask the owner.
+**Rule:** where a source and something seen in play disagree, record both and ask the owner.
 
-**Detail:** [notes/expedition/KNOWLEDGE_BASE.md](notes/expedition/KNOWLEDGE_BASE.md).
+**Next:** the in-game checks in [notes/expedition/AUDIT.md](notes/expedition/AUDIT.md#in-game-checks),
+then the next mechanic. The staged rumour data in `own/ocr-playground` still has its two swapped
+name pairs; it is the owner's separate repo, so ask first.
 
 ---
 
@@ -279,12 +280,31 @@ no machine paths; use invented names (dev mode's scenarios use them).
 **Done (#40):** a widget drags by its empty top area (`Widget.vue`,
 `LOCAL_DIVERGENCE.md` row 12). Item check and Delve grid keep `move-handles="none"`.
 
-**Open — the owner wants to revisit this (2026-12-15):**
-- **Make ALL screens movable, settings screens included.** Settings is a fixed window
-  and Price check is docked to the stash/inventory side; neither is a `Widget`, so the
-  drag above doesn't reach them.
-- **The Move button.** It stays for choosing the anchor corner (which way a widget
-  grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
+**Work item: no window is fixed in place** (owner, 2026-12-15, repeated 2026-12-29).
+Every window in the app can be moved, settings menus included.
+
+Fixed today (from reading the code; not checked in the running app):
+
+| Window | How it is placed |
+| --- | --- |
+| Settings, all its pages | Centred at a fixed size (`.window` in `SettingsWindow.vue`) |
+| Price check | Docked beside the stash or inventory (`PriceCheckWindow.vue`) |
+| Item check, map check included | `move-handles="none"` (`WidgetItemCheck.vue`) |
+| Delve grid | `move-handles="none"` (`WidgetDelveGrid.vue`) |
+
+Plan:
+
+1. List every window on screen, popups included, to complete the table.
+2. Settings first: reuse the widget drag (`background-drag.ts`), keep the spot in the
+   config, and start centred as today.
+3. Price check: it starts docked as today, and a dragged spot is kept. Decide whether
+   stash and inventory checks each keep their own.
+4. Item check and Delve grid: find out why dragging is off, then turn it on. Delve grid
+   is lined up over the game, so it may need a handle instead of a background drag.
+5. Give a way back to the default spot, and never let a window end up off screen.
+
+**Also open:** the Move button. It stays for choosing the anchor corner (which way a
+widget grows), still in the old four-step flow (owner, 2026-12-09: "that is dumb").
 
 **How the widget drag is built:** [notes/platform/WIDGET_DRAG.md](notes/platform/WIDGET_DRAG.md).
 
@@ -670,6 +690,128 @@ edge of the rows, about 40 px at 4K, which this is meant to catch.
 **Related:** §27 idea 5 finds the panel by itself, which would make this unnecessary.
 
 **Status:** open, nothing started.
+
+---
+
+## 29. Set your own rune ratings in the app
+
+**What:** every rune rated per character, in named presets that no update changes, shared as
+`#RateMyRunes` text.
+
+**Why:** what makes a rune bad depends on the build (owner, 2026-12-29). A caster that lives off
+ailments is badly hurt by runes that protect monsters from shock, chill or ignite; another
+character has other problems. One fixed list can't say that.
+
+**Where:** [EXPEDITION_RUNE_TRACKING.md](notes/expedition/EXPEDITION_RUNE_TRACKING.md#ratings-and-presets);
+the data and its refresh in [the data README](renderer/public/data/expedition/README.md).
+
+**Must stay true:** prices and rune detection don't change; with rune tracking off, the widget
+loads no ratings and detects no runes; rows stay one line.
+
+**What poe2db's rune texts don't say, looked up 2026-12-29:**
+
+- **Found:** Soul, from poe2db's [Union of Souls](https://poe2db.tw/us/Union_of_Souls); what
+  Protective's shield does, from [Proximity Shield](https://poe2db.tw/us/Proximity_Shield)
+  (the rune's "Verisium" variant is assumed to work the same); Oath's
+  monsters spend their ward, from the
+  [0.5.5 notes](https://www.pathofexile.com/forum/view-thread/4000864).
+- **Still unknown:** Bait's effect; how much Power adds to Opulent; the chances of Death, Time,
+  Rebirth, Celestial and Oath; how often Rage and Protective act; how strong Cyclonic's effects
+  are; how hard the Remnant's own attacks hit (Earth, Moon, Sky, Tidal).
+
+**Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
+is another tool's personal rune order.
+
+**Status:** done; tested in game by the owner, 2026-12-30. Not released yet.
+
+---
+
+## 30. Widgets you add once, which keep their settings
+
+**What:** a widget kind of our own: at most one copy, Remove turns it off, "+" brings it back
+with every setting. Expedition is the first to use it. The Save fix went with it: Save now
+writes the file at once.
+
+**Why:** removing the Expedition widget loses all its settings (owner, 2026-12-29), and future
+tools need the same.
+
+**A new tool gets it** with `addOnce: true` in its widget spec; the head of
+`renderer/src/web/overlay/add-once.ts` says what the tool must do itself.
+
+**Ruled out**
+
+- Copying the settings out on removal and back on "+": a second place for the same data.
+- Upstream's `single` (the XP tracker): it exists for everyone and isn't listed under "+".
+- Converting the quest tracker: its hand ticks are forgotten on removal on purpose.
+
+**Known limits**
+
+- An older app version doesn't know the off flag: the widget comes back hidden, with its hotkey
+  active and its settings intact.
+- A hand-edited file with two Expedition copies, the newer one off, is not cleaned up.
+
+**Status:** done (#150, #151), checked in game by the owner on 2026-12-29.
+
+---
+
+## 31. Write the settings file safely
+
+**What:** write to a temporary file, rename it, and keep one backup to fall back on.
+
+**Why:** all settings are one file, rewritten whole. An empty or unreadable file starts the app
+on defaults, and the next save overwrites it; invalid JSON stopped the interface from
+loading in a test (2026-12-29). A crash during a write could cause either.
+
+**Where:** `main/src/host-files/ConfigStore.ts`, `initConfig` in `renderer/src/web/Config.ts`.
+Both are upstream's.
+
+**Status:** open. Owner: its own item, not part of §29 or §30.
+
+---
+
+## 32. Save settings as they change
+
+**What:** no Save button; a change is kept at once. Nice to have (owner, 2026-12-29).
+
+**Known so far:** the settings window edits a copy of the whole config, for every page, so this
+can't be done for our pages alone without Save meaning two things. Each write is broadcast back
+and closes the settings window. Cancel needs a replacement, and half-typed hotkeys must not
+apply. The file would be written far more often, so §31 comes first.
+
+**Status:** open, nothing started.
+
+---
+
+## 33. A skill for the other game data
+
+**What:** what `update-expedition-data` does for runes, for the rest of the outside data: quest
+tracker files, and whatever else a patch or league makes stale.
+
+**Why:** the procedures are spread over several docs, and nothing says which to run after a patch.
+
+**Where:** [EXTERNAL_RESOURCES.md](notes/EXTERNAL_RESOURCES.md) lists each source and its
+procedure; §6 and §22 are related. The model is `.claude/skills/update-expedition-data/`: the
+skill gives the order, the data's README holds the steps.
+
+**Status:** open, nothing started.
+
+---
+
+## 34. README: show the rune ratings
+
+**What:** redesign the README around rating runes per character, with a picture of the Rune ratings
+tab and of rated runes in game.
+
+**Why:** the owner sees it as a selling point (2026-12-30). The example: a sorcerer who lives off
+ailments (Cast on Ailment, Spark). Tempest gives monsters 60% avoidance of shock and chill, and
+Vision may reflect them, so both are marked Avoid and stand out in red. Another character doesn't
+care. Default is a starting point, not the truth: say so.
+
+**Where:** `README.md`, "Rune detection"; the example as `#RateMyRunes` text is Default with
+`Avoid: tempest, vision`. The effects are in `renderer/public/data/expedition/rune-texts.json`.
+§15 has the rules for screenshots.
+
+**Status:** built 2026-12-30; goes public with the release that ships §29.
 
 ---
 

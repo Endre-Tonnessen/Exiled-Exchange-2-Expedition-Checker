@@ -72,7 +72,8 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   earlier version did and silently dropped the rest. The owner has seen it in
   play: every gilded rune in a row propagates to all later remnants in the
   chain. RuneShape 1440p-6 has rows with several gilded cells (pinned by
-  `rune-replay.test.ts`); no OWN capture does yet, so add one when seen.
+  `rune-replay.test.ts`); no OWN capture does yet, so add one when seen. **A panel can also
+  have none**: an atlas node can switch propagation off (mechanic doc §4).
 - **Gilding, as measured:** replay `gildRight` 1451/1557 slots, no false gilded, the rest
   unread (2026-12-26; current figures in `main/specs/fixtures/README.md`). The limits were
   set and scored on the same captures, and darker, brighter or smaller ones lose cells
@@ -90,12 +91,9 @@ runs on the worker while OCR runs in its subprocess, from one shared screenshot
   misses), so an over-wide calibration can still yield zero rune rows while prices keep
   resolving — a confusing failure worth suspecting early (the widget now shows a hint). There is no resolution
   scaling: it was tried and removed (rows found 270 to 195, FINDINGS R33).
-- `rune-ratings.json` lives in `renderer/public/data/expedition/` rather than
-  being bundled, meant to stay editable in an installed build. **It does not**
-  (docs audit, 2026-12-10): `renderer/dist` is packed inside `app.asar`
-  (`main/electron-builder.yml`), so an installed build has no loose file to edit.
-  An override in the user data folder is on the ROADMAP §18 list. It's opinion;
-  most runes are deliberately `unrated`.
+- `rune-ratings.json` is the Default preset: opinion, and most runes are Neutral. A player's own
+  presets are in the app's config (`runePresets`), each a full list that never looks at Default,
+  so changing Default can't change them (`rune-presets.ts`).
 - `ExpeditionRow.vue` is rendered by both the widget and the settings preview,
   so the preview can't drift. Presentation rules live in `rune-display.ts`,
   parameterised by mode.

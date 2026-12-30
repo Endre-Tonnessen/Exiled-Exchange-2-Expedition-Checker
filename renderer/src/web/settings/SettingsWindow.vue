@@ -83,6 +83,7 @@
               :is="selectedComponent"
               :config="configClone"
               :configWidget="configWidget"
+              @open-page="selectedComponent = $event"
             />
           </div>
           <div
@@ -142,6 +143,7 @@ import SettingsItemSearch from "../item-search/settings-item-search.vue";
 import SettingsLeveling from "../leveling/settings-leveling.vue";
 import SettingsLibrary from "../library/settings-library.vue";
 import SettingsExpedition from "../expedition-check/settings-expedition.vue";
+import SettingsRuneRatings from "../expedition-check/settings-rune-ratings.vue";
 import SettingsQuestTracker from "../quest-tracker/settings-quest-tracker.vue";
 import { disableWidget, enableWidget, findWidget } from "./utils";
 
@@ -299,10 +301,14 @@ export default defineComponent({
       t,
       save() {
         updateConfig(configClone.value!);
-        saveConfig();
         pushHostConfig();
 
         wm.hide(props.config.wmId);
+        // Fork: saveConfig() refuses while this window is shown, so calling it before
+        // hide() left the change unsaved until the overlay lost focus. The tick lets
+        // widgets react first: the Expedition box follows its region, and saving
+        // its old place would send that back and move the box again.
+        nextTick(() => saveConfig());
       },
       cancel() {
         wm.hide(props.config.wmId);
@@ -351,7 +357,7 @@ function menuByType(type?: string) {
     case "library":
       return [[SettingsLibrary]];
     case "expedition-check":
-      return [[SettingsExpedition]];
+      return [[SettingsExpedition, SettingsRuneRatings]];
     case "quest-tracker":
       return [[SettingsQuestTracker]];
     default:

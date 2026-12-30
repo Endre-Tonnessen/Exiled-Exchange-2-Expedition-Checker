@@ -6,6 +6,8 @@
 // Origin: written for this fork (notes/quest-tracker/DECISIONS.md, Phase 3, 1-2). Upstream's
 // `instances: "multi"` lets the widget menu add any number; a copy that finds an older
 // one of its own type removes itself, so "on" = the widget exists, "off" = deleted.
+// Expedition is an add-once widget instead (add-once.ts): off keeps its settings. It still calls
+// this for old settings files that hold two copies.
 // Read notes/quest-tracker/SOURCES.md before updating.
 
 import type { Widget } from "./widgets";

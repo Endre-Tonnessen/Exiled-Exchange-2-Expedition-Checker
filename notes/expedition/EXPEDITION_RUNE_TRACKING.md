@@ -5,11 +5,11 @@ Read [EXPEDITION_LEAGUE_MECHANIC.md](./EXPEDITION_LEAGUE_MECHANIC.md) first: thi
 assumes the gilded/succession-rune mechanic it describes. Measured accuracy lives in
 `main/specs/fixtures/README.md`, open bugs in [FINDINGS.md](./FINDINGS.md).
 
-| # | Feature | Status (2026-12-15) |
+| # | Feature | Status (2026-12-29) |
 | --- | --- | --- |
 | 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and the gilded rune slots, one answer per panel column (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
-| 3 | Glossary tooltip | **Built in part.** `runeTitle()` shows name, rating and rationale from `rune-ratings.json`'s `why`; no verified effect-text table was compiled. |
+| 3 | Glossary pop-up | **Built.** Pointing at a rune's name while the overlay has the mouse opens the box of the Rune ratings tab (`RunePopup.vue`), with the group and what the frame means. |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |
 | 5 | Weighted row recommendation | Not started. Rows are ranked on price alone. |
 
@@ -92,6 +92,41 @@ runes.
   Remnant, and the choice promises "only the runes that stay".
 - **`runes ?` when the frames could not be read,** because gilding is the least reliable step
   and "no gilding found" must not look like "missed it".
+- **One group per rune** (`rune-groups.ts`; owner, 2026-12-29): Great, Good, Risky, Poor, Avoid,
+  Neutral. The selected preset decides (`rune-presets.ts`); without one, the shipped Default.
+
+## Ratings and presets
+
+The player's side is in the [guide](../../guides/expedition-price-check.md#rating-runes), the
+four data files in [their README](../../renderer/public/data/expedition/README.md).
+
+| File (`renderer/src/web/expedition-check/`) | Job |
+| --- | --- |
+| `rune-groups.ts` | group ids and which carry `!` |
+| `rune-presets.ts` | read, resolve and edit the stored presets; pure |
+| `rune-share.ts` | the `#RateMyRunes` text, both ways; pure |
+| `rune-info.ts`, `RuneCard.vue` | our wording and the symbols, and how both look, for the tab and the pop-up |
+| `RunePopup.vue`, `pointed-rune.ts` | the pop-up: one per widget, for the name the mouse is on |
+| `settings-rune-ratings.vue`, `PresetBar.vue`, `PresetMenu.vue`, `RuneChip.vue`, `rune-drag.ts` | the tab |
+
+- **A preset lists every rune it rates** and never falls back to Default, so changing Default
+  can't change a preset or its export (owner, 2026-12-29).
+- **Presets are in the app's config** (`runePresets`), not on the widget, so they outlive it.
+  Only Save writes them.
+- **Reading never throws and never drops what it doesn't know,** so an older app version loses
+  nothing. A newer `version` shows Default and locks editing.
+- **A renamed rune is read through `renamed`** in `rune-ratings.json`. Moving a rune also removes
+  the entries under its old ids, or the old choice would come back.
+- **An update that adds a rune** leaves it Neutral in every preset, with a "new" tag until it is
+  clicked or moved. A removed rune's choice stays stored and applies again if the rune returns.
+- **The labels in `#RateMyRunes v1` are frozen.** Renaming a group in the app must not change them,
+  or texts already shared stop working. A changed format needs `v2`.
+- **Import takes only what the player pastes;** the app never reads the clipboard.
+- **Rune data ships with each release** (owner). Reading poe2db live would use unchecked data and
+  load their site; a download from GitHub is possible later.
+- **Runes move by dragging only** (owner).
+- **Not chosen:** storing only the differences from Default (a change to Default would change every
+  preset and export); JSON or base64 as the shared text (nobody can read it in a chat).
 
 ## Still open
 
@@ -115,8 +150,8 @@ a highlight to the Rune that will be propagated"; the version is unsourced, AUDI
 One blended score per row: the reward price plus the weights of the new, not-yet-carried
 gilded runes in it, so the "take worse currency now for a better rune" trade-off is one
 signal. No authoritative rune-value source exists (the source project shipped
-hand-authored, user-editable weights too), so start from a guess, make it editable, and
-tune from play. **Ships last:** it reads gilding through Feature 4, and gilding is the
+hand-authored, user-editable weights too); the selected preset's groups are the place to
+start, tuned from play. **Ships last:** it reads gilding through Feature 4, and gilding is the
 weak point, so a blended score on an unreliable flag would recommend exactly the wrong
 row. **Difficulty: M.**
 

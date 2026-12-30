@@ -1,49 +1,105 @@
-// Guards the shipped ratings file (public/data/expedition/rune-ratings.json),
-// REVIEW Tier 1 #8. The file is hand-edited opinion, so nothing else checks it: a
-// misspelt rune id would silently never match (the rune would report "unrated"),
-// and a misspelt rating would sort and colour wrongly.
+// Guards the shipped ratings file (public/data/expedition/rune-ratings.json), which is the
+// Default preset. It is hand-edited opinion, so nothing else checks it: a misspelt rune or
+// group would silently show as Neutral.
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { KNOWN_RUNES } from "../../scripts/rune-ids.mjs";
+import { RUNE_GROUPS, toGroup } from "@/web/expedition-check/rune-groups";
+import type { RuneRatingsFile } from "@/web/expedition-check/rune-value";
 
-const dir = resolve(__dirname, "../../public/data/expedition");
-const ratings = JSON.parse(readFileSync(resolve(dir, "rune-ratings.json"), "utf8"));
-const table = JSON.parse(readFileSync(resolve(dir, "rune-combinations.json"), "utf8"));
-
-// Same set as RuneRating in rune-value.ts, minus "unrated", which is the absence
-// of an entry and must never be written into the file.
-const VALID_RATINGS = ["great", "good", "neutral", "poor", "trap"];
-
-const knownRunes = new Set<string>(
-  table.combinations.flatMap((c: { runes: string[] }) => c.runes),
-);
+const ratings: RuneRatingsFile & { groups: Record<string, string> } =
+  JSON.parse(
+    readFileSync(
+      resolve(__dirname, "../../public/data/expedition/rune-ratings.json"),
+      "utf8",
+    ),
+  );
+const ids = ratings.runes.map((r) => r.id);
 
 describe("shipped rune-ratings.json", () => {
-  test("every rated id is a rune that appears in the recipe table", () => {
-    const unknown = ratings.runes
-      .map((r: { id: string }) => r.id)
-      .filter((id: string) => !knownRunes.has(id));
-    expect(unknown).toEqual([]);
+  test("every rated rune exists", () => {
+    expect(ids.filter((id) => !KNOWN_RUNES.has(id))).toEqual([]);
   });
 
-  test("every rating value is one of the valid ratings", () => {
-    const bad = ratings.runes.filter(
-      (r: { rating: string }) => !VALID_RATINGS.includes(r.rating),
+  test("no rune is rated twice (the second would be ignored)", () => {
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  test("every group is a real one, and the file explains each", () => {
+    expect(ratings.runes.filter((r) => !RUNE_GROUPS.includes(r.group))).toEqual(
+      [],
     );
-    expect(bad).toEqual([]);
+    expect(Object.keys(ratings.groups)).toEqual([...RUNE_GROUPS]);
   });
 
-  test("no rune is rated twice (runeVerdict would silently use the first)", () => {
-    const ids: string[] = ratings.runes.map((r: { id: string }) => r.id);
-    const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-    expect(dupes).toEqual([]);
+  // Owner, 2026-12-29. A change here is a change of Default: only the owner makes one.
+  test("the groups are the owner's choice", () => {
+    const rated = (group: string) =>
+      ratings.runes
+        .filter((r) => r.group === group)
+        .map((r) => r.id)
+        .sort();
+    expect(rated("great")).toEqual(["opulent", "power"]);
+    expect(rated("good")).toEqual(["bond", "death", "rebirth", "soul", "time"]);
+    expect(rated("risky")).toEqual(["oath"]);
+    expect(rated("poor")).toEqual(["bloodletting", "toxic"]);
+    expect(rated("avoid")).toEqual([]);
   });
 
-  test("the legend lists exactly the valid ratings", () => {
-    expect(Object.keys(ratings.ratings).sort()).toEqual([...VALID_RATINGS].sort());
+  test("every rating says why and where from", () => {
+    expect(
+      ratings.runes.filter((r) => !r.why || !r.source || !r.confidence),
+    ).toEqual([]);
   });
 
-  test("the recipe table's rune set is non-trivial, so the checks above can fail", () => {
-    expect(knownRunes.size).toBeGreaterThan(10);
+  test("a renamed rune leads from an id that is gone straight to one that exists", () => {
+    for (const [old, now] of Object.entries(ratings.renamed ?? {})) {
+      expect(KNOWN_RUNES.has(old), old).toBe(false);
+      expect(KNOWN_RUNES.has(now), now).toBe(true);
+    }
+  });
+});
+
+// Presets keep the ids they were made with, so an id we ever shipped must lead somewhere. Only
+// ever add to this list: a new rune at the end, never a change to what is there.
+const EVER_SHIPPED = (
+  "adaptive arcane bait bloodletting bond celestial cold cyclonic death earth electrocuting fire life lightning momentum moon oath " +
+  "opulent power prismatic protective rage rebirth sky soul stone tempest tidal time toxic vision volcanic ward wisdom"
+).split(" ");
+/** Runes GGG took out of the game: their choices are kept, unused. */
+const REMOVED: string[] = [];
+
+/** Every group a preset may have been saved with. Only ever add to this list too. */
+const GROUPS_EVER_SHIPPED = "great good risky poor avoid neutral".split(" ");
+
+test("no preset loses a rating to a renamed group", () => {
+  expect(
+    GROUPS_EVER_SHIPPED.filter((group) => toGroup(group) === null),
+    "Renamed a group? Add the old name to RENAMED_GROUPS in rune-groups.ts.",
+  ).toEqual([]);
+  expect(
+    RUNE_GROUPS.filter((group) => !GROUPS_EVER_SHIPPED.includes(group)),
+  ).toEqual([]);
+});
+
+describe("no preset loses a rune to an update", () => {
+  test("every id we ever shipped exists, is renamed or was removed", () => {
+    const lost = EVER_SHIPPED.filter(
+      (id) =>
+        !KNOWN_RUNES.has(id) &&
+        !Object.keys(ratings.renamed ?? {}).includes(id) &&
+        !REMOVED.includes(id),
+    );
+    expect(
+      lost,
+      'Renamed by GGG? Add it to "renamed" in rune-ratings.json. Gone? Add it to REMOVED.',
+    ).toEqual([]);
+  });
+
+  test("every current rune is on the list", () => {
+    expect([...KNOWN_RUNES].filter((id) => !EVER_SHIPPED.includes(id))).toEqual(
+      [],
+    );
   });
 });

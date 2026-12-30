@@ -34,45 +34,78 @@ community PoE2 tools into one tool for my own use.
 | Feature | What it does |
 | --- | --- |
 | [Expedition price check](#expedition-price-check) | Prices every row of the Expedition reward panel, on a hotkey. |
-| [Rune detection](#rune-detection-experimental) (experimental) | Names each row's runes and flags the good and dangerous ones. |
+| [Rune tracking](#rune-tracking-experimental) (experimental) | Names each row's runes and marks them as good or bad [for your character](#rate-runes-for-your-character). |
 | [Campaign quest tracker](#campaign-quest-tracker) | Tracks each character's permanent campaign buffs from the game log: collected, missed, and where to get the rest. Incomplete by necessity: since 1.0 the log confirms only some buffs. |
 | [Smaller changes](#smaller-changes) | Drag widgets by their background; better trade matching for some mods and magic tablets. |
 
 ## Expedition price check
 
-OCRs the reward rows of the Expedition "Runeshape Combinations" panel and shows a live
-poe.ninja price beside each one. Only the price shows by default; the reward's name is
-optional (**With name** in the settings). Prices are coloured by rank among the rows on
-screen: highest green, lowest red, the rest yellow.
+Press a hotkey with the reward panel open, and rewards get their live
+[poe.ninja](https://poe.ninja) price: the best in green, the worst in red, the rest
+in yellow.
 
-| | | |
-| --- | --- | --- |
-| ![Expedition Price Check example 1](./docs/reference-images/ExpeditionPriceCheck1.png) | ![Expedition Price Check example 2](./docs/reference-images/ExpeditionPriceCheck2.png) | ![Expedition Price Check example 3](./docs/reference-images/ExpeditionPriceCheck3.png) |
+| Prices only | With name |
+| --- | --- |
+| ![A list of rewards from 3.5 exalted to 1.6 divine, the best price in green and the worst in red](./docs/reference-images/ExpeditionPriceRange.webp) | ![Two rewards, 1 divine and 8.8 exalted, each price followed by the reward's name](./docs/reference-images/ExpeditionPriceNames.webp) |
 
 **Setup and settings:** [Expedition price check guide](./guides/expedition-price-check.md).
-Adding the widget opens its settings, where you place the capture region.
+Adding the widget opens its settings, where you place the green box over the rewards.
 
-## Rune detection (experimental)
+## Rune tracking (experimental)
 
-Names the runes that stay with you for the rest of the explosion chain, and warns about
-good or dangerous ones. Off by default: pick what to show under **Rune tracking** in the
-Expedition widget's settings.
+Runes in gold frames affect the current and all upcoming Remnants in the explosion chain. The overlay names them
+beside the price, or names every rune if you prefer. Off by default: turn it on under
+**Rune tracking** in the Expedition widget's settings, and
+[fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
 
-> **Fiddly:** for best results,
-> [fit the green box tightly around the rewards](./guides/expedition-price-check.md#setup).
+<div align="center">
 
-| | |
+| Gold-framed runes | Every rune |
 | --- | --- |
-| ![Oath Rune flagged as a gilded trap](./docs/reference-images/OathRuneInGildedWarning.png) | ![Opulent Rune flagged as a gilded standout](./docs/reference-images/OpulentRuneInGilded.png) |
+| <img src="./docs/reference-images/ExpeditionRunesThatStay.webp" width="314" alt="Three reward rows: beside each price, only the runes in gold frames are named"> | <img src="./docs/reference-images/ExpeditionRunesEvery.webp" width="477" alt="The same rows with every rune named, in the order the game shows them"> |
 
-**What the markers mean:** [Rune markers](./guides/expedition-price-check.md#rune-markers).
+</div>
+
+### Rate runes for your character
+
+**The best price can be the wrong pick.** Below, Uhtred's Saga is worth the most, but it comes with
+Vision, which reflects ailments you inflict (shock and chill). Annoying for any Cast on Ailment build since you get hit and slowed by your own chill effect... Other builds may not care.
+
+![Uhtred's Saga at 1.6 divine, the best price, with its gold-framed Vision marked in red; a box says what Vision does and that it is rated Avoid](./docs/reference-images/ExpeditionRuneAvoid.webp)
+
+Customize the rune labels for your own build:
+
+- **Drag it** to Great, Good, Risky, Poor, Avoid or Neutral, and the overlay marks it that way.
+- **Point at a rune**, in the settings or in the overlay, to see what each rune does.
+- **Keep a profile per character.** Different builds have different needs, swap between profiles as needed. 
+
+Default ratings come with the app as a starting point, but are completely subjective.
+
+<p align="center">
+  <img src="./docs/reference-images/ExpeditionRuneRatings.webp" width="700" alt="The Rune ratings tab: every rune in one of six rows from Great to Neutral, and a box that explains Tempest">
+</p>
+
+**Share your ratings** as text, in a chat or anywhere else. This is the preset above; copy it and
+press **Import** to try it:
+
+```
+#RateMyRunes v1: Cast on Ailment
+Great: opulent, power
+Good: bond, death, rebirth, soul, time
+Risky: oath
+Poor: bloodletting, toxic
+Avoid: tempest, vision
+```
+
+**More:** [rating runes and presets](./guides/expedition-price-check.md#rating-runes),
+[what each marker means](./guides/expedition-price-check.md#rune-markers).
 
 ## Campaign quest tracker
 
-Shows, per character, which permanent campaign buffs (resistances, spirit, passive
+Shows, per character, some permanent campaign buffs (resistances, spirit, passive
 points, life, charm slots) you collected, which you missed, and where to get the rest.
 
-**It cannot be complete.** Since 1.0 the game log confirms only passive points and a few
+**Incomplete feature.** Since 1.0 the game log confirms only passive points and a few
 buffs; the rest are assumed taken and marked `?`. For the full record, link your account
 on [poe.ninja](https://poe.ninja) and open your character's page.
 
