@@ -60,7 +60,7 @@ names just the gold-framed ones; **Every rune** names all of them, in the game's
 | Grey | Affects this Remnant only. |
 | `runes ?` | The frames could not be read, so check the game. |
 
-While the overlay has the mouse, point at a rune's name to read what it does.
+While the overlay has the mouse, point at a rune's name to see what it does and how you rated it.
 
 The "currently" runes are those of **Default**, the ratings shipped with the app. They are
 opinion, in [`rune-ratings.json`](../renderer/public/data/expedition/rune-ratings.json).

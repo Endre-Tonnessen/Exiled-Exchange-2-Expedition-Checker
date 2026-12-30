@@ -9,7 +9,7 @@ assumes the gilded/succession-rune mechanic it describes. Measured accuracy live
 | --- | --- | --- |
 | 1 | Gilded cell highlight | **Built.** `main/src/vision/expedition-runes/` finds the panel, rows, cells and the gilded rune slots, one answer per panel column (`README.md` here). |
 | 2 | Rune identity | **Built, name-first:** `rune-identity.ts` resolves the recipe from the OCR text; no pixels. |
-| 3 | Glossary tooltip | **Built.** The in-game tooltip (`runeTitle()`) shows name, group and what the rune does, in the words of the Rune ratings tab (`rune-texts.json`). |
+| 3 | Glossary pop-up | **Built.** Pointing at a rune's name while the overlay has the mouse opens the box of the Rune ratings tab (`RunePopup.vue`), with the group and what the frame means. |
 | 4 | Per-run carried set | Not started (CANDIDATES C5). |
 | 5 | Weighted row recommendation | Not started. Rows are ranked on price alone. |
 
@@ -105,7 +105,8 @@ four data files in [their README](../../renderer/public/data/expedition/README.m
 | `rune-groups.ts` | group ids and which carry `!` |
 | `rune-presets.ts` | read, resolve and edit the stored presets; pure |
 | `rune-share.ts` | the `#RateMyRunes` text, both ways; pure |
-| `rune-info.ts` | our wording and the symbols, for the tab and the tooltips |
+| `rune-info.ts`, `RuneCard.vue` | our wording and the symbols, and how both look, for the tab and the pop-up |
+| `RunePopup.vue`, `pointed-rune.ts` | the pop-up: one per widget, for the name the mouse is on |
 | `settings-rune-ratings.vue`, `PresetBar.vue`, `PresetMenu.vue`, `RuneChip.vue`, `rune-drag.ts` | the tab |
 
 - **A preset lists every rune it rates** and never falls back to Default, so changing Default
