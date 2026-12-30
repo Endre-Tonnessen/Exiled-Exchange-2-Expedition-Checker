@@ -722,7 +722,7 @@ loads no ratings and detects no runes; rows stay one line.
 **Related:** [CANDIDATES.md](notes/prior-art/CANDIDATES.md#c6-rune-ladder-and-one-top-pick-row) C6
 is another tool's personal rune order.
 
-**Status:** done; tested in game by the owner, 2026-12-30. Not released yet.
+**Status:** done; tested in game by the owner, 2026-12-30. Released in v1.0.104-tonna.3.
 
 ---
 
@@ -811,7 +811,7 @@ care. Default is a starting point, not the truth: say so.
 `Avoid: tempest, vision`. The effects are in `renderer/public/data/expedition/rune-texts.json`.
 §15 has the rules for screenshots.
 
-**Status:** built 2026-12-30; goes public with the release that ships §29.
+**Status:** done; released in v1.0.104-tonna.3, 2026-12-30.
 
 ---
 

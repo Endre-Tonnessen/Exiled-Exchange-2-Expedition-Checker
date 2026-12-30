@@ -24,6 +24,8 @@ upstream.
      ("Writing the notes" below).
    - Click **Go to downloads** and check that it jumps to the end of the text. GitHub
      gives its Assets list no anchor, so the link targets the last section instead.
+     The link must be `#user-content-download`, the name GitHub gives the target: plain
+     `#download` does nothing on the Releases list.
    - Download the assets and verify them as below.
    - Optionally install and run it.
 5. **Publish** the draft. That creates the tag, and installed copies see the update.

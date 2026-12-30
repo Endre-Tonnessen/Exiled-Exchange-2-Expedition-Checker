@@ -2,7 +2,7 @@
 
 **Tønna Exiled Exchange 2 v{{VERSION}}**: based on upstream **v{{UPSTREAM_VERSION}}**, built from commit {{SHA}}.
 
-[Go to downloads ↓](#download)
+[Go to downloads ↓](#user-content-download)
 
 ## Changes
 
