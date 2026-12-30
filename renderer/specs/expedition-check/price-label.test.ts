@@ -7,13 +7,17 @@ import { isMirrorDream, priceLabel } from "@/web/expedition-check/price-label";
 import { parseLine } from "@/web/expedition-check/parsing";
 
 const row = (text: string, priceText: string) => {
-  const { quantity, name } = parseLine(text)!;
-  return { quantity, displayName: name, priceText };
+  const { quantity, label } = parseLine(text)!;
+  return { quantity, displayName: label, priceText };
 };
 
 describe("priceLabel", () => {
   it("dreams big about the reward nobody can price", () => {
     expect(priceLabel(row("5x Random Currency", "?"))).toBe("5x mirror of kalandra");
+  });
+
+  it("still dreams when OCR read a stray mark beside the name", () => {
+    expect(isMirrorDream(row("5x Random Currency.", "?"))).toBe(true);
   });
 
   it("shows a real price when there is one", () => {

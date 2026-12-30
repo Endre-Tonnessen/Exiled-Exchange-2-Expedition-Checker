@@ -30,7 +30,7 @@ export const PREVIEW_ROWS: PreviewRow[] = [
     priceClass: "text-red-400",
     row: {
       quantity: 1,
-      displayName: "ancient rune of witchcraft",
+      displayName: "Ancient Rune of Witchcraft",
       priceText: "3.8 exalted",
       runes: [
         rune(0, "arcane"),
@@ -44,7 +44,7 @@ export const PREVIEW_ROWS: PreviewRow[] = [
     priceClass: "text-green-400",
     row: {
       quantity: 1,
-      displayName: "hedgewitch assandra s rune of wisdom",
+      displayName: "Hedgewitch Assandra's Rune of Wisdom",
       priceText: "51 exalted",
       runes: [
         rune(0, "time"),
@@ -60,7 +60,7 @@ export const PREVIEW_ROWS: PreviewRow[] = [
     priceClass: "text-yellow-400",
     row: {
       quantity: 1,
-      displayName: "craiceann s rune of warding",
+      displayName: "Craiceann's Rune of Warding",
       priceText: "24 exalted",
       runes: [
         rune(0, "life"),
@@ -88,5 +88,5 @@ export const PRICE_CARD_ROWS = [PREVIEW_ROWS[1], PREVIEW_ROWS[2], PREVIEW_ROWS[0
 /** For the names cards, which are half as wide: a name short enough not to be cut off. */
 export const NAME_PREVIEW_ROW: PreviewRow = {
   priceClass: "text-green-400",
-  row: { quantity: 2, displayName: "regal orb", priceText: "33 exalted", runes: [] },
+  row: { quantity: 2, displayName: "Regal Orb", priceText: "33 exalted", runes: [] },
 };
