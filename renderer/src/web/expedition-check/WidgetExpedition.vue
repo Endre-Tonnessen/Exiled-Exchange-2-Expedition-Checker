@@ -102,6 +102,9 @@
           {{ t(":runes_none") }}
         </div>
       </template>
+      <!-- Only while the overlay has the mouse: when it goes back to the game, no
+           mouseleave comes to close the box. -->
+      <RunePopup v-if="config.trackRunes && overlayActive" :pointed="pointedRune" />
       <div
         v-if="config.showRawOcr && rawRows.length"
         class="widget-default-style mt-1 p-2 text-sm text-gray-500"
@@ -130,6 +133,7 @@ import {
   shallowRef,
   computed,
   inject,
+  provide,
   watch,
   onMounted,
   onUnmounted,
@@ -169,6 +173,8 @@ import {
 } from "./rune-value";
 import { resolvePreset } from "./rune-presets";
 import ExpeditionRow from "./ExpeditionRow.vue";
+import RunePopup from "./RunePopup.vue";
+import { POINTED_RUNE, type PointedRune } from "./pointed-rune";
 import { migrateRewardNames } from "./reward-names";
 import { gildingUnread, migrateRuneDisplay } from "./rune-display";
 import { followRegion, regionKey } from "./region-follow";
@@ -194,6 +200,11 @@ const wm = inject<WidgetManager>("wm")!;
 // sets this from MAIN->OVERLAY::focus-change). Aliased to a top-level binding
 // so the template gets automatic ref unwrapping.
 const overlayActive = wm.active;
+const pointedRune = shallowRef<PointedRune | null>(null);
+provide(POINTED_RUNE, pointedRune);
+watch(overlayActive, (active) => {
+  if (!active) pointedRune.value = null;
+});
 const { t } = useI18nNs("expedition_check");
 const { getFlatPriceEntries, queuePricesFetch, autoCurrency } = usePoeninja();
 
@@ -285,6 +296,13 @@ if (
 // modeled on): the whole point of this widget is to show scan results *during*
 // normal play, i.e. exactly while the overlay is unfocused/click-through.
 props.config.wmFlags = [];
+
+// Dragged by a rune's name, the widget moves with the mouse: no mouseleave comes, and the box
+// would stay at the old place.
+watch(
+  () => [props.config.anchor.x, props.config.anchor.y],
+  () => (pointedRune.value = null),
+);
 
 // The scan hotkey is a GLOBAL shortcut, registered by main from the host config
 // (see Config.ts's "expedition-check" branch, which turns this widget's hotkey

@@ -5,13 +5,22 @@
 -->
 <template>
   <div class="flex select-none flex-col gap-[0.4375rem] p-2 text-sm">
-    <h3
-      ref="heading"
-      tabindex="-1"
-      class="text-base font-semibold leading-5 text-white"
-    >
-      {{ t(":ratings_title") }}
-    </h3>
+    <!-- On the title's line, as the tab has no height to spare. -->
+    <div class="flex items-baseline justify-between gap-2">
+      <h3
+        ref="heading"
+        tabindex="-1"
+        class="text-base font-semibold leading-5 text-white"
+      >
+        {{ t(":ratings_title") }}
+      </h3>
+      <span
+        v-if="unsaved"
+        data-unsaved
+        class="whitespace-nowrap text-xs text-yellow-400"
+        >{{ t(":ratings_unsaved") }}</span
+      >
+    </div>
 
     <div v-if="failed" class="text-yellow-400">{{ t(":ratings_failed") }}</div>
     <template v-else-if="file">
@@ -53,7 +62,6 @@
               :key="chip.rune.id"
               :rune="chip.rune"
               :group="row.group"
-              :differs="chip.differs"
               :is-new="chip.isNew"
               :selected="selected === chip.rune.id"
               :class="{ 'opacity-40': drag.dragged.value === chip.rune.id }"
@@ -74,27 +82,7 @@
           <h4 class="title">{{ t(":group_" + shown.group) }}</h4>
           <div>{{ t(":meaning_" + shown.group) }}</div>
         </template>
-        <div
-          v-else-if="shown.rune"
-          class="rune"
-          :class="{ pictured: shown.rune.image }"
-        >
-          <img
-            v-if="shown.rune.image"
-            :src="shown.rune.image"
-            :class="shown.rune.colour"
-            alt=""
-          />
-          <div>
-            <h4 class="title">{{ shown.rune.id }}</h4>
-            <div class="texts">
-              <span class="text-gray-500">{{ t(":rune_normal") }}</span>
-              <span>{{ shown.rune.normal }}</span>
-              <span class="text-gray-500">{{ t(":rune_power") }}</span>
-              <span class="text-orange-300">{{ shown.rune.power }}</span>
-            </div>
-          </div>
-        </div>
+        <RuneCard v-else-if="shown.rune" class="card" :info="shown.rune" />
         <div v-else class="text-xs text-gray-300">{{ t(":ratings_hint") }}</div>
       </div>
 
@@ -124,9 +112,11 @@ export default {
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useI18nNs } from "@/web/i18n";
+import { AppConfig } from "@/web/Config";
 import { configProp } from "../settings/utils.js";
 import type { ExpeditionWidget } from "@/web/overlay/widgets";
 import PresetBar from "./PresetBar.vue";
+import RuneCard from "./RuneCard.vue";
 import RuneChip from "./RuneChip.vue";
 import { useRuneDrag } from "./rune-drag";
 import { RUNE_GROUPS, isDanger, type RuneGroup } from "./rune-groups";
@@ -138,6 +128,7 @@ import {
   newRunes,
   readPresets,
   resolvePreset,
+  samePresets,
 } from "./rune-presets";
 import { loadRuneRatings, verdictOf, type RuneRatingsFile } from "./rune-value";
 
@@ -154,6 +145,10 @@ const failed = ref(false);
 const ids = () => infos.value.map((rune) => rune.id);
 const presets = computed(() => readPresets(props.config.runePresets));
 const locked = computed(() => presets.value.locked);
+// An item price check closes the window and drops what isn't saved, without asking.
+const unsaved = computed(
+  () => !samePresets(props.config.runePresets, AppConfig().runePresets),
+);
 
 Promise.all([loadRuneInfo(), loadRuneRatings()]).then(([runes, ratings]) => {
   if (runes.length === 0 || ratings.runes.length === 0) {
@@ -175,7 +170,6 @@ const rows = computed(() => {
   const chips = infos.value.map((rune) => ({
     rune,
     group: verdictOf(verdicts, rune.id).group,
-    differs: differsFromDefault(raw, rune.id, ratings),
     isNew: unseen.includes(rune.id),
   }));
   return RUNE_GROUPS.map((group) => ({
@@ -200,7 +194,9 @@ const showMade = computed(
   () =>
     made.value !== null &&
     made.value === presets.value.active &&
-    rows.value.some((row) => row.chips.some((chip) => chip.differs)),
+    ids().some((id) =>
+      differsFromDefault(props.config.runePresets, id, file.value!),
+    ),
 );
 
 const drag = useRuneDrag((runeId, group) => {
@@ -318,29 +314,8 @@ const shown = computed(() => {
 }
 /* Into the box's padding: two runes (Prismatic, Tempest) run to two lines on both sides, and
    without this they need 11 px more than the box has. */
-.rune {
+.card {
   margin: -0.375rem 0;
-}
-.rune.pictured {
-  display: grid;
-  grid-template-columns: 4rem 1fr;
-  gap: 0.75rem;
-  align-items: center;
   min-height: 5.875rem;
-}
-.rune img {
-  width: 4rem;
-  height: 4rem;
-  object-fit: contain;
-}
-/* The file is as blue as the others; in game Opulent's frame is gold (the approved mockup). */
-.rune img.gold {
-  filter: hue-rotate(200deg) saturate(1.6);
-}
-.texts {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.125rem 0.75rem;
-  margin-top: 0.1875rem;
 }
 </style>

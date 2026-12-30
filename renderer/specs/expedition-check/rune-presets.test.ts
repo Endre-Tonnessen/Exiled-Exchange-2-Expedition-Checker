@@ -13,18 +13,22 @@ import {
   renamePreset,
   resetPreset,
   resolvePreset,
+  samePresets,
   selectPreset,
   type RunePresets,
 } from "@/web/expedition-check/rune-presets";
 import type { RuneGroup } from "@/web/expedition-check/rune-groups";
-import type { RuneRatingsFile } from "@/web/expedition-check/rune-value";
+import {
+  verdictOf,
+  type RuneRatingsFile,
+} from "@/web/expedition-check/rune-value";
 
 const file: RuneRatingsFile = {
   runes: [
-    { id: "opulent", group: "great", why: "rarity" },
-    { id: "oath", group: "risky", why: "allies" },
+    { id: "opulent", group: "great" },
+    { id: "oath", group: "risky" },
     { id: "soul", group: "good" },
-    { id: "wisdom", group: "neutral", why: "experience" },
+    { id: "wisdom", group: "neutral" },
   ],
 };
 const DEFAULTS = { opulent: "great", oath: "risky", soul: "good" };
@@ -268,20 +272,6 @@ describe("addImported", () => {
 });
 
 describe("resolvePreset", () => {
-  it("gives our reason only while the rune is in the group we gave it", () => {
-    const own = stored(
-      "Bow",
-      preset("Bow", { opulent: "great", oath: "good" }),
-    );
-    const verdicts = resolvePreset(own, file);
-    expect(verdicts.get("opulent")).toEqual({ group: "great", why: "rarity" });
-    expect(verdicts.get("oath")).toEqual({ group: "good", why: null });
-    expect(resolvePreset(undefined, file).get("wisdom")).toEqual({
-      group: "neutral",
-      why: "experience",
-    });
-  });
-
   it("uses the first entry when the file lists a rune twice", () => {
     const twice: RuneRatingsFile = {
       runes: [
@@ -293,9 +283,11 @@ describe("resolvePreset", () => {
   });
 });
 
-it("a copy of Default keeps our reasons, also for a rune we call Neutral", () => {
+it("a copy of Default rates every rune as Default does", () => {
   const copy = resolvePreset(createPreset(undefined, "Copy", file), file);
-  expect([...copy].sort()).toEqual([...resolvePreset(undefined, file)].sort());
+  const ours = resolvePreset(undefined, file);
+  for (const { id } of file.runes)
+    expect(verdictOf(copy, id), id).toEqual(verdictOf(ours, id));
 });
 
 describe("starting the list of known runes writes nothing over damaged presets", () => {
@@ -327,6 +319,68 @@ it("differsFromDefault compares what is shown, not what is stored", () => {
   ]);
   expect(["bond", "soul"].map(differs)).toEqual([true, true]);
   expect(differsFromDefault(selectPreset(raw, null), "bond", file)).toBe(false);
+});
+
+describe("samePresets", () => {
+  const saved = stored(
+    "Bow",
+    preset("Bow", { opulent: "great", bond: "poor" }),
+  );
+
+  it("sees every edit", () => {
+    expect(samePresets(saved, moveRune(saved, "oath", "avoid", file))).toBe(
+      false,
+    );
+    expect(samePresets(saved, moveRune(saved, "bond", "neutral", file))).toBe(
+      false,
+    );
+    expect(samePresets(saved, renamePreset(saved, "bow"))).toBe(false);
+    expect(samePresets(saved, selectPreset(saved, null))).toBe(false);
+    expect(samePresets(saved, deletePreset(saved))).toBe(false);
+    expect(samePresets(saved, createPreset(saved, "New", file))).toBe(false);
+    expect(
+      samePresets(undefined, moveRune(undefined, "oath", "avoid", file)),
+    ).toBe(false);
+  });
+
+  it("an edit that is undone is no change", () => {
+    const moved = moveRune(saved, "opulent", "avoid", file);
+    expect(samePresets(saved, moveRune(moved, "opulent", "great", file))).toBe(
+      true,
+    );
+    // Neutral is stored by leaving the rune out, but a file may name it.
+    const named = stored("Bow", preset("Bow", { wisdom: "neutral" }));
+    const back = moveRune(
+      moveRune(named, "wisdom", "good", file),
+      "wisdom",
+      "neutral",
+      file,
+    );
+    expect(samePresets(named, back)).toBe(true);
+  });
+
+  it("the runes seen are no change", () => {
+    for (const raw of [undefined, null, saved])
+      expect(samePresets(raw, markKnown(raw, ["soul"]))).toBe(true);
+  });
+
+  it("reads any value without throwing", () => {
+    const odd = () =>
+      JSON.parse(
+        '{"version":1,"active":"Bow","presets":[7,{"name":"Bow","ratings":{"toString":1,"valueOf":{},"__proto__":"good"}},{"name":"bow"}]}',
+      );
+    expect(samePresets(odd(), odd())).toBe(true);
+    expect(samePresets(odd(), moveRune(odd(), "oath", "avoid", file))).toBe(
+      false,
+    );
+    for (const raw of ["text", 7, [], { presets: "x" }, { version: 99 }])
+      expect(samePresets(raw, raw)).toBe(true);
+  });
+
+  it("a selected preset that is gone is Default", () => {
+    const gone = { ...saved, active: "Gone" };
+    expect(samePresets(gone, markKnown(gone, ["soul"]))).toBe(true);
+  });
 });
 
 describe("damaged or odd stored values", () => {

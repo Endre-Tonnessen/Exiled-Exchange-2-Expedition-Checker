@@ -54,6 +54,11 @@ const DANGER_FRAME: Partial<Record<RuneGroup, string>> = {
   avoid: "rounded border border-red-400 bg-red-800 px-1",
 };
 
+/** How the pop-up names a group: as a gilded rune of that group looks. */
+export function groupLook(group: RuneGroup): string {
+  return `${GROUP_CLASS[group]} ${DANGER_FRAME[group] ?? ""}`.trim();
+}
+
 /** Gold like the game's own frame. */
 const GILDED_UNDERLINE = "underline underline-offset-2 decoration-yellow-500";
 
@@ -71,16 +76,6 @@ export function runeFrame(rune: ResolvedRune): string {
 /** Whether to mark the rune with "!". Gilded only. */
 export function showsDanger(rune: ResolvedRune): boolean {
   return isDanger(rune.group) && rune.carriesForward === true;
-}
-
-/** Tooltip. Only reachable while the overlay is focused, so nothing may live only here. */
-export function runeTitle(rune: ResolvedRune): string {
-  const frame = rune.carriesForward
-    ? "\nGold frame: affects this Remnant and every later one."
-    : rune.carriesForward === null
-      ? "\nFrame not read: check the game."
-      : "";
-  return `${rune.runeId ?? "unidentified rune"} (${rune.group})${frame}\n${rune.why ?? ""}`.trim();
 }
 
 /** One row as ExpeditionRow.vue renders it. Lives here rather than in that

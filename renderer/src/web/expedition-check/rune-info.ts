@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 // tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
-// What each rune is and does, for the Rune ratings tab: our wording (rune-texts.json) and the
-// symbol. Not runes.json, the game's own text: it would add nothing the tab shows, and a data
+// What each rune is and does, for the Rune ratings tab and the overlay's pop-up: our wording
+// (rune-texts.json) and the symbol. Not runes.json, the game's own text: it would add nothing the tab shows, and a data
 // test keeps the rune ids of the two files equal.
 
 import { fetchJson } from "./rune-value";

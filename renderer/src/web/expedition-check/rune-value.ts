@@ -28,13 +28,12 @@ export interface RuneRatingsFile {
 
 export interface RuneVerdict {
   group: RuneGroup;
-  why: string | null;
 }
 
 /** By rune id, for the selected preset. A rune that isn't in it is Neutral. */
 export type RuneVerdicts = ReadonlyMap<string, RuneVerdict>;
 
-const NEUTRAL: RuneVerdict = { group: "neutral", why: null };
+const NEUTRAL: RuneVerdict = { group: "neutral" };
 
 export function verdictOf(verdicts: RuneVerdicts | null, runeId: string): RuneVerdict {
   return verdicts?.get(runeId) ?? NEUTRAL;
@@ -53,7 +52,7 @@ export async function fetchJson<T>(path: string, fallback: T, label: string): Pr
     // as unknown or Neutral, which is a usable (if useless) state. Throwing here
     // would take the whole widget down, including the reward pricing, which
     // still works from the parsed name alone.
-    console.error(`[tonna-expedition] Failed to load ${label} - runes will show as unresolved.`, e);
+    console.error(`[tonna-expedition] Failed to load ${label} - the rune names, ratings or texts from it will be missing.`, e);
     return fallback;
   }
 }
@@ -85,7 +84,6 @@ export interface ResolvedRune {
    * that build a rune of their own. */
   runeId: string | null;
   group: RuneGroup;
-  why: string | null;
   /** this slot propagates to every later encounter in the chain; null when
    * vision did not settle it (no detection, or the panel's rows disagree). Null is "unknown", never "not gilded". */
   carriesForward: boolean | null;
@@ -161,12 +159,11 @@ export function resolveRowRunes(
   const slots = found.recipe.runes;
   const aligned = cells.length === slots.length;
   return slots.map((runeId, index) => {
-    const { group, why } = verdictOf(verdicts, runeId);
+    const { group } = verdictOf(verdicts, runeId);
     return {
       index,
       runeId,
       group,
-      why,
       carriesForward: gildedColumns[index] ?? null,
       tier: aligned ? cells[index].tier : "none",
     };

@@ -155,10 +155,17 @@ where either belongs to another rune.
 ## `rune-texts.json` — our wording, by hand
 
 What each rune does in plain words, normal and with Power, and the symbol's colour as on the
-reward panel. Rules: the game's numbers and nothing the game text doesn't say, with two exceptions: Bait names
-the one reward that uses it (from the recipes), and Power's "reward better" is from poe2db's own
-page for that rune. Where both game
-texts are equal, Power says "No difference listed."
+reward panel. Rules: the game's numbers and nothing the game text doesn't say, except (owner's yes, 2026-12-29):
+
+- **Bait** names the one reward that uses it, from the recipes.
+- **Power**'s "reward better" is from poe2db's own page for that rune.
+- **Soul** says what [Union of Souls](https://poe2db.tw/us/Union_of_Souls) does, numbers included.
+- **Protective** says what a [Proximity Shield](https://poe2db.tw/us/Proximity_Shield) does. That
+  page doesn't name the rune's "Verisium" variant; we take it to work the same.
+- **Oath**'s ward is from the
+  [0.5.5 patch notes](https://www.pathofexile.com/forum/view-thread/4000864).
+
+Where both game texts are equal, Power says "No difference listed."
 
 `for` holds the game text a wording was written from. When a refresh changes that text,
 `specs/expedition-check/runes-data.test.ts` fails for the rune: reread the wording, correct
@@ -174,8 +181,8 @@ without an entry is Neutral.
 { "id": "oath", "group": "risky", "why": "...", "source": "...", "confidence": "..." }
 ```
 
-`group` is one of the file's own `groups`. `why` shows in the rune's tooltip while the rune is in
-the group we gave it. How well-supported the first ratings were is in
+`group` is one of the file's own `groups`. `why` is
+our record of the reason; the app doesn't show it. How well-supported the first ratings were is in
 `own/ocr-playground/rune-value/SOURCE.md`.
 
 **Changing Default is the owner's call,** and `specs/expedition-check/rune-ratings-data.test.ts`

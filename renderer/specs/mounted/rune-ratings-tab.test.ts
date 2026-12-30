@@ -208,7 +208,6 @@ describe("the tab", () => {
         ALL.filter((id) => (DEFAULT[id] ?? "neutral") === group),
       );
     }
-    expect(all("[data-differs]")).toEqual([]);
     expect(chip("oath").textContent).toContain("!");
     expect(chip("opulent").textContent).not.toContain("!");
   });
@@ -219,9 +218,7 @@ describe("moving runes", () => {
     const app = await start();
     await drag("fire", row("avoid"));
     expect(groupOf("fire")).toBe("avoid");
-    expect(chip("fire").hasAttribute("data-differs")).toBe(true);
     expect(chip("fire").textContent).toContain("!");
-    expect(all("[data-differs]")).toHaveLength(1);
     expect(selected()).toBe("My preset");
     expect(tab().textContent).toContain(k("preset_made"));
     expect(saves()).toHaveLength(0);
@@ -298,6 +295,68 @@ describe("moving runes", () => {
   });
 });
 
+describe("Not saved yet", () => {
+  const unsaved = () => one("[data-unsaved]") !== null;
+
+  it("shows from the first change until Save", async () => {
+    const app = await start();
+    expect(unsaved()).toBe(false);
+    chip("fire").click();
+    await flush();
+    expect(unsaved()).toBe(false);
+    await drag("fire", row("avoid"));
+    expect(one("[data-unsaved]")!.textContent).toBe(k("ratings_unsaved"));
+    await save(app);
+    await open(app);
+    expect(groupOf("fire")).toBe("avoid");
+    expect(unsaved()).toBe(false);
+  });
+
+  it("goes when the change is undone, and with Cancel", async () => {
+    const app = await start({ runePresets: storm() });
+    await drag("fire", row("avoid"));
+    expect(unsaved()).toBe(true);
+    await drag("fire", row("neutral"));
+    expect(unsaved()).toBe(false);
+    await choose(0);
+    expect(unsaved()).toBe(true);
+    await cancel(app);
+    await open(app);
+    expect(unsaved()).toBe(false);
+  });
+});
+
+it("Not saved yet shows after New, Rename, Reset and Delete", async () => {
+  const edits: Array<() => Promise<void>> = [
+    async () => {
+      await press(k("preset_new"));
+      await type("Bow");
+      await press(k("preset_ok"));
+    },
+    async () => {
+      await press(k("preset_rename"));
+      await type("Spear");
+      await press(k("preset_ok"));
+    },
+    async () => {
+      await press(k("preset_reset"));
+      await press(k("preset_yes"));
+    },
+    async () => {
+      await press(k("preset_delete"));
+      await press(k("preset_yes"));
+    },
+  ];
+  const app = await start({ runePresets: storm() });
+  for (const edit of edits) {
+    expect(one("[data-unsaved]")).toBeNull();
+    await edit();
+    expect(one("[data-unsaved]")).not.toBeNull();
+    await cancel(app);
+    await open(app);
+  }
+});
+
 describe("opening the tab", () => {
   it("saves nothing", async () => {
     const app = await start();
@@ -348,7 +407,6 @@ describe("the preset row", () => {
     await press(k("preset_reset"));
     await press(k("preset_yes"));
     expect(groupOf("tempest")).toBe("neutral");
-    expect(all("[data-differs]")).toEqual([]);
 
     await press(k("preset_delete"));
     expect(tab().textContent).toContain(k("preset_ask_delete"));

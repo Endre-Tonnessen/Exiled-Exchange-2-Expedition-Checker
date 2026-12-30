@@ -26,8 +26,6 @@ Add a new doc here when you create it, with its kind.
 | `notes/EXTERNAL_RESOURCES.md` | Outside data, binaries and tools that need updating over time, and where each procedure is | living |
 | `notes/plans/2026-12-19-upstream-sync-1-0-104.md` | Plan for the v1.0.102-v1.0.104 sync, the new sync procedure and `release/1.0.104-tonna.1` | working paper (delete once merged) |
 | `notes/specs/2026-12-16-stat-group-presets-design.md` | Design for ROADMAP §23: the three presets, mod-family and trade-API measurements, the preset file | working paper (merge into living docs once built) |
-| `notes/plans/2026-12-29-rune-presets.md` | Plan for ROADMAP §29: the seven tasks, their tests, the owner's checks | working paper (delete once built) |
-| `notes/specs/2026-12-29-rune-presets-design.md` | Design for ROADMAP §29: rune presets, the Rune ratings tab, data files, `#RateMyRunes` sharing | working paper (merge into living docs once built) |
 
 ## Expedition (`notes/expedition/`)
 
