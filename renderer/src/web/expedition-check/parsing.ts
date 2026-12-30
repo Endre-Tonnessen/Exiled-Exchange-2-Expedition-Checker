@@ -44,6 +44,8 @@ export interface ParsedRow {
   quantity: number;
   /** normalized, price-key.ts's text fallback and gem key */
   name: string;
+  /** the name as it was read, for showing: `name` has lost its capitals and punctuation */
+  label: string;
   /** false when no "Nx" prefix was found - quantity defaults to 1 */
   explicitQuantity: boolean;
 }
@@ -67,7 +69,7 @@ export function parseLine(raw: string): ParsedRow | null {
   const wordRun = new RegExp(`\\p{L}{${MIN_WORD_LENGTH},}`, "u");
   if (!wordRun.test(name)) return null;
 
-  return { quantity, name, explicitQuantity };
+  return { quantity, name, label: rest, explicitQuantity };
 }
 
 // The reward forms that carry no "Nx" quantity prefix: "Skill Level 20: Rain of

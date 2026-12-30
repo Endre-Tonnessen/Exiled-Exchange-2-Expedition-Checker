@@ -19,6 +19,7 @@ describe("parseLine", () => {
     expect(parseLine("1x Expansive Alloy")).toEqual({
       quantity: 1,
       name: "expansive alloy",
+      label: "Expansive Alloy",
       explicitQuantity: true,
     });
   });
@@ -27,14 +28,16 @@ describe("parseLine", () => {
     expect(parseLine("3x Regal Orb")).toEqual({
       quantity: 3,
       name: "regal orb",
+      label: "Regal Orb",
       explicitQuantity: true,
     });
   });
 
-  it("handles an apostrophe in the item name", () => {
+  it("drops the apostrophe from the lookup name, but keeps it in the shown one", () => {
     expect(parseLine("2x Glassblower's Bauble")).toEqual({
       quantity: 2,
       name: "glassblower s bauble",
+      label: "Glassblower's Bauble",
       explicitQuantity: true,
     });
   });
@@ -45,6 +48,7 @@ describe("parseLine", () => {
     expect(parseLine("Uncut Spirit Gem")).toEqual({
       quantity: 1,
       name: "uncut spirit gem",
+      label: "Uncut Spirit Gem",
       explicitQuantity: false,
     });
   });

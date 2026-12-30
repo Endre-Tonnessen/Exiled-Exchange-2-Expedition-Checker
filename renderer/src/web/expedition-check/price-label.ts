@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: MIT
 // tonna-expedition: github.com/Endre-Tonnessen/Exiled-Exchange-2-Expedition-Checker
 
+import { normalize } from "./parsing";
 import type { ExpeditionRowData } from "./rune-display";
 
 type PricedRow = Pick<ExpeditionRowData, "quantity" | "displayName" | "priceText">;
 
 /** "5x Random Currency" can't be priced: it could be anything. So it could be five Mirrors. - Tønna */
 export function isMirrorDream(row: PricedRow): boolean {
-  return row.priceText === "?" && /^random currency$/i.test(row.displayName);
+  return row.priceText === "?" && normalize(row.displayName) === "random currency";
 }
 
 /**

@@ -820,7 +820,7 @@ function buildRows(sourceRows: RawRow[]): DisplayRow[] {
     const runes = runesForTextRow(raw, strips[i] ?? null, columns);
     out.push({
       quantity: parsed.quantity,
-      displayName: parsed.name,
+      displayName: parsed.label,
       priceText,
       y: raw.y,
       height: raw.height,
