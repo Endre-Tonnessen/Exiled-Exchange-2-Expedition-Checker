@@ -69,7 +69,7 @@ beside the price, or names every rune if you prefer. Off by default: turn it on 
 ### Rate runes for your character
 
 **The best price can be the wrong pick.** Below, Uhtred's Saga is worth the most, but it comes with
-Vision, which reflect ailments you inflict (shock and chill). Annoying for any Cast on Ailment build since you get hit and slowed by your own chill effect... Other builds may not care.
+Vision, which reflects ailments you inflict (shock and chill). Annoying for any Cast on Ailment build since you get hit and slowed by your own chill effect... Other builds may not care.
 
 ![Uhtred's Saga at 1.6 divine, the best price, with its gold-framed Vision marked in red; a box says what Vision does and that it is rated Avoid](./docs/reference-images/ExpeditionRuneAvoid.webp)
 
