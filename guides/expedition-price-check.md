@@ -72,6 +72,8 @@ ratings is a **preset**. Open the Expedition widget's settings and pick **Rune r
 menu. To see the ratings in game, choose **Gold-framed runes** or **Every rune** under
 **Rune tracking**.
 
+![The Rune ratings tab with an example preset](../docs/reference-images/ExpeditionRuneRatings.webp)
+
 - **Drag a rune** to another row: Great, Good, Risky, Poor, Avoid or Neutral. The rows are the
   looks in the table above; Neutral is white in game and grey here.
 - **Point at or click a rune** to read what it does, normally and with a Power rune. Point at a

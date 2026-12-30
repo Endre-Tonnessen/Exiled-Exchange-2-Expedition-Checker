@@ -26,7 +26,7 @@ const BOX = "document.querySelector('div.fixed.cursor-move')";
 
 // The reward rows (icons and text) in the reference screenshot, as fractions of the frame:
 // from the first rune to where the rows end, as the app asks for. Green box in Step 3.
-const REGION = { x: 0.0115, y: 0.109, width: 0.2575, height: 0.5 };
+const REGION = { x: 0.0271, y: 0.1407, width: 0.2563, height: 0.4875 };
 const GUIDE = "document.querySelector('div.fixed.pointer-events-none.border-green-500')";
 
 /** Scrolls the settings pane so `sectionExpr`'s section starts at the top of it. */
