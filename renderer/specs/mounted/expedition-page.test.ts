@@ -215,8 +215,8 @@ it("the cards show what they choose", async () => {
       colorCodeValues: true,
     },
   });
-  expect(rows("names_shown")[0].text).toContain("regal orb");
-  expect(rows("names_hidden")[0].text).not.toContain("regal orb");
+  expect(rows("names_shown")[0].text).toContain("Regal Orb");
+  expect(rows("names_hidden")[0].text).not.toContain("Regal Orb");
   expect(colours("colors_rank")).toEqual(["green", "yellow", "red"]);
   expect(colours("colors_plain")).toEqual(["gray", "gray", "gray"]);
   expect(rows("runes_gilded")[0].text).toContain("opulent");
@@ -228,12 +228,12 @@ it("the cards show what they choose", async () => {
   // The other cards follow the names and colours chosen.
   expect(colours("names_shown")).toEqual(["green"]);
   expect(colours("runes_all")).toEqual(["red", "green"]);
-  expect(rows("runes_all")[0].text).not.toContain("witchcraft");
+  expect(rows("runes_all")[0].text).not.toContain("Witchcraft");
   await press(card("colors_plain"));
   await press(card("names_shown"));
   expect(colours("names_shown")).toEqual(["gray"]);
   expect(colours("runes_all")).toEqual(["gray", "gray"]);
-  expect(rows("runes_all")[0].text).toContain("witchcraft");
+  expect(rows("runes_all")[0].text).toContain("Witchcraft");
 });
 
 it("the green box shows while the page does, and goes with it", async () => {
