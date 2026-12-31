@@ -93,6 +93,16 @@ for about 100 MB of memory (their figures, not measured here). Where to look:
 [notes/prior-art/kalandra.md](notes/prior-art/kalandra.md#ocr-and-capture-question-e).
 AGPL-3.0: take the idea, write our own code.
 
+**Other tools that avoid starting a process per scan** (all MIT). They call Windows OCR inside
+their own process; ours would need a long-lived helper or a native module for that:
+
+- [ExilePact2](notes/prior-art/exilepact2.md#expedition-helper-ocr) (Rust): about 190 ms for a
+  7-row list (their figure), and it blanks everything but the reward names first.
+- [poe2pricer](notes/prior-art/poe2pricer.md#ideas-worth-stealing-not-features) (C#): one read
+  at a time, behind a lock.
+- [MrW Overlay](notes/prior-art/mrw-overlay-poe2.md#expedition-prices) (Go).
+- [RuneshapePriceChecker](notes/prior-art/runeshape-price-checker.md#capture-and-ocr-engine) (C#).
+
 **Speed up the OCR press (owner, 2026-12-11)** — later; measure first.
 
 ---
@@ -692,6 +702,19 @@ edge of the rows, about 40 px at 4K, which this is meant to catch.
 
 **Related:** §27 idea 5 finds the panel by itself, which would make this unnecessary.
 
+**Examples of placing the box automatically**, each with a different method:
+
+| Tool | How it finds the list | Licence |
+|---|---|---|
+| [ExilePact2](notes/prior-art/exilepact2.md#expedition-helper-layout) | Fixed proportions of the window's height, from the left edge. Simplest; 16:9 or wider only | MIT |
+| [Kalandra](notes/prior-art/kalandra.md#expedition-prices) | Rows by paper brightness, sizes as shares of the window's height | AGPL-3.0: idea only |
+| [poe2pricer](notes/prior-art/poe2pricer.md#expedition-price-check-remnant-list) | A corner of the parchment page, matched as a picture | MIT code; its pictures are game art |
+| [MrW Overlay](notes/prior-art/mrw-overlay-poe2.md#expedition-prices) | OCR of the left 70% of the window, then text lines sharing a right edge | MIT |
+
+[RuneHelper](notes/prior-art/runehelper.md#finding-the-panel-and-rows) (MIT) still needs a drawn
+region but finds the panel's right edge inside it, which is close to the trimming planned here.
+A cheap first test: do ExilePact2's proportions match the list in our full-screen captures?
+
 **Status:** open, nothing started.
 
 ---
@@ -815,6 +838,60 @@ care. Default is a starting point, not the truth: say so.
 §15 has the rules for screenshots.
 
 **Status:** done; released in v1.0.104-tonna.3, 2026-12-30.
+
+---
+
+## 35. Notice the open Expedition list from a few pixels
+
+**What:** check a few small spots of the screen for the list's colours, and run OCR only when it
+is open. The widget could then stay on without the hotkey.
+
+**Why:** watching all the time now costs a screenshot and a full OCR run per check, which the
+owner notices in play (§4).
+
+**Unsure (owner, 2026-12-31): this may not be useful. Think and test before building.**
+
+- Every check still needs a full screenshot (§4, option D). If that is what's felt in play, this
+  gains little. Measure screenshot and OCR separately first.
+- If a long-lived OCR process (§4, option B) makes a scan cheap enough, this may not be needed.
+- Do the colours tell the list apart from other screens? That needs captures without the list
+  open. PoeAncientsPriceHelper's single brightness value barely did (105 against 101).
+- A missed list means no prices, so the hotkey must always skip this check.
+
+**Examples:** [ExilePact2](notes/prior-art/exilepact2.md#expedition-helper-trigger-and-capture)
+(7 colour patches, every 500 ms),
+[PoeAncientsPriceHelper](notes/prior-art/poe-ancients-price-helper.md#panel-open-detection-without-ocr)
+(average brightness; read our note only, its upstream is off limits). Pros and cons:
+[CANDIDATES.md C7](notes/prior-art/CANDIDATES.md#c7-cheap-pixel-gate-before-ocr).
+
+**Status:** idea, nothing measured.
+
+---
+
+## 36. Remember Expedition rows that are scrolled out of view
+
+**What:** while a list stays open, keep the rows already read, so the best reward still counts
+after it scrolls out of view.
+
+**Why:** the widget ranks only the rows on screen, so a better one above or below goes unseen.
+
+**Unsure (owner, 2026-12-31): this may not be useful. Think and test before building.**
+
+- How often is a list long enough to scroll, and the best row out of view? Note it during normal
+  play first. If it is rare, drop this.
+- The widget places prices beside their rows. Where would a hidden row's price go?
+- Rows from the previous Remnant must never leak into the next list. A wrong price is worse than
+  a missing one.
+
+**Examples:** [ExilePact2](notes/prior-art/exilepact2.md#expedition-helper-remembering-scrolled-rows)
+(joins two reads that share two rows),
+[poe2pricer](notes/prior-art/poe2pricer.md#expedition-price-check-remnant-list) (an arrow points
+to a best reward out of view),
+[PoeAncientsPriceHelper](notes/prior-art/poe-ancients-price-helper.md#scroll-following-experimental-opt-in)
+(follows the scroll; experimental there too; read our note only). Our notes on the last two
+proposed skipping it.
+
+**Status:** idea, nothing measured.
 
 ---
 

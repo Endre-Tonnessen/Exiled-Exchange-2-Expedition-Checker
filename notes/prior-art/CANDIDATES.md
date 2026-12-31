@@ -145,6 +145,9 @@ recipe-table refresh (§6) ← RS; a second price source
 - [EP](exilepact2.md#quest-tracker-hide-under-game-panels): a few small pixel patches
   per game panel, with a vote (3 must match) instead of one average. More robust than
   PA's single brightness value; the cost is re-measuring after a UI patch.
+- [EP](exilepact2.md#expedition-helper-trigger-and-capture) also does this for the Expedition
+  list itself: 7 patches every 500 ms, OCR only when the rows change.
+- Now `ROADMAP.md` §35, marked unsure by the owner (2026-12-31): test whether it helps first.
 
 ### C8 Turn the widget on by zone
 - Sources: own. Upstream already parses `Client.txt` into `load-zone` entries
