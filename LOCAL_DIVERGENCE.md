@@ -468,6 +468,15 @@ code rather than in generated data, costs nothing at merge time.
 - **Careful:** only files nobody edits by hand. `app_i18n.json` and `client_strings.js`
   stay visible: they hold the fork's texts and the parser's regexes.
 
+### 21. Socketed-effect scaling works on a copy of the rune data
+
+- **Files:** `renderer/src/parser/Parser.ts` (`determineAugments`),
+  `renderer/specs/Parser/augment.test.ts` (two tests, "with increased effect of socketed items").
+- **Why it exists:** upstream v1.0.105 scales the shared rune lookup in place, which breaks
+  rune detection until a restart. Written so its own commit can be offered upstream.
+- **Drop it when:** both tests pass on upstream's version of `determineAugments`.
+- **Careful:** keep upstream's scaling formula; only the copy is ours.
+
 ## When a conflict hits
 
 1. Find the row above for the file.

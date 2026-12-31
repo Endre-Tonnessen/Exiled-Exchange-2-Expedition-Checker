@@ -2217,8 +2217,11 @@ function determineAugments(
   if (!possibleAugments) return [];
   const augmentsWithIncr = possibleAugments.map((aug) => {
     if (!rollIncr) return aug;
-    aug.values = aug.values.map((v) => Math.floor(v * (1 + rollIncr / 100)));
-    return aug;
+    // copy, `aug` is shared by all later price checks
+    return {
+      ...aug,
+      values: aug.values.map((v) => Math.floor(v * (1 + rollIncr / 100))),
+    };
   });
 
   // something like "Raven-Touched"

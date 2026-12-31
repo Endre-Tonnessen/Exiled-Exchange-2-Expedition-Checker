@@ -55,6 +55,33 @@ describe("determineAugments", () => {
     expect(result.map((augment) => augment.refName)).toEqual(expectedRef);
   });
 
+  describe("with increased effect of socketed items", () => {
+    const twoRunes = ["Greater Iron Rune", "Greater Iron Rune"];
+    const findRunes = (physDamage: number, rollIncr?: number) =>
+      __testExports
+        .determineAugments(
+          { info: { type: ModifierType.Augment } } as unknown as ParsedModifier,
+          [
+            makeCalcStat("#% increased Physical Damage", physDamage, {
+              type: ModifierType.Augment,
+            }),
+          ],
+          rollIncr,
+        )
+        .map((augment) => augment.refName);
+
+    it("finds the same runes when the item is checked twice", () => {
+      // 18% per rune, 27% with 50% increased effect
+      expect(findRunes(54, 50)).toEqual(twoRunes);
+      expect(findRunes(54, 50)).toEqual(twoRunes);
+    });
+
+    it("does not affect the next item without increased effect", () => {
+      findRunes(54, 50);
+      expect(findRunes(36)).toEqual(twoRunes);
+    });
+  });
+
   it("handles range mods correctly", () => {
     const mod = {
       info: {
