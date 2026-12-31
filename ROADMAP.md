@@ -488,6 +488,9 @@ Orb and Auric Gold work.
   2026-12-23, has `sanguar-thread`, `sanguar-resin` and `sanguar-oil`; no other shared id
   differs from ours ([note](notes/prior-art/kalandra.md)). Not checked on the site itself.
   Take the ids from the site's list, not from their file (AGPL).
+- **Upstream's data has the new ids since v1.0.105** (merged 2026-12-30): `sanguar-thread`,
+  `sanguar-resin`, `sanguar-oil`. Not tried live. That release also turns bulk search off by
+  default (it needs a login), so this error only shows with "Use bulk exchange API" on.
 - Rune of Liberation has the same pattern (`rune-of-acrobatics`, its old name). Untested.
 
 **Should the fork have its own way?** Proposal, to decide when this is picked up:

@@ -17,8 +17,8 @@ Upstream comes in **one release tag at a time**, through a PR. There is no
 upstream mirror branch on GitHub (the old `master` mirror was deleted on
 2026-12-08): a pushed mirror ran upstream's workflows in this repo.
 
-**Last merged upstream tag: `v1.0.104`** (as `upstream/v1.0.104`, after `v1.0.102` and
-`v1.0.103`; merged 2026-12-19, non-app files mirrored per row 16).
+**Last merged upstream tag: `v1.0.106`** (as `upstream/v1.0.106`; merged 2026-12-31,
+non-app files mirrored per row 16).
 Found with `git tag --merged HEAD 'upstream/*' | sort -V | tail -1` (the highest
 tag that is an ancestor of the branch; `git merge-base --is-ancestor` agrees).
 Update this line in the same commit as each sync merge.
@@ -458,6 +458,15 @@ code rather than in generated data, costs nothing at merge time.
 - **Careful:** the template must get the list without off widgets, while the window manager's own
   list keeps them. If upstream adds another place that reads hotkeys from the widget list, skip
   off widgets there too. `specs/mounted/add-once.test.ts` covers it.
+
+### 20. Generated game data is collapsed in GitHub diffs
+
+- **Files:** `.gitattributes` (fork-only; upstream has none).
+- **Why it exists:** a sync PR's data lines bury its code. Display only: merges and
+  checkouts are unaffected.
+- **Drop it when:** never.
+- **Careful:** only files nobody edits by hand. `app_i18n.json` and `client_strings.js`
+  stay visible: they hold the fork's texts and the parser's regexes.
 
 ## When a conflict hits
 

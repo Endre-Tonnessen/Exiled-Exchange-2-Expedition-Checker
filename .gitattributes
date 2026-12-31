@@ -1,1 +1,5 @@
 main/vendor/opencv/opencv.js binary linguist-vendored
+# Generated game data: collapsed in GitHub diffs, so a sync PR shows its code.
+renderer/public/data/*/items.ndjson linguist-generated
+renderer/public/data/*/stats.ndjson linguist-generated
+renderer/public/data/item-drop*.json linguist-generated
