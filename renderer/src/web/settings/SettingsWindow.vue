@@ -145,6 +145,7 @@ import SettingsLibrary from "../library/settings-library.vue";
 import SettingsExpedition from "../expedition-check/settings-expedition.vue";
 import SettingsRuneRatings from "../expedition-check/settings-rune-ratings.vue";
 import SettingsQuestTracker from "../quest-tracker/settings-quest-tracker.vue";
+import SettingsCounter from "../counter/settings-counter.vue";
 import { disableWidget, enableWidget, findWidget } from "./utils";
 
 function shuffle<T>(array: T[]): T[] {
@@ -360,6 +361,8 @@ function menuByType(type?: string) {
       return [[SettingsExpedition, SettingsRuneRatings]];
     case "quest-tracker":
       return [[SettingsQuestTracker]];
+    case "counter":
+      return [[SettingsCounter]];
     default:
       return [
         [SettingsHotkeys, SettingsChat],

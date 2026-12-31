@@ -14,6 +14,7 @@ import WidgetNotepad from "../notepad/WidgetNotepad.vue";
 import WidgetLibrary from "../library/WidgetLibrary.vue";
 import WidgetExpedition from "../expedition-check/WidgetExpedition.vue";
 import WidgetQuestTracker from "../quest-tracker/WidgetQuestTracker.vue";
+import WidgetCounter from "../counter/WidgetCounter.vue";
 
 type WidgetComponent = Component & { widget: WidgetSpec };
 
@@ -41,3 +42,4 @@ registry.widgets.push(WidgetNotepad as unknown as WidgetComponent);
 registry.widgets.push(WidgetLibrary as unknown as WidgetComponent);
 registry.widgets.push(WidgetExpedition as unknown as WidgetComponent);
 registry.widgets.push(WidgetQuestTracker as unknown as WidgetComponent);
+registry.widgets.push(WidgetCounter as unknown as WidgetComponent);
